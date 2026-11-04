@@ -16,6 +16,11 @@ REPOSITORY_SPECS = [
     ("post_repo", "YForum.YServer.repositories.sql_post", "SQLPostRepository"),
     ("follow_repo", "YForum.YServer.repositories.sql_follow", "SQLFollowRepository"),
     ("report_repo", "YForum.YServer.repositories.sql_moderation", "SQLReportRepository"),
+    (
+        "system_message_repo",
+        "YForum.YServer.repositories.sql_moderation",
+        "SQLSystemMessageRepository",
+    ),
 ]
 
 # attribute of the container, module, class, names of the repositories (and optional services) it takes
@@ -26,6 +31,11 @@ SERVICE_SPECS = [
     ("reaction_service", "YForum.YServer.services.reaction_service", "ReactionService"),
     ("follow_service", "YForum.YServer.services.follow_service", "FollowService"),
     ("report_service", "YForum.YServer.services.report_service", "ReportService"),
+    (
+        "system_message_service",
+        "YForum.YServer.services.system_message_service",
+        "SystemMessageService",
+    ),
 ]
 
 
