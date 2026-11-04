@@ -21,6 +21,7 @@ SERVICE_SPECS = [
     ("user_service", "YForum.YServer.services.user_service", "UserService"),
     ("post_service", "YForum.YServer.services.post_service", "PostService"),
     ("thread_service", "YForum.YServer.services.thread_service", "ThreadService"),
+    ("reaction_service", "YForum.YServer.services.reaction_service", "ReactionService"),
 ]
 
 
