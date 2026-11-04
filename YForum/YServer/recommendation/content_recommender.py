@@ -21,6 +21,7 @@ from YForum.YServer.recommendation.hot_rank import (
 )
 from YForum.YServer.recommendation.params import ReadRequest, parse_hot_params
 from YForum.YServer.recommendation.types import PostFilter
+from YForum.YServer.services.errors import InvalidRequest
 
 MODE_HANDLERS: Dict[str, Callable] = {}
 
@@ -282,3 +283,27 @@ class ContentRecommender:
             )
             ids += found if found else self.repo.fallback_posts(flt, limit)
         return ids
+
+    # ------------------------------------------------------------ similar-user modes
+
+    def _similar_users(self, ctx: ReadContext) -> List[str]:
+        """Users "similar" to the viewer; the reference raises (500) when the viewer does not exist."""
+        if ctx.user is None:
+            raise InvalidRequest(f"user {ctx.uid} does not exist", 500)
+        return self.repo.similar_user_ids(ctx.uid, ctx.request.limit)
+
+    @mode("similar_users_react")
+    def _similar_users_react(self, ctx: ReadContext) -> List[str]:
+        """Posts liked by similar users (most likes first, ties newest first); the oldest posts when there are none."""
+        similar = self._similar_users(ctx)
+        flt = PostFilter(ctx.visibility, news_only=ctx.articles)
+        limit = ctx.request.limit
+        found = self.repo.posts_by_reactions(flt, ("ids", similar), ("like",), limit)
+        return found if found else self.repo.fallback_posts(flt, limit)
+
+    @mode("similar_users_posts")
+    def _similar_users_posts(self, ctx: ReadContext) -> List[str]:
+        """Posts written by similar users, newest first."""
+        similar = self._similar_users(ctx)
+        flt = PostFilter(ctx.visibility, news_only=ctx.articles)
+        return self.repo.posts_by_authors(flt, similar, ctx.request.limit)

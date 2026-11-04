@@ -270,3 +270,27 @@ class SQLRecsysRepository(SQLRepository, RecsysRepository):
             if bound is not None:
                 stmt = stmt.limit(bound)
             return list(session.scalars(stmt))
+
+    def similar_user_ids(self, user_id: str, limit: int) -> List[str]:
+        """The reference ranks users by a similarity score, but writes the query as an aggregate (``sum(...)``) without
+        ``GROUP BY``: it returns one row, whose bare ``user.id`` SQLite takes from the first row scanned. The user that
+        answers is therefore the first one (lowest ``seq``) other than ``user_id``, whatever the profiles are, and
+        ``LIMIT limit`` is applied to that single row (Q-24: replicated, not improved).
+        """
+        bound = sql_limit(limit)
+        if bound == 0:
+            return []
+        with self.session() as session:
+            first = session.scalar(
+                select(U.c.id).where(U.c.id != str(user_id)).order_by(U.c.seq).limit(1)
+            )
+        return [first] if first is not None else []
+
+    def posts_by_authors(self, flt, user_ids, limit) -> List[str]:
+        with self.session() as session:
+            stmt = self._post_stmt(session, flt, (P.c.id,)).where(P.c.user_id.in_(list(user_ids)))
+            stmt = stmt.order_by(P.c.seq.desc())
+            bound = sql_limit(limit)
+            if bound is not None:
+                stmt = stmt.limit(bound)
+            return list(session.scalars(stmt))

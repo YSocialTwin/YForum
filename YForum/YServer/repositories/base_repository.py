@@ -246,3 +246,11 @@ class RecsysRepository(BaseRepository):
     @abstractmethod
     def fallback_posts(self, flt, limit: int) -> List[str]:
         """The oldest posts passing ``flt`` (what the reference returns when a reaction query finds nothing)."""
+
+    @abstractmethod
+    def similar_user_ids(self, user_id: str, limit: int) -> List[str]:
+        """The users the reference calls "similar" to ``user_id`` (see ``docs/parity/recsys-tiebreak.md``)."""
+
+    @abstractmethod
+    def posts_by_authors(self, flt, user_ids: List[str], limit: int) -> List[str]:
+        """Posts of these users passing ``flt``, newest first."""
