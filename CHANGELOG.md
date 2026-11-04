@@ -12,3 +12,4 @@
 - feat(server): clients that finished their planned days count for `min_to_start`, so a run with `min_to_start` equal to the number of clients no longer stalls when one client completes first (deviation from the reference, Q-11 in `docs/decisions.md`)
 - feat(scripts): `scripts/run_local.sh` (server and N clients, then stop)
 - test(ray): empty cycle through the real entry points on a local Ray cluster with 1 and 3 clients, resume, `run_local.sh`; same rounds, no late client, clean shutdown, no orphan Ray process (marker `ray`, excluded from the default run and from the CI)
+- ci: GitHub workflow (Python 3.10-3.12): flake8, black, isort and the tests marked `unit` or `integration`; no Ray cluster; every test must declare its kind, and the CI selection is checked never to collect a `ray` test; sources are checked to parse as Python 3.10

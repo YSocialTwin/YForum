@@ -18,6 +18,18 @@ def reference_root() -> Path:
     return Path(os.environ.get("YFORUM_REF_ROOT") or REPO_ROOT.parent)
 
 
+KINDS = {"unit", "integration", "ray", "differential", "statistical", "perf"}
+
+
+def pytest_collection_modifyitems(config, items):
+    """Every test declares its kind: an unmarked test would run in neither the CI nor the gate scripts."""
+    unmarked = [i.nodeid for i in items if not KINDS & {m.name for m in i.iter_markers()}]
+    if unmarked:
+        raise pytest.UsageError(
+            "tests without a kind marker (" + ", ".join(sorted(KINDS)) + "): " + ", ".join(unmarked)
+        )
+
+
 @pytest.fixture
 def repo_root() -> Path:
     return REPO_ROOT
