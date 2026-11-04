@@ -18,6 +18,15 @@ def reference_root() -> Path:
     return Path(os.environ.get("YFORUM_REF_ROOT") or REPO_ROOT.parent)
 
 
+def reference_dbs() -> Path:
+    """Folder with the real experiment databases of the reference (``small.db``, ``dummy.db``).
+
+    ``YFORUM_REF_DBS`` overrides it; by default ``exp_dbs/`` inside the reference folder. They are read-only
+    inputs: a test always works on a copy in a temporary directory.
+    """
+    return Path(os.environ.get("YFORUM_REF_DBS") or reference_root() / "exp_dbs")
+
+
 KINDS = {"unit", "integration", "ray", "differential", "statistical", "perf"}
 
 

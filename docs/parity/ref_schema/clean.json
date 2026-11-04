@@ -1,0 +1,1424 @@
+{
+ "tables": {
+  "article_topics": {
+   "checks": [],
+   "columns": {
+    "article_id": {
+     "length": null,
+     "logical": "integer",
+     "nullable": false,
+     "type": "INTEGER"
+    },
+    "id": {
+     "length": null,
+     "logical": "integer",
+     "nullable": false,
+     "type": "INTEGER"
+    },
+    "topic_id": {
+     "length": null,
+     "logical": "integer",
+     "nullable": true,
+     "type": "INTEGER"
+    }
+   },
+   "foreign_keys": [
+    {
+     "columns": [
+      "article_id"
+     ],
+     "ref_columns": [
+      "id"
+     ],
+     "ref_table": "articles"
+    },
+    {
+     "columns": [
+      "topic_id"
+     ],
+     "ref_columns": [
+      "iid"
+     ],
+     "ref_table": "interests"
+    }
+   ],
+   "indexes": [],
+   "primary_key": [
+    "id"
+   ],
+   "unique": [
+    {
+     "columns": [
+      "article_id",
+      "topic_id"
+     ],
+     "name": "article_topic"
+    }
+   ]
+  },
+  "articles": {
+   "checks": [],
+   "columns": {
+    "fetched_on": {
+     "length": null,
+     "logical": "integer",
+     "nullable": false,
+     "type": "INTEGER"
+    },
+    "id": {
+     "length": null,
+     "logical": "integer",
+     "nullable": false,
+     "type": "INTEGER"
+    },
+    "link": {
+     "length": null,
+     "logical": "string",
+     "nullable": true,
+     "type": "TEXT"
+    },
+    "summary": {
+     "length": null,
+     "logical": "string",
+     "nullable": true,
+     "type": "TEXT"
+    },
+    "title": {
+     "length": null,
+     "logical": "string",
+     "nullable": false,
+     "type": "TEXT"
+    },
+    "website_id": {
+     "length": null,
+     "logical": "integer",
+     "nullable": false,
+     "type": "INTEGER"
+    }
+   },
+   "foreign_keys": [
+    {
+     "columns": [
+      "website_id"
+     ],
+     "ref_columns": [
+      "id"
+     ],
+     "ref_table": "websites"
+    }
+   ],
+   "indexes": [],
+   "primary_key": [
+    "id"
+   ],
+   "unique": []
+  },
+  "emotions": {
+   "checks": [],
+   "columns": {
+    "emotion": {
+     "length": null,
+     "logical": "string",
+     "nullable": false,
+     "type": "TEXT"
+    },
+    "icon": {
+     "length": null,
+     "logical": "string",
+     "nullable": true,
+     "type": "TEXT"
+    },
+    "id": {
+     "length": null,
+     "logical": "integer",
+     "nullable": false,
+     "type": "INTEGER"
+    }
+   },
+   "foreign_keys": [],
+   "indexes": [],
+   "primary_key": [
+    "id"
+   ],
+   "unique": []
+  },
+  "follow": {
+   "checks": [],
+   "columns": {
+    "action": {
+     "length": null,
+     "logical": "string",
+     "nullable": true,
+     "type": "TEXT"
+    },
+    "follower_id": {
+     "length": null,
+     "logical": "integer",
+     "nullable": false,
+     "type": "INTEGER"
+    },
+    "id": {
+     "length": null,
+     "logical": "integer",
+     "nullable": false,
+     "type": "INTEGER"
+    },
+    "round": {
+     "length": null,
+     "logical": "integer",
+     "nullable": true,
+     "type": "INTEGER"
+    },
+    "user_id": {
+     "length": null,
+     "logical": "integer",
+     "nullable": false,
+     "type": "INTEGER"
+    }
+   },
+   "foreign_keys": [
+    {
+     "columns": [
+      "follower_id"
+     ],
+     "ref_columns": [
+      "id"
+     ],
+     "ref_table": "user_mgmt"
+    },
+    {
+     "columns": [
+      "round"
+     ],
+     "ref_columns": [
+      "id"
+     ],
+     "ref_table": "rounds"
+    },
+    {
+     "columns": [
+      "user_id"
+     ],
+     "ref_columns": [
+      "id"
+     ],
+     "ref_table": "user_mgmt"
+    }
+   ],
+   "indexes": [],
+   "primary_key": [
+    "id"
+   ],
+   "unique": []
+  },
+  "hashtags": {
+   "checks": [],
+   "columns": {
+    "hashtag": {
+     "length": null,
+     "logical": "string",
+     "nullable": false,
+     "type": "TEXT"
+    },
+    "id": {
+     "length": null,
+     "logical": "integer",
+     "nullable": false,
+     "type": "INTEGER"
+    }
+   },
+   "foreign_keys": [],
+   "indexes": [],
+   "primary_key": [
+    "id"
+   ],
+   "unique": []
+  },
+  "image_posts": {
+   "checks": [],
+   "columns": {
+    "description": {
+     "length": null,
+     "logical": "string",
+     "nullable": true,
+     "type": "TEXT"
+    },
+    "fetched_on": {
+     "length": 20,
+     "logical": "string",
+     "nullable": true,
+     "type": "VARCHAR"
+    },
+    "high_res_url": {
+     "length": 500,
+     "logical": "string",
+     "nullable": true,
+     "type": "VARCHAR"
+    },
+    "id": {
+     "length": null,
+     "logical": "integer",
+     "nullable": false,
+     "type": "INTEGER"
+    },
+    "local_path": {
+     "length": 500,
+     "logical": "string",
+     "nullable": true,
+     "type": "VARCHAR"
+    },
+    "source_url": {
+     "length": 500,
+     "logical": "string",
+     "nullable": true,
+     "type": "VARCHAR"
+    },
+    "subreddit": {
+     "length": 100,
+     "logical": "string",
+     "nullable": true,
+     "type": "VARCHAR"
+    },
+    "title": {
+     "length": 300,
+     "logical": "string",
+     "nullable": true,
+     "type": "VARCHAR"
+    },
+    "url": {
+     "length": 500,
+     "logical": "string",
+     "nullable": false,
+     "type": "VARCHAR"
+    },
+    "used": {
+     "length": null,
+     "logical": "boolean",
+     "nullable": true,
+     "type": "BOOLEAN"
+    }
+   },
+   "foreign_keys": [],
+   "indexes": [],
+   "primary_key": [
+    "id"
+   ],
+   "unique": []
+  },
+  "images": {
+   "checks": [],
+   "columns": {
+    "article_id": {
+     "length": null,
+     "logical": "integer",
+     "nullable": true,
+     "type": "INTEGER"
+    },
+    "description": {
+     "length": null,
+     "logical": "string",
+     "nullable": true,
+     "type": "TEXT"
+    },
+    "id": {
+     "length": null,
+     "logical": "integer",
+     "nullable": false,
+     "type": "INTEGER"
+    },
+    "remote_article_id": {
+     "length": null,
+     "logical": "integer",
+     "nullable": true,
+     "type": "INTEGER"
+    },
+    "url": {
+     "length": null,
+     "logical": "string",
+     "nullable": true,
+     "type": "TEXT"
+    }
+   },
+   "foreign_keys": [
+    {
+     "columns": [
+      "article_id"
+     ],
+     "ref_columns": [
+      "id"
+     ],
+     "ref_table": "articles"
+    }
+   ],
+   "indexes": [],
+   "primary_key": [
+    "id"
+   ],
+   "unique": []
+  },
+  "interests": {
+   "checks": [],
+   "columns": {
+    "iid": {
+     "length": null,
+     "logical": "integer",
+     "nullable": false,
+     "type": "INTEGER"
+    },
+    "interest": {
+     "length": null,
+     "logical": "string",
+     "nullable": true,
+     "type": "TEXT"
+    }
+   },
+   "foreign_keys": [],
+   "indexes": [],
+   "primary_key": [
+    "iid"
+   ],
+   "unique": []
+  },
+  "mentions": {
+   "checks": [],
+   "columns": {
+    "answered": {
+     "length": null,
+     "logical": "integer",
+     "nullable": true,
+     "type": "INTEGER"
+    },
+    "id": {
+     "length": null,
+     "logical": "integer",
+     "nullable": false,
+     "type": "INTEGER"
+    },
+    "post_id": {
+     "length": null,
+     "logical": "integer",
+     "nullable": true,
+     "type": "INTEGER"
+    },
+    "round": {
+     "length": null,
+     "logical": "integer",
+     "nullable": true,
+     "type": "INTEGER"
+    },
+    "user_id": {
+     "length": null,
+     "logical": "integer",
+     "nullable": true,
+     "type": "INTEGER"
+    }
+   },
+   "foreign_keys": [
+    {
+     "columns": [
+      "post_id"
+     ],
+     "ref_columns": [
+      "id"
+     ],
+     "ref_table": "post"
+    },
+    {
+     "columns": [
+      "user_id"
+     ],
+     "ref_columns": [
+      "id"
+     ],
+     "ref_table": "user_mgmt"
+    }
+   ],
+   "indexes": [],
+   "primary_key": [
+    "id"
+   ],
+   "unique": []
+  },
+  "post": {
+   "checks": [],
+   "columns": {
+    "client_action_id": {
+     "length": 96,
+     "logical": "string",
+     "nullable": true,
+     "type": "VARCHAR"
+    },
+    "comment_to": {
+     "length": null,
+     "logical": "integer",
+     "nullable": true,
+     "type": "INTEGER"
+    },
+    "dedupe_key": {
+     "length": 64,
+     "logical": "string",
+     "nullable": true,
+     "type": "VARCHAR"
+    },
+    "id": {
+     "length": null,
+     "logical": "integer",
+     "nullable": false,
+     "type": "INTEGER"
+    },
+    "image_id": {
+     "length": null,
+     "logical": "integer",
+     "nullable": true,
+     "type": "INTEGER"
+    },
+    "image_post_id": {
+     "length": null,
+     "logical": "integer",
+     "nullable": true,
+     "type": "INTEGER"
+    },
+    "news_id": {
+     "length": null,
+     "logical": "integer",
+     "nullable": true,
+     "type": "INTEGER"
+    },
+    "post_img": {
+     "length": 20,
+     "logical": "string",
+     "nullable": true,
+     "type": "VARCHAR"
+    },
+    "reaction_count": {
+     "length": null,
+     "logical": "integer",
+     "nullable": true,
+     "type": "INTEGER"
+    },
+    "round": {
+     "length": null,
+     "logical": "integer",
+     "nullable": true,
+     "type": "INTEGER"
+    },
+    "shared_from": {
+     "length": null,
+     "logical": "integer",
+     "nullable": true,
+     "type": "INTEGER"
+    },
+    "thread_id": {
+     "length": null,
+     "logical": "integer",
+     "nullable": true,
+     "type": "INTEGER"
+    },
+    "tweet": {
+     "length": null,
+     "logical": "string",
+     "nullable": false,
+     "type": "TEXT"
+    },
+    "user_id": {
+     "length": null,
+     "logical": "integer",
+     "nullable": false,
+     "type": "INTEGER"
+    }
+   },
+   "foreign_keys": [
+    {
+     "columns": [
+      "image_id"
+     ],
+     "ref_columns": [
+      "id"
+     ],
+     "ref_table": "images"
+    },
+    {
+     "columns": [
+      "news_id"
+     ],
+     "ref_columns": [
+      "id"
+     ],
+     "ref_table": "articles"
+    },
+    {
+     "columns": [
+      "round"
+     ],
+     "ref_columns": [
+      "id"
+     ],
+     "ref_table": "rounds"
+    },
+    {
+     "columns": [
+      "user_id"
+     ],
+     "ref_columns": [
+      "id"
+     ],
+     "ref_table": "user_mgmt"
+    }
+   ],
+   "indexes": [],
+   "primary_key": [
+    "id"
+   ],
+   "unique": []
+  },
+  "post_emotions": {
+   "checks": [],
+   "columns": {
+    "emotion_id": {
+     "length": null,
+     "logical": "integer",
+     "nullable": true,
+     "type": "INTEGER"
+    },
+    "id": {
+     "length": null,
+     "logical": "integer",
+     "nullable": false,
+     "type": "INTEGER"
+    },
+    "post_id": {
+     "length": null,
+     "logical": "integer",
+     "nullable": true,
+     "type": "INTEGER"
+    }
+   },
+   "foreign_keys": [
+    {
+     "columns": [
+      "emotion_id"
+     ],
+     "ref_columns": [
+      "id"
+     ],
+     "ref_table": "emotions"
+    },
+    {
+     "columns": [
+      "post_id"
+     ],
+     "ref_columns": [
+      "id"
+     ],
+     "ref_table": "post"
+    }
+   ],
+   "indexes": [],
+   "primary_key": [
+    "id"
+   ],
+   "unique": []
+  },
+  "post_hashtags": {
+   "checks": [],
+   "columns": {
+    "hashtag_id": {
+     "length": null,
+     "logical": "integer",
+     "nullable": true,
+     "type": "INTEGER"
+    },
+    "id": {
+     "length": null,
+     "logical": "integer",
+     "nullable": false,
+     "type": "INTEGER"
+    },
+    "post_id": {
+     "length": null,
+     "logical": "integer",
+     "nullable": true,
+     "type": "INTEGER"
+    }
+   },
+   "foreign_keys": [
+    {
+     "columns": [
+      "hashtag_id"
+     ],
+     "ref_columns": [
+      "id"
+     ],
+     "ref_table": "hashtags"
+    },
+    {
+     "columns": [
+      "post_id"
+     ],
+     "ref_columns": [
+      "id"
+     ],
+     "ref_table": "post"
+    }
+   ],
+   "indexes": [],
+   "primary_key": [
+    "id"
+   ],
+   "unique": []
+  },
+  "post_sentiment": {
+   "checks": [],
+   "columns": {
+    "compound": {
+     "length": null,
+     "logical": "real",
+     "nullable": true,
+     "type": "REAL"
+    },
+    "id": {
+     "length": null,
+     "logical": "integer",
+     "nullable": false,
+     "type": "INTEGER"
+    },
+    "is_comment": {
+     "length": null,
+     "logical": "integer",
+     "nullable": false,
+     "type": "INTEGER"
+    },
+    "is_post": {
+     "length": null,
+     "logical": "integer",
+     "nullable": false,
+     "type": "INTEGER"
+    },
+    "is_reaction": {
+     "length": null,
+     "logical": "integer",
+     "nullable": false,
+     "type": "INTEGER"
+    },
+    "neg": {
+     "length": null,
+     "logical": "real",
+     "nullable": true,
+     "type": "REAL"
+    },
+    "neu": {
+     "length": null,
+     "logical": "real",
+     "nullable": true,
+     "type": "REAL"
+    },
+    "pos": {
+     "length": null,
+     "logical": "real",
+     "nullable": true,
+     "type": "REAL"
+    },
+    "post_id": {
+     "length": null,
+     "logical": "integer",
+     "nullable": false,
+     "type": "INTEGER"
+    },
+    "round": {
+     "length": null,
+     "logical": "integer",
+     "nullable": false,
+     "type": "INTEGER"
+    },
+    "sentiment_parent": {
+     "length": null,
+     "logical": "string",
+     "nullable": true,
+     "type": "TEXT"
+    },
+    "topic_id": {
+     "length": null,
+     "logical": "integer",
+     "nullable": false,
+     "type": "INTEGER"
+    },
+    "user_id": {
+     "length": null,
+     "logical": "integer",
+     "nullable": false,
+     "type": "INTEGER"
+    }
+   },
+   "foreign_keys": [
+    {
+     "columns": [
+      "post_id"
+     ],
+     "ref_columns": [
+      "id"
+     ],
+     "ref_table": "post"
+    },
+    {
+     "columns": [
+      "round"
+     ],
+     "ref_columns": [
+      "id"
+     ],
+     "ref_table": "rounds"
+    },
+    {
+     "columns": [
+      "topic_id"
+     ],
+     "ref_columns": [
+      "iid"
+     ],
+     "ref_table": "interests"
+    },
+    {
+     "columns": [
+      "user_id"
+     ],
+     "ref_columns": [
+      "id"
+     ],
+     "ref_table": "user_mgmt"
+    }
+   ],
+   "indexes": [],
+   "primary_key": [
+    "id"
+   ],
+   "unique": []
+  },
+  "post_topics": {
+   "checks": [],
+   "columns": {
+    "id": {
+     "length": null,
+     "logical": "integer",
+     "nullable": false,
+     "type": "INTEGER"
+    },
+    "post_id": {
+     "length": null,
+     "logical": "integer",
+     "nullable": true,
+     "type": "INTEGER"
+    },
+    "topic_id": {
+     "length": null,
+     "logical": "integer",
+     "nullable": true,
+     "type": "INTEGER"
+    }
+   },
+   "foreign_keys": [
+    {
+     "columns": [
+      "post_id"
+     ],
+     "ref_columns": [
+      "id"
+     ],
+     "ref_table": "post"
+    },
+    {
+     "columns": [
+      "topic_id"
+     ],
+     "ref_columns": [
+      "interest"
+     ],
+     "ref_table": "interests"
+    }
+   ],
+   "indexes": [],
+   "primary_key": [
+    "id"
+   ],
+   "unique": []
+  },
+  "post_toxicity": {
+   "checks": [],
+   "columns": {
+    "flirtation": {
+     "length": null,
+     "logical": "real",
+     "nullable": true,
+     "type": "REAL"
+    },
+    "id": {
+     "length": null,
+     "logical": "integer",
+     "nullable": false,
+     "type": "INTEGER"
+    },
+    "identity_attack": {
+     "length": null,
+     "logical": "real",
+     "nullable": true,
+     "type": "REAL"
+    },
+    "insult": {
+     "length": null,
+     "logical": "real",
+     "nullable": true,
+     "type": "REAL"
+    },
+    "post_id": {
+     "length": null,
+     "logical": "integer",
+     "nullable": false,
+     "type": "INTEGER"
+    },
+    "profanity": {
+     "length": null,
+     "logical": "real",
+     "nullable": true,
+     "type": "REAL"
+    },
+    "severe_toxicity": {
+     "length": null,
+     "logical": "real",
+     "nullable": true,
+     "type": "REAL"
+    },
+    "sexually_explicit": {
+     "length": null,
+     "logical": "real",
+     "nullable": true,
+     "type": "REAL"
+    },
+    "threat": {
+     "length": null,
+     "logical": "real",
+     "nullable": true,
+     "type": "REAL"
+    },
+    "toxicity": {
+     "length": null,
+     "logical": "real",
+     "nullable": false,
+     "type": "REAL"
+    }
+   },
+   "foreign_keys": [
+    {
+     "columns": [
+      "post_id"
+     ],
+     "ref_columns": [
+      "id"
+     ],
+     "ref_table": "post"
+    }
+   ],
+   "indexes": [],
+   "primary_key": [
+    "id"
+   ],
+   "unique": []
+  },
+  "reactions": {
+   "checks": [],
+   "columns": {
+    "id": {
+     "length": null,
+     "logical": "integer",
+     "nullable": false,
+     "type": "INTEGER"
+    },
+    "post_id": {
+     "length": null,
+     "logical": "integer",
+     "nullable": true,
+     "type": "INTEGER"
+    },
+    "round": {
+     "length": null,
+     "logical": "integer",
+     "nullable": true,
+     "type": "INTEGER"
+    },
+    "type": {
+     "length": null,
+     "logical": "string",
+     "nullable": true,
+     "type": "TEXT"
+    },
+    "user_id": {
+     "length": null,
+     "logical": "integer",
+     "nullable": true,
+     "type": "INTEGER"
+    }
+   },
+   "foreign_keys": [
+    {
+     "columns": [
+      "post_id"
+     ],
+     "ref_columns": [
+      "id"
+     ],
+     "ref_table": "post"
+    },
+    {
+     "columns": [
+      "round"
+     ],
+     "ref_columns": [
+      "id"
+     ],
+     "ref_table": "rounds"
+    },
+    {
+     "columns": [
+      "user_id"
+     ],
+     "ref_columns": [
+      "id"
+     ],
+     "ref_table": "user_mgmt"
+    }
+   ],
+   "indexes": [],
+   "primary_key": [
+    "id"
+   ],
+   "unique": []
+  },
+  "recommendations": {
+   "checks": [],
+   "columns": {
+    "id": {
+     "length": null,
+     "logical": "integer",
+     "nullable": false,
+     "type": "INTEGER"
+    },
+    "post_ids": {
+     "length": null,
+     "logical": "string",
+     "nullable": true,
+     "type": "TEXT"
+    },
+    "round": {
+     "length": null,
+     "logical": "integer",
+     "nullable": false,
+     "type": "INTEGER"
+    },
+    "user_id": {
+     "length": null,
+     "logical": "integer",
+     "nullable": false,
+     "type": "INTEGER"
+    }
+   },
+   "foreign_keys": [
+    {
+     "columns": [
+      "round"
+     ],
+     "ref_columns": [
+      "id"
+     ],
+     "ref_table": "rounds"
+    },
+    {
+     "columns": [
+      "user_id"
+     ],
+     "ref_columns": [
+      "id"
+     ],
+     "ref_table": "user_mgmt"
+    }
+   ],
+   "indexes": [],
+   "primary_key": [
+    "id"
+   ],
+   "unique": []
+  },
+  "rounds": {
+   "checks": [],
+   "columns": {
+    "day": {
+     "length": null,
+     "logical": "integer",
+     "nullable": true,
+     "type": "INTEGER"
+    },
+    "hour": {
+     "length": null,
+     "logical": "integer",
+     "nullable": true,
+     "type": "INTEGER"
+    },
+    "id": {
+     "length": null,
+     "logical": "integer",
+     "nullable": false,
+     "type": "INTEGER"
+    }
+   },
+   "foreign_keys": [],
+   "indexes": [],
+   "primary_key": [
+    "id"
+   ],
+   "unique": []
+  },
+  "user_interest": {
+   "checks": [],
+   "columns": {
+    "id": {
+     "length": null,
+     "logical": "integer",
+     "nullable": false,
+     "type": "INTEGER"
+    },
+    "interest_id": {
+     "length": null,
+     "logical": "integer",
+     "nullable": true,
+     "type": "INTEGER"
+    },
+    "round_id": {
+     "length": null,
+     "logical": "integer",
+     "nullable": true,
+     "type": "INTEGER"
+    },
+    "user_id": {
+     "length": null,
+     "logical": "integer",
+     "nullable": true,
+     "type": "INTEGER"
+    }
+   },
+   "foreign_keys": [
+    {
+     "columns": [
+      "interest_id"
+     ],
+     "ref_columns": [
+      "iid"
+     ],
+     "ref_table": "interests"
+    },
+    {
+     "columns": [
+      "round_id"
+     ],
+     "ref_columns": [
+      "id"
+     ],
+     "ref_table": "rounds"
+    },
+    {
+     "columns": [
+      "user_id"
+     ],
+     "ref_columns": [
+      "id"
+     ],
+     "ref_table": "user_mgmt"
+    }
+   ],
+   "indexes": [],
+   "primary_key": [
+    "id"
+   ],
+   "unique": []
+  },
+  "user_mgmt": {
+   "checks": [],
+   "columns": {
+    "ag": {
+     "length": null,
+     "logical": "string",
+     "nullable": true,
+     "type": "TEXT"
+    },
+    "age": {
+     "length": null,
+     "logical": "integer",
+     "nullable": true,
+     "type": "INTEGER"
+    },
+    "co": {
+     "length": null,
+     "logical": "string",
+     "nullable": true,
+     "type": "TEXT"
+    },
+    "daily_activity_level": {
+     "length": null,
+     "logical": "integer",
+     "nullable": true,
+     "type": "INTEGER"
+    },
+    "education_level": {
+     "length": null,
+     "logical": "string",
+     "nullable": true,
+     "type": "TEXT"
+    },
+    "email": {
+     "length": 50,
+     "logical": "string",
+     "nullable": false,
+     "type": "VARCHAR"
+    },
+    "ex": {
+     "length": null,
+     "logical": "string",
+     "nullable": true,
+     "type": "TEXT"
+    },
+    "frecsys_type": {
+     "length": null,
+     "logical": "string",
+     "nullable": true,
+     "type": "TEXT"
+    },
+    "gender": {
+     "length": null,
+     "logical": "string",
+     "nullable": true,
+     "type": "TEXT"
+    },
+    "id": {
+     "length": null,
+     "logical": "integer",
+     "nullable": false,
+     "type": "INTEGER"
+    },
+    "is_page": {
+     "length": null,
+     "logical": "integer",
+     "nullable": false,
+     "type": "INTEGER"
+    },
+    "joined_on": {
+     "length": null,
+     "logical": "integer",
+     "nullable": true,
+     "type": "INTEGER"
+    },
+    "language": {
+     "length": null,
+     "logical": "string",
+     "nullable": true,
+     "type": "TEXT"
+    },
+    "leaning": {
+     "length": null,
+     "logical": "string",
+     "nullable": true,
+     "type": "TEXT"
+    },
+    "left_on": {
+     "length": null,
+     "logical": "integer",
+     "nullable": true,
+     "type": "INTEGER"
+    },
+    "nationality": {
+     "length": null,
+     "logical": "string",
+     "nullable": true,
+     "type": "TEXT"
+    },
+    "ne": {
+     "length": null,
+     "logical": "string",
+     "nullable": true,
+     "type": "TEXT"
+    },
+    "oe": {
+     "length": null,
+     "logical": "string",
+     "nullable": true,
+     "type": "TEXT"
+    },
+    "owner": {
+     "length": null,
+     "logical": "string",
+     "nullable": true,
+     "type": "TEXT"
+    },
+    "password": {
+     "length": 80,
+     "logical": "string",
+     "nullable": false,
+     "type": "VARCHAR"
+    },
+    "profession": {
+     "length": null,
+     "logical": "string",
+     "nullable": true,
+     "type": "TEXT"
+    },
+    "recsys_type": {
+     "length": null,
+     "logical": "string",
+     "nullable": true,
+     "type": "TEXT"
+    },
+    "round_actions": {
+     "length": null,
+     "logical": "integer",
+     "nullable": false,
+     "type": "INTEGER"
+    },
+    "toxicity": {
+     "length": null,
+     "logical": "string",
+     "nullable": true,
+     "type": "TEXT"
+    },
+    "user_type": {
+     "length": null,
+     "logical": "string",
+     "nullable": true,
+     "type": "TEXT"
+    },
+    "username": {
+     "length": 15,
+     "logical": "string",
+     "nullable": false,
+     "type": "VARCHAR"
+    }
+   },
+   "foreign_keys": [],
+   "indexes": [],
+   "primary_key": [
+    "id"
+   ],
+   "unique": []
+  },
+  "voting": {
+   "checks": [],
+   "columns": {
+    "content_id": {
+     "length": null,
+     "logical": "integer",
+     "nullable": true,
+     "type": "INTEGER"
+    },
+    "content_type": {
+     "length": null,
+     "logical": "string",
+     "nullable": true,
+     "type": "TEXT"
+    },
+    "preference": {
+     "length": null,
+     "logical": "string",
+     "nullable": true,
+     "type": "TEXT"
+    },
+    "round": {
+     "length": null,
+     "logical": "integer",
+     "nullable": true,
+     "type": "INTEGER"
+    },
+    "user_id": {
+     "length": null,
+     "logical": "integer",
+     "nullable": true,
+     "type": "INTEGER"
+    },
+    "vid": {
+     "length": null,
+     "logical": "integer",
+     "nullable": false,
+     "type": "INTEGER"
+    }
+   },
+   "foreign_keys": [
+    {
+     "columns": [
+      "user_id"
+     ],
+     "ref_columns": [
+      "id"
+     ],
+     "ref_table": "user_mgmt"
+    }
+   ],
+   "indexes": [],
+   "primary_key": [
+    "vid"
+   ],
+   "unique": []
+  },
+  "websites": {
+   "checks": [],
+   "columns": {
+    "category": {
+     "length": null,
+     "logical": "string",
+     "nullable": true,
+     "type": "TEXT"
+    },
+    "country": {
+     "length": null,
+     "logical": "string",
+     "nullable": true,
+     "type": "TEXT"
+    },
+    "id": {
+     "length": null,
+     "logical": "integer",
+     "nullable": false,
+     "type": "INTEGER"
+    },
+    "language": {
+     "length": null,
+     "logical": "string",
+     "nullable": true,
+     "type": "TEXT"
+    },
+    "last_fetched": {
+     "length": null,
+     "logical": "integer",
+     "nullable": true,
+     "type": "INTEGER"
+    },
+    "leaning": {
+     "length": null,
+     "logical": "string",
+     "nullable": true,
+     "type": "TEXT"
+    },
+    "name": {
+     "length": null,
+     "logical": "string",
+     "nullable": true,
+     "type": "TEXT"
+    },
+    "rss": {
+     "length": null,
+     "logical": "string",
+     "nullable": true,
+     "type": "TEXT"
+    }
+   },
+   "foreign_keys": [],
+   "indexes": [],
+   "primary_key": [
+    "id"
+   ],
+   "unique": []
+  }
+ }
+}
