@@ -69,7 +69,7 @@ def test_empty_cycle_with_n_clients(experiment, ray_baseline, clients):
     # same rounds for everybody: 48 slots played plus the round the clock moved to, each once
     played = rounds(folder)
     assert len(played) == DAYS * SLOTS + 1
-    assert played[0] == (1, 1) and played[-1] == (DAYS + 1, 1)
+    assert played[0] == (0, 0) and played[-1] == (DAYS, 0)  # stored from 0, Q-12 = B
     assert len(set(played)) == len(played)
     for name in names:
         result = summary(folder, name)
@@ -105,7 +105,7 @@ def test_a_second_run_resumes_from_the_persisted_round(experiment, ray_baseline)
             output, _ = client.communicate(timeout=240)
             assert client.returncode == 0, output
     played = rounds(folder)
-    assert played[-1] == (2 * DAYS + 1, 1)
+    assert played[-1] == (2 * DAYS, 0)
     assert len(played) == 2 * DAYS * SLOTS + 1
     assert wait_for_no_new_ray_processes(ray_baseline) == {}
 

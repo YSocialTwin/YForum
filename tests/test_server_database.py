@@ -48,7 +48,7 @@ def test_server_reset_clears_the_experiment_and_restarts_the_clock(tmp_path):
         server.reset_experiment()
     deleted = server.reset_experiment(force=True)
     assert deleted["rounds"] == 2
-    assert (server.day, server.slot) == (1, 1) and rounds(tmp_path / "server.db") == [(1, 1)]
+    assert (server.day, server.slot) == (1, 1) and rounds(tmp_path / "server.db") == [(0, 0)]
     assert server.get_state()["submitted_clients"] == []
     (tmp_path / "x").mkdir()
     assert make(tmp_path / "x").reset_experiment() is not None  # nobody registered: no force needed
@@ -64,7 +64,7 @@ def test_server_change_database_resumes_from_the_other_database(tmp_path):
     info = server.change_database(OTHER)
     assert info["rounds"] == 3 and (server.day, server.slot) == (4, 3)
     assert server.engine is server.database.engine
-    assert rounds(tmp_path / "server.db") == [(1, 1)]  # the first database was left alone
+    assert rounds(tmp_path / "server.db") == [(0, 0)]  # the first database was left alone
     server.change_database(DB)
     assert (server.day, server.slot) == (1, 1)
 

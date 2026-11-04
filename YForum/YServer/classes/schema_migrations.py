@@ -90,7 +90,9 @@ def upgrade_f1_rounds(engine) -> bool:
     """Give the ``rounds`` table of an F1 database its ``seq`` (the round number, by day and hour).
 
     Returns True when the table was upgraded. SQLite cannot add a NOT NULL column to a table with rows, so the table
-    is rebuilt in the model's shape; other dialects alter it in place.
+    is rebuilt in the model's shape; other dialects alter it in place. F1 wrote day and hour from 1; since Q-12 = B the
+    table is written from 0 like the reference, so the upgrade also moves them down by one (it runs once, when ``seq``
+    is added, so the shift is never applied twice).
     """
     inspector = inspect(engine)
     if not inspector.has_table("rounds") or "seq" in _columns(engine, "rounds"):
@@ -103,13 +105,14 @@ def upgrade_f1_rounds(engine) -> bool:
             Base.metadata.tables["rounds"].create(conn)
             conn.execute(
                 text(
-                    "INSERT INTO rounds (id, day, hour, seq) SELECT id, day, hour, "
+                    "INSERT INTO rounds (id, day, hour, seq) SELECT id, day - 1, hour - 1, "
                     "ROW_NUMBER() OVER (ORDER BY day, hour) FROM rounds__f1"
                 )
             )
             conn.execute(text("DROP TABLE rounds__f1"))
         else:
             conn.execute(text("ALTER TABLE rounds ADD COLUMN seq INTEGER"))
+            conn.execute(text("UPDATE rounds SET day = day - 1, hour = hour - 1"))
             conn.execute(
                 text(
                     "UPDATE rounds SET seq = ranked.n FROM (SELECT id, ROW_NUMBER() OVER "

@@ -34,7 +34,7 @@ def test_new_server_starts_at_day_1_slot_1(tmp_path):
     state = server.get_state()
     assert (state["day"], state["slot"]) == (1, 1)
     assert str(uuid.UUID(state["round_id"])) == state["round_id"]  # D-1: string ids
-    assert rounds(tmp_path) == [(1, 1)]
+    assert rounds(tmp_path) == [(0, 0)]  # stored from 0 (Q-12 = B), the clock counts from 1
 
 
 def test_clients_wait_until_min_to_start_are_registered(tmp_path):
@@ -68,7 +68,7 @@ def test_day_rolls_over_after_the_last_slot(tmp_path):
     for _ in range(3):
         server.submit_actions("a", [])
     assert (server.day, server.slot) == (2, 1)
-    assert rounds(tmp_path) == [(1, 1), (1, 2), (1, 3), (2, 1)]
+    assert rounds(tmp_path) == [(0, 0), (0, 1), (0, 2), (1, 0)]
 
 
 def test_completed_client_stops_blocking_the_barrier(tmp_path):
@@ -178,3 +178,23 @@ def test_a_stale_client_still_does_not_count_for_min_to_start(tmp_path):
     server.register_client("b", 1)
     server.client_manager.last_heartbeat["b"] = time.time() - 10
     assert server.get_instruction("a").status == "WAIT"
+
+
+def test_rounds_are_stored_from_zero_with_seq_from_one_and_the_clock_resumes_from_them(tmp_path):
+    """Q-12 = B: the table is written like the reference (day 0, hour 0 first); the clock and ``seq`` count from 1."""
+    server = make(tmp_path, slots=3)
+    server.register_client("a", 1)
+    for _ in range(4):
+        server.submit_actions("a", [])
+    assert (server.day, server.slot) == (2, 2)
+    with sqlite3.connect(tmp_path / "server.db") as db:
+        stored = db.execute("select day, hour, seq from rounds order by seq").fetchall()
+    assert stored == [(0, 0, 1), (0, 1, 2), (0, 2, 3), (1, 0, 4), (1, 1, 5)]
+    adapter = server.database.adapter
+    assert adapter.get_latest_round()["day"] == 2 and adapter.get_latest_round()["hour"] == 2
+    assert adapter.get_round_info(server.round_manager.current_round_id) == {"day": 2, "hour": 2}
+    assert adapter.get_or_create_round(1, 1) == adapter.get_or_create_round(
+        1, 1
+    )  # the first round, no new row
+    with sqlite3.connect(tmp_path / "server.db") as db:
+        assert db.execute("select count(*) from rounds").fetchone() == (5,)

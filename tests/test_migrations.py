@@ -71,7 +71,8 @@ def test_an_f1_database_gets_its_seq_and_the_other_tables(tmp_path):
     assert apply_migrations(engine) == max(MIGRATIONS)
     with engine.connect() as c:
         rows = c.execute(text("SELECT id, day, hour, seq FROM rounds ORDER BY seq")).all()
-    assert rows == [("r-a", 1, 1, 1), ("r-b", 1, 2, 2), ("r-c", 1, 3, 3), ("r-d", 2, 1, 4)]
+    # F1 wrote day and hour from 1; the upgrade moves them to the reference origin (Q-12 = B)
+    assert rows == [("r-a", 0, 0, 1), ("r-b", 0, 1, 2), ("r-c", 0, 2, 3), ("r-d", 1, 0, 4)]
     snap = snapshot(engine)["tables"]["rounds"]
     assert snap["columns"]["seq"]["nullable"] is False
     assert {tuple(u["columns"]) for u in snap["unique"]} >= {("day", "hour"), ("seq",)}

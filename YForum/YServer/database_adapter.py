@@ -1,5 +1,5 @@
 # Provenance: adapted from YDating YDating/YServer/database_adapter.py (commit 7279981).
-# Changes: imports YDating -> YForum; users hooks return nothing (the forum has no archetypes: the reference user table has no archetype column); optional Redis client and key helpers as in YSimulator (no write-behind: the data of the forum lives in SQL); rebind() for a database change; docstring
+# Changes: rounds are written 0-based (day 0, hour 0 first, like the reference) while the clock stays 1-based (Q-12 = B); imports YDating -> YForum; users hooks return nothing (the forum has no archetypes: the reference user table has no archetype column); optional Redis client and key helpers as in YSimulator (no write-behind: the data of the forum lives in SQL); rebind() for a database change; docstring
 """Database access used by the coordination layer (rounds).
 
 The coordination classes copied from YSimulator talk to a small adapter; this one serves them from the YForum
@@ -7,6 +7,11 @@ database. A Redis client can be attached (``redis`` section of the server config
 YSimulator) but the forum keeps everything in SQL like the Flask reference, so it holds no data: the end-of-day
 consolidation and cleanup calls of the original contract do nothing. The forum has no archetypes (the reference user
 table has no such column), so the archetype hooks have no agents to read or update.
+
+Time origin (Q-12 = B): the clock of the coordination layer counts days and slots from 1, the ``rounds`` table is
+written from 0 like the reference (the first round is day 0, hour 0), so YWeb and the analyses read the same rows. The
+methods of this adapter take and return the clock's numbers; ``DAY_ORIGIN_OFFSET`` is the only place that converts.
+``rounds.seq`` is not affected: it is the round number counted from 1.
 
 ``rebind`` points the adapter at another engine (database change, ``database_service``): the objects that hold the
 adapter keep working.
@@ -21,6 +26,9 @@ from sqlalchemy.orm import Session
 
 from YForum.ids import new_id
 from YForum.YServer.classes.models import Round
+
+# The clock counts from 1, the stored rounds from 0 (Q-12 = B).
+DAY_ORIGIN_OFFSET = 1
 
 
 class DatabaseAdapter:
@@ -47,6 +55,7 @@ class DatabaseAdapter:
     def get_or_create_round(self, day: int, hour: int) -> str:
         """Return the id of round (day, hour), creating it when it does not exist."""
         with Session(self.engine) as session:
+            day, hour = day - DAY_ORIGIN_OFFSET, hour - DAY_ORIGIN_OFFSET  # clock -> stored
             existing = session.scalar(select(Round).filter_by(day=day, hour=hour))
             if existing is not None:
                 return existing.id
@@ -68,14 +77,18 @@ class DatabaseAdapter:
             latest = session.scalar(select(Round).order_by(Round.day.desc(), Round.hour.desc()))
             if latest is None:
                 return None
-            return {"id": latest.id, "day": latest.day, "hour": latest.hour}
+            return {
+                "id": latest.id,
+                "day": latest.day + DAY_ORIGIN_OFFSET,
+                "hour": latest.hour + DAY_ORIGIN_OFFSET,
+            }
 
     def get_round_info(self, round_id: str) -> Optional[Dict[str, int]]:
         with Session(self.engine) as session:
             found = session.get(Round, str(round_id))
             if found is None:
                 return None
-            return {"day": found.day, "hour": found.hour}
+            return {"day": found.day + DAY_ORIGIN_OFFSET, "hour": found.hour + DAY_ORIGIN_OFFSET}
 
     def get_all_users(self) -> List[Dict[str, Any]]:
         """Id and archetype of every agent (contract of the archetype manager); none before F2."""
