@@ -13,11 +13,14 @@ from typing import Any, Callable, Dict, Optional
 # attribute of the container, module, class: repositories first (they take the engine provider)
 REPOSITORY_SPECS = [
     ("user_repo", "YForum.YServer.repositories.sql_user", "SQLUserRepository"),
+    ("post_repo", "YForum.YServer.repositories.sql_post", "SQLPostRepository"),
 ]
 
 # attribute of the container, module, class, names of the repositories (and optional services) it takes
 SERVICE_SPECS = [
     ("user_service", "YForum.YServer.services.user_service", "UserService"),
+    ("post_service", "YForum.YServer.services.post_service", "PostService"),
+    ("thread_service", "YForum.YServer.services.thread_service", "ThreadService"),
 ]
 
 

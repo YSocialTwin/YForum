@@ -11,6 +11,8 @@ invalid ones).
 class InvalidRequest(ValueError):
     """The request cannot be served; ``status`` is the HTTP status class the reference answers with."""
 
-    def __init__(self, message: str, status: int = 500):
+    def __init__(self, message: str, status: int = 500, body=None):
         super().__init__(message)
         self.status = int(status)
+        # body of the answer when the reference sends one with the error (else the adapter writes {"error": message})
+        self.body = body
