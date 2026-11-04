@@ -382,6 +382,7 @@ SERVICE_METHODS = (
     ("check_follow_relationship", "follow_service", "check_follow_relationship"),
     ("get_followers", "follow_service", "followers"),
     ("report_post", "report_service", "report_post"),
+    ("read", "recommendation_service", "read"),
     ("get_active_system_messages", "system_message_service", "get_active_system_messages"),
 )
 

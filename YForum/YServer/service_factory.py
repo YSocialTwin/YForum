@@ -6,6 +6,7 @@ processors and the Ray server use; tests build the same container over a tempora
 """
 
 import logging
+import random
 from dataclasses import dataclass, field
 from importlib import import_module
 from typing import Any, Callable, Dict, Optional
@@ -15,6 +16,7 @@ REPOSITORY_SPECS = [
     ("user_repo", "YForum.YServer.repositories.sql_user", "SQLUserRepository"),
     ("post_repo", "YForum.YServer.repositories.sql_post", "SQLPostRepository"),
     ("follow_repo", "YForum.YServer.repositories.sql_follow", "SQLFollowRepository"),
+    ("recsys_repo", "YForum.YServer.repositories.sql_recsys", "SQLRecsysRepository"),
     ("report_repo", "YForum.YServer.repositories.sql_moderation", "SQLReportRepository"),
     (
         "system_message_repo",
@@ -30,6 +32,11 @@ SERVICE_SPECS = [
     ("thread_service", "YForum.YServer.services.thread_service", "ThreadService"),
     ("reaction_service", "YForum.YServer.services.reaction_service", "ReactionService"),
     ("follow_service", "YForum.YServer.services.follow_service", "FollowService"),
+    (
+        "recommendation_service",
+        "YForum.YServer.services.recommendation_service",
+        "RecommendationService",
+    ),
     ("report_service", "YForum.YServer.services.report_service", "ReportService"),
     (
         "system_message_service",
@@ -46,6 +53,7 @@ class ServiceConfig:
     sentiment_annotation: bool = False
     emotion_annotation: bool = False
     toxicity_annotation: bool = False
+    seed: int = 0
     sentiment_fn: Optional[Callable[[str], Dict[str, float]]] = None
     extra: Dict[str, Any] = field(default_factory=dict)
 
@@ -58,6 +66,7 @@ class ServiceConfig:
             sentiment_annotation=bool(merged.get("sentiment_annotation", False)),
             emotion_annotation=bool(merged.get("emotion_annotation", False)),
             toxicity_annotation=bool(merged.get("toxicity_annotation", False)),
+            seed=int(merged.get("seed", 0) or 0),
         )
 
 
@@ -67,6 +76,8 @@ class Services:
     def __init__(self, config: ServiceConfig, logger: logging.Logger):
         self.config = config
         self.logger = logger
+        # the recommenders draw from this generator instead of SQLite's unseedable random() (F4)
+        self.rng = random.Random(config.seed)
 
     def health_check(self) -> bool:
         return all(

@@ -168,3 +168,52 @@ class SystemMessageRepository(BaseRepository):
     @abstractmethod
     def resolve_round_seq(self, round_id: Optional[str]) -> Optional[int]:
         """Number of a round for arithmetic (``rounds.seq``), None when it cannot be placed."""
+
+
+class RecsysRepository(BaseRepository):
+    """Queries of the content and follow recommenders (``/read``, ``/search``, ``/read_mentions``, ``/follow_suggestions``).
+
+    Every ordering the reference leaves to the autoincrement id is ``seq`` here, with the same direction (Q-2), and the
+    rule for ties is the one of ``docs/parity/recsys-tiebreak.md``. A ``limit`` below zero means "no limit", as it does
+    in the SQLite database of the reference.
+    """
+
+    @abstractmethod
+    def current_round(self) -> Optional[Dict[str, Any]]:
+        """The most recent round (``id``, ``seq``), None when there is none."""
+
+    @abstractmethod
+    def get_user(self, user_id: str) -> Optional[Dict[str, Any]]:
+        """``id``, ``seq`` and ``leaning`` of a user, None when it does not exist."""
+
+    @abstractmethod
+    def page_ids(self, leaning: Optional[str]) -> List[str]:
+        """Ids of the news pages (``is_page = 1``) with this political leaning, oldest first."""
+
+    @abstractmethod
+    def followed_ids(self, user_id: Optional[str]) -> List[str]:
+        """Accounts the user follows: the ``follower_id`` values with an odd number of rows for the pair (``get_follows``)."""
+
+    @abstractmethod
+    def posts_ordered(
+        self,
+        flt,
+        order: str,
+        limit: int,
+        scope: Optional[str] = None,
+        viewer: Optional[str] = None,
+        exclude_ids=(),
+    ) -> List[Dict[str, Any]]:
+        """Posts passing ``flt``, ``order`` ``"recent"`` (newest first) or ``"popular"`` (most reactions, then newest).
+
+        ``scope`` ``"followed"`` / ``"others"`` keeps the posts of the accounts ``viewer`` follows / does not follow.
+        Rows carry ``id``, ``seq``, ``user_id``, ``round_seq``, ``reaction_count``, ``thread_id``.
+        """
+
+    @abstractmethod
+    def random_post_ids(self, flt, limit: int, rng) -> List[str]:
+        """``limit`` distinct posts passing ``flt`` drawn at random with ``rng`` (``ORDER BY random() LIMIT``)."""
+
+    @abstractmethod
+    def add_recommendation(self, user_id: str, post_ids: List[str], round_id: str) -> str:
+        """Record what was recommended to a user (``recommendations``); the id of the row."""

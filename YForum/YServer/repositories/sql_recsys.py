@@ -1,0 +1,153 @@
+"""SQL implementation of the recommender queries (SQLite and PostgreSQL through SQLAlchemy Core).
+
+The reference runs ORM queries on integer ids; here the same selections run on UUID ids and the order of the reference
+(which is the autoincrement id) is ``seq`` (Q-2). Rounds are compared by number: a post is visible when the ``seq`` of its
+round is at least the visibility threshold. Queries return plain dicts and ids, never ORM objects.
+"""
+
+from typing import Any, Dict, List, Optional
+
+from sqlalchemy import func, or_, select
+
+from YForum.ids import new_id_for
+from YForum.legacy_ids import decode_legacy_id
+from YForum.YServer.classes.models import NO_VALUE, Follow, Post, Recommendations, Round, User_mgmt
+from YForum.YServer.recommendation.types import PostFilter, sql_limit
+from YForum.YServer.repositories.base_repository import RecsysRepository
+from YForum.YServer.repositories.sql_base import SQLRepository
+
+P = Post.__table__
+R = Round.__table__
+F = Follow.__table__
+U = User_mgmt.__table__
+
+POST_COLUMNS = (
+    P.c.id,
+    P.c.seq,
+    P.c.user_id,
+    P.c.round,
+    R.c.seq.label("round_seq"),
+    P.c.reaction_count,
+    P.c.thread_id,
+)
+ORDERS = {
+    "recent": (P.c.seq.desc(),),
+    "popular": (P.c.reaction_count.desc(), P.c.seq.desc()),
+}
+
+
+def followed_subquery(viewer: Optional[str]):
+    """Accounts ``viewer`` follows, as the reference's ``get_follows`` computes them.
+
+    The storage is the reference's (``follow.user_id`` follows ``follow.follower_id``, Q-23); an account counts when the
+    pair has an odd number of rows (follow, unfollow, follow, ...) and is not the viewer itself.
+    """
+    return (
+        select(F.c.follower_id)
+        .where(F.c.user_id == viewer, F.c.follower_id != viewer)
+        .group_by(F.c.follower_id)
+        .having(func.count() % 2 == 1)
+    )
+
+
+class SQLRecsysRepository(SQLRepository, RecsysRepository):
+    # Databases whose round ids were made by ``legacy_ids`` may hold posts whose round has no row in ``rounds`` (the
+    # golden replay does: the traces send round numbers that no ``/update_time`` created). With this switch on, such a
+    # round counts by the integer its id was built from. Off for real databases, where every round has its row.
+    legacy_round_ids = False
+
+    # ------------------------------------------------------------------ helpers
+
+    def _orphan_visible(self, session, round_column, visibility: int) -> List[str]:
+        known = select(R.c.id)
+        wanted = []
+        for (value,) in session.execute(
+            select(round_column).where(round_column.not_in(known)).distinct()
+        ):
+            decoded = decode_legacy_id(str(value), ("rounds",))
+            if decoded and decoded[1] >= visibility:
+                wanted.append(value)
+        return wanted
+
+    def _visible(self, session, stmt, round_column, visibility: int):
+        """Join ``rounds`` and keep the rows whose round number is at least ``visibility``."""
+        legacy = self.legacy_round_ids
+        stmt = stmt.join(R, R.c.id == round_column, isouter=legacy)
+        condition = R.c.seq >= visibility
+        if legacy:
+            orphans = self._orphan_visible(session, round_column, visibility)
+            if orphans:
+                condition = or_(condition, round_column.in_(orphans))
+        return stmt.where(condition)
+
+    def _post_stmt(self, session, flt: PostFilter, columns):
+        stmt = select(*columns).select_from(P)
+        stmt = self._visible(session, stmt, P.c.round, flt.visibility)
+        if flt.uid is not None:
+            stmt = stmt.where(P.c.user_id != flt.uid)
+        if flt.news_only:
+            stmt = stmt.where(P.c.news_id.is_not(None))
+        if flt.pages is not None:
+            stmt = stmt.where(P.c.user_id.in_(flt.pages))
+        if flt.top_level:
+            stmt = stmt.where(P.c.comment_to == NO_VALUE)
+        return stmt
+
+    # ------------------------------------------------------------- RecsysRepository
+
+    def current_round(self) -> Optional[Dict[str, Any]]:
+        with self.session() as session:
+            row = session.execute(select(R.c.id, R.c.seq).order_by(R.c.seq.desc()).limit(1)).first()
+            return {"id": row.id, "seq": int(row.seq)} if row is not None else None
+
+    def get_user(self, user_id: str) -> Optional[Dict[str, Any]]:
+        with self.session() as session:
+            row = session.execute(
+                select(U.c.id, U.c.seq, U.c.leaning).where(U.c.id == str(user_id))
+            ).first()
+            return dict(row._mapping) if row is not None else None
+
+    def page_ids(self, leaning: Optional[str]) -> List[str]:
+        with self.session() as session:
+            return list(
+                session.scalars(
+                    select(U.c.id).where(U.c.is_page == 1, U.c.leaning == leaning).order_by(U.c.seq)
+                )
+            )
+
+    def followed_ids(self, user_id: Optional[str]) -> List[str]:
+        with self.session() as session:
+            return list(session.scalars(followed_subquery(user_id)))
+
+    def posts_ordered(
+        self, flt, order, limit, scope=None, viewer=None, exclude_ids=()
+    ) -> List[Dict[str, Any]]:
+        with self.session() as session:
+            stmt = self._post_stmt(session, flt, POST_COLUMNS)
+            if scope == "followed":
+                stmt = stmt.where(P.c.user_id.in_(followed_subquery(viewer)))
+            elif scope == "others":
+                stmt = stmt.where(P.c.user_id.not_in(followed_subquery(viewer)))
+            if exclude_ids:
+                stmt = stmt.where(P.c.id.not_in(list(exclude_ids)))
+            stmt = stmt.order_by(*ORDERS[order])
+            bound = sql_limit(limit)
+            if bound is not None:
+                stmt = stmt.limit(bound)
+            return [dict(row._mapping) for row in session.execute(stmt)]
+
+    def random_post_ids(self, flt, limit, rng) -> List[str]:
+        with self.session() as session:
+            ids = list(session.scalars(self._post_stmt(session, flt, (P.c.id,)).order_by(P.c.seq)))
+        wanted = len(ids) if limit < 0 else min(limit, len(ids))
+        return rng.sample(ids, wanted)
+
+    def add_recommendation(self, user_id: str, post_ids: List[str], round_id: str) -> str:
+        row_id = new_id_for("recommendations")
+        with self.session() as session:
+            session.add(
+                Recommendations(
+                    id=row_id, user_id=user_id, post_ids="|".join(post_ids), round=round_id
+                )
+            )
+        return row_id
