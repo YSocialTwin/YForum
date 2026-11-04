@@ -52,6 +52,7 @@ python -m YForum.cli.validate --config example/empty_cycle
 ## Documentation
 
 - [`docs/phases.md`](docs/phases.md): implementation phases F0-F13 and their gates
+- [`docs/provenance.md`](docs/provenance.md): files copied from YSimulator and YDating, with source commit and hash
 - [`docs/decisions.md`](docs/decisions.md): open questions and deviations, with options and recommendation
 
 ## Testing
