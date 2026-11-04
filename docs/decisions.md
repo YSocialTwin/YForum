@@ -54,3 +54,20 @@ file identico). Opzioni: A) come fatto; B) scriverlo da zero. Raccomandazione: A
 riferimento (`Rounds`, id intero) non c'è: serve a rendere idempotente `get_or_create_round`. Le colonne
 `day` e `hour` sono `NOT NULL` come nel riferimento. Il resto del modello dati è F2 e va a G2.
 Raccomandazione: tenere il vincolo; se a G2 non piace si toglie con una migrazione.
+
+## Q-9 — Chiavi di configurazione scritte dall'host (F1)
+
+Gli schemi di `server_config.json` e `client_config.json` sono rigidi (`additionalProperties: false`) e in F1
+contengono solo le chiavi del ciclo vuoto. YDating accetta in più le chiavi "specchio" che YSocial scrive nel
+file (`platform_type`, `experiment_name`, `database_uri`, ...); l'elenco di quelle del forum non è in F0
+(`docs/parity/config-keys.md` manca nel baseline ricevuto) e dipende da F12.
+Opzioni: A) aggiungere le chiavi del forum in F2 (con l'inventario di `exp_config.json`) e quelle dell'host in
+F12; B) accettare subito chiavi sconosciute con un avviso. Raccomandazione: A.
+
+## Q-10 — Barriera e client scaduto (F1)
+
+Come nel riferimento (YSimulator) e in YDating, `get_instruction` toglie i client senza heartbeat ma non
+ricontrolla la barriera: se il client scaduto era l'unico a non aver consegnato, gli altri aspettano finché
+qualcuno consegna o completa di nuovo. In F1 il comportamento è copiato così com'è (nessun test lo richiede).
+Opzioni: A) lasciarlo; B) chiamare `_check_barrier_and_advance()` dopo la rimozione di un client scaduto.
+Raccomandazione: B, in una fase con un test che lo dimostri (F3), dichiarandolo come deviazione dal riferimento.

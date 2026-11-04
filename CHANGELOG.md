@@ -7,3 +7,4 @@
 - test: provenance table and hashes, independence from YSimulator, YSocial and the Flask reference stack
 - feat(db): `rounds` table, `schema_migrations` registry, `init_db` (SQLAlchemy engine, SQLite in WAL mode or PostgreSQL), coordination database adapter and seed-derived UUID identifiers (`ids.py`)
 - feat(config): `server_config` and `client_config` JSON Schemas with defaults (`schemas/config/`), `config_validation`, offline validator `python -m YForum.cli.validate` (schemas, consistency of slots per day), `example/empty_cycle`
+- feat(server): Ray orchestrator actor (`ForumServer`) with the clock, a dynamic barrier, client lifecycle (register, heartbeat, complete, deregister, stale detection), JSON actor and request logs, and resume from the persisted round; no domain actions yet
