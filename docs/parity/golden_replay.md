@@ -1,0 +1,40 @@
+# Replay delle tracce d'oro contro YForum (F3)
+
+`tests/support/route_client.py` mappa `(metodo, percorso, corpo JSON)` dell'API HTTP del riferimento sulle chiamate ai servizi di
+un `ForumServerCore` in-process e restituisce `(stato, corpo)` nella forma del riferimento. `tests/support/golden_replay.py`
+invia ogni passo di `tests/golden/<gruppo>/requests.json` e confronta; `tests/test_golden_replay.py` è il test.
+
+## Mappatura degli identificatori (dichiarata)
+
+Le tracce hanno id interi, YForum ha UUID (D-1). La mappa è `YForum/legacy_ids.py`: `legacy_id(tabella, n)`.
+
+* richieste: un intero (o una stringa di sole cifre) in un campo id (`user_id`, `target`, `follower_id` -> `user_mgmt`; `post_id` ->
+  `post`; `tid`, `joined_on` -> `rounds`; elementi di `topics` -> `interests`) diventa `legacy_id(tabella, n)`; `-1` diventa il
+  sentinella `'-1'`; qualunque altro valore (`null`, `"abc"`, `"soon"`) passa invariato e viene rifiutato come dal riferimento;
+* generatore: `ids.set_table_factory` installa un generatore che assegna alla riga nuova di una tabella l'UUID dell'intero
+  `max(id intero della tabella) + 1`: è ciò che fa l'autoincrement del riferimento (anche dopo una cancellazione), quindi la
+  n-esima riga di una tabella ha l'UUID dell'intero n; la riga `Admin` (id 1) che il database pulito del riferimento già contiene è
+  inserita all'avvio dall'adattatore;
+* risposte e righe del database: ogni stringa che si decodifica come id legacy torna intera (`decode_legacy_id`), `'-1'` torna `-1`,
+  `seq` è tolto; le chiavi che il riferimento non invia (l'id creato: `id` di `/register`, `post_id` di `/post`, `reaction_id`,
+  `follow_id`, `report_id`) sono tolte.
+
+## Regole di confronto (Q-4)
+
+* stato 5xx nel riferimento: basta un 5xx (il corpo è una pagina HTML); 405: basta un 405 (metodo non ammesso da `routes.csv`);
+* ogni altro stato: stato uguale e corpo JSON uguale, modulo la mappatura.
+
+## Cosa si riproduce
+
+Tutti i passi (normali e limite) delle rotte con `phase == F3` in `routes.csv`, compresi quelli del seme (`s00_seed`) che ogni
+gruppo ripete, più `/reset` e `/shutdown`. I passi delle rotte di fasi successive sono saltati e contati come tali (nessun effetto
+sulle rotte di F3, salvo `/reset`).
+
+## Database finale (limiti)
+
+`snapshot_differences` confronta le tabelle `user_mgmt`, `post`, `follow`, `reactions`, `reported`, `hashtags`, `post_hashtags`,
+`post_topics`, `mentions` con `db_snapshot.json`, modulo la mappatura. Esclusi, perché li cambiano rotte di altre fasi: la colonna
+`user_mgmt.left_on` (`/churn`, F8), `mentions.answered` (`/read_mentions`, F4), i post creati da rotte di fasi successive
+(`image_post_id`, `image_id`, `shared_from`, `news_id` valorizzati) con le righe che vi si collegano e gli hashtag usati solo da
+quelli, le righe di `reactions` con `post_id` non numerico (DV-1). Le altre tabelle (`recommendations`, `user_interest`,
+`memory_*`, `voting`, ...) appartengono a fasi successive.

@@ -21,8 +21,13 @@ def is_id(value: Any) -> bool:
     return True
 
 
-def require_id(value: Any, field: str, status: int = 500) -> str:
-    """``value`` as an identifier, or ``InvalidRequest`` (the reference raises when it cannot ``int()`` an id)."""
+def require_id(value: Any, field: str, status: int = 500, allow_sentinel: bool = False) -> str:
+    """``value`` as an identifier, or ``InvalidRequest`` (the reference raises when it cannot ``int()`` an id).
+
+    ``allow_sentinel`` also accepts ``'-1'``, the "no value" marker of Q-15 (a user that joined before the first round).
+    """
+    if allow_sentinel and value == NO_VALUE:
+        return value
     if value is None or not is_id(value):
         raise InvalidRequest(f"{field} must be an identifier", status)
     return value

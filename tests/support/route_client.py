@@ -1,0 +1,257 @@
+"""Adapter from the HTTP API of the reference to the services of YForum (layer 1 of the test strategy).
+
+``RouteClient.request(method, path, payload)`` takes what a client of YServerReddit sends (method, path, JSON body)
+and returns ``(status, body)`` shaped like the reference answer, by calling the services of an in-process
+``ForumServerCore`` (the same methods a Ray client reaches). It exists so that the golden traces recorded on the
+reference and the route tests of the reference run unchanged against YForum.
+
+Identifiers. The traces carry the integer ids of the reference; YForum has UUIDs (D-1). The mapping is the one of
+``YForum/legacy_ids.py`` (table label + integer -> UUID):
+
+* requests: an integer (or a string of digits) in an id field is mapped to ``legacy_id(table, n)``; anything else
+  (``None``, ``"abc"``, ``"soon"``) is passed unchanged, so that it is refused as it is by the reference;
+* the id generator is replaced (``ids.set_table_factory``) by one that gives a new row of a table the UUID of
+  ``max(integer id in the table) + 1``, which is what the reference's autoincrement does, deletes included, so the n-th
+  row created gets the UUID of integer n;
+* responses: every string that decodes as a legacy id is mapped back to its integer; the ids that the reference hides
+  (``post_id`` of ``/post``, ...) are removed.
+
+Errors. A service raises ``InvalidRequest(status)``; status 500 stands for the reference's HTML error page (the status
+class is what is compared, Q-4); other statuses carry the body the reference sends. A method the route does not accept
+answers 405 like Flask does.
+"""
+
+import csv
+import logging
+from pathlib import Path
+from typing import Any, Dict, Optional, Tuple
+
+from sqlalchemy import text
+
+from YForum import ids
+from YForum.legacy_ids import decode_legacy_id, legacy_id
+from YForum.YServer.classes import models as m
+from YForum.YServer.classes.models import NO_VALUE
+from YForum.YServer.server import ForumServerCore
+from YForum.YServer.services.errors import InvalidRequest
+
+ROOT = Path(__file__).resolve().parents[2]
+
+# request field -> table whose integer ids the field holds
+ID_FIELDS = {
+    "user_id": "user_mgmt",
+    "target": "user_mgmt",
+    "follower_id": "user_mgmt",
+    "post_id": "post",
+    "tid": "rounds",
+    "joined_on": "rounds",
+}
+LIST_ID_FIELDS = {"topics": "interests"}
+
+# keys that the reference does not send (the id of what was created): removed from the answer
+HIDDEN_KEYS = {"id": {"/register"}, "post_id": {"/post"}, "reaction_id": {"/reaction"},
+               "follow_id": {"/follow"}, "report_id": {"/report"}}
+
+# path -> (server method, True when an empty body is read as {} instead of failing)
+HANDLERS = {
+    "/register": ("register_user", False),
+    "/get_user": ("get_user", False),
+    "/get_user_id": ("get_user_id", False),
+    "/user_exists": ("user_exists", False),
+    "/update_user": ("update_user", False),
+    "/get_user_from_post": ("get_user_from_post", False),
+    "/get_username_from_post": ("get_username_from_post", False),
+    "/timeline": ("get_timeline", False),
+    "/post": ("add_post", False),
+    "/comment": ("add_comment", False),
+    "/post_thread": ("post_thread", True),
+    "/get_thread_tree": ("get_thread_tree", True),
+    "/get_thread_root": ("get_thread_root", False),
+    "/get_post": ("get_post", False),
+    "/reaction": ("add_reaction", False),
+    "/report": ("report_post", False),
+    "/follow": ("add_follow", False),
+    "/followers": ("get_followers", False),
+    "/check_follow_relationship": ("check_follow_relationship", False),
+    "/get_active_system_messages": ("get_active_system_messages", False),
+}
+# routes that are not services of F3 but that change the state the F3 routes read
+SPECIAL = ("/shutdown", "/reset")
+
+# what the clean database of the reference ships: the Admin user (id 1)
+ADMIN = dict(
+    username="Admin",
+    email="admin@ysocial.com",
+    password=(
+        "pbkdf2:sha256:260000$tjP4Gh0VVkutjhoM$"
+        "89a9325724b6fc93c34e00b3e1c5c4be75ed393db48999e37c34dc44a93a6ae7"
+    ),
+    user_type="user",
+    leaning="none",
+    age=0,
+    recsys_type="default",
+    language="en",
+    owner="admin",
+    frecsys_type="default",
+    round_actions=3,
+    toxicity="none",
+    is_page=0,
+    daily_activity_level=1,
+)
+
+PRIMARY_KEYS = {"interests": "iid", "voting": "vid"}
+ALL_TABLES = tuple(m.Base.metadata.tables)
+
+
+def route_methods() -> Dict[str, set]:
+    """Methods each route accepts, from ``docs/parity/routes.csv``."""
+    with (ROOT / "docs" / "parity" / "routes.csv").open(newline="", encoding="utf-8") as handle:
+        return {
+            row["path"]: set(row["method"].replace("|", " ").split())
+            for row in csv.DictReader(handle)
+        }
+
+
+class LegacyIdFactory:
+    """``new_id_for`` of the replay: the row after the highest integer id of the table (see the module note)."""
+
+    def __init__(self, engine_provider):
+        self.engine_provider = engine_provider
+
+    def __call__(self, table: str) -> str:
+        pk = PRIMARY_KEYS.get(table, "id")
+        highest = 0
+        with self.engine_provider().connect() as conn:
+            for (value,) in conn.execute(text(f'SELECT "{pk}" FROM "{table}"')):
+                decoded = decode_legacy_id(value, (table,))
+                if decoded:
+                    highest = max(highest, decoded[1])
+        return legacy_id(table, highest + 1)
+
+
+def to_reference_ids(value: Any) -> Any:
+    """A YForum answer with every legacy id replaced by its integer."""
+    if isinstance(value, dict):
+        return {key: to_reference_ids(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return [to_reference_ids(item) for item in value]
+    if value == "-1":  # the sentinel of the reference ("no parent", "not shared")
+        return -1
+    if isinstance(value, str) and len(value) == 36:
+        decoded = decode_legacy_id(value, ALL_TABLES)
+        if decoded:
+            return decoded[1]
+    return value
+
+
+def to_yforum_id(table: str, value: Any) -> Any:
+    """An id of a trace as YForum holds it; values that are not integers are passed on unchanged."""
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, int):
+        return legacy_id(table, value) if value >= 0 else NO_VALUE if value == -1 else value
+    if isinstance(value, str) and value.isdigit():
+        return legacy_id(table, int(value))
+    return value
+
+
+def to_yforum_ids(payload: Any) -> Any:
+    if not isinstance(payload, dict):
+        return payload
+    out = dict(payload)
+    for field, table in ID_FIELDS.items():
+        if field in out:
+            out[field] = to_yforum_id(table, out[field])
+    for field, table in LIST_ID_FIELDS.items():
+        if isinstance(out.get(field), list):
+            out[field] = [to_yforum_id(table, item) for item in out[field]]
+    return out
+
+
+class RouteClient:
+    """The reference HTTP API served by an in-process ``ForumServerCore`` on a temporary SQLite database."""
+
+    def __init__(self, folder: Path, seed_admin: bool = True):
+        self.folder = Path(folder)
+        self.server = ForumServerCore(
+            {"type": "sqlite", "sqlite": {"filename": "forum.db"}},
+            str(self.folder),
+            1,
+            "replay",
+            60,
+            {"seed": 0, "simulation": {"num_slots_per_day": 24}},
+        )
+        self.methods = route_methods()
+        ids.set_table_factory(LegacyIdFactory(lambda: self.server.database.engine))
+        if seed_admin:
+            self.seed_admin()
+
+    def close(self) -> None:
+        ids.set_table_factory(None)
+        self.server.database.close()
+
+    @property
+    def engine(self):
+        return self.server.database.engine
+
+    def seed_admin(self) -> None:
+        """The row the clean database of the reference ships (user 1, ``joined_on`` round 0)."""
+        self.server.services.user_repo.add_user({**ADMIN, "joined_on": legacy_id("rounds", 0)})
+        with self.engine.begin() as conn:  # the ORM turns an explicit None into the column default
+            conn.execute(text("UPDATE user_mgmt SET profession = NULL WHERE username = 'Admin'"))
+
+    def request(
+        self, method: str, path: str, payload: Any = None, query: Optional[dict] = None
+    ) -> Tuple[int, Any]:
+        """``(status, body)``; ``body`` is None for the answers that are an HTML page in the reference."""
+        if path not in HANDLERS and path not in SPECIAL:
+            raise KeyError(f"{path} is not served by the F3 adapter")
+        if method.upper() not in self.methods.get(path, {"POST"}):
+            return 405, None
+        if path == "/shutdown":
+            return self._call(lambda: self.server.shutdown())
+        if path == "/reset":
+            return self._call(lambda: self.server.reset_experiment(force=True) and {"status": 200})
+        name, lenient = HANDLERS[path]
+        if payload is None:
+            if not lenient:
+                return 500, None  # json.loads("") fails in the reference
+            payload = {}
+        data = to_yforum_ids(payload)
+        status, body = self._call(lambda: getattr(self.server, name)(data))
+        return status, self._shape(path, body)
+
+    def _call(self, call) -> Tuple[int, Any]:
+        try:
+            return 200, call()
+        except InvalidRequest as exc:
+            if exc.status >= 500:
+                return 500, None
+            return exc.status, exc.body if exc.body is not None else {"error": str(exc)}
+        except Exception as exc:  # the reference answers 500 to anything it did not foresee
+            logging.getLogger("route_client").debug("route failed: %r", exc)
+            return 500, None
+
+    @staticmethod
+    def _shape(path: str, body: Any) -> Any:
+        if isinstance(body, dict):
+            body = {k: v for k, v in body.items() if path not in HIDDEN_KEYS.get(k, ())}
+        return to_reference_ids(body)
+
+    def dump(self, table: str) -> list:
+        """Rows of a table as dicts with legacy ids mapped back to integers (no ``seq``), ordered by ``seq`` or id."""
+        pk = PRIMARY_KEYS.get(table, "id")
+        order = "seq" if table in m.SEQ_TABLES else pk
+        with self.engine.connect() as conn:
+            rows = [dict(r._mapping) for r in conn.execute(text(f'SELECT * FROM "{table}" ORDER BY {order}'))]
+        for row in rows:
+            row.pop("seq", None)
+        return to_reference_ids(rows)
+
+
+def payload_of(step: dict) -> Any:
+    """The body a step of a golden trace sends (``None`` when it sends none)."""
+    return step.get("json")
+
+
+__all__ = ["RouteClient", "LegacyIdFactory", "payload_of", "to_reference_ids", "to_yforum_ids"]

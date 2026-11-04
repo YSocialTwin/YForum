@@ -39,6 +39,25 @@ def pytest_collection_modifyitems(config, items):
         )
 
 
+@pytest.hookimpl(hookwrapper=True)
+def pytest_runtest_makereport(item, call):
+    outcome = yield
+    setattr(item, "_report_" + call.when, outcome.get_result())
+
+
+@pytest.fixture(autouse=True)
+def _free_the_temporary_folder(request, tmp_path):
+    """Remove the ``tmp_path`` of a test that passed (every database file is about half a megabyte).
+
+    The folder of a test that failed is kept for inspection. Keeps the disk use of the whole suite small, which matters
+    on a nearly full disk.
+    """
+    yield
+    reports = [getattr(request.node, f"_report_{when}", None) for when in ("setup", "call")]
+    if all(report is not None and report.passed for report in reports):
+        shutil.rmtree(tmp_path, ignore_errors=True)
+
+
 @pytest.fixture
 def repo_root() -> Path:
     return REPO_ROOT

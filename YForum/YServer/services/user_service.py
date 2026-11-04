@@ -40,7 +40,7 @@ class UserService:
         oe, co, ex, ag, ne = (require_key(data, key) for key in ("oe", "co", "ex", "ag", "ne"))
         language = require_key(data, "language")
         education_level = require_key(data, "education_level")
-        joined_on = require_id(require_key(data, "joined_on"), "joined_on")
+        joined_on = require_id(require_key(data, "joined_on"), "joined_on", allow_sentinel=True)
         round_actions = _int(require_key(data, "round_actions"), "round_actions")
         owner = require_key(data, "owner")
         gender = require_key(data, "gender")
