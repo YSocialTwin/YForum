@@ -68,7 +68,7 @@ check ci "Tests the CI runs (markers unit and integration, no cluster)" $PY -m p
 check provenance "Provenance tests (hashes of the copied files, table)" $PY -m pytest -q -p no:cacheprovider tests/test_provenance.py -rs
 check independence "Independence test: no run-time import of YSimulator, y_web, y_server, y_client" $PY -m pytest -q -p no:cacheprovider tests/test_independence.py
 check validate "Offline validation of example/empty_cycle" bash -c "$PY -m YForum.cli.validate --config example/empty_cycle && echo '1 passed (valid)'"
-check ray "Empty cycle on local Ray with 1 and 3 clients, resume, run_local.sh (marker ray)" $PY -m pytest -q -p no:cacheprovider -m ray -v
+check ray "Empty cycle on local Ray with 1 and 3 clients, resume, run_local.sh (marker ray)" $PY -m pytest -p no:cacheprovider -m ray -v
 
 # orphan check: any Ray process that was not there before the gate and is still there after the tests (the ray tests
 # also check this per run; this one covers the whole gate)
