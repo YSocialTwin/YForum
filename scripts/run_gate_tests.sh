@@ -1,13 +1,18 @@
 #!/usr/bin/env bash
 # Runs the checks of a phase gate and writes docs/gates/<gate>-report.md.
 #
-#   scripts/run_gate_tests.sh G1 [--no-report]
+#   scripts/run_gate_tests.sh G1|G2 [--no-report]
 #
 # Gates defined so far:
 #   G1  (automatic) empty cycle with 1 and 3 clients on a local Ray cluster, the checks the CI runs (lint, tests
 #       marked unit or integration), provenance and independence tests, offline validation of the example,
 #       no orphan Ray process afterwards. Go when every check passes; no-go on a forbidden import or an orphan.
 #       Writes docs/gates/G1-report.md.
+#   G2  (person) data model: lint, the CI tests with the reference and PostgreSQL when available, schema diff, migration
+#       tests, configuration, YWeb compatibility, ray regression. Collects the evidence and never decides: exit 0 means
+#       the automatic checks passed, not that G2 is approved. Writes docs/gates/G2-report.md.
+#   (PostgreSQL: YFORUM_TEST_POSTGRES_URL, else a throw-away cluster is started and stopped; YFORUM_REF_DBS: folder of
+#   reference experiment databases.)
 #
 # Environment: PYTHON (default python3); YFORUM_REF_ROOT (folder with the YSimulator/ and YDating/ checkouts: when it
 # is set the provenance tests also compare the origin hashes with the real files, otherwise those cases are skipped).
@@ -19,7 +24,7 @@ cd "$repo"
 PY="${PYTHON:-python3}"
 export RAY_AUTH_MODE="${RAY_AUTH_MODE:-disabled}"
 
-usage() { sed -n 2,14p "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; }
+usage() { sed -n 2,20p "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; }
 
 gate="" report=1
 for arg in "$@"; do
@@ -31,7 +36,7 @@ for arg in "$@"; do
   esac
 done
 [ -n "$gate" ] || { usage >&2; exit 2; }
-[ "$gate" = "G1" ] || { echo "gate $gate is not defined yet (defined: G1)" >&2; exit 2; }
+case "$gate" in G1|G2) ;; *) echo "gate $gate is not defined yet (defined: G1, G2)" >&2; exit 2 ;; esac
 
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
@@ -59,6 +64,8 @@ ray_pids() { "$PY" -c "from tests.ray_helpers import ray_processes; print(' '.jo
 commit="$(git rev-parse --short HEAD 2>/dev/null || echo unknown)"
 dirty=""; [ -n "$(git status --porcelain --untracked-files=no 2>/dev/null)" ] && dirty=" (working tree with uncommitted changes)"
 before="$(ray_pids)"
+
+if [ "$gate" = "G2" ]; then . "$repo/scripts/gate_g2.sh"; exit $?; fi
 
 check lint "Lint as in the CI (flake8, black, isort)" bash -c "
   $PY -m flake8 YForum run_server.py run_client.py run_offline_gateway.py --count --select=E9,F63,F7,F82 &&

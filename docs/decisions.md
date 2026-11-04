@@ -145,3 +145,70 @@ Scelta provvisoria: B (`YForum/YServer/database_service.py`), con una guardia in
 rifiuta se ci sono client registrati (`force=True` la aggira; il riferimento accetta il reset in qualsiasi momento). Dopo un
 reset l'orologio riparte dal primo slot; dopo un cambio riparte dall'ultimo round del nuovo database. Le migrazioni additive
 girano all'avvio, al reset e al cambio. Deviazione dal riferimento, da confermare a G2; se preferisci A si tolgono due funzioni.
+
+
+## Q-14 — `reset_db` e la sua conversione (F2)
+
+Il riferimento legge `reset_db` dal file di configurazione del server come stringa (`"True"`/`"False"`); lo schema di YForum
+lo tipizza booleano e `translate_config.py` converte la stringa.
+Opzioni: A) booleano, default `false`; B) tenere la stringa come nel riferimento; C) booleano con default `true` (azzera a ogni avvio).
+Scelta provvisoria: A. Un default che cancella i dati senza che nessuno lo chieda è rischioso; chi vuole l'azzeramento lo scrive.
+Il server chiama `database.reset()` solo se la chiave è vera (Q-13).
+
+## Q-15 — Tipo degli identificatori e dei riferimenti (F2)
+
+Con D-1 ogni chiave primaria è una stringa UUID (`VARCHAR(36)`). Scelte fatte nei modelli:
+i riferimenti ai round (`post.round`, `reaction.round`, ...) sono UUID; le colonne di memoria che nel riferimento sono numeri di
+round (`memory_*.round_id`, `last_accessed_round`, ...) restano `Integer` e contengono `rounds.seq`; il sentinella `-1` diventa la
+stringa `'-1'` (`comment_to`, `shared_from`, `id_post`, ...); `recommendations.post_ids` resta testo con separatore `|`;
+`emotions.icon` è testo; la conversione dei database del riferimento usa una mappa reversibile (UUIDv8 = etichetta della tabella +
+vecchio intero, `YForum/legacy_ids.py`) che conserva l'ordine dei vecchi id.
+Opzioni: A) quanto sopra; B) NULL al posto del sentinella; C) interi anche per i round delle tabelle di memoria con id UUID.
+Scelta provvisoria: A (il sentinella testuale non cambia le query che confrontano con `-1` su SQLite; B le cambierebbe tutte).
+
+## Q-16 — Ambito di `seq` e chi lo assegna (F2)
+
+`seq` è un intero monotono assegnato dal server sulle 14 tabelle in cui l'ordine conta (`models.SEQ_TABLES`), `NOT NULL` e unico,
+senza default nel database. Lo assegna un listener `before_insert` (ORM) o `SequenceAllocator.next_block` (Core).
+Rischio: uno scrittore fuori dal server (YWeb, uno script SQL) che inserisce senza `seq` ottiene un errore.
+Opzioni: A) `NOT NULL` senza default (scelta attuale: l'errore è esplicito); B) default a livello di database (trigger o sequenza
+PostgreSQL), diverso tra SQLite e PostgreSQL; C) `seq` nullable e ordine per `seq` poi per id.
+Scelta provvisoria: A, in attesa di Q-17 (la scelta dipende da chi scrive davvero nel database).
+
+## Q-17 — Compatibilità di YWeb con gli id UUID (F2, decisivo per G2)
+
+`docs/parity/yweb_compat.md` (31 query di YWeb riscritte in Core, `tests/yweb_core.py`) e `docs/parity/yweb_queries.md`
+(inventario di 913 istruzioni) dicono che cosa si rompe: 81 colonne dichiarate intere da YWeb sono stringhe in YForum (voce A-1),
+nessuna colonna manca. Sono rotti: `int()` sugli id, il confronto con `-1` su PostgreSQL, gli ordinamenti per `id`/`max(id)`,
+`Post.round >= giorno*24+ora`, gli inserimenti senza id, e la DDL di `reply_inbox_state` di YWeb. I numeri sono nella tabella del
+rapporto G2. Il criterio no-go del piano ("una colonna letta da YWeb cambia tipo logico") è quindi verificato per costruzione.
+Opzioni: A) accettare e cambiare YWeb in F12 (tipi stringa, `seq` per l'ordine, niente `int()`); B) aggiungere in YForum
+default a livello di database (UUID e `seq` generati dal database) per gli inserimenti, lasciando i cambi di lettura a YWeb;
+C) tornare a id interi per le tabelle lette da YWeb (rinuncia a D-1 per quelle tabelle); D) uno strato di viste compatibili.
+Raccomandazione: A con B come ponte, ma la scelta è tua: cambia D-1 o il perimetro di F12. Non ho modificato YWeb.
+
+## Q-18 — Colonne che YWeb dichiara e il riferimento non ha (F2)
+
+Tre colonne esistono solo nei modelli di YWeb: `post.created_at`, `user_mgmt.activity_profile`, `user_mgmt.archetype` (YWeb le
+aggiunge da sé con `sync_missing_model_columns`). Opzioni: A) non aggiungerle (scelta provvisoria, zero differenze di schema);
+B) aggiungerle come colonne opzionali con una voce della lista. Scelta provvisoria: A.
+
+## Q-19 — Database di riferimento incompleti (F2, estende Q-6)
+
+`dummy.db` risulta corrotto (rifiutato da SQLite), `small.db` è quasi vuoto e il commit di YServerReddit non è verificabile (Q-6).
+I test di migrazione usano uno schema congelato popolato (`tests/refdb.py`), una copia di `small.db` e righe generate; `dummy.db`
+è solo un caso di errore atteso. Opzioni: A) lasciare così; B) fornire un database reale di un esperimento completo.
+Scelta provvisoria: A; con B i conteggi e l'idempotenza si verificano su dati veri (`YFORUM_REF_DBS`).
+
+## Q-20 — `rounds.seq` e il tempo (F2, lega Q-12)
+
+`rounds` ha `seq` come le altre tabelle ordinate; `day` e `hour` restano. L'aritmetica dei round (differenze di round, finestre
+"ultimi N round", `Post.round >= giorno*24+ora` di YWeb) deve usare `rounds.seq` (o giorno e ora), mai l'UUID. Se Q-12 sceglie
+B (origine 0-based) l'offset si applica a `day`/`hour`, non a `seq`, che resta da 1. Nota per F3.
+
+## Q-21 — Risultati su PostgreSQL (F2)
+
+Girando su PostgreSQL 16 sono emersi due fatti: la chiave esterna di `agent_opinion.id_post` impediva il sentinella `'-1'`
+(tolta, voce A-18) e la DDL di `reply_inbox_state` di YWeb (colonne intere con chiave esterna) fallisce interamente su UUID, quindi
+l'`ensure_experiment_schema` di YWeb non finisce. Opzioni: A) lasciare così e correggere YWeb (Q-17); B) tenere la chiave
+esterna con un'altra strategia per il sentinella (NULL). Scelta provvisoria: A.
