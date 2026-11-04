@@ -116,6 +116,27 @@ class World:
         plain = d.strip_tags(edges)
         d.compare_requests(edges, self.reference.run(plain), self.yforum.run(plain), report)
 
+    # ------------------------------------------------------------------ /follow_suggestions
+
+    def follow_users(self) -> List[int]:
+        return self.users
+
+    def compare_follow(self, report: d.Report) -> None:
+        users = self.follow_users()
+        leaning = {u["id"]: u["leaning"] for u in self.dataset.rows("user_mgmt")}
+        requests = d.follow_requests(users) + d.follow_edge_requests(users)
+        plain = d.strip_tags(requests)
+        reference, yforum = self.reference.run(plain), self.yforum.run(plain)
+        d.compare_follow(requests, reference, yforum, report, leaning, list(leaning))
+
+
+def run_follow(world: World):
+    report = d.Report()
+    world.compare_follow(report)
+    assert report.total > 0
+    assert report.different == 0, report.table() + "\n" + "\n".join(report.samples)
+    return report
+
 
 def run_mode(world: World, mode: str):
     report = d.Report()
@@ -211,3 +232,18 @@ def test_read_mentions_matches_the_reference_on_1000_users(world_1000):
 @pytest.mark.differential
 def test_read_mentions_matches_the_reference_on_10000_users(world_10000):
     run_mentions(world_10000)
+
+
+@pytest.mark.integration
+def test_follow_suggestions_match_the_reference_on_100_users(world_100):
+    run_follow(world_100)
+
+
+@pytest.mark.integration
+def test_follow_suggestions_match_the_reference_on_1000_users(world_1000):
+    run_follow(world_1000)
+
+
+@pytest.mark.differential
+def test_follow_suggestions_match_the_reference_on_10000_users(world_10000):
+    run_follow(world_10000)

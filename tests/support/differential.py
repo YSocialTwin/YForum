@@ -551,3 +551,211 @@ def mention_edge_requests(users: List[int]) -> List[dict]:
             {"path": "/read_mentions", "json": body, "tag": "read_mentions", "variant": name}
         )
     return out
+
+
+# ----------------------------------------------------------------------------------------------- /follow_suggestions
+
+FOLLOW_VARIANTS = (
+    ("n5-bias2", {"n_neighbors": 5, "leaning_biased": 2}),
+    ("n10-bias1", {"n_neighbors": 10, "leaning_biased": 1}),
+    ("n3-bias0", {"n_neighbors": 3, "leaning_biased": 0}),
+    ("n40-bias3", {"n_neighbors": 40, "leaning_biased": 3}),
+)
+
+
+def follow_requests(users: List[int], modes=FOLLOW_MODES, variants=FOLLOW_VARIANTS) -> List[dict]:
+    requests = []
+    for uid in users:
+        for mode in modes:
+            for name, params in variants:
+                body = dict(params, user_id=uid, mode=mode)
+                requests.append(
+                    {
+                        "path": "/follow_suggestions",
+                        "json": body,
+                        "tag": f"follow:{mode}",
+                        "variant": name,
+                        "random": mode == "random" and params["n_neighbors"] >= 0,
+                    }
+                )
+    return requests
+
+
+def follow_edge_requests(users: List[int]) -> List[dict]:
+    """Requests the reference answers in unusual ways: unreadable numbers, unknown users and modes, odd limits."""
+    first = users[0]
+    cases = [
+        ("no mode is random", {"user_id": first, "n_neighbors": 4, "leaning_biased": 1}, True),
+        (
+            "unknown mode",
+            {"user_id": first, "mode": "nope", "n_neighbors": 4, "leaning_biased": 1},
+            False,
+        ),
+        (
+            "mode null",
+            {"user_id": first, "mode": None, "n_neighbors": 4, "leaning_biased": 1},
+            False,
+        ),
+        (
+            "unknown user random",
+            {"user_id": 10**9, "mode": "random", "n_neighbors": 4, "leaning_biased": 1},
+            False,
+        ),
+        (
+            "unknown user jaccard",
+            {"user_id": 10**9, "mode": "jaccard", "n_neighbors": 4, "leaning_biased": 1},
+            False,
+        ),
+        ("no user_id", {"mode": "jaccard", "n_neighbors": 4, "leaning_biased": 1}, False),
+        (
+            "user_id not a number",
+            {"user_id": "x", "mode": "jaccard", "n_neighbors": 4, "leaning_biased": 1},
+            False,
+        ),
+        ("no n_neighbors", {"user_id": first, "mode": "jaccard", "leaning_biased": 1}, False),
+        (
+            "n_neighbors text",
+            {"user_id": first, "mode": "jaccard", "n_neighbors": "x", "leaning_biased": 1},
+            False,
+        ),
+        ("no leaning_biased", {"user_id": first, "mode": "jaccard", "n_neighbors": 4}, False),
+        (
+            "n_neighbors zero random",
+            {"user_id": first, "mode": "random", "n_neighbors": 0, "leaning_biased": 1},
+            False,
+        ),
+        (
+            "n_neighbors zero preferential",
+            {
+                "user_id": first,
+                "mode": "preferential_attachment",
+                "n_neighbors": 0,
+                "leaning_biased": 1,
+            },
+            False,
+        ),
+        (
+            "n_neighbors negative random",
+            {"user_id": first, "mode": "random", "n_neighbors": -1, "leaning_biased": 1},
+            False,
+        ),
+        (
+            "negative with negative bias random",
+            {"user_id": first, "mode": "random", "n_neighbors": -1, "leaning_biased": -1},
+            False,
+        ),
+        (
+            "n_neighbors negative preferential",
+            {
+                "user_id": first,
+                "mode": "preferential_attachment",
+                "n_neighbors": -1,
+                "leaning_biased": 2,
+            },
+            False,
+        ),
+        (
+            "negative bias common_neighbors",
+            {"user_id": first, "mode": "common_neighbors", "n_neighbors": 4, "leaning_biased": -2},
+            False,
+        ),
+        (
+            "numbers as text",
+            {
+                "user_id": first,
+                "mode": "preferential_attachment",
+                "n_neighbors": "6",
+                "leaning_biased": "2",
+            },
+            False,
+        ),
+        (
+            "numbers as floats",
+            {
+                "user_id": first,
+                "mode": "preferential_attachment",
+                "n_neighbors": 6.9,
+                "leaning_biased": 2.5,
+            },
+            False,
+        ),
+        (
+            "huge n_neighbors preferential",
+            {
+                "user_id": first,
+                "mode": "preferential_attachment",
+                "n_neighbors": 10**30,
+                "leaning_biased": 1,
+            },
+            False,
+        ),
+        (
+            "huge n_neighbors random",
+            {"user_id": first, "mode": "random", "n_neighbors": 10**30, "leaning_biased": 1},
+            False,
+        ),
+    ]
+    out = []
+    for name, body, random_mode in cases:
+        out.append(
+            {
+                "path": "/follow_suggestions",
+                "json": body,
+                "tag": "follow:edge",
+                "variant": name,
+                "random": random_mode,
+                # unbounded ``ORDER BY random()``: the same users in any order
+                "unordered": body.get("mode") == "random" and body.get("n_neighbors") == -1,
+            }
+        )
+    return out
+
+
+def _same_probabilities(ref: Any, got: Any, tolerance: float = 1e-9) -> Optional[str]:
+    """Like ``same_numbers`` and the keys must come in the same order (the client reads the dictionary in order)."""
+    problem = same_numbers(ref, got, tolerance)
+    if problem is None and isinstance(ref, dict) and list(ref) != list(got):
+        return f"same keys, different order: {list(ref)[:6]} vs {list(got)[:6]}"
+    return problem
+
+
+def compare_follow(
+    requests, reference, yforum, report: Report, leaning: Dict[int, str], universe: List[int]
+) -> None:
+    """Exact (values within 1e-9, same key order) except ``random``, which is checked by size, membership and weights."""
+    for request, ref, got in zip(requests, reference, yforum):
+        tag = f"{request['tag']}/{request['variant']}"
+        report.time(request["tag"], ref["ms"], got["ms"])
+        problem = None
+        if ref["status"] != got["status"] and not (ref["status"] >= 500 and got["status"] >= 500):
+            problem = f"status {ref['status']} vs {got['status']}"
+        elif ref["status"] == 200 and request.get("random"):
+            problem = _random_follow_problem(
+                request["json"], ref["body"], got["body"], leaning, universe
+            )
+        elif ref["status"] == 200:
+            same = same_numbers if request.get("unordered") else _same_probabilities
+            problem = same(ref["body"], got["body"])
+        report.add(tag, problem, json.dumps(request["json"]))
+
+
+def _random_follow_problem(body, ref, got, leaning, universe) -> Optional[str]:
+    """The ``random`` mode: ``n`` distinct users, each weighted ``leaning_biased`` if it shares the user's leaning, else 1."""
+    n, bias = int(body["n_neighbors"]), int(body["leaning_biased"])
+    source = leaning.get(body["user_id"])
+    allowed = {str(u) for u in universe}  # JSON keys are strings
+    for side, answer in (("reference", ref), ("YForum", got)):
+        if not isinstance(answer, dict) or not set(answer) <= allowed:
+            return f"{side}: not a dictionary of users"
+        weights = {k: (bias if leaning[int(k)] == source else 1) for k in answer}
+        total = sum(weights.values())
+        if answer and abs(sum(answer.values()) - 1.0) > 1e-9:
+            return f"{side}: probabilities do not add up to 1"
+        for key, value in answer.items():
+            if abs(value - weights[key] / total) > 1e-9:
+                return f"{side}: weight of {key} is {value}, expected {weights[key] / total}"
+        if bias >= 1 and len(answer) != min(n, len(universe)):
+            return f"{side}: {len(answer)} users, expected {min(n, len(universe))}"
+        if bias < 1 and len(answer) > n:
+            return f"{side}: {len(answer)} users, at most {n} expected"
+    return None

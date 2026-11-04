@@ -270,3 +270,23 @@ class RecsysRepository(BaseRepository):
     @abstractmethod
     def mark_mention_answered(self, mention_id: str) -> None:
         """Set ``answered`` on a mention."""
+
+    @abstractmethod
+    def user_ids_in_order(self) -> List[str]:
+        """Every user id, oldest first (the population the reference's ``ORDER BY random()`` draws from)."""
+
+    @abstractmethod
+    def user_leanings(self, user_ids: List[str]) -> Dict[str, Optional[str]]:
+        """``leaning`` of each of these users that exists (an id missing from the answer is not a user)."""
+
+    @abstractmethod
+    def top_followed(self, limit: int) -> List[Any]:
+        """``(account, number of follow rows)`` for the accounts with most ``follow`` rows, most first, ties newest first."""
+
+    @abstractmethod
+    def follow_edges(self, user_ids: List[str]) -> List[Any]:
+        """``(user_id, follower_id)`` of every ``follow`` row (action ``follow``) whose ``user_id`` is in ``user_ids``, oldest first."""
+
+    @abstractmethod
+    def follow_row_counts(self, user_ids: List[str]) -> Dict[str, int]:
+        """Number of ``follow`` rows (any action) with each of these ``user_id``."""

@@ -385,6 +385,7 @@ SERVICE_METHODS = (
     ("read", "recommendation_service", "read"),
     ("search", "recommendation_service", "search"),
     ("read_mentions", "recommendation_service", "read_mentions"),
+    ("follow_suggestions", "recommendation_service", "follow_suggestions"),
     ("get_active_system_messages", "system_message_service", "get_active_system_messages"),
 )
 

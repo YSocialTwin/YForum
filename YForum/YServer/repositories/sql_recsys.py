@@ -353,3 +353,65 @@ class SQLRecsysRepository(SQLRepository, RecsysRepository):
         with self.session() as session:
             session.execute(update(M).where(M.c.id == mention_id).values(answered=1))
             session.commit()
+
+    # ------------------------------------------------------------------ follow suggestions
+
+    CHUNK = 500  # ids per ``IN`` list
+
+    def user_ids_in_order(self) -> List[str]:
+        with self.session() as session:
+            return list(session.scalars(select(U.c.id).order_by(U.c.seq)))
+
+    def user_leanings(self, user_ids) -> Dict[str, Optional[str]]:
+        found: Dict[str, Optional[str]] = {}
+        ids = list(user_ids)
+        with self.session() as session:
+            for start in range(0, len(ids), self.CHUNK):
+                part = ids[start : start + self.CHUNK]
+                for row in session.execute(select(U.c.id, U.c.leaning).where(U.c.id.in_(part))):
+                    found[row.id] = row.leaning
+        return found
+
+    def top_followed(self, limit) -> List[Any]:
+        """Reference: ``GROUP BY follower_id ORDER BY count DESC LIMIT n`` (ties: the higher id first, as the sort of the
+        grouped rows leaves them in SQLite; ``seq`` of the account stands for the id)."""
+        total = func.count(F.c.user_id)
+        stmt = (
+            select(F.c.follower_id, total.label("total"))
+            .select_from(F.join(U, U.c.id == F.c.follower_id))
+            .where(F.c.action == "follow")
+            .group_by(F.c.follower_id, U.c.seq)
+            .order_by(total.desc(), U.c.seq.desc())
+        )
+        bound = sql_limit(limit)
+        if bound is not None:
+            stmt = stmt.limit(bound)
+        with self.session() as session:
+            return [(row.follower_id, int(row.total)) for row in session.execute(stmt)]
+
+    def follow_edges(self, user_ids) -> List[Any]:
+        rows = []
+        ids = list(user_ids)
+        with self.session() as session:
+            for start in range(0, len(ids), self.CHUNK):
+                part = ids[start : start + self.CHUNK]
+                stmt = select(F.c.seq, F.c.user_id, F.c.follower_id).where(
+                    F.c.user_id.in_(part), F.c.action == "follow"
+                )
+                rows.extend(tuple(row) for row in session.execute(stmt))
+        rows.sort()
+        return [(user, follower) for _, user, follower in rows]
+
+    def follow_row_counts(self, user_ids) -> Dict[str, int]:
+        counts: Dict[str, int] = {}
+        ids = list(user_ids)
+        with self.session() as session:
+            for start in range(0, len(ids), self.CHUNK):
+                part = ids[start : start + self.CHUNK]
+                stmt = (
+                    select(F.c.user_id, func.count())
+                    .where(F.c.user_id.in_(part))
+                    .group_by(F.c.user_id)
+                )
+                counts.update({user: int(n) for user, n in session.execute(stmt)})
+        return counts

@@ -14,6 +14,7 @@ import random
 from typing import Any, Dict, List
 
 from YForum.YServer.recommendation.content_recommender import ContentRecommender
+from YForum.YServer.recommendation.follow_recommender import FollowRecommender
 from YForum.YServer.recommendation.params import parse_read_request
 from YForum.YServer.services.common import is_id
 from YForum.YServer.services.errors import InvalidRequest
@@ -27,6 +28,7 @@ class RecommendationService:
         self.logger = services.logger
         self.rng: random.Random = services.rng
         self.content = ContentRecommender(self.repo, self.rng, self.logger)
+        self.follow = FollowRecommender(self.repo, self.rng, self.logger)
 
     def read(self, data: Dict[str, Any]) -> List[str]:
         """``/read``: the ids of the posts recommended to a user."""
@@ -80,3 +82,21 @@ class RecommendationService:
         mention = self.rng.choice(candidates)
         self.repo.mark_mention_answered(mention["id"])
         return [mention["post_id"]]
+
+    def follow_suggestions(self, data: Dict[str, Any]) -> Dict[str, float]:
+        """``/follow_suggestions``: probability of each account to be suggested to the user."""
+        if not isinstance(data, dict):
+            raise InvalidRequest("the body must be a JSON object", 500)
+        user_id = data.get("user_id")
+        if not is_id(user_id):
+            raise InvalidRequest("user_id must be a user id", 500)
+        try:
+            n_neighbors = int(data["n_neighbors"])
+            leaning_biased = int(data["leaning_biased"])
+        except (KeyError, TypeError, ValueError, OverflowError):
+            raise InvalidRequest("n_neighbors and leaning_biased must be integers", 500)
+        mode = data.get("mode", "random")
+        try:
+            return self.follow.suggest(mode, str(user_id), n_neighbors, leaning_biased)
+        except ZeroDivisionError:
+            raise InvalidRequest("the scores add up to zero", 500)
