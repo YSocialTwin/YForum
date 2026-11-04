@@ -1208,6 +1208,15 @@
     },
     {
      "columns": [
+      "run_id",
+      "id"
+     ],
+     "name": "idx_memory_interaction_events_run_id_id",
+     "unique": false,
+     "where": null
+    },
+    {
+     "columns": [
       "target_post_id"
      ],
      "name": "ix_memory_interaction_events_target_post_id",
@@ -1380,6 +1389,14 @@
      "columns": [
       "embedding_status"
      ],
+     "name": "idx_memory_items_status",
+     "unique": false,
+     "where": null
+    },
+    {
+     "columns": [
+      "embedding_status"
+     ],
      "name": "ix_memory_items_embedding_status",
      "unique": false,
      "where": null
@@ -1388,7 +1405,23 @@
      "columns": [
       "importance"
      ],
+     "name": "idx_memory_items_importance",
+     "unique": false,
+     "where": null
+    },
+    {
+     "columns": [
+      "importance"
+     ],
      "name": "ix_memory_items_importance",
+     "unique": false,
+     "where": null
+    },
+    {
+     "columns": [
+      "item_type"
+     ],
+     "name": "idx_memory_items_type",
      "unique": false,
      "where": null
     },
@@ -1412,6 +1445,14 @@
      "columns": [
       "other_user_id"
      ],
+     "name": "idx_memory_items_other",
+     "unique": false,
+     "where": null
+    },
+    {
+     "columns": [
+      "other_user_id"
+     ],
      "name": "ix_memory_items_other_user_id",
      "unique": false,
      "where": null
@@ -1421,6 +1462,14 @@
       "recency_anchor_round"
      ],
      "name": "ix_memory_items_recency_anchor_round",
+     "unique": false,
+     "where": null
+    },
+    {
+     "columns": [
+      "round_id"
+     ],
+     "name": "idx_memory_items_round",
      "unique": false,
      "where": null
     },
@@ -1442,9 +1491,49 @@
     },
     {
      "columns": [
+      "run_id",
+      "agent_user_id"
+     ],
+     "name": "idx_memory_items_run_agent",
+     "unique": false,
+     "where": null
+    },
+    {
+     "columns": [
+      "run_id",
+      "agent_user_id",
+      "item_type",
+      "round_id",
+      "id"
+     ],
+     "name": "idx_memory_items_run_agent_type_round_id",
+     "unique": false,
+     "where": null
+    },
+    {
+     "columns": [
+      "run_id",
+      "agent_user_id",
+      "round_id",
+      "id"
+     ],
+     "name": "idx_memory_items_run_agent_round_id",
+     "unique": false,
+     "where": null
+    },
+    {
+     "columns": [
       "source_event_id"
      ],
      "name": "ix_memory_items_source_event_id",
+     "unique": false,
+     "where": null
+    },
+    {
+     "columns": [
+      "thread_root_id"
+     ],
+     "name": "idx_memory_items_thread",
      "unique": false,
      "where": null
     },

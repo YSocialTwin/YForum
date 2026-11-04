@@ -9,7 +9,8 @@ Three snapshots, all taken on a throw-away copy of ``data_schema/database_clean_
 * ``migrated``             after the reference server started on it (its start-up migrations: image-post columns,
                            comment dedupe columns and indexes, moderation tables and columns) and after
                            ``db.create_all()`` (which the reference runs on demand and which adds every model that the
-                           clean file lacks: memory tables, simulation_client, agent_opinion);
+                           clean file lacks: memory tables, simulation_client, agent_opinion) and the memory indexes it
+                           adds on first use of the memory routes;
 * ``migrated_federation``  ``migrated`` plus the federation tables (``federation.tables.ensure_tables``).
 
 The snapshots are written to ``docs/parity/ref_schema/<name>.json`` and are what ``scripts/schema_diff.py`` compares
@@ -59,6 +60,11 @@ def main() -> int:
 
         with app.app_context():
             db.create_all()
+            # the memory indexes the reference adds the first time a memory route is used (``_ensure_memory_schema``;
+            # the indexer thread it also starts is not needed here)
+            from y_server.routes import content_management
+
+            content_management._ensure_memory_schema_evolution()
             snapshots["migrated"] = snapshot(db.engine)
             from y_server.federation.tables import ensure_tables
 
