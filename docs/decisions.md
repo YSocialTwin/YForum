@@ -245,3 +245,22 @@ l'`ensure_experiment_schema` di YWeb non finisce. Opzioni: A) lasciare così e c
 esterna con un'altra strategia per il sentinella (NULL). Scelta provvisoria: A.
 
 Esito G2 (2026-11-04): scelta provvisoria accettata.
+
+
+## Q-22 — "Ultimo arco" di una coppia: per `seq`, non per `round` (F3)
+
+`/follow` e `/check_follow_relationship` del riferimento cercano l'ultimo arco di una coppia con `ORDER BY round DESC`
+(a parità di round l'ordine non è definito). In YForum `follow.round` è un UUID (Q-15) e non si ordina per UUID (Q-2, Q-20).
+Opzioni: A) ordinare per `seq` (ordine di inserimento: coincide con l'ordine per round finché i client consegnano i round in
+ordine, cosa che la barriera garantisce); B) unire `rounds` e ordinare per `rounds.seq`, con ripiego su `seq` se il round non
+esiste. Scelta provvisoria: A (nessun arco viene registrato in un round passato nel funzionamento normale); B resta possibile
+se la persona vuole l'ordine per round anche per scrittori fuori dalla barriera.
+
+## Q-23 — Memorizzazione invertita del follow e `/followers` (F3)
+
+Il riferimento salva "A segue B" come `follow(user_id=A, follower_id=B)` e `/followers` di A elenca le righe con `user_id=A`, cioè
+gli account che A segue, con `username` sempre quello di A (`docs/parity/reference-anomalies.md`). YWeb legge la tabella con la
+stessa convenzione (`docs/parity/yweb_queries.md`), quindi invertire la memorizzazione renderebbe incoerenti i dati letti da YWeb.
+Opzioni: A) replicare memorizzazione e risposta (scelta provvisoria: contratto dei dati e tracce d'oro identici, Q-4);
+B) memorizzare nel verso naturale e adattare YWeb in F12; C) replicare la memorizzazione ma correggere solo `username` in
+`/followers`. Raccomandazione: A in F3; la correzione di `username` (C) è una deviazione piccola da decidere a G3.

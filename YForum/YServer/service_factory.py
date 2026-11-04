@@ -14,6 +14,7 @@ from typing import Any, Callable, Dict, Optional
 REPOSITORY_SPECS = [
     ("user_repo", "YForum.YServer.repositories.sql_user", "SQLUserRepository"),
     ("post_repo", "YForum.YServer.repositories.sql_post", "SQLPostRepository"),
+    ("follow_repo", "YForum.YServer.repositories.sql_follow", "SQLFollowRepository"),
 ]
 
 # attribute of the container, module, class, names of the repositories (and optional services) it takes
@@ -22,6 +23,7 @@ SERVICE_SPECS = [
     ("post_service", "YForum.YServer.services.post_service", "PostService"),
     ("thread_service", "YForum.YServer.services.thread_service", "ThreadService"),
     ("reaction_service", "YForum.YServer.services.reaction_service", "ReactionService"),
+    ("follow_service", "YForum.YServer.services.follow_service", "FollowService"),
 ]
 
 
