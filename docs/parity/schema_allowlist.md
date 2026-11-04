@@ -27,6 +27,7 @@ start-up migrations and `create_all`), `migrated_federation` (plus the federatio
 | A-15 | The comment dedupe index and the client-action-id index on `post` use the string sentinel (`comment_to <> '-1'` instead of `<> -1`); on the `clean` target they are extra because they are added by the reference migrations. | The sentinel is a string (A-1). | all |
 | A-16 | Columns added by the reference migrations to the clean file: `post.is_moderation_comment`, `post.moderated`, `user_mgmt.cover_image`. | The additive migrations are ported (F2); the clean file is pre-migration. | `clean`, real databases |
 | A-17 | `UNIQUE(username)` and `UNIQUE(email)` on `user_mgmt`. | Declared by the models; absent from the shipped file. | all |
+| A-18 | No foreign key from `agent_opinion.id_post` to `post.id`. | The column holds the sentinel `'-1'` ("no post", the reference default); with the constraint PostgreSQL refuses every such row (found by the YWeb compatibility run on PostgreSQL; the reference has the same latent defect, SQLite does not enforce it). | all |
 
 Not in this list because no difference exists: the columns YWeb reads that are absent from the reference are discussed in
 `docs/parity/yweb_queries.md` and `docs/decisions.md`; no column was added for them.

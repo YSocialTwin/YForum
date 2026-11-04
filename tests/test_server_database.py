@@ -15,6 +15,7 @@ import types
 import pytest
 from sqlalchemy import create_engine, inspect, text
 
+from tests.pghelper import _postgres_url
 from YForum import ids
 from YForum.utils.init_db import create_database_engine, database_url
 from YForum.YServer.classes.schema_migrations import MIGRATIONS, apply_migrations
@@ -151,53 +152,6 @@ def test_postgresql_url_is_built_with_an_encoded_password(tmp_path):
         "postgres@localhost:5432/yforum"
     )
     assert database_url(DB, tmp_path) == f"sqlite:///{tmp_path / 'server.db'}"
-
-
-def _postgres_url(tmp_path_factory):
-    url = os.environ.get("YFORUM_TEST_POSTGRES_URL")
-    if url:
-        return url, None
-    try:
-        import psycopg2  # noqa: F401
-    except ImportError:
-        pytest.skip("PostgreSQL not tested: the psycopg2 package is not installed")
-    initdb = shutil.which("initdb") or next(
-        (
-            p
-            for p in ("/usr/lib/postgresql/16/bin/initdb", "/usr/lib/postgresql/15/bin/initdb")
-            if os.path.exists(p)
-        ),
-        None,
-    )
-    if initdb is None or os.geteuid() == 0:
-        pytest.skip(
-            "PostgreSQL not tested: no server (set YFORUM_TEST_POSTGRES_URL, or run as a non-root user with initdb)"
-        )
-    data = tmp_path_factory.mktemp("pg")
-    bin_dir = os.path.dirname(initdb)
-    port = "54329"
-    subprocess.run(
-        [initdb, "-D", str(data / "d"), "-A", "trust", "-U", "postgres"],
-        check=True,
-        capture_output=True,
-    )
-    subprocess.run(
-        [
-            os.path.join(bin_dir, "pg_ctl"),
-            "-D",
-            str(data / "d"),
-            "-o",
-            f"-p {port} -k {data}",
-            "-w",
-            "start",
-        ],
-        check=True,
-        capture_output=True,
-    )
-    return f"postgresql+psycopg2://postgres@localhost:{port}/postgres", (
-        os.path.join(bin_dir, "pg_ctl"),
-        str(data / "d"),
-    )
 
 
 @pytest.fixture

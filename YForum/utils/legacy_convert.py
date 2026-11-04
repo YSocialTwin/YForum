@@ -182,14 +182,14 @@ def _duplicate_rounds(conn: sqlite3.Connection) -> Dict[int, int]:
 
 
 def _convert_value(
-    table: str, column: str, value: Any, kind: Optional[str], alias: Dict[int, int]
+    table: str, column: str, value: Any, kind: Optional[str], alias: Dict[int, int], mapper=None
 ) -> Any:
     value = _clean(value)
     if (table, column) in ID_LISTS:
         if value is None:
             return None
         parts = [p for p in str(value).replace(",", "|").split("|") if p.strip()]
-        return "|".join(map_reference(ID_LISTS[(table, column)], p) for p in parts)
+        return "|".join(map_reference(ID_LISTS[(table, column)], p, mapper) for p in parts)
     target = _id_columns(table).get(column)
     if table == "federation_ref" and column == "local_id":
         target = KIND_TABLES.get(kind or "post", "post")
@@ -202,7 +202,7 @@ def _convert_value(
         and int(value) in alias
     ):
         value = alias[int(value)]
-    return map_reference(target, value)
+    return map_reference(target, value, mapper)
 
 
 def _target_tables() -> Dict[str, Any]:
@@ -213,13 +213,19 @@ def _target_tables() -> Dict[str, Any]:
 
 
 def convert(
-    source: Path, target: Engine, merge_duplicate_rounds: bool = False, fill_nulls: bool = False
+    source: Path,
+    target: Engine,
+    merge_duplicate_rounds: bool = False,
+    fill_nulls: bool = False,
+    id_mapper=None,
 ) -> Dict[str, Any]:
     """Copy ``source`` (a reference database file) into the YForum database behind ``target``.
 
     A NULL in a column that YForum declares NOT NULL (the shipped file allows it, entry A-8 of the allowlist) and that
     has no default is an error, listing the columns; with ``fill_nulls`` it becomes ``''`` / ``0`` and is counted in
     ``filled_nulls``.
+
+    ``id_mapper(table, old_id)`` replaces the reversible mapping (tests build databases whose ids carry no order).
 
     Returns a report: per table the rows read, inserted and skipped, the dropped columns and the tables ignored.
     """
@@ -250,7 +256,9 @@ def convert(
         for name, table in tables.items():
             if name not in names:
                 continue
-            report["tables"][name] = _convert_table(conn, target, name, table, alias, report)
+            report["tables"][name] = _convert_table(
+                conn, target, name, table, alias, report, id_mapper
+            )
         forget(target)
         return report
     finally:
@@ -289,7 +297,9 @@ def _check_nulls(conn, tables, names, fill_nulls: bool, report) -> None:
     report["filled_nulls"] = found
 
 
-def _convert_table(conn, target: Engine, name: str, table, alias, report) -> Dict[str, int]:
+def _convert_table(
+    conn, target: Engine, name: str, table, alias, report, mapper=None
+) -> Dict[str, int]:
     source_columns = [r[1] for r in conn.execute(f'PRAGMA table_info("{name}")')]
     wanted = {c.name for c in table.columns}
     dropped = [c for c in source_columns if c not in wanted and (name, c) not in LEGACY_COLUMNS]
@@ -318,7 +328,7 @@ def _convert_table(conn, target: Engine, name: str, table, alias, report) -> Dic
         if name == "rounds" and values["id"] in alias:
             continue  # merged into the first round of its (day, hour)
         kind = values.get("local_kind")
-        out = {c: _convert_value(name, c, values[c], kind, alias) for c in keep}
+        out = {c: _convert_value(name, c, values[c], kind, alias, mapper) for c in keep}
         if name == "sys_messages" and "to_round" in source_columns and out.get("duration") is None:
             first, last = values.get("from_round"), values.get("to_round")
             if first is not None and last is not None and last >= first:

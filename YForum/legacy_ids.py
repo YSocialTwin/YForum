@@ -41,12 +41,14 @@ def legacy_id(table: str, old_id: int) -> str:
     return str(uuid.UUID(int=number))
 
 
-def map_reference(table: str, value) -> Optional[str]:
+def map_reference(table: str, value, mapper=None) -> Optional[str]:
     """Map a value of an id column of the reference: ``None`` and ``-1`` are kept, an integer becomes a UUID.
 
     A value that is already a UUID string (a column the reference already filled with them, such as
-    ``stress_reward.id``) is returned unchanged.
+    ``stress_reward.id``) is returned unchanged. ``mapper(table, old_id)`` replaces ``legacy_id`` (tests use it to give
+    the rows ids that carry no order, as ids made by ``ids.new_id`` do).
     """
+    mapper = mapper or legacy_id
     if value is None:
         return None
     if isinstance(value, str):
@@ -62,7 +64,7 @@ def map_reference(table: str, value) -> Optional[str]:
         )  # an integer written as text (the reference's news_id is a String column)
     if int(value) == -1:
         return NO_VALUE
-    return legacy_id(table, int(value))
+    return mapper(table, int(value))
 
 
 def decode_legacy_id(value: str, tables: Iterable[str]) -> Optional[Tuple[str, int]]:

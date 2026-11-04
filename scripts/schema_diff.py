@@ -306,6 +306,15 @@ def _columns_added_by_reference_migrations(diff, ref, new, *_):
     }
 
 
+@rule("A-18")
+def _sentinel_column_without_foreign_key(diff, ref, new, *_):
+    return (
+        diff["kind"] == "fk_missing"
+        and diff["table"] == "agent_opinion"
+        and list(diff["item"][0]) == ["id_post"]
+    )
+
+
 @rule("A-17")
 def _user_unique_constraints(diff, ref, new, *_):
     return (

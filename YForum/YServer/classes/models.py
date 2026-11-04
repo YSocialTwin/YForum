@@ -334,7 +334,8 @@ class Agent_Opinion(SeqMixin, Base):
     tid = id_column(nullable=False, index=True)  # round id
     topic_id = id_column(ForeignKey("interests.iid"), nullable=False, index=True)
     id_interacted_with = id_column(nullable=False, default=NO_VALUE)
-    id_post = id_column(ForeignKey("post.id"), nullable=False, default=NO_VALUE)
+    # no foreign key: the column holds the sentinel '-1' ("no post") and PostgreSQL would refuse it (allowlist A-18)
+    id_post = id_column(nullable=False, default=NO_VALUE)
     opinion = Column(REAL, nullable=False)
     stubborn = Column(Integer, nullable=False, default=0)
 

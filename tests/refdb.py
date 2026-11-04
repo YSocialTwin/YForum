@@ -199,6 +199,16 @@ def populate(
                 "type": rnd.choice(["like", "dislike"]),
             }
             for i in range(80)
+        ]
+        + [  # one user changes their mind on one post: the last reaction counts (latest id)
+            {
+                "id": 81 + i,
+                "round": rounds[i % 12]["id"],
+                "user_id": 1,
+                "post_id": 5,
+                "type": ["like", "dislike"][i % 2],
+            }
+            for i in range(6)
         ],
     )
     _insert(
@@ -210,7 +220,7 @@ def populate(
                 "user_id": i % users + 1,
                 "follower_id": (i * 5 + 1) % users + 1,
                 "round": rounds[i % 12]["id"],
-                "action": "follow",
+                "action": "unfollow" if 12 <= i < 24 else "follow",
             }
             for i in range(30)
         ],
