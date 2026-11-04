@@ -142,3 +142,25 @@ def test_with_a_real_redis(forum):
     assert reads(forum, cached) == expected
     assert reads(forum, cached) == expected
     assert cached.recsys_repo.hits > 0
+
+
+def test_performance_indexes_are_created_only_on_request(forum):
+    from sqlalchemy import inspect
+
+    from YForum.YServer.repositories.sql_recsys import PERFORMANCE_INDEXES
+
+    wanted = {name for name, _, _ in PERFORMANCE_INDEXES}
+    have = lambda: {
+        i["name"]
+        for t in ("post", "reactions", "follow")
+        for i in inspect(forum.engine).get_indexes(t)
+    }  # noqa: E731
+    services(forum)
+    assert not wanted & have()
+    before = reads(forum, services(forum))
+    with_indexes = services(forum, recsys_indexes=True)
+    assert wanted <= have() | {
+        n for n, t, _ in PERFORMANCE_INDEXES if t not in ("post", "reactions", "follow")
+    }
+    assert reads(forum, with_indexes) == before  # same lists with and without
+    services(forum, recsys_indexes=True)  # idempotent

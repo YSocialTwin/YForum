@@ -17,7 +17,7 @@ from typing import Dict, List
 import pytest
 
 from tests.support import differential as d
-from tests.support.synth_forum import generate, sample_users
+from tests.support.synth_forum import generate, golden_dataset, sample_users
 from YForum.YServer.recommendation.content_recommender import ContentRecommender
 
 MODES = ContentRecommender.mode_names()
@@ -33,8 +33,8 @@ if not (d.reference_root() / "y_server").is_dir():  # pragma: no cover - depends
 class World:
     """A dataset served by both stacks; the modes asked together share one run of the reference."""
 
-    def __init__(self, n_users: int, folder, sample: int, seed: int = 7):
-        self.dataset = generate(n_users, seed=seed)
+    def __init__(self, n_users: int, folder, sample: int, seed: int = 7, dataset=None):
+        self.dataset = dataset or generate(n_users, seed=seed)
         self.users = sample_users(self.dataset, sample)
         self.folder = folder
         self.reference = d.ReferenceBackend(self.dataset, folder)
@@ -133,6 +133,7 @@ class World:
 def run_follow(world: World):
     report = d.Report()
     world.compare_follow(report)
+    d.record(report, "follow_suggestions", world.dataset)
     assert report.total > 0
     assert report.different == 0, report.table() + "\n" + "\n".join(report.samples)
     return report
@@ -141,6 +142,7 @@ def run_follow(world: World):
 def run_mode(world: World, mode: str):
     report = d.Report()
     world.compare_mode(mode, report)
+    d.record(report, f"read:{mode}", world.dataset)
     assert report.total > 0
     assert report.different == 0, report.table() + "\n" + "\n".join(report.samples)
     return report
@@ -149,6 +151,7 @@ def run_mode(world: World, mode: str):
 def run_search(world: World):
     report = d.Report()
     world.compare_search(report)
+    d.record(report, "search", world.dataset)
     assert report.total > 0
     assert report.different == 0, report.table() + "\n" + "\n".join(report.samples)
     return report
@@ -157,6 +160,7 @@ def run_search(world: World):
 def run_mentions(world: World):
     report = d.Report()
     world.compare_mentions(report)
+    d.record(report, "read_mentions", world.dataset)
     assert report.total > 0
     assert report.different == 0, report.table() + "\n" + "\n".join(report.samples)
     return report
@@ -165,6 +169,17 @@ def run_mentions(world: World):
 @pytest.fixture(scope="module")
 def world_100(tmp_path_factory):
     world = World(100, tmp_path_factory.mktemp("rec100"), sample=100)
+    yield world
+    world.close()
+
+
+@pytest.fixture(scope="module")
+def world_real(tmp_path_factory):
+    """The reduced real dataset: what a real run of the reference wrote (``golden_dataset``)."""
+    dataset = golden_dataset()
+    world = World(
+        dataset.n_users, tmp_path_factory.mktemp("real"), sample=dataset.n_users, dataset=dataset
+    )
     yield world
     world.close()
 
@@ -285,3 +300,17 @@ def d_redis(url):
     from YForum.YServer.repositories.redis_recsys import make_redis_client
 
     return make_redis_client(url)
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize("mode", MODES)
+def test_mode_matches_the_reference_on_the_reduced_real_dataset(world_real, mode):
+    """Every user of the data a real reference run left, every variant."""
+    run_mode(world_real, mode)
+
+
+@pytest.mark.integration
+def test_search_mentions_and_follow_match_the_reference_on_the_reduced_real_dataset(world_real):
+    run_search(world_real)
+    run_mentions(world_real)
+    run_follow(world_real)

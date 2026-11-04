@@ -115,7 +115,12 @@ class YForumBackend:
             {"type": "sqlite", "sqlite": {"filename": "yforum.db"}}, self.workdir
         )
         self.report = convert(reference_db, self.engine, id_mapper=self.mapper)
-        self.services = build_services(self.engine, ServiceConfig(seed=seed))
+        self.indexes = bool(
+            os.environ.get("YF_DIFF_INDEXES")
+        )  # run YForum with the optional performance indexes
+        self.services = build_services(
+            self.engine, ServiceConfig(seed=seed, extra={"recsys_indexes": self.indexes})
+        )
         self.to_int: Dict[str, int] = {}
         for table in ("user_mgmt", "post"):
             for row in dataset.rows(table):
@@ -333,6 +338,7 @@ def compare_random_reads(
     """
     for index, (request, ref, got) in enumerate(zip(requests, reference, yforum)):
         tag = f"{request['tag']}/{request['variant']}"
+        report.time(request["tag"], ref["ms"], got["ms"])
         problem = None
         if ref["status"] != got["status"]:
             problem = f"status {ref['status']} vs {got['status']}"
@@ -759,3 +765,26 @@ def _random_follow_problem(body, ref, got, leaning, universe) -> Optional[str]:
         if bias < 1 and len(answer) > n:
             return f"{side}: {len(answer)} users, at most {n} expected"
     return None
+
+
+def record(report: Report, kind: str, dataset: Dataset) -> None:
+    """Append one line of results to ``$YF_DIFF_REPORT`` (a JSON-lines file) when the variable is set: comparisons,
+    differences and the median time of a request in the reference and in YForum, per ``kind`` and dataset size.
+    """
+    target = os.environ.get("YF_DIFF_REPORT")
+    if not target:
+        return
+    line = {
+        "kind": kind,
+        "indexes": bool(os.environ.get("YF_DIFF_INDEXES")),
+        "users": dataset.n_users,
+        "comparisons": report.total,
+        "differences": report.different,
+        "by_tag": {
+            t: [report.comparisons[t], report.differences[t]] for t in sorted(report.comparisons)
+        },
+        "median_ms": report.median_ms(),
+        "requests_timed": sum(len(v["reference"]) for v in report.timings.values()),
+    }
+    with open(target, "a", encoding="utf-8") as handle:
+        handle.write(json.dumps(line) + "\n")

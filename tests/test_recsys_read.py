@@ -165,6 +165,52 @@ def test_default_is_a_seeded_random_sample_of_the_candidates(forum):
     assert read(forum, mode="default", uid=a, limit=0, visibility_rounds=9) == []
 
 
+def sparse_forum(sqlite_engine, posts=60, passing=3):
+    """Many posts, few of which pass the window (the last round): the probing sample must find them or fall back."""
+    f = MiniForum(sqlite_engine)
+    old, new = f.round(), f.round()
+    me, other = f.user("me"), f.user("other")
+    older = [f.post(other, old) for _ in range(posts)]
+    newer = [f.post(other, new) for _ in range(passing)]
+    f.ids = dict(me=me, older=older, newer=newer)
+    f.services = build_services(sqlite_engine, ServiceConfig(seed=2), logging.getLogger("t"))
+    return f
+
+
+def test_default_finds_the_few_posts_that_pass_a_narrow_window(sqlite_engine):
+    f = sparse_forum(sqlite_engine)
+    got = read(
+        f, mode="default", uid=f.ids["me"], limit=5, visibility_rounds=0
+    )  # only the newest round
+    assert sorted(got) == sorted(f.ids["newer"])
+
+
+def test_default_draws_every_candidate_with_the_same_chance(sqlite_engine):
+    f = sparse_forum(sqlite_engine, posts=20, passing=20)
+    counts = {}
+    for _ in range(400):
+        (one,) = read(f, mode="default", uid=f.ids["me"], limit=1, visibility_rounds=9)
+        counts[one] = counts.get(one, 0) + 1
+    assert (
+        len(counts) == 40
+    )  # 400 draws over 40 posts: each is drawn at least once with near certainty
+    assert max(counts.values()) <= 30
+
+
+def test_a_large_sample_reads_every_candidate_and_gives_the_same_kind_of_answer(
+    sqlite_engine, monkeypatch
+):
+    from YForum.YServer.repositories import sql_recsys
+
+    f = sparse_forum(sqlite_engine, posts=30, passing=5)
+    monkeypatch.setattr(sql_recsys.SQLRecsysRepository, "SAMPLE_PROBES", 3)
+    got = read(f, mode="default", uid=f.ids["me"], limit=10, visibility_rounds=9)
+    assert (
+        len(got) == 10 and len(set(got)) == 10 and set(got) <= set(f.ids["older"] + f.ids["newer"])
+    )
+    assert len(read(f, mode="default", uid=f.ids["me"], limit=-1, visibility_rounds=9)) == 35
+
+
 def test_an_unknown_mode_behaves_like_default(forum):
     """Golden ``unknown mode ... falls to random branch``, ``mode case sensitive (RCHRONO is unknown)``."""
     for name in ("no_such_mode", "", "RCHRONO", ["rchrono"]):

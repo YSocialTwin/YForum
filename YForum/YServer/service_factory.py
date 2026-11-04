@@ -113,6 +113,12 @@ def build_services(
     for attribute, module, name in REPOSITORY_SPECS:
         setattr(services, attribute, _load(module, name)(engine_provider))
     _enable_recsys_cache(services, config or ServiceConfig())
+    if (config or ServiceConfig()).extra.get("recsys_indexes"):
+        from YForum.YServer.repositories.sql_recsys import ensure_performance_indexes
+
+        ensure_performance_indexes(
+            engine_provider() if callable(engine_provider) else engine_provider
+        )
     for attribute, module, name in SERVICE_SPECS:
         setattr(services, attribute, _load(module, name)(services))
     return services

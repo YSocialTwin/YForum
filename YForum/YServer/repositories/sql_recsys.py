@@ -88,9 +88,24 @@ class SQLRecsysRepository(SQLRepository, RecsysRepository):
                 wanted.append(value)
         return wanted
 
-    def _visible(self, session, stmt, round_column, visibility: int):
-        """Join ``rounds`` and keep the rows whose round number is at least ``visibility``."""
+    MAX_ROUND_LIST = 500  # visible rounds listed in an ``IN`` instead of joining ``rounds``
+
+    def _visible(self, session, stmt, round_column, visibility: int, joined: bool = True):
+        """Keep the rows whose round number is at least ``visibility``.
+
+        ``rounds`` is joined when the query reads ``rounds.seq`` (``joined``) or the rounds are many; otherwise the
+        visible rounds are looked up first (the table is small) and the rows are filtered by their round id: no filter at
+        all when every round is visible, ``round IN (...)`` when a few are. Every round has its row in a real database,
+        so the three forms select the same posts.
+        """
         legacy = self.legacy_round_ids
+        if not joined and not legacy:
+            visible = list(session.scalars(select(R.c.id).where(R.c.seq >= visibility)))
+            total = session.scalar(select(func.count()).select_from(R))
+            if len(visible) == total:
+                return stmt
+            if len(visible) <= self.MAX_ROUND_LIST:
+                return stmt.where(round_column.in_(visible))
         stmt = stmt.join(R, R.c.id == round_column, isouter=legacy)
         condition = R.c.seq >= visibility
         if legacy:
@@ -103,7 +118,10 @@ class SQLRecsysRepository(SQLRepository, RecsysRepository):
         stmt = select(*columns).select_from(P)
         for table, condition in joins:
             stmt = stmt.join(table, condition)
-        stmt = self._visible(session, stmt, P.c.round, flt.visibility)
+        reads_round = any(
+            c is R.c.seq or getattr(c, "element", None) is R.c.seq for c in columns
+        ) or bool(joins and any(t is R for t, _ in joins))
+        stmt = self._visible(session, stmt, P.c.round, flt.visibility, joined=reads_round)
         if flt.uid is not None:
             stmt = stmt.where(P.c.user_id != flt.uid)
         if flt.news_only:
@@ -165,11 +183,80 @@ class SQLRecsysRepository(SQLRepository, RecsysRepository):
                 rows = rows if bound is None else rows[:bound]
             return rows
 
+    def _first_column(self, session, stmt) -> List[Any]:
+        """The first column of every row of ``stmt``, read with the driver's cursor.
+
+        Building one SQLAlchemy ``Row`` per row costs more than SQLite takes to find the rows when a request reads tens of
+        thousands of ids (``/read`` default mode at 10,000 users); the statement is compiled with its values inlined.
+        """
+        sql = str(stmt.compile(dialect=self.engine.dialect, compile_kwargs={"literal_binds": True}))
+        cursor = session.connection().connection.cursor()
+        try:
+            cursor.execute(sql)
+            return [row[0] for row in cursor.fetchall()]
+        finally:
+            cursor.close()
+
+    SAMPLE_PROBES = 200  # largest sample drawn by probing random ``seq`` values; bigger ones read every candidate
+    SAMPLE_ROUNDS = 6  # probing rounds before giving up on a filter that lets few posts through
+
     def random_post_ids(self, flt, limit, rng) -> List[str]:
+        """``limit`` distinct posts passing ``flt`` in random order drawn with ``rng`` (``ORDER BY random() LIMIT``).
+
+        A small sample is found by probing: random ``seq`` values (distinct, uniform over the range of existing posts)
+        are tested against the filter through the unique ``seq`` index and the first ones that pass are kept. A uniform
+        draw of positions kept when they pass is a uniform draw of the passing posts, without reading the tens of
+        thousands of candidates a ``/read`` in default mode would otherwise load. A filter that lets few posts through,
+        or a large or unbounded sample, reads every candidate and samples the list (same distribution).
+        """
+        if 0 <= limit <= self.SAMPLE_PROBES:
+            found = self._probe_sample(flt, limit, rng)
+            if found is not None:
+                return found
         with self.session() as session:
-            ids = list(session.scalars(self._post_stmt(session, flt, (P.c.id,)).order_by(P.c.seq)))
+            ids = self._first_column(
+                session, self._post_stmt(session, flt, (P.c.id,)).order_by(P.c.seq)
+            )
         wanted = len(ids) if limit < 0 else min(limit, len(ids))
         return rng.sample(ids, wanted)
+
+    def _probe_sample(self, flt, wanted: int, rng) -> Optional[List[str]]:
+        if wanted == 0:
+            return []
+        with self.session() as session:
+            low, high = session.execute(select(func.min(P.c.seq), func.max(P.c.seq))).one()
+            if low is None:
+                return []
+            span = high - low + 1
+            tried: set = set()
+            accepted: Dict[int, str] = {}
+            order: List[int] = []
+            for _ in range(self.SAMPLE_ROUNDS):
+                fresh = min(max(4 * wanted, 64), span - len(tried))
+                if fresh <= 0:
+                    break
+                batch: List[int] = []
+                while len(batch) < fresh:  # distinct values not drawn before
+                    draw = (
+                        rng.sample(range(low, high + 1), fresh - len(batch))
+                        if span < 10**6
+                        else [rng.randrange(low, high + 1) for _ in range(fresh - len(batch))]
+                    )
+                    for value in draw:
+                        if value not in tried:
+                            tried.add(value)
+                            batch.append(value)
+                stmt = self._post_stmt(session, flt, (P.c.seq, P.c.id)).where(P.c.seq.in_(batch))
+                passing = {row.seq: row.id for row in session.execute(stmt)}
+                for value in batch:  # in draw order: the order of the sample is random
+                    if value in passing:
+                        accepted[value] = passing[value]
+                        order.append(value)
+                        if len(order) == wanted:
+                            return [accepted[v] for v in order]
+                if len(tried) >= span:  # every post was tested: fewer than ``wanted`` pass
+                    return [accepted[v] for v in order]
+        return None
 
     def add_recommendation(self, user_id: str, post_ids: List[str], round_id: str) -> str:
         row_id = new_id_for("recommendations")
@@ -246,26 +333,29 @@ class SQLRecsysRepository(SQLRepository, RecsysRepository):
     def _common_users(self, user_id: Optional[str], scope: str):
         """Users that share an interest with ``user_id`` (itself excluded), split into followed and not followed."""
         mine = select(UI.c.interest_id).where(UI.c.user_id == user_id)
-        stmt = (
-            select(UI.c.user_id)
-            .select_from(UI.join(U, U.c.id == UI.c.user_id))
-            .where(UI.c.user_id != user_id, UI.c.interest_id.in_(mine))
-        )
+        stmt = select(UI.c.user_id).where(UI.c.user_id != user_id, UI.c.interest_id.in_(mine))
         return self._scope(stmt, UI.c.user_id, scope, user_id).group_by(UI.c.user_id)
 
     def posts_by_reactions(self, flt, users, types, limit) -> List[str]:
-        total = func.count(X.c.user_id).label("total")
+        """The reactions of ``users`` are counted per post first (one pass over ``reactions``) and only then joined to the
+        posts that pass ``flt``: the same rows as joining first, in a third less time at 10,000 users.
+        """
         kind, *args = users
         with self.session() as session:
             who = list(args[0]) if kind == "ids" else self._common_users(args[0], args[1])
+            counted = (
+                select(X.c.post_id.label("post_id"), func.count(X.c.user_id).label("total"))
+                .where(X.c.user_id.in_(who), X.c.type.in_(list(types)))
+                .group_by(X.c.post_id)
+                .subquery()
+            )
             stmt = self._post_stmt(
-                session, flt, (P.c.id, total), joins=((X, P.c.id == X.c.post_id),)
-            ).where(X.c.user_id.in_(who), X.c.type.in_(list(types)))
-            stmt = stmt.group_by(P.c.id, P.c.seq).order_by(total.desc(), P.c.seq.desc())
+                session, flt, (P.c.id,), joins=((counted, P.c.id == counted.c.post_id),)
+            ).order_by(counted.c.total.desc(), P.c.seq.desc())
             bound = sql_limit(limit)
             if bound is not None:
                 stmt = stmt.limit(bound)
-            return [row.id for row in session.execute(stmt)]
+            return list(session.scalars(stmt))
 
     def fallback_posts(self, flt, limit) -> List[str]:
         with self.session() as session:
@@ -428,3 +518,33 @@ class SQLRecsysRepository(SQLRepository, RecsysRepository):
             parts.append(session.scalar(select(func.sum(M.c.answered))))
             parts.append(session.scalar(select(func.sum(F.c.seq))))
         return ".".join(str(x) for x in parts)
+
+
+# Indexes that make the recommender queries of a large forum (10,000 users and more) fast. The reference has none, and
+# neither has the schema of YForum (``docs/parity/schema_allowlist.md``): they are created only on request, with
+# ``ServiceConfig(extra={"recsys_indexes": True})`` or by calling ``ensure_performance_indexes`` (Q-28, DV-5).
+PERFORMANCE_INDEXES = (
+    ("ix_recsys_post_popularity", "post", ("reaction_count", "seq")),
+    ("ix_recsys_post_user", "post", ("user_id", "seq")),
+    ("ix_recsys_post_thread", "post", ("thread_id",)),
+    ("ix_recsys_reactions_post", "reactions", ("post_id", "type")),
+    ("ix_recsys_reactions_user", "reactions", ("user_id",)),
+    ("ix_recsys_follow_user", "follow", ("user_id", "follower_id")),
+    ("ix_recsys_follow_follower", "follow", ("follower_id",)),
+    ("ix_recsys_post_topics_post", "post_topics", ("post_id",)),
+    ("ix_recsys_user_interest_user", "user_interest", ("user_id",)),
+    ("ix_recsys_user_interest_interest", "user_interest", ("interest_id",)),
+)
+
+
+def ensure_performance_indexes(engine) -> List[str]:
+    """Create the indexes of ``PERFORMANCE_INDEXES`` that do not exist yet; the names created."""
+    from sqlalchemy import text
+
+    created = []
+    with engine.begin() as conn:
+        for name, table, columns in PERFORMANCE_INDEXES:
+            cols = ", ".join(f'"{c}"' for c in columns)
+            conn.execute(text(f'CREATE INDEX IF NOT EXISTS "{name}" ON "{table}" ({cols})'))
+            created.append(name)
+    return created

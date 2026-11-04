@@ -101,6 +101,8 @@ def create_database_engine(db_config: dict, config_path: Path = None):
                 cur.execute("PRAGMA journal_mode=WAL")
                 cur.execute("PRAGMA synchronous=NORMAL")
                 cur.execute("PRAGMA busy_timeout=30000")
+                # grouping and sorting of the recommender queries (tens of thousands of rows) in memory, not in a temp file
+                cur.execute("PRAGMA temp_store=MEMORY")
             finally:
                 cur.close()
 

@@ -58,3 +58,54 @@ def test_g3_is_defined_and_never_decides():
     assert 'outcome="in attesa della persona"' in text
     lowered = text.lower()
     assert "approvato**" not in lowered and "**go" not in lowered
+
+
+def test_g4_is_defined_and_is_superato_only_without_reasons():
+    help_text = _run("--help").stdout
+    assert "G4" in help_text and "docs/gates/G4-report.md" in help_text
+    gate = REPO_ROOT / "scripts" / "gate_g4.sh"
+    assert subprocess.run(["bash", "-n", str(gate)]).returncode == 0
+    text = gate.read_text(encoding="utf-8")
+    assert 'outcome="superato"' in text and 'outcome="non superato"' in text
+    assert 'if [ -z "$reasons" ]; then outcome="superato"' in text  # the only way to "superato"
+    assert "deviazioni di F4 in attesa della persona" in text  # an open deviation prevents it
+
+
+def test_g4_summary_reads_the_differential_lines(tmp_path):
+    import json
+    import sys
+
+    sys.path.insert(0, str(REPO_ROOT / "scripts"))
+    import g4_summary
+
+    def line(kind, ref, got, differences=0, indexes=False, users=10000):
+        return json.dumps(
+            {
+                "kind": kind,
+                "users": users,
+                "indexes": indexes,
+                "comparisons": 10,
+                "differences": differences,
+                "median_ms": {"reference": ref, "yforum": got},
+            }
+        )
+
+    rows = [line(f"read:{m}", 10.0, 10.5) for m in g4_summary.MODES]
+    rows += [line(k, 1.0, 1.0) for k in g4_summary.OTHER]
+    rows.append(
+        line("read:top", 10.0, 12.0)
+    )  # the last line of a kind counts: 20 % slower than the reference
+    rows.append(line("read:top", 10.0, 1.0, indexes=True))
+    rows.append(line("read:hot", 10.0, 99.0, users=100))  # other sizes are ignored
+    path = tmp_path / "diff.jsonl"
+    path.write_text("\n".join(rows), encoding="utf-8")
+    summary = g4_summary.summarize(str(path))
+    assert summary["differences"] == 0 and summary["missing"] == []
+    assert summary["timing"]["default"]["worse"] == ["read:top"]
+    assert summary["timing"]["indexes"] is None  # only one mode was measured with the indexes
+    path.write_text(
+        "\n".join(rows[:-4]), encoding="utf-8"
+    )  # without the last lines top is 5 % slower: inside the margin
+    assert g4_summary.summarize(str(path))["timing"]["default"]["worse"] == []
+    path.write_text(line("read:top", 1.0, 1.0, differences=2), encoding="utf-8")
+    assert g4_summary.main([str(path)]) == 1

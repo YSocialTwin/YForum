@@ -338,6 +338,31 @@ def generate(
     )
 
 
+def golden_dataset(group: str = "s20_content") -> Dataset:
+    """The reduced real dataset: the database a real run of the reference left (``tests/golden/<group>/db_snapshot.json``).
+
+    It holds what the reference's own routes wrote (nine users, 26 posts with comments, votes, follows, hashtags, mentions,
+    interests). The snapshot has fewer ``rounds`` rows than the posts use (the traces send round numbers freely), so the
+    missing rounds are added: the data stays the reference's, only the clock table is completed.
+    """
+    import json
+
+    snapshot = json.loads(
+        (Path(__file__).resolve().parents[1] / "golden" / group / "db_snapshot.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    tables = {name: [dict(r) for r in snapshot.get(name, [])] for name in TABLES}
+    last = max([1] + [p["round"] for p in tables["post"]] + [r["id"] for r in tables["rounds"]])
+    have = {r["id"] for r in tables["rounds"]}
+    first = min([1] + [p["round"] for p in tables["post"]])
+    for number in range(first, last + 1):
+        if number not in have:
+            tables["rounds"].append({"id": number, "day": number, "hour": 1})
+    tables["rounds"].sort(key=lambda r: r["id"])
+    return Dataset(n_users=len(tables["user_mgmt"]), seed=0, n_rounds=last, tables=tables)
+
+
 def write_reference_db(dataset: Dataset, reference_root: Path, path: Path) -> Path:
     """A copy of the clean database of the reference holding ``dataset`` (the Admin row of the clean file is removed)."""
     shutil.copyfile(Path(reference_root) / "data_schema" / "database_clean_server.db", path)
@@ -348,7 +373,10 @@ def write_reference_db(dataset: Dataset, reference_root: Path, path: Path) -> Pa
             rows = dataset.rows(table)
             if not rows:
                 continue
-            columns = list(rows[0])
+            known = {r[1] for r in conn.execute(f'PRAGMA table_info("{table}")')}
+            columns = [
+                c for c in rows[0] if c in known
+            ]  # a column the clean file lacks is left out
             sql = f'INSERT INTO "{table}" ({", ".join(columns)}) VALUES ({", ".join("?" * len(columns))})'
             conn.executemany(sql, [tuple(row[c] for c in columns) for row in rows])
         conn.commit()
