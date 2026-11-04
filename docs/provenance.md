@@ -26,6 +26,10 @@ Regole (vedi `tests/test_provenance.py`):
 | `YForum/YServer/coordination/barrier_handler.py` | YSimulator | `YSimulator/YServer/coordination/barrier_handler.py` | `2fc1721` | `c3e18f85e08af407b67a2c7b273378f3e9798acc693e3bc16ba73ae782feccd2` | no | percorso di import YSimulator -> YForum; nessun cambiamento funzionale |
 | `YForum/YServer/coordination/client_manager.py` | YSimulator | `YSimulator/YServer/coordination/client_manager.py` | `2fc1721` | `72099bd5244e56150fa19373c6c8d1bc3fc6d7c1f5fe87cd539c21d6c5c1ed8a` | no | percorso di import YSimulator -> YForum; nessun cambiamento funzionale |
 | `YForum/YServer/coordination/round_manager.py` | YSimulator | `YSimulator/YServer/coordination/round_manager.py` | `2fc1721` | `a6950b93251b38756cf50ed61b0d02f636c295df3d22fe12eabd1ad0ff29932b` | no | percorso di import YSimulator -> YForum; nessun cambiamento funzionale |
+| `YForum/utils/init_db.py` | YSimulator | `YSimulator/utils/init_db.py` | `2fc1721` | `87b64c9df465cc7893a1aabfb4b1e9caf42e025c6004634d7742a44a796b1bf3` | no | percorso di import dei modelli; migrazione di moderazione e MySQL rimossi; SQLite aperto in modalità WAL; nomi predefiniti yforum.db e yforum (stesso adattamento di YDating) |
+| `YForum/ids.py` | YDating | `YDating/ids.py` | `7279981` | `397dcabccf6860f29b47ce51f1077fca879c1aa1990f718b70291110c56eb4b0` | no | namespace yforum; `agent_id_for` rimosso (arriva con la popolazione, F5); docstring |
+| `YForum/YServer/database_adapter.py` | YDating | `YDating/YServer/database_adapter.py` | `7279981` | `38f31f48c572a7ec2efab78ed5a98a15d1bd0be55d69a7fea5bbca4f736ecfa9` | no | import YDating -> YForum; gli hook sugli utenti non restituiscono nulla fino a F2 (nessuna tabella utenti); docstring |
+| `YForum/YServer/classes/schema_migrations.py` | YDating | `YDating/YServer/classes/schema_migrations.py` | `7279981` | `49080744d0fc75fc7d1cbd7438e8210d816f7b86e50095c1a7b8774f475d8fa0` | no | registro ridotto alla versione 1 (rounds); import YDating -> YForum; docstring |
 
 File di YForum che non sono copie: `YForum/prompts_internal.json` (pacchetto dei prompt, vuoto in F1: le chiavi
-del forum arrivano in F6).
+del forum arrivano in F6) e `YForum/YServer/classes/models.py` (solo la tabella `rounds` in F1; il modello dati è F2).

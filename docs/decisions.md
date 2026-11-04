@@ -31,3 +31,26 @@ Il testo di F1 dice `meta/info.json` "gruppo Forum". La decisione D-8 approvata 
 **HPC** (come YDating, YInstantMessaging e YPhotoSharing; stesso gruppo di `YSimulator/meta/info.json`).
 Si segue D-8: `meta/info.json` ha `"group": "HPC"`, versione `0.1.0`, Python >= 3.10. Nessuna azione richiesta.
 
+
+## Q-6 — Commit dei riferimenti non verificabile dai checkout (F1)
+
+Il commit congelato di YSimulator (`2fc1721`) e di YDating (`7279981`) è quello indicato dalla persona per F1. I
+checkout letti dall'agente non sono repository git (nessuna cartella `.git`), quindi il commit non si può
+confermare da lì; i file di YDating che derivano da YSimulator citano `34f4187`, un commit più vecchio, e i file
+interessati sono identici a parte i nomi.
+Opzioni: A) registrare i commit indicati e fidarsi dello sha256 dei file (verificabile: `tests/test_provenance.py`
+lo confronta con il checkout quando c'è); B) rieseguire `git log` sui repository veri prima di G1.
+Raccomandazione: A, con B come controllo manuale quando si applicano le patch al repository vero.
+
+## Q-7 — `ray_utils` non esiste in YSimulator (F1)
+
+Il testo di F1 elenca `ray_utils` fra i moduli generici da copiare da YSimulator, ma `ray_utils.py` è nato in
+YDating (imposta `RAY_AUTH_MODE=disabled` per le esecuzioni locali). Si copia da YDating (`docs/provenance.md`,
+file identico). Opzioni: A) come fatto; B) scriverlo da zero. Raccomandazione: A.
+
+## Q-8 — Tabella `rounds` in F1 (F1)
+
+`rounds` ha `id` stringa UUID (D-1, come YDating e YSimulator) e un vincolo `UNIQUE(day, hour)`, che nel
+riferimento (`Rounds`, id intero) non c'è: serve a rendere idempotente `get_or_create_round`. Le colonne
+`day` e `hour` sono `NOT NULL` come nel riferimento. Il resto del modello dati è F2 e va a G2.
+Raccomandazione: tenere il vincolo; se a G2 non piace si toglie con una migrazione.
