@@ -40,6 +40,7 @@ ROOT = Path(__file__).resolve().parents[2]
 # request field -> table whose integer ids the field holds
 ID_FIELDS = {
     "user_id": "user_mgmt",
+    "uid": "user_mgmt",
     "target": "user_mgmt",
     "follower_id": "user_mgmt",
     "post_id": "post",
@@ -79,6 +80,10 @@ HANDLERS = {
     "/followers": ("get_followers", False),
     "/check_follow_relationship": ("check_follow_relationship", False),
     "/get_active_system_messages": ("get_active_system_messages", False),
+    "/read": ("read", False),
+    "/search": ("search", False),
+    "/read_mentions": ("read_mentions", False),
+    "/follow_suggestions": ("follow_suggestions", False),
 }
 # routes that are not services of F3 but that change the state the F3 routes read
 SPECIAL = ("/shutdown", "/reset")
@@ -134,10 +139,19 @@ class LegacyIdFactory:
         return legacy_id(table, highest + 1)
 
 
+def _reference_key(key: Any) -> Any:
+    """A dictionary key that is a legacy id becomes the integer, as a JSON key (``"12"``): ``/follow_suggestions``."""
+    if isinstance(key, str) and len(key) == 36:
+        decoded = decode_legacy_id(key, ALL_TABLES)
+        if decoded:
+            return str(decoded[1])
+    return key
+
+
 def to_reference_ids(value: Any) -> Any:
     """A YForum answer with every legacy id replaced by its integer."""
     if isinstance(value, dict):
-        return {key: to_reference_ids(item) for key, item in value.items()}
+        return {_reference_key(key): to_reference_ids(item) for key, item in value.items()}
     if isinstance(value, list):
         return [to_reference_ids(item) for item in value]
     if value == "-1":  # the sentinel of the reference ("no parent", "not shared")
@@ -187,6 +201,8 @@ class RouteClient:
             {"seed": 0, "simulation": {"num_slots_per_day": 24}},
         )
         self.methods = route_methods()
+        # the traces send round numbers that no ``/update_time`` created: the recommenders count them by their number
+        self.server.services.recsys_repo.legacy_round_ids = True
         ids.set_table_factory(LegacyIdFactory(lambda: self.server.database.engine))
         if seed_admin:
             self.seed_admin()
@@ -226,6 +242,30 @@ class RouteClient:
         status, body = self._call(lambda: getattr(self.server, name)(data))
         return status, self._shape(path, body)
 
+    # routes of later phases that only set up state the F4 routes read (the interests of the users)
+    SETUP = ("/set_interests", "/set_user_interests")
+
+    def apply_setup(self, path: str, payload: Any) -> None:
+        """Write the rows a setup route of a later phase would write (golden steps ``setup ...``), directly in the tables."""
+        from sqlalchemy.orm import Session
+
+        with Session(self.engine) as session:
+            if path == "/set_interests" and isinstance(payload, list):
+                for name in payload:
+                    session.add(m.Interests(iid=ids.new_id_for("interests"), interest=name))
+                    session.commit()
+            elif path == "/set_user_interests" and isinstance(payload, dict):
+                for interest in payload.get("interests") or []:
+                    session.add(
+                        m.User_interest(
+                            id=ids.new_id_for("user_interest"),
+                            user_id=to_yforum_id("user_mgmt", payload["user_id"]),
+                            interest_id=to_yforum_id("interests", interest),
+                            round_id=to_yforum_id("rounds", payload["round"]),
+                        )
+                    )
+                    session.commit()
+
     def _call(self, call) -> Tuple[int, Any]:
         try:
             return 200, call()
@@ -252,8 +292,20 @@ class RouteClient:
                 dict(r._mapping)
                 for r in conn.execute(text(f'SELECT * FROM "{table}" ORDER BY {order}'))
             ]
+        round_numbers = {}
+        if table == "recommendations":  # the round row the server made: its number is its seq
+            with self.engine.connect() as conn:
+                round_numbers = {
+                    r.id: r.seq for r in conn.execute(text("SELECT id, seq FROM rounds"))
+                }
         for row in rows:
             row.pop("seq", None)
+            if table == "recommendations":
+                row["round"] = round_numbers.get(row["round"], row["round"])
+                # ids joined by "|"
+                row["post_ids"] = "|".join(
+                    str(to_reference_ids(i)) for i in row["post_ids"].split("|")
+                )
         return to_reference_ids(rows)
 
 

@@ -10,7 +10,7 @@ i gate "persona" aspettano il go esplicito, quelli "automatico" proseguono se tu
 | F1 | Scheletro del repository e ciclo vuoto | G1 (automatico) | fatta |
 | F2 | Modello dati, migrazioni, configurazione | G2 (persona) | fatta |
 | F3 | Servizi server e processori di azione (nucleo) | G3 (persona) | in corso |
-| F4 | Recommender di contenuti e di follow | G4 (automatico) | da fare |
+| F4 | Recommender di contenuti e di follow | G4 (automatico) | in corso |
 | F5 | Client, popolazione, scheduler, agenti rule-based | G5 (automatico) | da fare |
 | F6 | Livello LLM, prompt, agenti LLM | G6 (persona) | da fare |
 | F7 | Annotazioni | G7 (automatico) | da fare |

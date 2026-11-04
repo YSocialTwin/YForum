@@ -32,7 +32,8 @@ SNAPSHOT_TABLES = {
     "hashtags": set(),
     "post_hashtags": set(),
     "post_topics": set(),
-    "mentions": {"answered"},  # /read_mentions (F4)
+    "mentions": set(),
+    "recommendations": set(),
 }
 
 
@@ -40,9 +41,13 @@ SNAPSHOT_TABLES = {
 LATER_PHASE_POST_COLUMNS = ("image_post_id", "image_id", "shared_from", "news_id")
 
 
+SERVED_PHASES = ("F3", "F4")
+
+
 def f3_paths() -> set:
+    """Paths of the routes the replay serves (phases F3 and F4)."""
     with (ROOT / "docs" / "parity" / "routes.csv").open(newline="", encoding="utf-8") as handle:
-        return {row["path"] for row in csv.DictReader(handle) if row["phase"] == "F3"}
+        return {row["path"] for row in csv.DictReader(handle) if row["phase"] in SERVED_PHASES}
 
 
 def load_steps(group: str) -> List[dict]:
@@ -86,12 +91,25 @@ class StepOutcome:
     detail: str = ""
 
 
+def close_enough(expected: Any, got: Any, tolerance: float = 1e-9) -> bool:
+    """Equality where floats may differ by ``tolerance`` (``/follow_suggestions``: see ``golden_replay.md``)."""
+    if isinstance(expected, dict) and isinstance(got, dict):
+        return set(expected) == set(got) and all(
+            close_enough(expected[k], got[k]) for k in expected
+        )
+    if isinstance(expected, float) and isinstance(got, (int, float)):
+        return abs(expected - got) <= tolerance
+    return expected == got
+
+
 def matches(step: dict, status: int, body: Any) -> bool:
     expected = step["status"]
     if expected >= 500:
         return status >= 500
     if expected == 405:
         return status == 405
+    if step["path"] == "/follow_suggestions":
+        return status == expected and close_enough(step["response"], body)
     return status == expected and body == step["response"]
 
 
@@ -107,6 +125,14 @@ def replay_group(group: str, client: RouteClient) -> List[StepOutcome]:
             kind=step.get("kind", "normal"),
             seed=step["group"] == "s00_seed",
         )
+        if path in RouteClient.SETUP and step["name"].startswith(
+            "setup "
+        ):  # only the steps that arrange data
+            client.apply_setup(path, step.get("json"))
+            outcomes.append(
+                StepOutcome(outcome="skipped", detail="setup applied to the tables", **base)
+            )
+            continue
         if path not in served and path not in SPECIAL:
             outcomes.append(StepOutcome(outcome="skipped", detail="route of a later phase", **base))
             continue
@@ -164,6 +190,14 @@ def snapshot_differences(group: str, client: RouteClient) -> List[str]:
         if table == "reactions":
             # DV-1: the reference keeps a reaction row for a post id that is not a number before it answers 500
             rows = [r for r in rows if isinstance(r.get("post_id"), int)]
+        if table == "recommendations":
+            # DV-3: YForum writes no row for a user that does not exist
+            known = {u["id"] for u in golden.get("user_mgmt", [])}
+            rows = [r for r in rows if r["user_id"] in known]
+            # the rows that were not written leave no gap in the ids of YForum: renumber the golden ones in order
+            rows = [
+                dict(r, id=n) for n, r in enumerate(sorted(rows, key=lambda r: r["id"]), start=1)
+            ]
         if table == "post":
             rows = [r for r in rows if r["id"] not in skipped_posts]
         elif table in ("post_hashtags", "post_topics", "mentions", "reactions"):

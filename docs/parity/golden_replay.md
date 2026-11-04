@@ -34,7 +34,25 @@ sulle rotte di F3, salvo `/reset`).
 
 `snapshot_differences` confronta le tabelle `user_mgmt`, `post`, `follow`, `reactions`, `reported`, `hashtags`, `post_hashtags`,
 `post_topics`, `mentions` con `db_snapshot.json`, modulo la mappatura. Esclusi, perché li cambiano rotte di altre fasi: la colonna
-`user_mgmt.left_on` (`/churn`, F8), `mentions.answered` (`/read_mentions`, F4), i post creati da rotte di fasi successive
+`user_mgmt.left_on` (`/churn`, F8), i post creati da rotte di fasi successive
 (`image_post_id`, `image_id`, `shared_from`, `news_id` valorizzati) con le righe che vi si collegano e gli hashtag usati solo da
 quelli, le righe di `reactions` con `post_id` non numerico (DV-1). Le altre tabelle (`recommendations`, `user_interest`,
 `memory_*`, `voting`, ...) appartengono a fasi successive.
+
+## Rotte di F4 (aggiunte con la fase F4)
+
+Il replay serve anche le rotte con `phase == F4`: `/read`, `/search`, `/read_mentions`, `/follow_suggestions`. Differenze di metodo:
+
+* `uid` è un campo id (utente). Le chiavi dei dizionari della risposta (`/follow_suggestions`) che sono id sono mappate agli interi
+  come stringhe JSON (`"12"`). `legacy_round_ids` è acceso sul repository dei recommender: le tracce mandano numeri di round che
+  nessun `/update_time` ha creato e i recommender li contano per il loro numero.
+* I passi `setup ...` di `/set_interests` e `/set_user_interests` (rotte di F8) non sono serviti, ma i loro effetti (righe di
+  `interests` e `user_interest`) sono scritti nelle tabelle da `RouteClient.apply_setup`, perché `common_interests` e
+  `common_user_interests` li leggono. Gli altri passi di quelle rotte restano saltati.
+* `/follow_suggestions`: le probabilità si confrontano con tolleranza 1e-9, non per uguaglianza. Motivo, verificato rieseguendo il
+  riferimento sulla stessa sequenza di passi: la somma dei valori dipende dall'ordine del dizionario (casuale per `random`) e il
+  riferimento oggi risponde `0.33333333333333337` dove la traccia registrata ha `0.3333333333333333` (la registrazione normalizza
+  i float). Le chiavi e i valori coincidono entro 1e-9.
+* Il database finale confronta anche `mentions` (con `answered`) e `recommendations`: `post_ids` (separati da `|`) e `round` mappati
+  agli interi (il numero del round è il suo `seq`), le righe di utenti inesistenti sono tolte dalla traccia e le altre rinumerate (DV-3).
+
