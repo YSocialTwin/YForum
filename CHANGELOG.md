@@ -13,3 +13,4 @@
 - feat(scripts): `scripts/run_local.sh` (server and N clients, then stop)
 - test(ray): empty cycle through the real entry points on a local Ray cluster with 1 and 3 clients, resume, `run_local.sh`; same rounds, no late client, clean shutdown, no orphan Ray process (marker `ray`, excluded from the default run and from the CI)
 - ci: GitHub workflow (Python 3.10-3.12): flake8, black, isort and the tests marked `unit` or `integration`; no Ray cluster; every test must declare its kind, and the CI selection is checked never to collect a `ray` test; sources are checked to parse as Python 3.10
+- test(server): `tests/test_sync_barrier.py`, the six tests of the Flask reference (`test_sync_barrier.py`) on the Ray orchestrator, with the mapping of the seven time routes to Ray calls; stale clients are dropped before every barrier check, so the clients that already submitted are released when the missing one times out (Q-10, Q-12)

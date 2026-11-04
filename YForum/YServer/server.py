@@ -1,5 +1,5 @@
 # Provenance: adapted from YDating YDating/YServer/server.py (commit 7279981); coordination protocol of YSimulator YSimulator/YServer/server.py (commit 2fc1721).
-# Changes: only the empty cycle is kept (clients, clock, barrier, heartbeats, request log); no domain services, action router, humans, memory or federation; no Redis; clients that finished count for min_to_start (Q-11); names YDating -> YForum
+# Changes: only the empty cycle is kept (clients, clock, barrier, heartbeats, request log); no domain services, action router, humans, memory or federation; no Redis; clients that finished count for min_to_start (Q-11); stale clients are dropped before every barrier check (Q-10); names YDating -> YForum
 """Orchestrator server of YForum: the Ray actor that owns the database and the clock.
 
 The server registers clients, hands out instructions (WAIT or PROCEED with the current day and slot), collects
@@ -224,7 +224,7 @@ class ForumServerCore:
         to finish would leave the others waiting for ever when ``min_to_start`` equals the number of clients (Q-11).
         Clients removed as stale do not count, as in the reference.
         """
-        self.client_manager.check_for_stale_clients()
+        self._check_barrier_and_advance()  # drops stale clients and releases a barrier they were blocking (Q-10)
         present = self.client_manager.get_active_clients() | self._finished_clients
         if len(present) < self.min_to_start:
             return SimulationInstruction(status="WAIT")
@@ -263,7 +263,12 @@ class ForumServerCore:
             )
 
     def _check_barrier_and_advance(self) -> None:
-        """Advance the clock when every active client has submitted (before clearing the submitted set)."""
+        """Drop the stale clients, then advance the clock when every active client has submitted.
+
+        Stale clients are dropped first, as in the reference (``_try_advance_round_locked``): a client that was
+        killed never submits, and the ones that already did must be released when it goes stale (Q-10).
+        """
+        self.client_manager.check_for_stale_clients()
         should_advance = self.barrier_handler.check_barrier_and_should_advance(
             self.client_manager.get_active_clients(), self.submitted_clients
         )

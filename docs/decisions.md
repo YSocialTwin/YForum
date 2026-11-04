@@ -66,11 +66,18 @@ F12; B) accettare subito chiavi sconosciute con un avviso. Raccomandazione: A.
 
 ## Q-10 — Barriera e client scaduto (F1)
 
-Come nel riferimento (YSimulator) e in YDating, `get_instruction` toglie i client senza heartbeat ma non
-ricontrolla la barriera: se il client scaduto era l'unico a non aver consegnato, gli altri aspettano finché
-qualcuno consegna o completa di nuovo. In F1 il comportamento è copiato così com'è (nessun test lo richiede).
-Opzioni: A) lasciarlo; B) chiamare `_check_barrier_and_advance()` dopo la rimozione di un client scaduto.
-Raccomandazione: B, in una fase con un test che lo dimostri (F3), dichiarandolo come deviazione dal riferimento.
+Il riferimento Flask (`time_management.py`) toglie i client scaduti e ricontrolla la barriera a ogni richiesta di tempo:
+`test_sync_barrier.py::test_polling_the_clock_advances_when_the_missing_client_goes_stale` pretende che i client che
+hanno già consegnato siano rilasciati quando quello mancante va in timeout. Il livello di coordinamento copiato da
+YSimulator (e YDating) toglie i client scaduti in `get_instruction` ma non ricontrolla la barriera: quel test, portato
+in `tests/test_sync_barrier.py`, falliva (anche `test_stale_client_is_removed_from_blocking_set`, perché `submit_actions`
+non guardava i client scaduti).
+Opzioni: A) lasciare il comportamento copiato (G1 non rispetterebbe l'equivalente di `test_sync_barrier` richiesto da §4);
+B) `ForumServerCore._check_barrier_and_advance` toglie i client scaduti prima di ogni controllo e lo si chiama anche da
+`get_instruction` (nel solo codice di YForum; i file copiati restano identici).
+Scelta: B, perché è il contratto del riferimento. Nota per F5/F6: l'heartbeat parte solo fra uno slot e l'altro; se un
+client resta più di `timeout_seconds` dentro uno slot (modelli lenti) viene dato per scaduto: servirà un heartbeat in un
+thread a parte (stessa avvertenza del riferimento).
 
 ## Q-11 — `min_to_start` e client che hanno finito (F1)
 
@@ -85,3 +92,25 @@ C) usare `min_to_start` solo come condizione di avvio (dopo la prima volta non s
 Scelta provvisoria: B, nel solo codice di YForum (`YServer/server.py`; il livello di coordinamento copiato resta
 identico), con test in `tests/test_server.py`. È una deviazione dal riferimento da confermare a G2; se la persona
 preferisce A o C si cambia una riga. Lo stesso difetto è presente nel riferimento YSimulator e in YDating.
+
+## Q-12 — Origine del tempo e rotte del tempo in Ray (F1)
+
+Il riferimento parte dal round `day=0, hour=0` e conta le ore da 0 a 23 (`/current_time` su DB vuoto crea il round 0/0);
+il livello di coordinamento copiato da YSimulator (D-3) parte da `day=1, slot=1` e conta gli slot da 1 a 24, come YDating.
+In F1 si segue il livello copiato (rounds con giorno 1-based e ora 1-based), perché cambiarlo vorrebbe dire modificare
+file che devono restare identici. Le righe di `rounds` che YWeb e le analisi leggono hanno quindi un'origine diversa dal
+riferimento: va deciso a G2, insieme al contratto dei dati.
+Opzioni: A) tenere 1-based e dichiararlo nel contratto dei dati; B) offset fisso nella scrittura di `rounds` (0-based
+come il riferimento) tenendo il clock interno 1-based; C) variare `RoundManager` con una voce di provenienza.
+Raccomandazione: B se YWeb legge `rounds` del forum con la stessa convenzione delle altre piattaforme del riferimento,
+altrimenti A. Serve la tua scelta a G2.
+
+Le sette rotte di F1 (`routes.csv`) diventano chiamate Ray e non hanno un URL: `/current_time` = `get_state()`,
+`/register_client`, `/heartbeat`, `/complete_client`, `/deregister_client` = i metodi omonimi, `/submit_round` =
+`submit_actions` (l'argomento `round_id` e gli errori 400/404/409 non esistono: il server non conosce il round del client,
+che riceve sempre lo slot corrente da `get_instruction`), `/update_time` = nessun equivalente (l'orologio si muove solo con
+la barriera; `force` serviva a riposizionarlo a mano). Il contratto è `tests/test_sync_barrier.py` (portato da
+`YServerReddit/tests/test_sync_barrier.py`). Il replay dei golden `s10_time_users` per queste rotte (stati HTTP, payload) non
+è fatto in F1 perché i payload non esistono più in Ray; se lo vuoi come test di contratto, serve un adattatore e la scelta di
+Q-12 (A/B) prima.
+
