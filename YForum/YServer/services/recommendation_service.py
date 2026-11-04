@@ -15,7 +15,10 @@ from typing import Any, Dict, List
 
 from YForum.YServer.recommendation.content_recommender import ContentRecommender
 from YForum.YServer.recommendation.params import parse_read_request
+from YForum.YServer.services.common import is_id
 from YForum.YServer.services.errors import InvalidRequest
+
+SEARCH_LIMIT = 10
 
 
 class RecommendationService:
@@ -38,3 +41,42 @@ class RecommendationService:
             if self.repo.get_user(request.uid) is not None:
                 self.repo.add_recommendation(request.uid, ids, current["id"])
         return ids
+
+    def _window(self, data: Any):
+        """(user id, visibility threshold) of ``/search`` and ``/read_mentions``; 500 where ``int()`` fails in the reference."""
+        if not isinstance(data, dict):
+            raise InvalidRequest("the body must be a JSON object", 500)
+        uid = data.get("uid")
+        if not is_id(uid):
+            raise InvalidRequest("uid must be a user id", 500)
+        try:
+            vround = int(data["visibility_rounds"])
+        except (KeyError, TypeError, ValueError, OverflowError):
+            raise InvalidRequest("visibility_rounds must be an integer", 500)
+        current = self.repo.current_round()
+        if current is None:
+            raise InvalidRequest("there is no round yet", 500)
+        return str(uid), current["seq"] - vround
+
+    def search(self, data: Dict[str, Any]) -> List[str]:
+        """``/search``: posts of other users that carry the hashtags the user used lately (at most 10 rows, at random).
+
+        The answer lists one id per (post, hashtag) row, so a post with two of the hashtags can appear twice.
+        """
+        uid, visibility = self._window(data)
+        hashtags = self.repo.recent_hashtag_ids(uid, visibility, SEARCH_LIMIT)
+        rows = self.repo.hashtag_post_rows(hashtags, uid, visibility)
+        return self.rng.sample(rows, min(SEARCH_LIMIT, len(rows)))
+
+    def read_mentions(self, data: Dict[str, Any]):
+        """``/read_mentions``: one unanswered mention of the user, picked at random and marked answered, else 404.
+
+        The reference skips mentions of posts hidden by a shadow ban (federation); there is no such ban here yet.
+        """
+        uid, visibility = self._window(data)
+        candidates = self.repo.open_mentions(uid, visibility)
+        if not candidates:
+            return {"status": 404}
+        mention = self.rng.choice(candidates)
+        self.repo.mark_mention_answered(mention["id"])
+        return [mention["post_id"]]

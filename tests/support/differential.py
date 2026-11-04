@@ -120,6 +120,16 @@ class YForumBackend:
         for table in ("user_mgmt", "post"):
             for row in dataset.rows(table):
                 self.to_int[self.mapper(table, row["id"])] = row["id"]
+        self.hashtag_int = {
+            self.mapper("hashtags", row["id"]): row["id"] for row in dataset.rows("hashtags")
+        }
+
+    def search_hashtags(self, uid: int, window: int) -> List[int]:
+        """The hashtags (reference ids) YForum's ``/search`` would draw from for this request."""
+        repo = self.services.recsys_repo
+        visibility = repo.current_round()["seq"] - window
+        ids = repo.recent_hashtag_ids(self.mapper("user_mgmt", uid), visibility, SEARCH_LIMIT)
+        return [self.hashtag_int[i] for i in ids]
 
     def mapper(self, table: str, old_id: int) -> str:
         return str(uuid.uuid5(NAMESPACE, f"{self.salt}:{table}:{old_id}"))
@@ -350,3 +360,194 @@ def compare_unbounded(
         elif ref["status"] == 200 and sorted(ref["body"]) != sorted(got["body"]):
             problem = f"candidate sets differ: {len(ref['body'])} vs {len(got['body'])}"
         report.add(request["tag"] + "/candidates", problem, json.dumps(request["json"]))
+
+
+# ------------------------------------------------------------------------------------- /search and /read_mentions
+
+SEARCH_VARIANTS = (("wide", None), ("short", 10))
+SEARCH_LIMIT = 10
+
+
+def search_requests(dataset: Dataset, users: List[int]) -> List[dict]:
+    """``/search`` for every user over the whole history and a short window, plus requests the reference rejects."""
+    requests = []
+    for uid in users:
+        for name, window in SEARCH_VARIANTS:
+            body = {"uid": uid, "visibility_rounds": window or dataset.n_rounds + 5}
+            requests.append({"path": "/search", "json": body, "tag": "search", "variant": name})
+    ghost = 10**9
+    for name, body in (
+        ("unknown user", {"uid": ghost, "visibility_rounds": 5}),
+        ("no uid", {"visibility_rounds": 5}),
+        ("uid not a number", {"uid": "abc", "visibility_rounds": 5}),
+        ("no visibility", {"uid": users[0]}),
+        ("visibility not a number", {"uid": users[0], "visibility_rounds": "x"}),
+    ):
+        requests.append({"path": "/search", "json": body, "tag": "search", "variant": name})
+    return requests
+
+
+def _sql(database: Path, query: str, params=()) -> list:
+    import sqlite3
+
+    conn = sqlite3.connect(f"file:{database}?mode=ro", uri=True)
+    try:
+        return conn.execute(query, params).fetchall()
+    finally:
+        conn.close()
+
+
+def _threshold(database: Path, window: int) -> int:
+    return _sql(database, "SELECT max(id) FROM rounds")[0][0] - window
+
+
+def reference_hashtags(database: Path, uid: int, window: int) -> List[int]:
+    """The (at most 10) hashtags ``/search`` keeps, as the reference's ``LIMIT 10`` yields them: lowest ids first."""
+    visibility = _threshold(database, window)
+    return [
+        h
+        for (h,) in _sql(
+            database,
+            "SELECT DISTINCT hashtag_id FROM post_hashtags WHERE post_id IN "
+            "(SELECT id FROM post WHERE user_id = ? AND round >= ?) ORDER BY hashtag_id LIMIT ?",
+            (uid, visibility, SEARCH_LIMIT),
+        )
+    ]
+
+
+def hashtag_rows(database: Path, hashtags: List[int], uid: int, window: int) -> List[int]:
+    """The rows ``/search`` draws from for these hashtags (one post id per row), written by hand in SQL."""
+    if not hashtags:
+        return []
+    marks = ",".join("?" * len(hashtags))
+    return [
+        p
+        for (p,) in _sql(
+            database,
+            "SELECT ph.post_id FROM post_hashtags ph JOIN post p ON p.id = ph.post_id "
+            f"WHERE ph.hashtag_id IN ({marks}) AND p.user_id != ? AND p.round >= ?",
+            (*hashtags, uid, _threshold(database, window)),
+        )
+    ]
+
+
+def first_use(database: Path, hashtags: List[int]) -> List[int]:
+    """Sorted ids of the first post that used each hashtag (the order YForum rebuilds the creation order from, Q-25)."""
+    if not hashtags:
+        return []
+    marks = ",".join("?" * len(hashtags))
+    rows = _sql(
+        database,
+        f"SELECT min(post_id) FROM post_hashtags WHERE hashtag_id IN ({marks}) GROUP BY hashtag_id",
+        tuple(hashtags),
+    )
+    return sorted(r[0] for r in rows)
+
+
+def compare_search(
+    requests, reference, yforum, database: Path, report: Report, backend=None
+) -> None:
+    """Same status; on 200 both answers are samples of ``min(10, rows)`` rows of the candidate set.
+
+    The reference's candidate set comes from the 10 lowest hashtag ids. When ``backend`` is given, YForum's own hashtag
+    choice is checked too: it must be the same ten, or (DV-4, Q-25) differ only by hashtags created by the very post at
+    the cut, which have no recorded order; those requests are counted in the tag ``search/DV-4`` and checked against the
+    rows of YForum's own hashtags.
+    """
+    for request, ref, got in zip(requests, reference, yforum):
+        tag = f"search/{request['variant']}"
+        body = request["json"]
+        problem = None
+        if ref["status"] != got["status"] and not (ref["status"] >= 500 and got["status"] >= 500):
+            problem = f"status {ref['status']} vs {got['status']}"
+        elif ref["status"] == 200:
+            uid, window = body["uid"], int(body["visibility_rounds"])
+            expected = reference_hashtags(database, uid, window)
+            chosen = backend.search_hashtags(uid, window) if backend else expected
+            allowed = {"reference": expected, "YForum": chosen}
+            if sorted(chosen) != sorted(expected):
+                if first_use(database, chosen) == first_use(database, expected):
+                    tag = "search/DV-4"
+                else:
+                    problem = f"hashtags {sorted(chosen)} vs {sorted(expected)}"
+            for side, answer in (("reference", ref["body"]), ("YForum", got["body"])):
+                if problem:
+                    break
+                rows = Counter(hashtag_rows(database, allowed[side], uid, window))
+                want = min(SEARCH_LIMIT, sum(rows.values()))
+                if len(answer) != want:
+                    problem = f"{side} answered {len(answer)} ids, expected {want}"
+                elif Counter(answer) - rows:
+                    problem = f"{side} answered rows outside the candidate set"
+        report.add(tag, problem, json.dumps(body))
+
+
+def open_mention_count(database: Path, uid: int, window: int) -> int:
+    visibility = _threshold(database, window)
+    return _sql(
+        database,
+        "SELECT count(*) FROM mentions WHERE user_id = ? AND round >= ? AND answered = 0",
+        (uid, visibility),
+    )[0][0]
+
+
+def mention_phase(
+    dataset: Dataset, users: List[int], database: Path, window: Optional[int], name: str
+):
+    """Requests that drain every user's mentions: one per open mention plus one that must answer 404."""
+    requests = []
+    for uid in users:
+        rounds = window or dataset.n_rounds + 5
+        count = open_mention_count(database, uid, rounds)
+        body = {"uid": uid, "visibility_rounds": rounds}
+        for _ in range(count + 1):
+            requests.append(
+                {"path": "/read_mentions", "json": body, "tag": "read_mentions", "variant": name}
+            )
+    return requests
+
+
+def compare_mentions(requests, reference, yforum, report: Report) -> None:
+    """Per user, the answers drained from both stacks: the same number of mentions, the same post ids (the order is random)."""
+    by_user: Dict[int, Dict[str, list]] = defaultdict(lambda: {"reference": [], "yforum": []})
+    variant = requests[0]["variant"] if requests else ""
+    for request, ref, got in zip(requests, reference, yforum):
+        uid = request["json"]["uid"]
+        by_user[uid]["reference"].append(ref)
+        by_user[uid]["yforum"].append(got)
+    for uid, sides in by_user.items():
+        problem = None
+        shapes = {
+            side: [
+                (a["status"], sorted(a["body"]) if isinstance(a["body"], list) else a["body"])
+                for a in answers
+            ]
+            for side, answers in sides.items()
+        }
+        ref_ok = sorted(
+            x for a in sides["reference"] if isinstance(a["body"], list) for x in a["body"]
+        )
+        got_ok = sorted(
+            x for a in sides["yforum"] if isinstance(a["body"], list) for x in a["body"]
+        )
+        if [s for s, _ in shapes["reference"]] != [s for s, _ in shapes["yforum"]]:
+            problem = "the sequence of statuses differs"
+        elif ref_ok != got_ok:
+            problem = f"drained ids differ: {ref_ok} vs {got_ok}"
+        elif shapes["reference"][-1][1] != shapes["yforum"][-1][1]:
+            problem = f"last answer {shapes['reference'][-1]} vs {shapes['yforum'][-1]}"
+        report.add(f"read_mentions/{variant}", problem, f"uid {uid}")
+
+
+def mention_edge_requests(users: List[int]) -> List[dict]:
+    out = []
+    for name, body in (
+        ("unknown user", {"uid": 10**9, "visibility_rounds": 5}),
+        ("no uid", {"visibility_rounds": 5}),
+        ("uid not a number", {"uid": "abc", "visibility_rounds": 5}),
+        ("no visibility", {"uid": users[0]}),
+    ):
+        out.append(
+            {"path": "/read_mentions", "json": body, "tag": "read_mentions", "variant": name}
+        )
+    return out

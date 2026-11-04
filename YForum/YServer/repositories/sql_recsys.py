@@ -8,14 +8,16 @@ round is at least the visibility threshold. Queries return plain dicts and ids, 
 import sqlite3
 from typing import Any, Dict, List, Optional
 
-from sqlalchemy import func, or_, select
+from sqlalchemy import func, or_, select, update
 
 from YForum.ids import new_id_for
 from YForum.legacy_ids import decode_legacy_id
 from YForum.YServer.classes.models import (
     NO_VALUE,
     Follow,
+    Mentions,
     Post,
+    Post_hashtags,
     Post_topics,
     Reactions,
     Recommendations,
@@ -34,6 +36,8 @@ U = User_mgmt.__table__
 X = Reactions.__table__
 PT = Post_topics.__table__
 UI = User_interest.__table__
+PH = Post_hashtags.__table__
+M = Mentions.__table__
 
 POST_COLUMNS = (
     P.c.id,
@@ -294,3 +298,58 @@ class SQLRecsysRepository(SQLRepository, RecsysRepository):
             if bound is not None:
                 stmt = stmt.limit(bound)
             return list(session.scalars(stmt))
+
+    def recent_hashtag_ids(self, user_id, visibility, limit) -> List[str]:
+        """The reference reads ``hashtags`` with ``LIMIT`` and no ``ORDER BY``: SQLite answers in id order, which is the
+        order the hashtags were created, i.e. first used. ``hashtags`` has no ``seq``: the first-use order is rebuilt as the
+        lowest ``seq`` of a post carrying the hashtag (Q-25)."""
+        with self.session() as session:
+            mine = self._visible(
+                session,
+                select(P.c.id).select_from(P).where(P.c.user_id == str(user_id)),
+                P.c.round,
+                visibility,
+            )
+            used = [
+                row[0]
+                for row in session.execute(select(PH.c.hashtag_id).where(PH.c.post_id.in_(mine)))
+            ]
+            used = list(dict.fromkeys(used))
+            if not used:
+                return []
+            first = (
+                select(PH.c.hashtag_id, func.min(P.c.seq).label("first"))
+                .select_from(PH.join(P, P.c.id == PH.c.post_id))
+                .where(PH.c.hashtag_id.in_(used))
+                .group_by(PH.c.hashtag_id)
+                .order_by("first", PH.c.hashtag_id)
+            )
+            bound = sql_limit(limit)
+            if bound is not None:
+                first = first.limit(bound)
+            return [row.hashtag_id for row in session.execute(first)]
+
+    def hashtag_post_rows(self, hashtag_ids, user_id, visibility) -> List[str]:
+        if not hashtag_ids:
+            return []
+        with self.session() as session:
+            stmt = (
+                select(PH.c.post_id)
+                .select_from(PH.join(P, P.c.id == PH.c.post_id))
+                .where(PH.c.hashtag_id.in_(list(hashtag_ids)), P.c.user_id != str(user_id))
+            )
+            stmt = self._visible(session, stmt, P.c.round, visibility)
+            return list(session.scalars(stmt))
+
+    def open_mentions(self, user_id, visibility) -> List[Dict[str, Any]]:
+        with self.session() as session:
+            stmt = select(M.c.id, M.c.post_id).where(M.c.user_id == str(user_id), M.c.answered == 0)
+            stmt = self._visible(session, stmt.select_from(M), M.c.round, visibility).order_by(
+                M.c.seq
+            )
+            return [dict(row._mapping) for row in session.execute(stmt)]
+
+    def mark_mention_answered(self, mention_id) -> None:
+        with self.session() as session:
+            session.execute(update(M).where(M.c.id == mention_id).values(answered=1))
+            session.commit()

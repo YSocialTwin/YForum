@@ -270,3 +270,26 @@ B) memorizzare nel verso naturale e adattare YWeb in F12; C) replicare la memori
 La persona ha chiesto di passare a F4 dopo il rapporto G3 senza contestare le voci aperte: registrato come via libera a G3.
 Restano valide le scelte provvisorie: Q-22 = A (ordine dei follow per `seq`), Q-23 = A (follow invertiti e `username` di `/followers` replicati),
 DV-1 e DV-2 (`docs/parity/deviations.md`) accettate. Qualunque obiezione si riapre in `deviations.md`.
+
+## Q-24 — Utente "simile" di `similar_users_react` e `similar_users_posts` (F4)
+
+La query del riferimento è un aggregato (`sum(...)`) senza `GROUP BY`: restituisce una riga sola, il cui `user.id` è quello della prima
+riga scandita da SQLite, cioè il primo utente (id più basso) diverso dal richiedente, a prescindere dal profilo
+(`docs/parity/recsys-tiebreak.md`). Opzioni: A) replicare (scelta provvisoria: le liste differenziali sono identiche, Q-4); B) calcolare
+la somiglianza voluta dal codice (cambia le dinamiche rispetto al riferimento). Raccomandazione: A in F4; B come correzione di
+comportamento da decidere insieme agli altri difetti del riferimento.
+
+## Q-25 — Ordine degli hashtag di `/search` (F4)
+
+Il riferimento legge `hashtags ... LIMIT 10` senza `ORDER BY`; SQLite risponde in ordine di id, cioè di creazione. Nel nuovo schema
+`hashtags` non ha `seq` (non è nelle 14 tabelle di `SEQ_TABLES`). Opzioni: A) ricostruire l'ordine di primo uso (il `seq` più basso di
+un post che porta l'hashtag; scelta provvisoria, nessun cambio di schema); B) aggiungere `seq` a `hashtags` (migrazione e conversione,
+ordine esatto anche per due hashtag creati dallo stesso post). Con A due hashtag nati nello stesso post non hanno un ordine
+determinato; il differenziale lo misura. Raccomandazione: A ora, B se il differenziale o la persona lo chiedono.
+
+## Q-26 — Mention nascoste da shadow ban in `/read_mentions` (F4)
+
+Il riferimento salta le mention di post nascosti da shadow ban (`_is_shadow_banned_post_hidden`, ganci della federazione). La
+federazione non fa parte di F4. Opzioni: A) non implementare il salto finché non esiste lo shadow ban (scelta provvisoria: nessuna
+differenza osservabile senza federazione); B) predisporre ora un ganci nel repository. Raccomandazione: A, e ripresa nella fase che
+porta la federazione.

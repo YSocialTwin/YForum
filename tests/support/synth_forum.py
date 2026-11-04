@@ -177,9 +177,19 @@ def generate(
     mentions: List[dict] = []
     thread_members: Dict[int, List[int]] = {}
     top_level: List[int] = []
-    tag_names = [f"tag{i}" for i in range(1, 9)]
-    for i, name in enumerate(tag_names, start=1):
-        hashtags.append({"id": i, "hashtag": name})
+    tag_names = [f"tag{i}" for i in range(1, 15)]
+    tag_id: Dict[str, int] = (
+        {}
+    )  # a hashtag is created when a post first uses it (ids follow first use)
+    heavy = writers[
+        len(writers) // 3
+    ]  # a user with more than 10 distinct hashtags (``/search`` keeps 10)
+
+    def tag(name: str) -> int:
+        if name not in tag_id:
+            tag_id[name] = len(tag_id) + 1
+            hashtags.append({"id": tag_id[name], "hashtag": name})
+        return tag_id[name]
 
     per_round_posts = n_users * posts_per_user / n_rounds
     per_round_comments = n_users * comments_per_user / n_rounds
@@ -216,11 +226,16 @@ def generate(
             top_level.append(pid)
             for iid in rnd.sample(range(1, n_interests + 1), rnd.choice((0, 1, 1, 2))):
                 post_topics.append({"id": len(post_topics) + 1, "post_id": pid, "topic_id": iid})
-            if rnd.random() < 0.25:
-                for hid in rnd.sample(range(1, len(tag_names) + 1), rnd.randint(1, 2)):
-                    post_hashtags.append(
-                        {"id": len(post_hashtags) + 1, "post_id": pid, "hashtag_id": hid}
-                    )
+            if user == heavy:
+                chosen = rnd.sample(tag_names, 5)
+            elif rnd.random() < 0.25:
+                chosen = rnd.sample(tag_names, rnd.randint(1, 2))
+            else:
+                chosen = []
+            for name in chosen:
+                post_hashtags.append(
+                    {"id": len(post_hashtags) + 1, "post_id": pid, "hashtag_id": tag(name)}
+                )
         if rnd.random() < 0.04:
             target = rnd.choice(people)
             mentions.append(
@@ -237,6 +252,8 @@ def generate(
     for r in range(1, n_rounds + 1):
         for _ in range(poisson_like(per_round_posts)):
             add_post(rnd.choice(writers), r)
+        if r % 3 == 0:
+            add_post(heavy, r)
         if pages:
             for _ in range(poisson_like(page_post_rate / 4)):
                 page = rnd.choice(pages)

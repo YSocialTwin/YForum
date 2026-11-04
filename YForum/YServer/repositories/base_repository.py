@@ -254,3 +254,19 @@ class RecsysRepository(BaseRepository):
     @abstractmethod
     def posts_by_authors(self, flt, user_ids: List[str], limit: int) -> List[str]:
         """Posts of these users passing ``flt``, newest first."""
+
+    @abstractmethod
+    def recent_hashtag_ids(self, user_id: str, visibility: int, limit: int) -> List[str]:
+        """Hashtags of the user's posts in the window, the ``limit`` first in the order the hashtags were first used."""
+
+    @abstractmethod
+    def hashtag_post_rows(self, hashtag_ids: List[str], user_id: str, visibility: int) -> List[str]:
+        """One post id per (post, hashtag) row on those hashtags, from posts of other users in the window."""
+
+    @abstractmethod
+    def open_mentions(self, user_id: str, visibility: int) -> List[Dict[str, Any]]:
+        """Unanswered mentions of the user in the window (``id``, ``post_id``)."""
+
+    @abstractmethod
+    def mark_mention_answered(self, mention_id: str) -> None:
+        """Set ``answered`` on a mention."""

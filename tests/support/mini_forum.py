@@ -93,6 +93,17 @@ class MiniForum:
     def topic(self, post: str, interest: str) -> str:
         return self._add(m.Post_topics(id=new_id(), post_id=post, topic_id=interest))
 
+    def hashtag(self, name: str) -> str:
+        return self._add(m.Hashtags(id=new_id(), hashtag=name))
+
+    def tag(self, post: str, hashtag: str) -> str:
+        return self._add(m.Post_hashtags(id=new_id(), post_id=post, hashtag_id=hashtag))
+
+    def mention(self, user: str, post: str, rnd: str, answered: int = 0) -> str:
+        return self._add(
+            m.Mentions(id=new_id(), user_id=user, post_id=post, round=rnd, answered=answered)
+        )
+
     def article(self, website: str = None) -> str:
         with Session(self.engine) as session:
             site = website or new_id()

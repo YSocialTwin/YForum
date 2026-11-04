@@ -12,6 +12,7 @@ restricts the modes that one run asks the reference, to keep a run short). Needs
 
 import os
 import shutil
+from typing import Dict, List
 
 import pytest
 
@@ -77,10 +78,64 @@ class World:
         else:
             d.compare_requests(requests, reference, yforum, report)
 
+    # ------------------------------------------------------------------ /search and /read_mentions
+
+    def tagging_users(self, extra: int = 4) -> List[int]:
+        """The sample plus the users with the most distinct hashtags (more than ``/search`` keeps)."""
+        owner = {p["id"]: p["user_id"] for p in self.dataset.rows("post")}
+        tags: Dict[int, set] = {}
+        for row in self.dataset.rows("post_hashtags"):
+            tags.setdefault(owner[row["post_id"]], set()).add(row["hashtag_id"])
+        heaviest = sorted(tags, key=lambda u: (-len(tags[u]), u))[:extra]
+        return list(dict.fromkeys(list(self.users) + heaviest))
+
+    def mentioned_users(self, extra: int = 40) -> List[int]:
+        holders = sorted({m["user_id"] for m in self.dataset.rows("mentions") if not m["answered"]})
+        return list(dict.fromkeys(list(self.users) + holders[:extra]))
+
+    def compare_search(self, report: d.Report) -> None:
+        requests = d.search_requests(self.dataset, self.tagging_users())
+        plain = d.strip_tags(requests)
+        reference, yforum = self.reference.run(plain), self.yforum.run(plain)
+        d.compare_search(
+            requests, reference, yforum, self.reference.database, report, backend=self.yforum
+        )
+
+    def compare_mentions(self, report: d.Report) -> None:
+        users = self.mentioned_users()
+        database = self.reference.database
+        for name, window in (
+            ("short", 10),
+            ("wide", None),
+        ):  # the short window drains first, then the rest
+            requests = d.mention_phase(self.dataset, users, database, window, name)
+            plain = d.strip_tags(requests)
+            reference, yforum = self.reference.run(plain), self.yforum.run(plain)
+            d.compare_mentions(requests, reference, yforum, report)
+        edges = d.mention_edge_requests(users)
+        plain = d.strip_tags(edges)
+        d.compare_requests(edges, self.reference.run(plain), self.yforum.run(plain), report)
+
 
 def run_mode(world: World, mode: str):
     report = d.Report()
     world.compare_mode(mode, report)
+    assert report.total > 0
+    assert report.different == 0, report.table() + "\n" + "\n".join(report.samples)
+    return report
+
+
+def run_search(world: World):
+    report = d.Report()
+    world.compare_search(report)
+    assert report.total > 0
+    assert report.different == 0, report.table() + "\n" + "\n".join(report.samples)
+    return report
+
+
+def run_mentions(world: World):
+    report = d.Report()
+    world.compare_mentions(report)
     assert report.total > 0
     assert report.different == 0, report.table() + "\n" + "\n".join(report.samples)
     return report
@@ -126,3 +181,33 @@ def test_mode_matches_the_reference_on_1000_users(world_1000, mode):
 def test_mode_matches_the_reference_on_10000_users(world_10000, mode):
     """A fixed-seed sample of the 10,000-user forum plus the edge users."""
     run_mode(world_10000, mode)
+
+
+@pytest.mark.integration
+def test_search_matches_the_reference_on_100_users(world_100):
+    run_search(world_100)
+
+
+@pytest.mark.integration
+def test_search_matches_the_reference_on_1000_users(world_1000):
+    run_search(world_1000)
+
+
+@pytest.mark.differential
+def test_search_matches_the_reference_on_10000_users(world_10000):
+    run_search(world_10000)
+
+
+@pytest.mark.integration
+def test_read_mentions_matches_the_reference_on_100_users(world_100):
+    run_mentions(world_100)
+
+
+@pytest.mark.integration
+def test_read_mentions_matches_the_reference_on_1000_users(world_1000):
+    run_mentions(world_1000)
+
+
+@pytest.mark.differential
+def test_read_mentions_matches_the_reference_on_10000_users(world_10000):
+    run_mentions(world_10000)
