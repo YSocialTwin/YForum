@@ -1,5 +1,5 @@
 # Provenance: adapted from YDating run_server.py (commit 7279981).
-# Changes: server configuration reduced to seed, simulation and logging; federation and domain sections removed; names YDating -> YForum
+# Changes: server configuration reduced to seed, simulation, logging, redis, reset_db, modules and perspective_api; federation and domain sections removed; F2: reset_db is applied by the server core, redis is passed on; names YDating -> YForum
 """Server entry point of YForum.
 
 Reads ``server_config.json`` from the experiment folder, validates it against its JSON Schema,
@@ -34,11 +34,16 @@ def build_isolated_namespace(base_namespace: str, config_dir: Path) -> str:
 
 def build_server_simulation_config(config: dict) -> dict:
     """The part of the configuration the server actor needs."""
-    return {
+    result = {
         "seed": config.get("seed", 0),
         "simulation": dict(config.get("simulation", {})),
         "logging": dict(config.get("logging", {})),
     }
+    # forum keys (F2) are passed on when the configuration has them (a validated one always does)
+    for key in ("redis", "reset_db", "modules", "perspective_api", "experiment_name"):
+        if key in config:
+            result[key] = json.loads(json.dumps(config[key]))
+    return result
 
 
 def wait_for_orchestrator_ready(server_handle, logger=None, timeout_seconds: int = 180) -> bool:

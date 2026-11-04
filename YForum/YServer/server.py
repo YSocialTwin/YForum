@@ -82,6 +82,9 @@ class ForumServerCore:
             raise RuntimeError(f"Database initialization failed: {exc}") from exc
         self.engine = self.database.engine
         self.db = self.database.adapter
+        if self.simulation_config.get("reset_db"):
+            # reset_db of the configuration: start the experiment from empty tables (Q-13: all of them)
+            self.database.reset()
         self.database.configure_ids()
         self.client_manager = ClientManager(
             timeout_seconds=self.timeout_seconds, logger=self.logger

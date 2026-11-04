@@ -43,7 +43,7 @@ Local runs set `RAY_AUTH_MODE=disabled` unless it is already set; to run the clu
 
 ## Configuration
 
-A run is configured by `server_config.json` and `client_config.json` in the experiment folder, validated by the JSON Schemas in `schemas/config/`. Unknown keys and out-of-range values stop the start-up with the path of the key. To check a folder without starting Ray:
+A run is configured by `server_config.json` and `client_config.json` in the experiment folder, validated by the JSON Schemas `schemas/config/server_config.schema.json` and `client_config.schema.json`. Unknown keys and out-of-range values stop the start-up with the path of the key. To check a folder without starting Ray:
 
 ```bash
 python -m YForum.cli.validate --config example/empty_cycle

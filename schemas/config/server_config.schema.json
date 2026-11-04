@@ -1,8 +1,8 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://ysocial.org/schemas/yforum/server_config.json",
+  "$id": "https://ysocial.org/schemas/yforum/server_config.schema.json",
   "title": "YForum server configuration",
-  "description": "server_config.json: everything the YForum server (Ray orchestrator actor) needs to start an experiment. F1 defines the keys of the empty cycle; the forum keys arrive with F2.",
+  "description": "server_config.json: everything the YForum server (Ray orchestrator actor) needs to start an experiment: the Ray connection, the database, the forum modules and the clock. The keys marked 'reference' come from exp_config.json of YServerReddit (see tools/translate_config.py).",
   "type": "object",
   "additionalProperties": false,
   "properties": {
@@ -10,6 +10,12 @@
       "type": "string",
       "default": "orchestrator_server",
       "description": "Name of this server instance; prefix of its log files.",
+      "minLength": 1
+    },
+    "experiment_name": {
+      "type": "string",
+      "default": "forum",
+      "description": "Name of the experiment (reference: exp_config.json 'name'); used in logs and as the default database name.",
       "minLength": 1
     },
     "namespace": {
@@ -49,6 +55,39 @@
       "type": "integer",
       "default": 0,
       "description": "Experiment seed; the identifiers and every random stream are derived from it."
+    },
+    "reset_db": {
+      "type": "boolean",
+      "default": false,
+      "description": "Clear every table of the experiment when the server starts (reference: 'reset_db', a string 'True'/'False' there; default True there, False here so that a restart resumes the run)."
+    },
+    "modules": {
+      "type": "array",
+      "default": [
+        "news",
+        "voting",
+        "image",
+        "image_post"
+      ],
+      "description": "Optional forum modules to enable (reference: 'modules').",
+      "items": {
+        "type": "string",
+        "enum": [
+          "news",
+          "voting",
+          "image",
+          "image_post"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "perspective_api": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null,
+      "description": "Perspective API key used to score toxicity (reference: 'perspective_api'); null disables the scoring."
     },
     "database": {
       "type": "object",
@@ -111,6 +150,51 @@
               "description": "Password."
             }
           }
+        }
+      }
+    },
+    "redis": {
+      "type": "object",
+      "additionalProperties": false,
+      "default": {},
+      "description": "Optional Redis client (same keys as YSimulator); off by default. Redis never holds forum data.",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "Connect to Redis."
+        },
+        "host": {
+          "type": "string",
+          "default": "localhost",
+          "description": "Redis host."
+        },
+        "port": {
+          "type": "integer",
+          "default": 6379,
+          "description": "Redis port.",
+          "minimum": 1,
+          "maximum": 65535
+        },
+        "db": {
+          "type": "integer",
+          "default": 0,
+          "description": "Redis database number.",
+          "minimum": 0
+        },
+        "password": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null,
+          "description": "Redis password, null for none."
+        },
+        "connect_timeout": {
+          "type": "number",
+          "default": 5,
+          "description": "Seconds to wait for the connection.",
+          "exclusiveMinimum": 0
         }
       }
     },

@@ -1,0 +1,800 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://ysocial.org/schemas/yforum/client_config.schema.json",
+  "title": "YForum client configuration",
+  "description": "client_config.json: what one YForum client (a process that runs a group of agents) needs to join an experiment. 'servers', 'simulation', 'agents' and 'posts' hold the keys of config.json of YClientReddit with the same names and defaults (see tools/translate_config.py); they are read from F5 on.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "client_name": {
+      "type": "string",
+      "default": "client_1",
+      "description": "Client name; prefix of its log files and part of its runtime identifier.",
+      "minLength": 1
+    },
+    "num_days": {
+      "type": "integer",
+      "default": 1,
+      "description": "Simulated days this client runs from the day it joins; 0 means until stopped.",
+      "minimum": 0
+    },
+    "num_slots_per_day": {
+      "type": "integer",
+      "default": 24,
+      "description": "Slots per simulated day; must match the server.",
+      "minimum": 1
+    },
+    "heartbeat_interval": {
+      "type": "number",
+      "default": 5,
+      "description": "Seconds between heartbeats sent to the server.",
+      "exclusiveMinimum": 0
+    },
+    "poll_interval": {
+      "type": "number",
+      "default": 0.05,
+      "description": "Seconds to wait before asking the server again when it answers WAIT.",
+      "exclusiveMinimum": 0
+    },
+    "seed": {
+      "type": "integer",
+      "default": 0,
+      "description": "Client seed; combined with the experiment seed."
+    },
+    "namespace": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null,
+      "description": "Ray namespace; null reads ray_namespace.temp written by the server."
+    },
+    "ray_address": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null,
+      "description": "Ray address; null reads ray_config.temp written by the server."
+    },
+    "servers": {
+      "type": "object",
+      "additionalProperties": false,
+      "default": {},
+      "description": "LLM endpoints of the agents (reference: servers; 'api' is dropped: clients talk to the server through Ray).",
+      "properties": {
+        "llm": {
+          "type": "string",
+          "default": "http://127.0.0.1:11434/v1",
+          "description": "Base URL of the text model (OpenAI compatible)."
+        },
+        "llm_api_key": {
+          "type": "string",
+          "default": "NULL",
+          "description": "API key of the text model; the string 'NULL' means none."
+        },
+        "llm_max_tokens": {
+          "type": "integer",
+          "default": 800,
+          "description": "Maximum tokens of a text completion.",
+          "minimum": 1
+        },
+        "llm_temperature": {
+          "type": "number",
+          "default": 0.6,
+          "description": "Sampling temperature of the text model.",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "llm_v": {
+          "type": "string",
+          "default": "http://127.0.0.1:11434/v1",
+          "description": "Base URL of the vision model."
+        },
+        "llm_v_api_key": {
+          "type": "string",
+          "default": "NULL",
+          "description": "API key of the vision model; 'NULL' means none."
+        },
+        "llm_v_max_tokens": {
+          "type": "integer",
+          "default": 300,
+          "description": "Maximum tokens of a vision completion.",
+          "minimum": 1
+        },
+        "llm_v_temperature": {
+          "type": "number",
+          "default": 0.5,
+          "description": "Sampling temperature of the vision model.",
+          "minimum": 0,
+          "maximum": 2
+        }
+      }
+    },
+    "simulation": {
+      "type": "object",
+      "additionalProperties": false,
+      "default": {},
+      "description": "Simulation parameters of the client (reference: simulation; 'client' is dropped, 'days' and 'slots' are num_days and num_slots_per_day).",
+      "properties": {
+        "name": {
+          "type": "string",
+          "default": "simulation",
+          "description": "Name of the simulation (log and report titles).",
+          "minLength": 1
+        },
+        "starting_agents": {
+          "type": "integer",
+          "default": 180,
+          "description": "Agents created before the first round.",
+          "minimum": 0
+        },
+        "percentage_new_agents_iteration": {
+          "type": "number",
+          "default": 0.07,
+          "description": "Fraction of new agents joining each day.",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "percentage_removed_agents_iteration": {
+          "type": "number",
+          "default": 0.014,
+          "description": "Fraction of agents leaving each day.",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "hourly_activity": {
+          "type": "object",
+          "default": {
+            "10": 0.021,
+            "16": 0.032,
+            "8": 0.02,
+            "12": 0.024,
+            "15": 0.032,
+            "17": 0.032,
+            "23": 0.025,
+            "6": 0.017,
+            "18": 0.032,
+            "11": 0.022,
+            "13": 0.027,
+            "14": 0.03,
+            "20": 0.03,
+            "21": 0.029,
+            "7": 0.018,
+            "22": 0.027,
+            "9": 0.02,
+            "3": 0.02,
+            "5": 0.017,
+            "4": 0.018,
+            "1": 0.021,
+            "2": 0.02,
+            "0": 0.023,
+            "19": 0.031
+          },
+          "description": "Probability that an agent is active in each slot of the day, keyed by slot number.",
+          "patternProperties": {
+            "^[0-9]+$": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        "actions_likelihood": {
+          "type": "object",
+          "additionalProperties": false,
+          "default": {},
+          "description": "Relative likelihood of each action when an agent acts.",
+          "properties": {
+            "post": {
+              "type": "number",
+              "default": 0.2,
+              "description": "Likelihood of the action 'post'.",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "image": {
+              "type": "number",
+              "default": 0.15,
+              "description": "Likelihood of the action 'image'.",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "comment": {
+              "type": "number",
+              "default": 0.5,
+              "description": "Likelihood of the action 'comment'.",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "read": {
+              "type": "number",
+              "default": 0.2,
+              "description": "Likelihood of the action 'read'.",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "share": {
+              "type": "number",
+              "default": 0.0,
+              "description": "Likelihood of the action 'share'.",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "search": {
+              "type": "number",
+              "default": 0.1,
+              "description": "Likelihood of the action 'search'.",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "cast": {
+              "type": "number",
+              "default": 0.0,
+              "description": "Likelihood of the action 'cast'.",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "share_link": {
+              "type": "number",
+              "default": 0.3,
+              "description": "Likelihood of the action 'share_link'.",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        "opinion_dynamics": {
+          "type": "object",
+          "additionalProperties": false,
+          "default": {},
+          "description": "Opinion dynamics model.",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": false,
+              "description": "Update the opinions of the agents."
+            },
+            "model_name": {
+              "type": "string",
+              "default": "bounded_confidence",
+              "description": "Model name, for example 'bounded_confidence'."
+            },
+            "parameters": {
+              "type": "object",
+              "additionalProperties": false,
+              "default": {},
+              "description": "Parameters of the model.",
+              "properties": {
+                "epsilon": {
+                  "type": "number",
+                  "default": 0.25,
+                  "description": "Confidence bound.",
+                  "minimum": 0
+                },
+                "mu": {
+                  "type": "number",
+                  "default": 0.5,
+                  "description": "Convergence rate.",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "theta": {
+                  "type": "number",
+                  "default": 0.0,
+                  "description": "Threshold."
+                },
+                "cold_start": {
+                  "type": "string",
+                  "default": "neutral",
+                  "description": "Initial opinion rule, for example 'neutral'."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "agents": {
+      "type": "object",
+      "additionalProperties": false,
+      "default": {},
+      "description": "Agent population and behaviour (reference: agents; same names and defaults).",
+      "properties": {
+        "languages": {
+          "type": "array",
+          "default": [
+            "english"
+          ],
+          "description": "Languages agents may speak.",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "education_levels": {
+          "type": "array",
+          "default": [
+            "high school",
+            "bachelor",
+            "master",
+            "phd"
+          ],
+          "description": "Education levels agents are drawn from.",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "max_length_thread_reading": {
+          "type": "integer",
+          "default": 4,
+          "description": "Comments of a thread an agent reads.",
+          "minimum": 0
+        },
+        "reading_from_follower_ratio": {
+          "type": "number",
+          "default": 0.6,
+          "description": "Share of the feed that comes from followed agents.",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "political_leanings": {
+          "type": "array",
+          "default": [
+            "Democrat",
+            "Republican",
+            "Independent"
+          ],
+          "description": "Political leanings agents are drawn from.",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "age": {
+          "type": "object",
+          "additionalProperties": false,
+          "default": {},
+          "description": "Age range.",
+          "properties": {
+            "min": {
+              "type": "integer",
+              "default": 18,
+              "description": "Youngest age.",
+              "minimum": 0
+            },
+            "max": {
+              "type": "integer",
+              "default": 60,
+              "description": "Oldest age.",
+              "minimum": 0
+            }
+          }
+        },
+        "daily_actions": {
+          "type": "object",
+          "additionalProperties": false,
+          "default": {},
+          "description": "Actions per day range.",
+          "properties": {
+            "min": {
+              "type": "integer",
+              "default": 1,
+              "description": "Fewest actions.",
+              "minimum": 0
+            },
+            "max": {
+              "type": "integer",
+              "default": 3,
+              "description": "Most actions.",
+              "minimum": 0
+            }
+          }
+        },
+        "llm_agents": {
+          "type": "array",
+          "default": [
+            "llama3.2"
+          ],
+          "description": "Text models the agents use.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "llm_v_agent": {
+          "type": "array",
+          "default": [
+            "minicpm-v"
+          ],
+          "description": "Vision models the agents use.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "n_interests": {
+          "type": "object",
+          "additionalProperties": false,
+          "default": {},
+          "description": "Interests per agent range.",
+          "properties": {
+            "min": {
+              "type": "integer",
+              "default": 4,
+              "description": "Fewest interests.",
+              "minimum": 0
+            },
+            "max": {
+              "type": "integer",
+              "default": 10,
+              "description": "Most interests.",
+              "minimum": 0
+            }
+          }
+        },
+        "round_actions": {
+          "type": "object",
+          "additionalProperties": false,
+          "default": {},
+          "description": "Actions per round range.",
+          "properties": {
+            "min": {
+              "type": "integer",
+              "default": 1,
+              "description": "Fewest actions.",
+              "minimum": 0
+            },
+            "max": {
+              "type": "integer",
+              "default": 3,
+              "description": "Most actions.",
+              "minimum": 0
+            }
+          }
+        },
+        "nationalities": {
+          "type": "array",
+          "default": [
+            "American"
+          ],
+          "description": "Nationalities agents are drawn from.",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "probability_of_daily_follow": {
+          "type": "number",
+          "default": 0.1,
+          "description": "Probability that an agent follows someone each day.",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "interests": {
+          "type": "array",
+          "default": [
+            "improbable sports",
+            "bad tv shows",
+            "niche music",
+            "surreal science fiction",
+            "smurfs habits",
+            "books without readers",
+            "silly political facts",
+            "extreme gardening",
+            "travel nightmares",
+            "eccentric hobbies"
+          ],
+          "description": "Interests agents are drawn from.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "toxicity_levels": {
+          "type": "array",
+          "default": [
+            "absolutely no",
+            "no",
+            "moderately",
+            "extremely"
+          ],
+          "description": "Toxicity levels of the agents.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "attention_window": {
+          "type": "integer",
+          "default": 336,
+          "description": "Rounds of content an agent can still see.",
+          "minimum": 1
+        },
+        "big_five": {
+          "type": "object",
+          "additionalProperties": false,
+          "default": {},
+          "description": "Poles of the five personality traits.",
+          "properties": {
+            "oe": {
+              "type": "array",
+              "default": [
+                "inventive/curious",
+                "consistent/cautious"
+              ],
+              "description": "The two poles of the trait 'oe'.",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "co": {
+              "type": "array",
+              "default": [
+                "efficient/organized",
+                "extravagant/careless"
+              ],
+              "description": "The two poles of the trait 'co'.",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "ex": {
+              "type": "array",
+              "default": [
+                "outgoing/energetic",
+                "solitary/reserved"
+              ],
+              "description": "The two poles of the trait 'ex'.",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "ag": {
+              "type": "array",
+              "default": [
+                "friendly/compassionate",
+                "critical/judgmental"
+              ],
+              "description": "The two poles of the trait 'ag'.",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "ne": {
+              "type": "array",
+              "default": [
+                "sensitive/nervous",
+                "resilient/confident"
+              ],
+              "description": "The two poles of the trait 'ne'.",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          }
+        },
+        "memory_high_affect_enabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable the high-affect memory recall."
+        },
+        "memory_high_affect_rule_threshold": {
+          "type": "number",
+          "default": 0.55,
+          "description": "Affect score above which a memory is recalled by rule.",
+          "minimum": 0
+        },
+        "memory_high_affect_uncertain_low": {
+          "type": "number",
+          "default": 0.35,
+          "description": "Lower bound of the uncertain affect band.",
+          "minimum": 0
+        },
+        "memory_high_affect_uncertain_high": {
+          "type": "number",
+          "default": 0.7,
+          "description": "Upper bound of the uncertain affect band.",
+          "minimum": 0
+        },
+        "memory_high_affect_search_k": {
+          "type": "integer",
+          "default": 12,
+          "description": "Memories retrieved per search.",
+          "minimum": 0
+        },
+        "memory_high_affect_max_items": {
+          "type": "integer",
+          "default": 6,
+          "description": "Memories put into a prompt.",
+          "minimum": 0
+        },
+        "memory_high_affect_max_chars": {
+          "type": "integer",
+          "default": 900,
+          "description": "Characters of memory put into a prompt.",
+          "minimum": 0
+        },
+        "memory_high_affect_callback_retry_count": {
+          "type": "integer",
+          "default": 1,
+          "description": "Retries of a failed memory callback.",
+          "minimum": 0
+        },
+        "memory_high_affect_llm_fallback": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask the model when the rule is uncertain."
+        },
+        "memory_nuance_planner_enabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable the nuance planner of the memory prompt."
+        },
+        "memory_prompt_mode": {
+          "type": "string",
+          "default": "subtle_forum",
+          "description": "Style of the memory section of the prompt, for example 'subtle_forum'."
+        },
+        "memory_reply_context_max_chars": {
+          "type": "integer",
+          "default": 280,
+          "description": "Characters of context kept for a reply.",
+          "minimum": 0
+        },
+        "memory_vote_signal_only": {
+          "type": "boolean",
+          "default": true,
+          "description": "Memory feeds the vote decision with a signal only, never with text."
+        },
+        "forum_post_structure_strict": {
+          "type": "boolean",
+          "default": true,
+          "description": "Require the forum post structure (title and body) from the model."
+        },
+        "memory_cross_thread_callback_min_score": {
+          "type": "number",
+          "default": 0.8,
+          "description": "Minimum score for a memory from another thread to be recalled.",
+          "minimum": 0
+        },
+        "reply_length_enforcement_enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enforce the length limits on replies."
+        },
+        "comment_max_chars": {
+          "type": "integer",
+          "default": 220,
+          "description": "Maximum characters of a comment.",
+          "minimum": 0
+        },
+        "comment_max_sentences": {
+          "type": "integer",
+          "default": 2,
+          "description": "Maximum sentences of a comment.",
+          "minimum": 0
+        },
+        "post_max_chars": {
+          "type": "integer",
+          "default": 420,
+          "description": "Maximum characters of a post.",
+          "minimum": 0
+        },
+        "post_max_sentences": {
+          "type": "integer",
+          "default": 3,
+          "description": "Maximum sentences of a post.",
+          "minimum": 0
+        },
+        "reply_rewrite_max_attempts": {
+          "type": "integer",
+          "default": 1,
+          "description": "Rewrites asked of the model for a reply that is too long.",
+          "minimum": 0
+        },
+        "reply_trim_fallback_enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Trim a reply that is still too long after the rewrites."
+        },
+        "style_elaborate_enabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "Allow elaborate writing styles."
+        },
+        "anti_repetition_enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Reject comments that repeat the recent ones."
+        },
+        "anti_repetition_window_comments": {
+          "type": "integer",
+          "default": 6,
+          "description": "Recent comments compared by the anti-repetition check.",
+          "minimum": 0
+        }
+      }
+    },
+    "posts": {
+      "type": "object",
+      "additionalProperties": false,
+      "default": {},
+      "description": "Post parameters (reference: posts).",
+      "properties": {
+        "visibility_rounds": {
+          "type": "integer",
+          "default": 36,
+          "description": "Rounds a post stays visible in the feeds.",
+          "minimum": 1
+        },
+        "emotions": {
+          "type": "object",
+          "default": {
+            "admiration": null,
+            "amusement": null,
+            "anger": null,
+            "annoyance": null,
+            "approval": null,
+            "caring": null,
+            "confusion": null,
+            "curiosity": null,
+            "desire": null,
+            "disappointment": null,
+            "disapproval": null,
+            "disgust": null,
+            "embarrassment": null,
+            "excitement": null,
+            "fear": null,
+            "gratitude": null,
+            "grief": null,
+            "joy": null,
+            "love": null,
+            "nervousness": null,
+            "optimism": null,
+            "pride": null,
+            "realization": null,
+            "relief": null,
+            "remorse": null,
+            "sadness": null,
+            "surprise": null,
+            "trust": null
+          },
+          "additionalProperties": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "description": "Emotion annotations: the name of an emotion mapped to its weight, null for the default."
+        }
+      }
+    },
+    "logging": {
+      "type": "object",
+      "additionalProperties": false,
+      "default": {},
+      "description": "Client logs.",
+      "properties": {
+        "enable_execution_log": {
+          "type": "boolean",
+          "default": true,
+          "description": "Write <client_name>_execution.log."
+        },
+        "enable_console_log": {
+          "type": "boolean",
+          "default": true,
+          "description": "Mirror the log on the console."
+        }
+      }
+    }
+  }
+}
