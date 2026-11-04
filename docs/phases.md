@@ -1,0 +1,25 @@
+# Fasi di implementazione
+
+Una riga per fase del piano. La colonna *Stato* è letta da `scripts/parity_status.py`
+(valori: `da fare`, `in corso`, `fatta`). Il gate di una fase è `scripts/run_gate_tests.sh G<n>`;
+i gate "persona" aspettano il go esplicito, quelli "automatico" proseguono se tutto passa.
+
+| Fase | Titolo | Gate | Stato |
+|---|---|---|---|
+| F0 | Baseline, congelamento del riferimento, inventario | G0 (persona) | fatta |
+| F1 | Scheletro del repository e ciclo vuoto | G1 (automatico) | in corso |
+| F2 | Modello dati, migrazioni, configurazione | G2 (persona) | da fare |
+| F3 | Servizi server e processori di azione (nucleo) | G3 (persona) | da fare |
+| F4 | Recommender di contenuti e di follow | G4 (automatico) | da fare |
+| F5 | Client, popolazione, scheduler, agenti rule-based | G5 (automatico) | da fare |
+| F6 | Livello LLM, prompt, agenti LLM | G6 (persona) | da fare |
+| F7 | Annotazioni | G7 (automatico) | da fare |
+| F8 | Interessi, opinion dynamics, stress/reward, churn, voting | G8 (automatico) | da fare |
+| F9 | Memoria degli agenti e log delle decisioni | G9 (automatico) | da fare |
+| F10 | Notizie (RSS) e immagini | G10 (automatico) | da fare |
+| F11 | Federazione e partecipanti umani | G11 (persona) | da fare |
+| F12 | Integrazione con YWeb e distribuzione | G12 (persona) | da fare |
+| F13 | Campagna di equivalenza, prestazioni, documentazione, release candidate | G13 (persona) | da fare |
+
+Il campo `phase` di `docs/parity/routes.csv` assegna ogni rotta del riferimento a una fase;
+`scripts/parity_status.py` conta le rotte delle fasi `fatta`.

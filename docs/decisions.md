@@ -24,3 +24,10 @@ i 3 giorni × 100 agenti del riferimento non sono eseguibili senza una correzion
 La baseline di F0 è stata misurata su una copia privata del server con il solo filtro `is_reaction=0`.
 Raccomandazione: YForum non replica la crescita (sarebbe un difetto, non una dinamica); l'equivalenza
 si valuta rispetto al riferimento corretto in questo punto. Serve la tua conferma a G0.
+
+## D-8 — Deviazione dal testo di F1: gruppo del plugin (F1)
+
+Il testo di F1 dice `meta/info.json` "gruppo Forum". La decisione D-8 approvata dalla persona è gruppo
+**HPC** (come YDating, YInstantMessaging e YPhotoSharing; stesso gruppo di `YSimulator/meta/info.json`).
+Si segue D-8: `meta/info.json` ha `"group": "HPC"`, versione `0.1.0`, Python >= 3.10. Nessuna azione richiesta.
+

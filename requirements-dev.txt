@@ -1,0 +1,7 @@
+-r requirements.txt
+pytest>=7.0
+pytest-timeout
+hypothesis>=6.0
+black
+isort
+flake8

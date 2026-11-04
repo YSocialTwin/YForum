@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "YForum"
+version = "0.1.0"
+description = "Ray runtime for Reddit-style forum experiments: threads, comments, votes, follows and interchangeable content recommenders on HPC clusters."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "GPL-3.0-only"
+authors = [{ name = "YSocialTwin" }]
+dependencies = [
+    "SQLAlchemy>=2.0",
+    "ray>=2.0.0,<3.0.0",
+    "jsonschema>=4.0",
+    "numpy>=1.24",
+    "requests>=2.28.0,<3.0.0",
+]
+
+[project.urls]
+Repository = "https://github.com/YSocialTwin/YForum"
+
+[tool.setuptools.packages.find]
+include = ["YForum*"]
+
+[tool.black]
+line-length = 100
+target-version = ['py310', 'py311']
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  \.eggs
+  | \.git
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | build
+  | dist
+  | tools
+  | golden
+)/
+'''
+
+[tool.isort]
+profile = "black"
+line_length = 100
+multi_line_output = 3
+include_trailing_comma = true
+force_grid_wrap = 0
+use_parentheses = true
+ensure_newline_before_comments = true
+extend_skip = ["tools", "tests/golden"]
+
+[tool.coverage.run]
+branch = true
+relative_files = true
+source = ["YForum"]
+omit = ["*/tests/*", "*/__pycache__/*"]
