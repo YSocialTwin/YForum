@@ -47,3 +47,14 @@ def test_missing_or_unknown_gate_is_a_usage_error():
     assert _run().returncode == 2
     result = _run("G99")
     assert result.returncode == 2 and "G99" in result.stderr
+
+
+def test_g3_is_defined_and_never_decides():
+    help_text = _run("--help").stdout
+    assert "G3" in help_text and "docs/gates/G3-report.md" in help_text
+    gate = REPO_ROOT / "scripts" / "gate_g3.sh"
+    assert subprocess.run(["bash", "-n", str(gate)]).returncode == 0
+    text = gate.read_text(encoding="utf-8")
+    assert 'outcome="in attesa della persona"' in text
+    lowered = text.lower()
+    assert "approvato**" not in lowered and "**go" not in lowered
