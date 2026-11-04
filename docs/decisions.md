@@ -1,5 +1,20 @@
 
+## Q-1 — Test rossi del riferimento (F0)
+
+3 test di `YClientReddit/tests/test_length_enforcement.py` falliscono con
+`AttributeError: 'Agent' object has no attribute 'emotions'`.
+Domanda: difetto del riferimento o effetto delle versioni delle dipendenze?
+Esito G0: confermata la raccomandazione (da riverificare sull'ambiente della persona con le dipendenze fissate; se falliscono anche lì restano esclusi dalla baseline).
+
+## Q-2 — Ordinamento cronologico con UUID (D-1 = B)
+
+Con identificatori UUID l'ordine per id non rappresenta l'ordine di inserimento, ma le
+modalità di `/read` (rchrono, ecc.) e `/timeline` dipendono da quell'ordine.
+Esito G0: accettata la proposta: UUID come chiave primaria più colonna `seq` (intero monotono assegnato dal server) per ordinamenti e spareggi; da formalizzare in F2/G2.
+
 ## Q-3 — Schema pulito del server senza colonne di `websites` (F0)
+
+Esito G0 (nota della persona): il forum usa i feed RSS in modo diverso dal microblogging; da riesaminare in F10, non una correzione del riferimento in F0.
 
 `data_schema/database_clean_server.db` non contiene `websites.fetch_images_from_url` e
 `fetch_images_timeout` presenti in `modals.py`: `/news` risponde 500 sul database pulito.
