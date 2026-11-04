@@ -1,0 +1,4016 @@
+[
+ {
+  "group": "s00_seed",
+  "index": 0,
+  "json": {
+   "ag": "medium",
+   "age": 21,
+   "co": "medium",
+   "daily_activity_level": 1,
+   "education_level": "bachelor",
+   "email": "u1@example.org",
+   "ex": "low",
+   "gender": "female",
+   "joined_on": 0,
+   "language": "en",
+   "leaning": "right",
+   "name": "u1",
+   "nationality": "Italian",
+   "ne": "low",
+   "oe": "high",
+   "owner": "golden",
+   "password": "pw",
+   "profession": "teacher",
+   "round_actions": 3,
+   "toxicity": "none",
+   "user_type": "llm_agent"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed register u1",
+  "path": "/register",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 1,
+  "json": {
+   "ag": "medium",
+   "age": 22,
+   "co": "medium",
+   "daily_activity_level": 1,
+   "education_level": "bachelor",
+   "email": "u2@example.org",
+   "ex": "low",
+   "gender": "male",
+   "joined_on": 0,
+   "language": "en",
+   "leaning": "neutral",
+   "name": "u2",
+   "nationality": "Italian",
+   "ne": "low",
+   "oe": "high",
+   "owner": "golden",
+   "password": "pw",
+   "profession": "teacher",
+   "round_actions": 3,
+   "toxicity": "none",
+   "user_type": "llm_agent"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed register u2",
+  "path": "/register",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 2,
+  "json": {
+   "ag": "medium",
+   "age": 23,
+   "co": "medium",
+   "daily_activity_level": 1,
+   "education_level": "bachelor",
+   "email": "u3@example.org",
+   "ex": "low",
+   "gender": "female",
+   "joined_on": 0,
+   "language": "en",
+   "leaning": "left",
+   "name": "u3",
+   "nationality": "Italian",
+   "ne": "low",
+   "oe": "high",
+   "owner": "golden",
+   "password": "pw",
+   "profession": "teacher",
+   "round_actions": 3,
+   "toxicity": "none",
+   "user_type": "llm_agent"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed register u3",
+  "path": "/register",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 3,
+  "json": {
+   "ag": "medium",
+   "age": 24,
+   "co": "medium",
+   "daily_activity_level": 1,
+   "education_level": "bachelor",
+   "email": "u4@example.org",
+   "ex": "low",
+   "gender": "male",
+   "joined_on": 0,
+   "language": "en",
+   "leaning": "right",
+   "name": "u4",
+   "nationality": "Italian",
+   "ne": "low",
+   "oe": "high",
+   "owner": "golden",
+   "password": "pw",
+   "profession": "teacher",
+   "round_actions": 3,
+   "toxicity": "none",
+   "user_type": "llm_agent"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed register u4",
+  "path": "/register",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 4,
+  "json": {
+   "ag": "medium",
+   "age": 25,
+   "co": "medium",
+   "daily_activity_level": 1,
+   "education_level": "bachelor",
+   "email": "u5@example.org",
+   "ex": "low",
+   "gender": "female",
+   "joined_on": 0,
+   "language": "en",
+   "leaning": "neutral",
+   "name": "u5",
+   "nationality": "Italian",
+   "ne": "low",
+   "oe": "high",
+   "owner": "golden",
+   "password": "pw",
+   "profession": "teacher",
+   "round_actions": 3,
+   "toxicity": "none",
+   "user_type": "llm_agent"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed register u5",
+  "path": "/register",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 5,
+  "json": {
+   "ag": "medium",
+   "age": 26,
+   "co": "medium",
+   "daily_activity_level": 1,
+   "education_level": "bachelor",
+   "email": "u6@example.org",
+   "ex": "low",
+   "gender": "male",
+   "joined_on": 0,
+   "language": "en",
+   "leaning": "left",
+   "name": "u6",
+   "nationality": "Italian",
+   "ne": "low",
+   "oe": "high",
+   "owner": "golden",
+   "password": "pw",
+   "profession": "teacher",
+   "round_actions": 3,
+   "toxicity": "none",
+   "user_type": "llm_agent"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed register u6",
+  "path": "/register",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 6,
+  "json": {
+   "emotions": [
+    "hope"
+   ],
+   "hashtags": [
+    "#climate"
+   ],
+   "mentions": [],
+   "tid": 0,
+   "topics": [
+    1
+   ],
+   "tweet": "Climate policy needs bold targets #climate",
+   "user_id": 1
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed post 1",
+  "path": "/post",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 7,
+  "json": {
+   "emotions": [],
+   "hashtags": [],
+   "mentions": [],
+   "tid": 0,
+   "topics": [],
+   "tweet": "Markets reward steady investment",
+   "user_id": 2
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed post 2",
+  "path": "/post",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 8,
+  "json": {
+   "emotions": [
+    "anger"
+   ],
+   "hashtags": [],
+   "mentions": [],
+   "tid": 1,
+   "topics": [
+    2
+   ],
+   "tweet": "Local elections matter more than people think",
+   "user_id": 3
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed post 3",
+  "path": "/post",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 9,
+  "json": {
+   "emotions": [],
+   "hashtags": [],
+   "mentions": [],
+   "tid": 1,
+   "topics": [],
+   "tweet": "New park opens downtown this weekend",
+   "user_id": 4
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed post 4",
+  "path": "/post",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 10,
+  "json": {
+   "emotions": [],
+   "hashtags": [],
+   "mentions": [],
+   "post_id": 1,
+   "text": "Agreed, but costs must be shared fairly",
+   "tid": 1,
+   "user_id": 2
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed comment on 1",
+  "path": "/comment",
+  "query": null,
+  "response": {
+   "comment_id": 5,
+   "deduped": false,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 11,
+  "json": {
+   "emotions": [],
+   "hashtags": [],
+   "mentions": [],
+   "post_id": 1,
+   "text": "Targets without enforcement are empty",
+   "tid": 2,
+   "user_id": 3
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed comment on 1 by u3",
+  "path": "/comment",
+  "query": null,
+  "response": {
+   "comment_id": 6,
+   "deduped": false,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 12,
+  "json": {
+   "emotions": [],
+   "hashtags": [],
+   "mentions": [],
+   "post_id": 5,
+   "text": "Fair point on cost sharing",
+   "tid": 2,
+   "user_id": 1
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed nested comment",
+  "path": "/comment",
+  "query": null,
+  "response": {
+   "comment_id": 7,
+   "deduped": false,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 13,
+  "json": {
+   "action": "follow",
+   "target": 2,
+   "tid": 1,
+   "user_id": 1
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed follow 1->2",
+  "path": "/follow",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 14,
+  "json": {
+   "action": "follow",
+   "target": 1,
+   "tid": 1,
+   "user_id": 3
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed follow 3->1",
+  "path": "/follow",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 15,
+  "json": {
+   "action": "follow",
+   "target": 1,
+   "tid": 2,
+   "user_id": 4
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed follow 4->1",
+  "path": "/follow",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 16,
+  "json": {
+   "post_id": 1,
+   "tid": 1,
+   "type": "like",
+   "user_id": 2
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed like post 1",
+  "path": "/reaction",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 17,
+  "json": {
+   "post_id": 3,
+   "tid": 2,
+   "type": "dislike",
+   "user_id": 1
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed dislike post 3",
+  "path": "/reaction",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 0,
+  "json": {
+   "ag": "medium",
+   "age": 30,
+   "co": "medium",
+   "daily_activity_level": 2,
+   "education_level": "master",
+   "email": "g10a@example.org",
+   "ex": "low",
+   "gender": "male",
+   "joined_on": 0,
+   "language": "en",
+   "leaning": "neutral",
+   "name": "g10a",
+   "nationality": "French",
+   "ne": "low",
+   "oe": "high",
+   "owner": "golden",
+   "password": "pw",
+   "profession": "engineer",
+   "round_actions": 3,
+   "toxicity": "none",
+   "user_type": "llm_agent"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "register g10a (full, with activity+profession)",
+  "path": "/register",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 1,
+  "json": {
+   "ag": "medium",
+   "age": 30,
+   "co": "medium",
+   "daily_activity_level": 3,
+   "education_level": "master",
+   "email": "g10b@example.org",
+   "ex": "low",
+   "gender": "female",
+   "joined_on": 0,
+   "language": "en",
+   "leaning": "left",
+   "name": "g10b",
+   "nationality": "French",
+   "ne": "low",
+   "oe": "high",
+   "owner": "golden",
+   "password": "pw",
+   "profession": "nurse",
+   "round_actions": 3,
+   "toxicity": "none",
+   "user_type": "llm_agent"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "register g10b (leaning left)",
+  "path": "/register",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 2,
+  "json": {
+   "ag": "medium",
+   "age": 30,
+   "co": "medium",
+   "daily_activity_level": 1,
+   "education_level": "master",
+   "email": "g10c@example.org",
+   "ex": "low",
+   "gender": "male",
+   "is_page": 1,
+   "joined_on": 0,
+   "language": "en",
+   "leaning": "neutral",
+   "name": "g10c",
+   "nationality": "French",
+   "ne": "low",
+   "oe": "high",
+   "owner": "golden",
+   "password": "pw",
+   "profession": "media",
+   "round_actions": 3,
+   "toxicity": "none",
+   "user_type": "llm_agent"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "register g10c (page account)",
+  "path": "/register",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 3,
+  "json": {
+   "ag": "medium",
+   "age": 30,
+   "co": "medium",
+   "education_level": "master",
+   "email": "g10d@example.org",
+   "ex": "low",
+   "gender": "male",
+   "joined_on": 0,
+   "language": "en",
+   "leaning": "neutral",
+   "name": "g10d",
+   "nationality": "French",
+   "ne": "low",
+   "oe": "high",
+   "owner": "golden",
+   "password": "pw",
+   "profession": "ignored-by-reference",
+   "round_actions": 3,
+   "toxicity": "none",
+   "user_type": "llm_agent"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "register g10d (no daily_activity_level -> profession forced to 'unknown')",
+  "path": "/register",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 4,
+  "json": {
+   "ag": "medium",
+   "age": 99,
+   "co": "medium",
+   "education_level": "master",
+   "email": "g10a@example.org",
+   "ex": "low",
+   "gender": "male",
+   "joined_on": 0,
+   "language": "en",
+   "leaning": "neutral",
+   "name": "g10a",
+   "nationality": "French",
+   "ne": "low",
+   "oe": "high",
+   "owner": "golden",
+   "password": "pw",
+   "round_actions": 3,
+   "toxicity": "none",
+   "user_type": "llm_agent"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "register duplicate name+email is a silent no-op",
+  "path": "/register",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 5,
+  "json": {
+   "ag": "medium",
+   "age": 30,
+   "co": "medium",
+   "education_level": "master",
+   "email": "other@example.org",
+   "ex": "low",
+   "gender": "male",
+   "joined_on": 0,
+   "language": "en",
+   "leaning": "neutral",
+   "name": "g10a",
+   "nationality": "French",
+   "ne": "low",
+   "oe": "high",
+   "owner": "golden",
+   "password": "pw",
+   "round_actions": 3,
+   "toxicity": "none",
+   "user_type": "llm_agent"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "register same username different email hits UNIQUE -> status 404 body",
+  "path": "/register",
+  "query": null,
+  "response": {
+   "status": 404
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 6,
+  "json": {
+   "ag": "medium",
+   "age": 0,
+   "co": "medium",
+   "daily_activity_level": 0,
+   "education_level": "master",
+   "email": "g10e@example.org",
+   "ex": "low",
+   "gender": "male",
+   "joined_on": -1,
+   "language": "en",
+   "leaning": "neutral",
+   "name": "g10e",
+   "nationality": "French",
+   "ne": "low",
+   "oe": "high",
+   "owner": "golden",
+   "password": "pw",
+   "profession": "",
+   "round_actions": 0,
+   "toxicity": "none",
+   "user_type": "llm_agent"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "register boundary age 0 / joined_on -1 / round_actions 0",
+  "path": "/register",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 7,
+  "json": {
+   "ag": "medium",
+   "co": "medium",
+   "education_level": "master",
+   "email": "g10x@example.org",
+   "ex": "low",
+   "gender": "male",
+   "joined_on": 0,
+   "language": "en",
+   "leaning": "neutral",
+   "name": "g10x",
+   "nationality": "French",
+   "ne": "low",
+   "oe": "high",
+   "owner": "golden",
+   "password": "pw",
+   "round_actions": 3,
+   "toxicity": "none",
+   "user_type": "llm_agent"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "register missing age -> KeyError",
+  "path": "/register",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s10_time_users",
+  "index": 8,
+  "json": {
+   "ag": "medium",
+   "age": "abc",
+   "co": "medium",
+   "education_level": "master",
+   "email": "g10y@example.org",
+   "ex": "low",
+   "gender": "male",
+   "joined_on": 0,
+   "language": "en",
+   "leaning": "neutral",
+   "name": "g10y",
+   "nationality": "French",
+   "ne": "low",
+   "oe": "high",
+   "owner": "golden",
+   "password": "pw",
+   "round_actions": 3,
+   "toxicity": "none",
+   "user_type": "llm_agent"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "register non-numeric age -> ValueError",
+  "path": "/register",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s10_time_users",
+  "index": 9,
+  "json": {
+   "ag": "medium",
+   "age": 30,
+   "co": "medium",
+   "daily_activity_level": 1,
+   "education_level": "master",
+   "email": "g10z@example.org",
+   "ex": "low",
+   "gender": "male",
+   "joined_on": 0,
+   "language": "en",
+   "leaning": "neutral",
+   "name": "g10z",
+   "nationality": "French",
+   "ne": "low",
+   "oe": "high",
+   "owner": "golden",
+   "password": "pw",
+   "round_actions": 3,
+   "toxicity": "none",
+   "user_type": "llm_agent"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "register daily_activity_level given but profession missing -> KeyError",
+  "path": "/register",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s10_time_users",
+  "index": 10,
+  "json": {
+   "email": "g10a@example.org",
+   "name": "g10a"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "user_exists g10a",
+  "path": "/user_exists",
+  "query": null,
+  "response": {
+   "id": 8,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 11,
+  "json": {
+   "email": "u1@example.org",
+   "name": "u1"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "user_exists seed u1",
+  "path": "/user_exists",
+  "query": null,
+  "response": {
+   "id": 2,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 12,
+  "json": {
+   "email": "nobody@example.org",
+   "name": "g10a"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "user_exists wrong email -> 404 body",
+  "path": "/user_exists",
+  "query": null,
+  "response": {
+   "status": 404
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 13,
+  "json": {
+   "email": "ghost@example.org",
+   "name": "ghost"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "user_exists unknown user",
+  "path": "/user_exists",
+  "query": null,
+  "response": {
+   "status": 404
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 14,
+  "json": {
+   "name": "g10a"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "user_exists missing email -> KeyError",
+  "path": "/user_exists",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s10_time_users",
+  "index": 15,
+  "json": {
+   "username": "g10b"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "get_user_id g10b (POST)",
+  "path": "/get_user_id",
+  "query": null,
+  "response": {
+   "id": 9
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 16,
+  "json": {
+   "username": "u3"
+  },
+  "kind": "normal",
+  "method": "GET",
+  "name": "get_user_id seed u3 (GET with body)",
+  "path": "/get_user_id",
+  "query": null,
+  "response": {
+   "id": 4
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 17,
+  "json": {
+   "username": "ghost"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "get_user_id unknown -> id null",
+  "path": "/get_user_id",
+  "query": null,
+  "response": {
+   "id": null
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 18,
+  "json": {
+   "username": ""
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "get_user_id empty username",
+  "path": "/get_user_id",
+  "query": null,
+  "response": {
+   "id": null
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 19,
+  "json": {},
+  "kind": "edge",
+  "method": "POST",
+  "name": "get_user_id missing username -> KeyError",
+  "path": "/get_user_id",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s10_time_users",
+  "index": 20,
+  "json": {
+   "email": "g10b@example.org",
+   "username": "g10b"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "get_user g10b",
+  "path": "/get_user",
+  "query": null,
+  "response": {
+   "ag": "medium",
+   "age": 30,
+   "co": "medium",
+   "daily_activity_level": 3,
+   "education_level": "master",
+   "email": "g10b@example.org",
+   "ex": "low",
+   "frec_sys": "default",
+   "gender": "female",
+   "id": 9,
+   "is_page": 0,
+   "joined_on": 0,
+   "language": "en",
+   "leaning": "left",
+   "nationality": "French",
+   "ne": "low",
+   "oe": "high",
+   "owner": "golden",
+   "password": "pw",
+   "profession": "nurse",
+   "rec_sys": "default",
+   "round_actions": 3,
+   "toxicity": "none",
+   "user_type": "llm_agent",
+   "username": "g10b"
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 21,
+  "json": {
+   "email": "g10c@example.org",
+   "username": "g10c"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "get_user g10c (page)",
+  "path": "/get_user",
+  "query": null,
+  "response": {
+   "ag": "medium",
+   "age": 30,
+   "co": "medium",
+   "daily_activity_level": 1,
+   "education_level": "master",
+   "email": "g10c@example.org",
+   "ex": "low",
+   "frec_sys": "default",
+   "gender": "male",
+   "id": 10,
+   "is_page": 1,
+   "joined_on": 0,
+   "language": "en",
+   "leaning": "neutral",
+   "nationality": "French",
+   "ne": "low",
+   "oe": "high",
+   "owner": "golden",
+   "password": "pw",
+   "profession": "media",
+   "rec_sys": "default",
+   "round_actions": 3,
+   "toxicity": "none",
+   "user_type": "llm_agent",
+   "username": "g10c"
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 22,
+  "json": {
+   "email": "g10d@example.org",
+   "username": "g10d"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "get_user g10d (defaults)",
+  "path": "/get_user",
+  "query": null,
+  "response": {
+   "ag": "medium",
+   "age": 30,
+   "co": "medium",
+   "daily_activity_level": 1,
+   "education_level": "master",
+   "email": "g10d@example.org",
+   "ex": "low",
+   "frec_sys": "default",
+   "gender": "male",
+   "id": 11,
+   "is_page": 0,
+   "joined_on": 0,
+   "language": "en",
+   "leaning": "neutral",
+   "nationality": "French",
+   "ne": "low",
+   "oe": "high",
+   "owner": "golden",
+   "password": "pw",
+   "profession": "unknown",
+   "rec_sys": "default",
+   "round_actions": 3,
+   "toxicity": "none",
+   "user_type": "llm_agent",
+   "username": "g10d"
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 23,
+  "json": {
+   "email": "g10e@example.org",
+   "username": "g10e"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "get_user g10e (boundary values)",
+  "path": "/get_user",
+  "query": null,
+  "response": {
+   "ag": "medium",
+   "age": 0,
+   "co": "medium",
+   "daily_activity_level": 0,
+   "education_level": "master",
+   "email": "g10e@example.org",
+   "ex": "low",
+   "frec_sys": "default",
+   "gender": "male",
+   "id": 12,
+   "is_page": 0,
+   "joined_on": -1,
+   "language": "en",
+   "leaning": "neutral",
+   "nationality": "French",
+   "ne": "low",
+   "oe": "high",
+   "owner": "golden",
+   "password": "pw",
+   "profession": "",
+   "rec_sys": "default",
+   "round_actions": 0,
+   "toxicity": "none",
+   "user_type": "llm_agent",
+   "username": "g10e"
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 24,
+  "json": {
+   "email": "u2@example.org",
+   "username": "u2"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "get_user seed u2",
+  "path": "/get_user",
+  "query": null,
+  "response": {
+   "ag": "medium",
+   "age": 22,
+   "co": "medium",
+   "daily_activity_level": 1,
+   "education_level": "bachelor",
+   "email": "u2@example.org",
+   "ex": "low",
+   "frec_sys": "default",
+   "gender": "male",
+   "id": 3,
+   "is_page": 0,
+   "joined_on": 0,
+   "language": "en",
+   "leaning": "neutral",
+   "nationality": "Italian",
+   "ne": "low",
+   "oe": "high",
+   "owner": "golden",
+   "password": "pw",
+   "profession": "teacher",
+   "rec_sys": "default",
+   "round_actions": 3,
+   "toxicity": "none",
+   "user_type": "llm_agent",
+   "username": "u2"
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 25,
+  "json": {
+   "email": "wrong@example.org",
+   "username": "g10b"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "get_user wrong email -> 404",
+  "path": "/get_user",
+  "query": null,
+  "response": {
+   "error": "User not found"
+  },
+  "status": 404
+ },
+ {
+  "group": "s10_time_users",
+  "index": 26,
+  "json": {
+   "username": "g10b"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "get_user missing email -> KeyError",
+  "path": "/get_user",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s10_time_users",
+  "index": 27,
+  "json": {
+   "email": "g10a@example.org",
+   "recsys_type": "ReverseChrono",
+   "username": "g10a"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "update_user recsys_type",
+  "path": "/update_user",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 28,
+  "json": {
+   "email": "g10b@example.org",
+   "frecsys_type": "FollowRecSys",
+   "recsys_type": "PopularityRecSys",
+   "username": "g10b"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "update_user frecsys_type + recsys_type",
+  "path": "/update_user",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 29,
+  "json": {
+   "email": "g10a@example.org",
+   "username": "g10a"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "get_user g10a after update",
+  "path": "/get_user",
+  "query": null,
+  "response": {
+   "ag": "medium",
+   "age": 30,
+   "co": "medium",
+   "daily_activity_level": 2,
+   "education_level": "master",
+   "email": "g10a@example.org",
+   "ex": "low",
+   "frec_sys": "default",
+   "gender": "male",
+   "id": 8,
+   "is_page": 0,
+   "joined_on": 0,
+   "language": "en",
+   "leaning": "neutral",
+   "nationality": "French",
+   "ne": "low",
+   "oe": "high",
+   "owner": "golden",
+   "password": "pw",
+   "profession": "engineer",
+   "rec_sys": "ReverseChrono",
+   "round_actions": 3,
+   "toxicity": "none",
+   "user_type": "llm_agent",
+   "username": "g10a"
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 30,
+  "json": {
+   "email": "g10b@example.org",
+   "username": "g10b"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "get_user g10b after update",
+  "path": "/get_user",
+  "query": null,
+  "response": {
+   "ag": "medium",
+   "age": 30,
+   "co": "medium",
+   "daily_activity_level": 3,
+   "education_level": "master",
+   "email": "g10b@example.org",
+   "ex": "low",
+   "frec_sys": "FollowRecSys",
+   "gender": "female",
+   "id": 9,
+   "is_page": 0,
+   "joined_on": 0,
+   "language": "en",
+   "leaning": "left",
+   "nationality": "French",
+   "ne": "low",
+   "oe": "high",
+   "owner": "golden",
+   "password": "pw",
+   "profession": "nurse",
+   "rec_sys": "PopularityRecSys",
+   "round_actions": 3,
+   "toxicity": "none",
+   "user_type": "llm_agent",
+   "username": "g10b"
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 31,
+  "json": {
+   "email": "ghost@example.org",
+   "recsys_type": "x",
+   "username": "ghost"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "update_user unknown user is still 200",
+  "path": "/update_user",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 32,
+  "json": {
+   "email": "g10a@example.org",
+   "username": "g10a"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "update_user no updatable field",
+  "path": "/update_user",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 33,
+  "json": {
+   "email": "g10a@example.org"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "update_user missing username -> KeyError",
+  "path": "/update_user",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s10_time_users",
+  "index": 34,
+  "json": {
+   "post_id": 1
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "get_user_from_post post 1 (author Admin)",
+  "path": "/get_user_from_post",
+  "query": null,
+  "response": "Admin",
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 35,
+  "json": {
+   "post_id": 3
+  },
+  "kind": "normal",
+  "method": "GET",
+  "name": "get_user_from_post post 3 (GET with body)",
+  "path": "/get_user_from_post",
+  "query": null,
+  "response": "u2",
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 36,
+  "json": {
+   "post_id": 99999
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "get_user_from_post unknown post -> 200 body error 404",
+  "path": "/get_user_from_post",
+  "query": null,
+  "response": {
+   "error": "Post not found",
+   "status": 404
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 37,
+  "json": {},
+  "kind": "edge",
+  "method": "POST",
+  "name": "get_user_from_post missing post_id -> KeyError",
+  "path": "/get_user_from_post",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s10_time_users",
+  "index": 38,
+  "json": {
+   "post_id": 2
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "get_username_from_post post 2",
+  "path": "/get_username_from_post",
+  "query": null,
+  "response": {
+   "status": 200,
+   "user_id": 2,
+   "username": "u1"
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 39,
+  "json": {
+   "post_id": "6"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "get_username_from_post numeric string id",
+  "path": "/get_username_from_post",
+  "query": null,
+  "response": {
+   "status": 200,
+   "user_id": 3,
+   "username": "u2"
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 40,
+  "json": {
+   "post_id": 99999
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "get_username_from_post unknown post",
+  "path": "/get_username_from_post",
+  "query": null,
+  "response": {
+   "error": "Post not found",
+   "status": 404
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 41,
+  "json": {
+   "post_id": "abc"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "get_username_from_post non-numeric -> body status 400",
+  "path": "/get_username_from_post",
+  "query": null,
+  "response": {
+   "error": "Invalid post_id",
+   "status": 400
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 42,
+  "json": {},
+  "kind": "edge",
+  "method": "POST",
+  "name": "get_username_from_post missing post_id -> body status 400",
+  "path": "/get_username_from_post",
+  "query": null,
+  "response": {
+   "error": "Invalid post_id",
+   "status": 400
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 43,
+  "json": {
+   "post_id": null
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "get_username_from_post null post_id",
+  "path": "/get_username_from_post",
+  "query": null,
+  "response": {
+   "error": "Invalid post_id",
+   "status": 400
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 44,
+  "json": {
+   "left_on": 5,
+   "user_id": 12
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "churn single user g10e",
+  "path": "/churn",
+  "query": null,
+  "response": {
+   "removed": {
+    "12": null
+   },
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 45,
+  "json": {
+   "left_on": 6,
+   "n_users": 0
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "churn n_users=0 (limit 0 removes nobody)",
+  "path": "/churn",
+  "query": null,
+  "response": {
+   "removed": {},
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 46,
+  "json": {
+   "left_on": 5,
+   "user_id": 99999
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "churn unknown user_id -> 404 body",
+  "path": "/churn",
+  "query": null,
+  "response": {
+   "removed": {},
+   "status": 404
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 47,
+  "json": {
+   "user_id": 12
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "churn missing left_on -> KeyError",
+  "path": "/churn",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s10_time_users",
+  "index": 48,
+  "json": {
+   "left_on": 5
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "churn neither user_id nor n_users -> KeyError",
+  "path": "/churn",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s10_time_users",
+  "index": 49,
+  "json": {
+   "email": "g10e@example.org",
+   "username": "g10e"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "get_user g10e still readable after churn",
+  "path": "/get_user",
+  "query": null,
+  "response": {
+   "ag": "medium",
+   "age": 0,
+   "co": "medium",
+   "daily_activity_level": 0,
+   "education_level": "master",
+   "email": "g10e@example.org",
+   "ex": "low",
+   "frec_sys": "default",
+   "gender": "male",
+   "id": 12,
+   "is_page": 0,
+   "joined_on": -1,
+   "language": "en",
+   "leaning": "neutral",
+   "nationality": "French",
+   "ne": "low",
+   "oe": "high",
+   "owner": "golden",
+   "password": "pw",
+   "profession": "",
+   "rec_sys": "default",
+   "round_actions": 0,
+   "toxicity": "none",
+   "user_type": "llm_agent",
+   "username": "g10e"
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 50,
+  "json": {
+   "user_id": 1
+  },
+  "kind": "normal",
+  "method": "GET",
+  "name": "timeline user 1 (Admin: post 1, likes + comments)",
+  "path": "/timeline",
+  "query": null,
+  "response": [
+   {
+    "comments": 0,
+    "dislikes": 0,
+    "likes": 0,
+    "post": "Fair point on cost sharing",
+    "post_id": 7,
+    "reposts": 0,
+    "round": 2
+   },
+   {
+    "comments": 2,
+    "dislikes": 0,
+    "likes": 1,
+    "post": "Climate policy needs bold targets #climate",
+    "post_id": 1,
+    "reposts": 0,
+    "round": 0
+   }
+  ],
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 51,
+  "json": {
+   "user_id": 2
+  },
+  "kind": "normal",
+  "method": "GET",
+  "name": "timeline user 2 (u1: post 2)",
+  "path": "/timeline",
+  "query": null,
+  "response": [
+   {
+    "comments": 1,
+    "dislikes": 0,
+    "likes": 0,
+    "post": "Agreed, but costs must be shared fairly",
+    "post_id": 5,
+    "reposts": 0,
+    "round": 1
+   },
+   {
+    "comments": 0,
+    "dislikes": 0,
+    "likes": 0,
+    "post": "Markets reward steady investment",
+    "post_id": 2,
+    "reposts": 0,
+    "round": 0
+   }
+  ],
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 52,
+  "json": {
+   "user_id": 8
+  },
+  "kind": "edge",
+  "method": "GET",
+  "name": "timeline user without posts -> []",
+  "path": "/timeline",
+  "query": null,
+  "response": [],
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 53,
+  "json": {
+   "user_id": 99999
+  },
+  "kind": "edge",
+  "method": "GET",
+  "name": "timeline unknown user -> AttributeError",
+  "path": "/timeline",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s10_time_users",
+  "index": 54,
+  "json": {},
+  "kind": "edge",
+  "method": "GET",
+  "name": "timeline missing user_id -> KeyError",
+  "path": "/timeline",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s10_time_users",
+  "index": 55,
+  "json": {
+   "user_id": 1
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "timeline wrong method POST -> 405",
+  "path": "/timeline",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>405 Method Not Allowed</title>\n<h1>Method Not Allowed</h1>\n<p>The method is not allowed for the requested URL.</p>\n",
+  "status": 405
+ },
+ {
+  "group": "s10_time_users",
+  "index": 56,
+  "json": [
+   "g10_alpha",
+   "g10_beta"
+  ],
+  "kind": "normal",
+  "method": "POST",
+  "name": "set_interests two names",
+  "path": "/set_interests",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 57,
+  "json": [],
+  "kind": "edge",
+  "method": "POST",
+  "name": "set_interests empty list",
+  "path": "/set_interests",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 58,
+  "json": {
+   "g10_gamma": 1
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "set_interests dict iterates keys",
+  "path": "/set_interests",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 59,
+  "json": null,
+  "kind": "edge",
+  "method": "POST",
+  "name": "set_interests null body -> TypeError",
+  "path": "/set_interests",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s10_time_users",
+  "index": 60,
+  "json": [
+   "g10_beta"
+  ],
+  "kind": "edge",
+  "method": "POST",
+  "name": "set_interests duplicate name is inserted again (no uniqueness)",
+  "path": "/set_interests",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 61,
+  "json": {
+   "interests": [
+    "g10_alpha",
+    "g10_delta"
+   ],
+   "round": 1,
+   "user_id": 8
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "set_user_interests user 8 round 1 (names; unknown name auto-created)",
+  "path": "/set_user_interests",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 62,
+  "json": {
+   "interests": [
+    "g10_alpha"
+   ],
+   "round": 2,
+   "user_id": 8
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "set_user_interests user 8 round 2",
+  "path": "/set_user_interests",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 63,
+  "json": {
+   "interests": [
+    "g10_alpha",
+    "g10_delta"
+   ],
+   "round": 3,
+   "user_id": 8
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "set_user_interests user 8 round 3",
+  "path": "/set_user_interests",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 64,
+  "json": {
+   "interests": [
+    1
+   ],
+   "round": 1,
+   "user_id": 9
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "set_user_interests user 9 by interest id",
+  "path": "/set_user_interests",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 65,
+  "json": {
+   "interests": [],
+   "round": 1,
+   "user_id": 9
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "set_user_interests empty list",
+  "path": "/set_user_interests",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 66,
+  "json": {
+   "interests": [
+    99999
+   ],
+   "round": 1,
+   "user_id": 11
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "set_user_interests unmapped interest id 99999 (row stored, joins away)",
+  "path": "/set_user_interests",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 67,
+  "json": {
+   "interests": [
+    "g10_alpha"
+   ],
+   "user_id": 8
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "set_user_interests missing round -> KeyError",
+  "path": "/set_user_interests",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s10_time_users",
+  "index": 68,
+  "json": {
+   "round": 1,
+   "user_id": 8
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "set_user_interests missing interests -> KeyError",
+  "path": "/set_user_interests",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s10_time_users",
+  "index": 69,
+  "json": {
+   "n_interests": 5,
+   "round_id": 3,
+   "time_window": 5,
+   "user_id": 8
+  },
+  "kind": "normal",
+  "method": "GET",
+  "name": "get_user_interests user 8 window covering rounds 1..3",
+  "path": "/get_user_interests",
+  "query": null,
+  "response": [
+   {
+    "count": 3,
+    "id": 1,
+    "topic": "g10_alpha"
+   },
+   {
+    "count": 2,
+    "id": 5,
+    "topic": "g10_delta"
+   }
+  ],
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 70,
+  "json": {
+   "n_interests": 1,
+   "round_id": 3,
+   "time_window": 5,
+   "user_id": 8
+  },
+  "kind": "normal",
+  "method": "GET",
+  "name": "get_user_interests n_interests does not truncate (n=1)",
+  "path": "/get_user_interests",
+  "query": null,
+  "response": [
+   {
+    "count": 3,
+    "id": 1,
+    "topic": "g10_alpha"
+   },
+   {
+    "count": 2,
+    "id": 5,
+    "topic": "g10_delta"
+   }
+  ],
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 71,
+  "json": {
+   "n_interests": 3,
+   "round_id": 1,
+   "time_window": 1,
+   "user_id": 9
+  },
+  "kind": "normal",
+  "method": "GET",
+  "name": "get_user_interests user 9 (by id)",
+  "path": "/get_user_interests",
+  "query": null,
+  "response": [
+   {
+    "count": 1,
+    "id": 1,
+    "topic": "g10_alpha"
+   }
+  ],
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 72,
+  "json": {
+   "n_interests": 5,
+   "round_id": 2,
+   "time_window": 0,
+   "user_id": 8
+  },
+  "kind": "edge",
+  "method": "GET",
+  "name": "get_user_interests time_window 0 -> only round 2",
+  "path": "/get_user_interests",
+  "query": null,
+  "response": [
+   {
+    "count": 1,
+    "id": 1,
+    "topic": "g10_alpha"
+   }
+  ],
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 73,
+  "json": {
+   "n_interests": 5,
+   "round_id": 3,
+   "time_window": -1,
+   "user_id": 8
+  },
+  "kind": "edge",
+  "method": "GET",
+  "name": "get_user_interests negative window -> empty",
+  "path": "/get_user_interests",
+  "query": null,
+  "response": [],
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 74,
+  "json": {
+   "n_interests": 5,
+   "round_id": 3,
+   "time_window": 5,
+   "user_id": 12
+  },
+  "kind": "edge",
+  "method": "GET",
+  "name": "get_user_interests user without interests",
+  "path": "/get_user_interests",
+  "query": null,
+  "response": [],
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 75,
+  "json": {
+   "n_interests": 5,
+   "round_id": 3,
+   "time_window": 5,
+   "user_id": 11
+  },
+  "kind": "edge",
+  "method": "GET",
+  "name": "get_user_interests unmapped interest id gives []",
+  "path": "/get_user_interests",
+  "query": null,
+  "response": [],
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 76,
+  "json": {
+   "n_interests": 5,
+   "round_id": "x",
+   "time_window": 5,
+   "user_id": 8
+  },
+  "kind": "edge",
+  "method": "GET",
+  "name": "get_user_interests non-numeric round_id -> ValueError",
+  "path": "/get_user_interests",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s10_time_users",
+  "index": 77,
+  "json": {
+   "n_interests": 5,
+   "round_id": 3,
+   "user_id": 8
+  },
+  "kind": "edge",
+  "method": "GET",
+  "name": "get_user_interests missing time_window -> KeyError",
+  "path": "/get_user_interests",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s10_time_users",
+  "index": 78,
+  "json": {
+   "opinions": {
+    "g10_alpha": 0.5,
+    "g10_beta": -0.25
+   },
+   "round": 1,
+   "user_id": 9
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "set_user_opinions user 9 round 1 (by topic name)",
+  "path": "/set_user_opinions",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 79,
+  "json": {
+   "id_interacted_with": 10,
+   "id_post": 3,
+   "opinions": {
+    "g10_alpha": 0.8
+   },
+   "round": 2,
+   "user_id": 9
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "set_user_opinions user 9 round 2 overrides alpha",
+  "path": "/set_user_opinions",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 80,
+  "json": {
+   "opinions": {
+    "1": -0.3
+   },
+   "round": 1,
+   "user_id": 10
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "set_user_opinions user 10 round 1 (topic given as numeric id string)",
+  "path": "/set_user_opinions",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 81,
+  "json": {
+   "opinions": {
+    "g10_beta": 0.1
+   },
+   "round": 1,
+   "stubborn_topics": [
+    "g10_beta"
+   ],
+   "user_id": 8
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "set_user_opinions user 8 stubborn topic g10_beta (list form)",
+  "path": "/set_user_opinions",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 82,
+  "json": {
+   "opinions": {
+    "g10_beta": 0.9
+   },
+   "round": 2,
+   "stubborn_topics": {
+    "g10_alpha": false,
+    "g10_beta": true
+   },
+   "user_id": 8
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "set_user_opinions user 8 stubborn value frozen (dict form, new value ignored)",
+  "path": "/set_user_opinions",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 83,
+  "json": {
+   "opinions": {
+    "g10_epsilon": 0.33
+   },
+   "round": 3,
+   "user_id": 8
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "set_user_opinions unknown name auto-creates interest",
+  "path": "/set_user_opinions",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 84,
+  "json": {
+   "opinions": {
+    "99999": 0.7
+   },
+   "round": 1,
+   "user_id": 11
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "set_user_opinions unknown numeric id string becomes a name",
+  "path": "/set_user_opinions",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 85,
+  "json": {
+   "round": 1,
+   "user_id": 11
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "set_user_opinions empty opinions",
+  "path": "/set_user_opinions",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 86,
+  "json": {
+   "opinions": {
+    "g10_alpha": 1,
+    "g10_delta": 0,
+    "g10_gamma": -1
+   },
+   "round": 0,
+   "user_id": 12
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "set_user_opinions boundary values (-1 / 1 / 0, same round twice)",
+  "path": "/set_user_opinions",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 87,
+  "json": {
+   "opinions": {
+    "g10_alpha": 0.9,
+    "g10_beta": "abc"
+   },
+   "round": 1,
+   "user_id": 12
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "set_user_opinions non-numeric opinion -> 400 with rollback",
+  "path": "/set_user_opinions",
+  "query": null,
+  "response": {
+   "error": "could not convert string to float: 'abc'",
+   "status": 400
+  },
+  "status": 400
+ },
+ {
+  "group": "s10_time_users",
+  "index": 88,
+  "json": {
+   "opinions": [
+    1,
+    2
+   ],
+   "round": 1,
+   "user_id": 12
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "set_user_opinions opinions as list -> 400",
+  "path": "/set_user_opinions",
+  "query": null,
+  "response": {
+   "error": "'list' object has no attribute 'items'",
+   "status": 400
+  },
+  "status": 400
+ },
+ {
+  "group": "s10_time_users",
+  "index": 89,
+  "json": {
+   "opinions": {
+    "g10_alpha": 0.1
+   },
+   "user_id": 12
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "set_user_opinions missing round -> TypeError (500)",
+  "path": "/set_user_opinions",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s10_time_users",
+  "index": 90,
+  "json": {
+   "opinions": {
+    "g10_alpha": 0.1
+   },
+   "round": 1
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "set_user_opinions missing user_id -> TypeError (500)",
+  "path": "/set_user_opinions",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s10_time_users",
+  "index": 91,
+  "json": {
+   "user_id": 9
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "get_user_opinions user 9 (latest tid wins)",
+  "path": "/get_user_opinions",
+  "query": null,
+  "response": {
+   "g10_alpha": [
+    0.8,
+    1
+   ],
+   "g10_beta": [
+    -0.25,
+    2
+   ]
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 92,
+  "json": {
+   "user_id": 8
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "get_user_opinions user 8 (stubborn kept 0.1)",
+  "path": "/get_user_opinions",
+  "query": null,
+  "response": {
+   "g10_beta": [
+    0.1,
+    2
+   ],
+   "g10_epsilon": [
+    0.33,
+    6
+   ]
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 93,
+  "json": {
+   "user_id": 10
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "get_user_opinions user 10",
+  "path": "/get_user_opinions",
+  "query": null,
+  "response": {
+   "g10_alpha": [
+    -0.3,
+    1
+   ]
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 94,
+  "json": {
+   "user_id": 12
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "get_user_opinions user 12 (boundary values)",
+  "path": "/get_user_opinions",
+  "query": null,
+  "response": {
+   "g10_alpha": [
+    1.0,
+    1
+   ],
+   "g10_delta": [
+    0.0,
+    5
+   ],
+   "g10_gamma": [
+    -1.0,
+    3
+   ]
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 95,
+  "json": {
+   "user_id": 7
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "get_user_opinions user without opinions -> {}",
+  "path": "/get_user_opinions",
+  "query": null,
+  "response": {},
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 96,
+  "json": {},
+  "kind": "edge",
+  "method": "POST",
+  "name": "get_user_opinions missing user_id -> KeyError",
+  "path": "/get_user_opinions",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s10_time_users",
+  "index": 97,
+  "json": {
+   "user_id": "abc"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "get_user_opinions non-numeric user_id -> ValueError",
+  "path": "/get_user_opinions",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s10_time_users",
+  "index": 98,
+  "json": {
+   "action": "follow",
+   "target": 9,
+   "tid": 1,
+   "user_id": 8
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "setup follow 8 -> 9",
+  "path": "/follow",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 99,
+  "json": {
+   "action": "follow",
+   "target": 10,
+   "tid": 1,
+   "user_id": 8
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "setup follow 8 -> 10",
+  "path": "/follow",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 100,
+  "json": {
+   "topic": "g10_alpha",
+   "user_id": 8
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "get_users_opinions followees of 8 on g10_alpha",
+  "path": "/get_users_opinions",
+  "query": null,
+  "response": [
+   0.8,
+   -0.3
+  ],
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 101,
+  "json": {
+   "action": "unfollow",
+   "target": 10,
+   "tid": 2,
+   "user_id": 8
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "setup unfollow 8 -> 10",
+  "path": "/follow",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 102,
+  "json": {
+   "topic": "g10_alpha",
+   "user_id": 8
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "get_users_opinions after unfollow (unfollowed user still counted?)",
+  "path": "/get_users_opinions",
+  "query": null,
+  "response": [
+   0.8,
+   -0.3
+  ],
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 103,
+  "json": {
+   "topic": "g10_gamma",
+   "user_id": 8
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "get_users_opinions topic nobody holds opinion on",
+  "path": "/get_users_opinions",
+  "query": null,
+  "response": [],
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 104,
+  "json": {
+   "topic": "no-such-topic",
+   "user_id": 8
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "get_users_opinions unknown topic -> []",
+  "path": "/get_users_opinions",
+  "query": null,
+  "response": [],
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 105,
+  "json": {
+   "topic": "g10_alpha",
+   "user_id": 9
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "get_users_opinions user without followees -> []",
+  "path": "/get_users_opinions",
+  "query": null,
+  "response": [],
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 106,
+  "json": {
+   "user_id": 8
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "get_users_opinions missing topic -> KeyError",
+  "path": "/get_users_opinions",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s10_time_users",
+  "index": 107,
+  "json": {
+   "topic": "g10_alpha",
+   "user_id": "abc"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "get_users_opinions non-numeric user_id -> ValueError",
+  "path": "/get_users_opinions",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s10_time_users",
+  "index": 108,
+  "json": {
+   "custom_features": {
+    "hobby": "chess",
+    "n": 3,
+    "pet": null
+   },
+   "user_id": 8
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "set_user_custom_features dict form (None value -> '')",
+  "path": "/set_user_custom_features",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 109,
+  "json": {
+   "custom_features": [
+    {
+     "feature_type": "goal",
+     "key": "g1",
+     "value": "win"
+    },
+    {
+     "key": "g2",
+     "value": 5
+    },
+    {
+     "feature_type": "",
+     "key": " trimmed ",
+     "value": null
+    },
+    {
+     "key": "",
+     "value": "dropped"
+    },
+    "not-a-dict"
+   ],
+   "user_id": 9
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "set_user_custom_features list form with feature_type",
+  "path": "/set_user_custom_features",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 110,
+  "json": {
+   "user_id": 8
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "get_user_custom_features user 8",
+  "path": "/get_user_custom_features",
+  "query": null,
+  "response": [
+   {
+    "feature_type": "custom",
+    "key": "hobby",
+    "value": "chess"
+   },
+   {
+    "feature_type": "custom",
+    "key": "pet",
+    "value": ""
+   },
+   {
+    "feature_type": "custom",
+    "key": "n",
+    "value": "3"
+   }
+  ],
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 111,
+  "json": {
+   "user_id": 9
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "get_user_custom_features user 9",
+  "path": "/get_user_custom_features",
+  "query": null,
+  "response": [
+   {
+    "feature_type": "goal",
+    "key": "g1",
+    "value": "win"
+   },
+   {
+    "feature_type": "custom",
+    "key": "g2",
+    "value": "5"
+   },
+   {
+    "feature_type": "custom",
+    "key": "trimmed",
+    "value": ""
+   }
+  ],
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 112,
+  "json": {
+   "custom_features": {
+    "hobby": "go"
+   },
+   "user_id": 8
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "set_user_custom_features replaces previous set",
+  "path": "/set_user_custom_features",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 113,
+  "json": {
+   "user_id": 8
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "get_user_custom_features user 8 after replace",
+  "path": "/get_user_custom_features",
+  "query": null,
+  "response": [
+   {
+    "feature_type": "custom",
+    "key": "hobby",
+    "value": "go"
+   }
+  ],
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 114,
+  "json": {
+   "custom_features": "oops",
+   "user_id": 9
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "set_user_custom_features non-container clears features",
+  "path": "/set_user_custom_features",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 115,
+  "json": {
+   "user_id": 9
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "get_user_custom_features user 9 after clear -> []",
+  "path": "/get_user_custom_features",
+  "query": null,
+  "response": [],
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 116,
+  "json": {
+   "user_id": 10
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "set_user_custom_features missing custom_features deletes only",
+  "path": "/set_user_custom_features",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 117,
+  "json": {
+   "custom_features": {
+    "k": "v"
+   },
+   "user_id": 99999
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "set_user_custom_features unknown user id (FK not enforced)",
+  "path": "/set_user_custom_features",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 118,
+  "json": {
+   "user_id": 99999
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "get_user_custom_features for that unknown id",
+  "path": "/get_user_custom_features",
+  "query": null,
+  "response": [
+   {
+    "feature_type": "custom",
+    "key": "k",
+    "value": "v"
+   }
+  ],
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 119,
+  "json": {
+   "custom_features": {
+    "k": "v"
+   }
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "set_user_custom_features missing user_id -> TypeError",
+  "path": "/set_user_custom_features",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s10_time_users",
+  "index": 120,
+  "json": {},
+  "kind": "edge",
+  "method": "POST",
+  "name": "get_user_custom_features missing user_id -> TypeError",
+  "path": "/get_user_custom_features",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s10_time_users",
+  "index": 121,
+  "json": {
+   "user_id": "abc"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "get_user_custom_features non-numeric user_id -> ValueError",
+  "path": "/get_user_custom_features",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s10_time_users",
+  "index": 122,
+  "json": null,
+  "kind": "normal",
+  "method": "GET",
+  "name": "current_time on empty Rounds creates round 0/0",
+  "path": "/current_time",
+  "query": null,
+  "response": {
+   "day": 0,
+   "id": 1,
+   "round": 0
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 123,
+  "json": {},
+  "kind": "edge",
+  "method": "POST",
+  "name": "current_time wrong method POST -> 405",
+  "path": "/current_time",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>405 Method Not Allowed</title>\n<h1>Method Not Allowed</h1>\n<p>The method is not allowed for the requested URL.</p>\n",
+  "status": 405
+ },
+ {
+  "group": "s10_time_users",
+  "index": 124,
+  "json": {
+   "day": 0,
+   "round": 0
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "update_time to existing round 0/0 (no clients)",
+  "path": "/update_time",
+  "query": null,
+  "response": {
+   "day": 0,
+   "id": 1,
+   "round": 0
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 125,
+  "json": {
+   "day": 0
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "update_time missing round -> KeyError",
+  "path": "/update_time",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s10_time_users",
+  "index": 126,
+  "json": {
+   "day": "x",
+   "round": 0
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "update_time non-numeric day -> ValueError",
+  "path": "/update_time",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s10_time_users",
+  "index": 127,
+  "json": {
+   "client_id": "gc-a"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "register_client gc-a",
+  "path": "/register_client",
+  "query": null,
+  "response": {
+   "active_clients": 1,
+   "client_id": "gc-a",
+   "day": 0,
+   "id": 1,
+   "round": 0,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 128,
+  "json": {
+   "client_id": "gc-a"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "register_client gc-a again re-activates",
+  "path": "/register_client",
+  "query": null,
+  "response": {
+   "active_clients": 1,
+   "client_id": "gc-a",
+   "day": 0,
+   "id": 1,
+   "round": 0,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 129,
+  "json": {
+   "client_id": ""
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "register_client empty client_id -> 400",
+  "path": "/register_client",
+  "query": null,
+  "response": {
+   "error": "client_id_required",
+   "status": 400
+  },
+  "status": 400
+ },
+ {
+  "group": "s10_time_users",
+  "index": 130,
+  "json": {
+   "client_id": "   "
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "register_client whitespace client_id -> 400",
+  "path": "/register_client",
+  "query": null,
+  "response": {
+   "error": "client_id_required",
+   "status": 400
+  },
+  "status": 400
+ },
+ {
+  "group": "s10_time_users",
+  "index": 131,
+  "json": {},
+  "kind": "edge",
+  "method": "POST",
+  "name": "register_client missing client_id -> 400",
+  "path": "/register_client",
+  "query": null,
+  "response": {
+   "error": "client_id_required",
+   "status": 400
+  },
+  "status": 400
+ },
+ {
+  "group": "s10_time_users",
+  "index": 132,
+  "json": "gc-a",
+  "kind": "edge",
+  "method": "POST",
+  "name": "register_client body is a JSON string -> AttributeError",
+  "path": "/register_client",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s10_time_users",
+  "index": 133,
+  "json": {
+   "client_id": 7
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "register_client integer client_id is stringified",
+  "path": "/register_client",
+  "query": null,
+  "response": {
+   "active_clients": 2,
+   "client_id": "7",
+   "day": 0,
+   "id": 1,
+   "round": 0,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 134,
+  "json": {
+   "client_id": "7"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "deregister_client 7 (cleanup of the integer client)",
+  "path": "/deregister_client",
+  "query": null,
+  "response": {
+   "advanced": false,
+   "day": 0,
+   "id": 1,
+   "round": 0,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 135,
+  "json": null,
+  "kind": "normal",
+  "method": "GET",
+  "name": "current_time with active client",
+  "path": "/current_time",
+  "query": null,
+  "response": {
+   "day": 0,
+   "id": 1,
+   "round": 0
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 136,
+  "json": {
+   "client_id": "gc-a"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "heartbeat gc-a",
+  "path": "/heartbeat",
+  "query": null,
+  "response": {
+   "client_id": "gc-a",
+   "day": 0,
+   "id": 1,
+   "round": 0,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 137,
+  "json": {
+   "client_id": "gc-none"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "heartbeat unregistered -> 404",
+  "path": "/heartbeat",
+  "query": null,
+  "response": {
+   "error": "client_not_registered",
+   "status": 404
+  },
+  "status": 404
+ },
+ {
+  "group": "s10_time_users",
+  "index": 138,
+  "json": {
+   "client_id": ""
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "heartbeat empty client_id -> 400",
+  "path": "/heartbeat",
+  "query": null,
+  "response": {
+   "error": "client_id_required",
+   "status": 400
+  },
+  "status": 400
+ },
+ {
+  "group": "s10_time_users",
+  "index": 139,
+  "json": {
+   "day": 0,
+   "round": 0
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "update_time without force while a client is active -> 409",
+  "path": "/update_time",
+  "query": null,
+  "response": {
+   "active_clients": 1,
+   "day": 0,
+   "error": "sync_barrier_active",
+   "id": 1,
+   "round": 0,
+   "status": 409
+  },
+  "status": 409
+ },
+ {
+  "group": "s10_time_users",
+  "index": 140,
+  "json": {
+   "day": 0,
+   "force": true,
+   "round": 0
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "update_time force=true overrides barrier (existing round 0/0)",
+  "path": "/update_time",
+  "query": null,
+  "response": {
+   "day": 0,
+   "id": 1,
+   "round": 0
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 141,
+  "json": {
+   "client_id": "gc-a",
+   "round_id": 999
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "submit_round wrong round id -> 409 round_mismatch",
+  "path": "/submit_round",
+  "query": null,
+  "response": {
+   "day": 0,
+   "error": "round_mismatch",
+   "id": 1,
+   "round": 0,
+   "status": 409,
+   "submitted_round_id": 999
+  },
+  "status": 409
+ },
+ {
+  "group": "s10_time_users",
+  "index": 142,
+  "json": {
+   "client_id": "gc-a"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "submit_round missing round_id -> 400",
+  "path": "/submit_round",
+  "query": null,
+  "response": {
+   "error": "round_id_required",
+   "status": 400
+  },
+  "status": 400
+ },
+ {
+  "group": "s10_time_users",
+  "index": 143,
+  "json": {
+   "client_id": "gc-a",
+   "round_id": "abc"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "submit_round non-numeric round_id -> 400",
+  "path": "/submit_round",
+  "query": null,
+  "response": {
+   "error": "round_id_required",
+   "status": 400
+  },
+  "status": 400
+ },
+ {
+  "group": "s10_time_users",
+  "index": 144,
+  "json": {
+   "client_id": "",
+   "round_id": 1
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "submit_round empty client_id -> 400",
+  "path": "/submit_round",
+  "query": null,
+  "response": {
+   "error": "client_id_required",
+   "status": 400
+  },
+  "status": 400
+ },
+ {
+  "group": "s10_time_users",
+  "index": 145,
+  "json": {
+   "client_id": "gc-none",
+   "round_id": 1
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "submit_round unregistered client -> 404",
+  "path": "/submit_round",
+  "query": null,
+  "response": {
+   "day": 0,
+   "error": "client_not_registered",
+   "id": 1,
+   "round": 0,
+   "status": 404
+  },
+  "status": 404
+ },
+ {
+  "group": "s10_time_users",
+  "index": 146,
+  "json": {
+   "client_id": "gc-a",
+   "round_id": 1
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "submit_round single client advances round 1 -> 2",
+  "path": "/submit_round",
+  "query": null,
+  "response": {
+   "active_clients": 1,
+   "advanced": true,
+   "day": 0,
+   "id": 2,
+   "round": 1,
+   "status": 200,
+   "submitted_clients": 1
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 147,
+  "json": {
+   "client_id": "gc-a",
+   "round_id": 1
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "submit_round now-stale round id -> 409",
+  "path": "/submit_round",
+  "query": null,
+  "response": {
+   "day": 0,
+   "error": "round_mismatch",
+   "id": 2,
+   "round": 1,
+   "status": 409,
+   "submitted_round_id": 1
+  },
+  "status": 409
+ },
+ {
+  "group": "s10_time_users",
+  "index": 148,
+  "json": null,
+  "kind": "normal",
+  "method": "GET",
+  "name": "current_time after advance",
+  "path": "/current_time",
+  "query": null,
+  "response": {
+   "day": 0,
+   "id": 2,
+   "round": 1
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 149,
+  "json": {
+   "client_id": "gc-b"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "register_client gc-b",
+  "path": "/register_client",
+  "query": null,
+  "response": {
+   "active_clients": 2,
+   "client_id": "gc-b",
+   "day": 0,
+   "id": 2,
+   "round": 1,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 150,
+  "json": {
+   "client_id": "gc-a",
+   "round_id": 2
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "barrier: gc-a submits round 2 (1/2, not advanced)",
+  "path": "/submit_round",
+  "query": null,
+  "response": {
+   "active_clients": 2,
+   "advanced": false,
+   "day": 0,
+   "id": 2,
+   "round": 1,
+   "status": 200,
+   "submitted_clients": 1
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 151,
+  "json": {
+   "client_id": "gc-a",
+   "round_id": 2
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "barrier: gc-a submits again (idempotent, not advanced)",
+  "path": "/submit_round",
+  "query": null,
+  "response": {
+   "active_clients": 2,
+   "advanced": false,
+   "day": 0,
+   "id": 2,
+   "round": 1,
+   "status": 200,
+   "submitted_clients": 1
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 152,
+  "json": {
+   "day": 0,
+   "round": 5
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "barrier: update_time without force -> 409 with 2 active",
+  "path": "/update_time",
+  "query": null,
+  "response": {
+   "active_clients": 2,
+   "day": 0,
+   "error": "sync_barrier_active",
+   "id": 2,
+   "round": 1,
+   "status": 409
+  },
+  "status": 409
+ },
+ {
+  "group": "s10_time_users",
+  "index": 153,
+  "json": {
+   "client_id": "gc-b",
+   "round_id": 2
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "barrier: gc-b submits round 2 (2/2, advanced)",
+  "path": "/submit_round",
+  "query": null,
+  "response": {
+   "active_clients": 2,
+   "advanced": true,
+   "day": 0,
+   "id": 3,
+   "round": 2,
+   "status": 200,
+   "submitted_clients": 2
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 154,
+  "json": null,
+  "kind": "normal",
+  "method": "GET",
+  "name": "barrier: current_time is round id 3",
+  "path": "/current_time",
+  "query": null,
+  "response": {
+   "day": 0,
+   "id": 3,
+   "round": 2
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 155,
+  "json": {
+   "client_id": "gc-a",
+   "round_id": 3
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "barrier2: gc-a submits round 3",
+  "path": "/submit_round",
+  "query": null,
+  "response": {
+   "active_clients": 2,
+   "advanced": false,
+   "day": 0,
+   "id": 3,
+   "round": 2,
+   "status": 200,
+   "submitted_clients": 1
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 156,
+  "json": {
+   "client_id": "gc-b"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "complete_client gc-b releases the barrier (advanced)",
+  "path": "/complete_client",
+  "query": null,
+  "response": {
+   "active_clients": 1,
+   "advanced": true,
+   "day": 0,
+   "id": 4,
+   "round": 3,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 157,
+  "json": {
+   "client_id": "gc-b",
+   "round_id": 4
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "submit_round from completed client -> 409 client_not_active",
+  "path": "/submit_round",
+  "query": null,
+  "response": {
+   "day": 0,
+   "error": "client_not_active",
+   "id": 4,
+   "round": 3,
+   "status": 409
+  },
+  "status": 409
+ },
+ {
+  "group": "s10_time_users",
+  "index": 158,
+  "json": {
+   "client_id": "gc-b"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "heartbeat from completed client stays completed",
+  "path": "/heartbeat",
+  "query": null,
+  "response": {
+   "client_id": "gc-b",
+   "day": 0,
+   "id": 4,
+   "round": 3,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 159,
+  "json": {
+   "client_id": "gc-none"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "complete_client unregistered -> 404",
+  "path": "/complete_client",
+  "query": null,
+  "response": {
+   "day": 0,
+   "error": "client_not_registered",
+   "id": 4,
+   "round": 3,
+   "status": 404
+  },
+  "status": 404
+ },
+ {
+  "group": "s10_time_users",
+  "index": 160,
+  "json": {
+   "client_id": ""
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "complete_client empty client_id -> 400",
+  "path": "/complete_client",
+  "query": null,
+  "response": {
+   "error": "client_id_required",
+   "status": 400
+  },
+  "status": 400
+ },
+ {
+  "group": "s10_time_users",
+  "index": 161,
+  "json": {
+   "client_id": "gc-b"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "complete_client gc-b twice (idempotent)",
+  "path": "/complete_client",
+  "query": null,
+  "response": {
+   "active_clients": 1,
+   "advanced": false,
+   "day": 0,
+   "id": 4,
+   "round": 3,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 162,
+  "json": {
+   "client_id": "gc-c"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "register_client gc-c",
+  "path": "/register_client",
+  "query": null,
+  "response": {
+   "active_clients": 2,
+   "client_id": "gc-c",
+   "day": 0,
+   "id": 4,
+   "round": 3,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 163,
+  "json": {
+   "client_id": "gc-a",
+   "round_id": 4
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "barrier3: gc-a submits round 4 (1/2)",
+  "path": "/submit_round",
+  "query": null,
+  "response": {
+   "active_clients": 2,
+   "advanced": false,
+   "day": 0,
+   "id": 4,
+   "round": 3,
+   "status": 200,
+   "submitted_clients": 1
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 164,
+  "json": {
+   "client_id": "gc-c"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "deregister_client gc-c releases the barrier (advanced)",
+  "path": "/deregister_client",
+  "query": null,
+  "response": {
+   "advanced": true,
+   "day": 0,
+   "id": 5,
+   "round": 4,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 165,
+  "json": {
+   "client_id": "gc-none"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "deregister_client unknown client is a 200 no-op",
+  "path": "/deregister_client",
+  "query": null,
+  "response": {
+   "advanced": false,
+   "day": 0,
+   "id": 5,
+   "round": 4,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 166,
+  "json": {
+   "client_id": ""
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "deregister_client empty client_id -> 400",
+  "path": "/deregister_client",
+  "query": null,
+  "response": {
+   "error": "client_id_required",
+   "status": 400
+  },
+  "status": 400
+ },
+ {
+  "group": "s10_time_users",
+  "index": 167,
+  "json": {
+   "client_id": "gc-a"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "complete_client gc-a (last active)",
+  "path": "/complete_client",
+  "query": null,
+  "response": {
+   "active_clients": 0,
+   "advanced": false,
+   "day": 0,
+   "id": 5,
+   "round": 4,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 168,
+  "json": {
+   "client_id": "gc-a"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "deregister_client gc-a",
+  "path": "/deregister_client",
+  "query": null,
+  "response": {
+   "advanced": false,
+   "day": 0,
+   "id": 5,
+   "round": 4,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 169,
+  "json": {
+   "client_id": "gc-b"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "deregister_client gc-b",
+  "path": "/deregister_client",
+  "query": null,
+  "response": {
+   "advanced": false,
+   "day": 0,
+   "id": 5,
+   "round": 4,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 170,
+  "json": {
+   "day": 0,
+   "round": 0
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "update_time with no active clients, existing round 0/0 (does not move the current round)",
+  "path": "/update_time",
+  "query": null,
+  "response": {
+   "day": 0,
+   "id": 1,
+   "round": 0
+  },
+  "status": 200
+ },
+ {
+  "group": "s10_time_users",
+  "index": 171,
+  "json": null,
+  "kind": "normal",
+  "method": "GET",
+  "name": "current_time final (round id 5, day 0 round 4)",
+  "path": "/current_time",
+  "query": null,
+  "response": {
+   "day": 0,
+   "id": 5,
+   "round": 4
+  },
+  "status": 200
+ }
+]

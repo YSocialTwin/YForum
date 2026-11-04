@@ -1,0 +1,856 @@
+[
+ {
+  "group": "s00_seed",
+  "index": 0,
+  "json": {
+   "ag": "medium",
+   "age": 21,
+   "co": "medium",
+   "daily_activity_level": 1,
+   "education_level": "bachelor",
+   "email": "u1@example.org",
+   "ex": "low",
+   "gender": "female",
+   "joined_on": 0,
+   "language": "en",
+   "leaning": "right",
+   "name": "u1",
+   "nationality": "Italian",
+   "ne": "low",
+   "oe": "high",
+   "owner": "golden",
+   "password": "pw",
+   "profession": "teacher",
+   "round_actions": 3,
+   "toxicity": "none",
+   "user_type": "llm_agent"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed register u1",
+  "path": "/register",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 1,
+  "json": {
+   "ag": "medium",
+   "age": 22,
+   "co": "medium",
+   "daily_activity_level": 1,
+   "education_level": "bachelor",
+   "email": "u2@example.org",
+   "ex": "low",
+   "gender": "male",
+   "joined_on": 0,
+   "language": "en",
+   "leaning": "neutral",
+   "name": "u2",
+   "nationality": "Italian",
+   "ne": "low",
+   "oe": "high",
+   "owner": "golden",
+   "password": "pw",
+   "profession": "teacher",
+   "round_actions": 3,
+   "toxicity": "none",
+   "user_type": "llm_agent"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed register u2",
+  "path": "/register",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 2,
+  "json": {
+   "ag": "medium",
+   "age": 23,
+   "co": "medium",
+   "daily_activity_level": 1,
+   "education_level": "bachelor",
+   "email": "u3@example.org",
+   "ex": "low",
+   "gender": "female",
+   "joined_on": 0,
+   "language": "en",
+   "leaning": "left",
+   "name": "u3",
+   "nationality": "Italian",
+   "ne": "low",
+   "oe": "high",
+   "owner": "golden",
+   "password": "pw",
+   "profession": "teacher",
+   "round_actions": 3,
+   "toxicity": "none",
+   "user_type": "llm_agent"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed register u3",
+  "path": "/register",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 3,
+  "json": {
+   "ag": "medium",
+   "age": 24,
+   "co": "medium",
+   "daily_activity_level": 1,
+   "education_level": "bachelor",
+   "email": "u4@example.org",
+   "ex": "low",
+   "gender": "male",
+   "joined_on": 0,
+   "language": "en",
+   "leaning": "right",
+   "name": "u4",
+   "nationality": "Italian",
+   "ne": "low",
+   "oe": "high",
+   "owner": "golden",
+   "password": "pw",
+   "profession": "teacher",
+   "round_actions": 3,
+   "toxicity": "none",
+   "user_type": "llm_agent"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed register u4",
+  "path": "/register",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 4,
+  "json": {
+   "ag": "medium",
+   "age": 25,
+   "co": "medium",
+   "daily_activity_level": 1,
+   "education_level": "bachelor",
+   "email": "u5@example.org",
+   "ex": "low",
+   "gender": "female",
+   "joined_on": 0,
+   "language": "en",
+   "leaning": "neutral",
+   "name": "u5",
+   "nationality": "Italian",
+   "ne": "low",
+   "oe": "high",
+   "owner": "golden",
+   "password": "pw",
+   "profession": "teacher",
+   "round_actions": 3,
+   "toxicity": "none",
+   "user_type": "llm_agent"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed register u5",
+  "path": "/register",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 5,
+  "json": {
+   "ag": "medium",
+   "age": 26,
+   "co": "medium",
+   "daily_activity_level": 1,
+   "education_level": "bachelor",
+   "email": "u6@example.org",
+   "ex": "low",
+   "gender": "male",
+   "joined_on": 0,
+   "language": "en",
+   "leaning": "left",
+   "name": "u6",
+   "nationality": "Italian",
+   "ne": "low",
+   "oe": "high",
+   "owner": "golden",
+   "password": "pw",
+   "profession": "teacher",
+   "round_actions": 3,
+   "toxicity": "none",
+   "user_type": "llm_agent"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed register u6",
+  "path": "/register",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 6,
+  "json": {
+   "emotions": [
+    "hope"
+   ],
+   "hashtags": [
+    "#climate"
+   ],
+   "mentions": [],
+   "tid": 0,
+   "topics": [
+    1
+   ],
+   "tweet": "Climate policy needs bold targets #climate",
+   "user_id": 1
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed post 1",
+  "path": "/post",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 7,
+  "json": {
+   "emotions": [],
+   "hashtags": [],
+   "mentions": [],
+   "tid": 0,
+   "topics": [],
+   "tweet": "Markets reward steady investment",
+   "user_id": 2
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed post 2",
+  "path": "/post",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 8,
+  "json": {
+   "emotions": [
+    "anger"
+   ],
+   "hashtags": [],
+   "mentions": [],
+   "tid": 1,
+   "topics": [
+    2
+   ],
+   "tweet": "Local elections matter more than people think",
+   "user_id": 3
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed post 3",
+  "path": "/post",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 9,
+  "json": {
+   "emotions": [],
+   "hashtags": [],
+   "mentions": [],
+   "tid": 1,
+   "topics": [],
+   "tweet": "New park opens downtown this weekend",
+   "user_id": 4
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed post 4",
+  "path": "/post",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 10,
+  "json": {
+   "emotions": [],
+   "hashtags": [],
+   "mentions": [],
+   "post_id": 1,
+   "text": "Agreed, but costs must be shared fairly",
+   "tid": 1,
+   "user_id": 2
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed comment on 1",
+  "path": "/comment",
+  "query": null,
+  "response": {
+   "comment_id": 5,
+   "deduped": false,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 11,
+  "json": {
+   "emotions": [],
+   "hashtags": [],
+   "mentions": [],
+   "post_id": 1,
+   "text": "Targets without enforcement are empty",
+   "tid": 2,
+   "user_id": 3
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed comment on 1 by u3",
+  "path": "/comment",
+  "query": null,
+  "response": {
+   "comment_id": 6,
+   "deduped": false,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 12,
+  "json": {
+   "emotions": [],
+   "hashtags": [],
+   "mentions": [],
+   "post_id": 5,
+   "text": "Fair point on cost sharing",
+   "tid": 2,
+   "user_id": 1
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed nested comment",
+  "path": "/comment",
+  "query": null,
+  "response": {
+   "comment_id": 7,
+   "deduped": false,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 13,
+  "json": {
+   "action": "follow",
+   "target": 2,
+   "tid": 1,
+   "user_id": 1
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed follow 1->2",
+  "path": "/follow",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 14,
+  "json": {
+   "action": "follow",
+   "target": 1,
+   "tid": 1,
+   "user_id": 3
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed follow 3->1",
+  "path": "/follow",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 15,
+  "json": {
+   "action": "follow",
+   "target": 1,
+   "tid": 2,
+   "user_id": 4
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed follow 4->1",
+  "path": "/follow",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 16,
+  "json": {
+   "post_id": 1,
+   "tid": 1,
+   "type": "like",
+   "user_id": 2
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed like post 1",
+  "path": "/reaction",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 17,
+  "json": {
+   "post_id": 3,
+   "tid": 2,
+   "type": "dislike",
+   "user_id": 1
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed dislike post 3",
+  "path": "/reaction",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s99_experiment",
+  "index": 0,
+  "json": {
+   "emotions": [],
+   "hashtags": [],
+   "mentions": [],
+   "tid": 50,
+   "topics": [],
+   "tweet": "churn ordering 1",
+   "user_id": 1
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "setup post by user 1 at tid 50",
+  "path": "/post",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s99_experiment",
+  "index": 1,
+  "json": {
+   "emotions": [],
+   "hashtags": [],
+   "mentions": [],
+   "tid": 51,
+   "topics": [],
+   "tweet": "churn ordering 2",
+   "user_id": 2
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "setup post by user 2 at tid 51",
+  "path": "/post",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s99_experiment",
+  "index": 2,
+  "json": {
+   "emotions": [],
+   "hashtags": [],
+   "mentions": [],
+   "tid": 52,
+   "topics": [],
+   "tweet": "churn ordering 3",
+   "user_id": 3
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "setup post by user 3 at tid 52",
+  "path": "/post",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s99_experiment",
+  "index": 3,
+  "json": {
+   "emotions": [],
+   "hashtags": [],
+   "mentions": [],
+   "tid": 53,
+   "topics": [],
+   "tweet": "churn ordering 4",
+   "user_id": 4
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "setup post by user 4 at tid 53",
+  "path": "/post",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s99_experiment",
+  "index": 4,
+  "json": {
+   "left_on": 9,
+   "n_users": 2
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "churn n_users=2 removes the two least recently active (users 1, 2)",
+  "path": "/churn",
+  "query": null,
+  "response": {
+   "removed": {
+    "1": null,
+    "2": null
+   },
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s99_experiment",
+  "index": 5,
+  "json": {
+   "left_on": 10,
+   "n_users": 2
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "churn n_users=2 again skips already-left users (users 3, 4)",
+  "path": "/churn",
+  "query": null,
+  "response": {
+   "removed": {
+    "3": null,
+    "4": null
+   },
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s99_experiment",
+  "index": 6,
+  "json": {
+   "left_on": 11,
+   "n_users": 2
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "churn n_users=2 when nobody is left to churn",
+  "path": "/churn",
+  "query": null,
+  "response": {
+   "removed": {},
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s99_experiment",
+  "index": 7,
+  "json": {
+   "username": "u1"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "get_user_id before reset (u1 exists)",
+  "path": "/get_user_id",
+  "query": null,
+  "response": {
+   "id": 2
+  },
+  "status": 200
+ },
+ {
+  "group": "s99_experiment",
+  "index": 8,
+  "json": null,
+  "kind": "edge",
+  "method": "GET",
+  "name": "reset wrong method GET -> 405",
+  "path": "/reset",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>405 Method Not Allowed</title>\n<h1>Method Not Allowed</h1>\n<p>The method is not allowed for the requested URL.</p>\n",
+  "status": 405
+ },
+ {
+  "group": "s99_experiment",
+  "index": 9,
+  "json": null,
+  "kind": "normal",
+  "method": "POST",
+  "name": "reset wipes the experiment",
+  "path": "/reset",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s99_experiment",
+  "index": 10,
+  "json": null,
+  "kind": "edge",
+  "method": "POST",
+  "name": "reset again on an empty DB is idempotent",
+  "path": "/reset",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s99_experiment",
+  "index": 11,
+  "json": {
+   "username": "u1"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "get_user_id after reset -> null",
+  "path": "/get_user_id",
+  "query": null,
+  "response": {
+   "id": null
+  },
+  "status": 200
+ },
+ {
+  "group": "s99_experiment",
+  "index": 12,
+  "json": null,
+  "kind": "normal",
+  "method": "GET",
+  "name": "current_time after reset recreates round 0/0",
+  "path": "/current_time",
+  "query": null,
+  "response": {
+   "day": 0,
+   "id": 1,
+   "round": 0
+  },
+  "status": 200
+ },
+ {
+  "group": "s99_experiment",
+  "index": 13,
+  "json": null,
+  "kind": "normal",
+  "method": "POST",
+  "name": "shutdown under test client -> RuntimeError 500 (cannot stop the process)",
+  "path": "/shutdown",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s99_experiment",
+  "index": 14,
+  "json": null,
+  "kind": "edge",
+  "method": "GET",
+  "name": "shutdown wrong method GET -> 405",
+  "path": "/shutdown",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>405 Method Not Allowed</title>\n<h1>Method Not Allowed</h1>\n<p>The method is not allowed for the requested URL.</p>\n",
+  "status": 405
+ },
+ {
+  "group": "s99_experiment",
+  "index": 15,
+  "json": {
+   "day": 3,
+   "round": 3
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "update_time creates round day 3 / round 3 in the pre-change DB",
+  "path": "/update_time",
+  "query": null,
+  "response": {
+   "day": 3,
+   "id": 2,
+   "round": 3
+  },
+  "status": 200
+ },
+ {
+  "group": "s99_experiment",
+  "index": 16,
+  "json": null,
+  "kind": "normal",
+  "method": "GET",
+  "name": "current_time shows that round (id 2)",
+  "path": "/current_time",
+  "query": null,
+  "response": {
+   "day": 3,
+   "id": 2,
+   "round": 3
+  },
+  "status": 200
+ },
+ {
+  "group": "s99_experiment",
+  "index": 17,
+  "json": {},
+  "kind": "edge",
+  "method": "POST",
+  "name": "change_db missing path -> 500 with traceback",
+  "path": "/change_db",
+  "query": null,
+  "response": {
+   "error": "'path'",
+   "status": 500,
+   "traceback": "Traceback (most recent call last):\n  File \"<REF>/y_server/routes/experiment_management.py\", line 122, in change_db\n    uri = data[\"path\"]\n          ~~~~^^^^^^^^\nKeyError: 'path'\n"
+  },
+  "status": 500
+ },
+ {
+  "group": "s99_experiment",
+  "index": 18,
+  "json": {
+   "path": 5
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "change_db non-string path -> 500 with traceback",
+  "path": "/change_db",
+  "query": null,
+  "response": {
+   "error": "argument of type 'int' is not iterable",
+   "status": 500,
+   "traceback": "Traceback (most recent call last):\n  File \"<REF>/y_server/routes/experiment_management.py\", line 124, in change_db\n    if \"postgresql\" in uri:\n       ^^^^^^^^^^^^^^^^^^^\nTypeError: argument of type 'int' is not iterable\n"
+  },
+  "status": 500
+ },
+ {
+  "group": "s99_experiment",
+  "index": 19,
+  "json": null,
+  "kind": "edge",
+  "method": "GET",
+  "name": "change_db wrong method GET -> 405",
+  "path": "/change_db",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>405 Method Not Allowed</title>\n<h1>Method Not Allowed</h1>\n<p>The method is not allowed for the requested URL.</p>\n",
+  "status": 405
+ },
+ {
+  "group": "s99_experiment",
+  "index": 20,
+  "json": {
+   "path": "<TMP>"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "change_db to a copy of the clean schema",
+  "path": "/change_db",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s99_experiment",
+  "index": 21,
+  "json": null,
+  "kind": "normal",
+  "method": "GET",
+  "name": "current_time after change_db (reference still answers from the old rows: round id 2 / day 3)",
+  "path": "/current_time",
+  "query": null,
+  "response": {
+   "day": 3,
+   "id": 2,
+   "round": 3
+  },
+  "status": 200
+ }
+]
