@@ -24,7 +24,14 @@ pytestmark = pytest.mark.unit
 
 @pytest.mark.parametrize(
     "text",
-    ["Memory context says hello", "Write a new caption now", "   ", "", "joy, anger", "no emotions were found"],
+    [
+        "Memory context says hello",
+        "Write a new caption now",
+        "   ",
+        "",
+        "joy, anger",
+        "no emotions were found",
+    ],
 )
 def test_scaffold_and_emotion_payloads_become_empty(text):
     assert sanitize_generated_text(text, max_len=4000) == ""
@@ -77,5 +84,7 @@ def test_id_helpers():
 def test_factory_builds_an_empty_container(sqlite_engine):
     services = service_factory.build_services(sqlite_engine, logger=logging.getLogger("t"))
     assert services.config.sentiment_annotation is False
-    cfg = service_factory.ServiceConfig.from_simulation({"simulation": {"emotion_annotation": True}})
+    cfg = service_factory.ServiceConfig.from_simulation(
+        {"simulation": {"emotion_annotation": True}}
+    )
     assert cfg.emotion_annotation and not cfg.toxicity_annotation

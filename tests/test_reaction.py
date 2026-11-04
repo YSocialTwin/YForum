@@ -5,13 +5,13 @@ import logging
 import pytest
 from sqlalchemy import text
 
+from tests.test_post_service import TID, post, user_payload
 from YForum.legacy_ids import legacy_id
 from YForum.YClient.classes.ray_models import ActionDTO
 from YForum.YServer.action_processors.base_processor import ActionContext
 from YForum.YServer.action_processors.reaction_processor import ReactionProcessor
 from YForum.YServer.service_factory import ServiceConfig, build_services
 from YForum.YServer.services.errors import InvalidRequest
-from tests.test_post_service import TID, post, user_payload
 
 pytestmark = pytest.mark.unit
 
@@ -20,7 +20,9 @@ pytestmark = pytest.mark.unit
 def env(sqlite_engine):
     stub = lambda t: {"pos": 0.6, "neg": 0.0, "neu": 0.4, "compound": 0.7}  # noqa: E731
     services = build_services(
-        sqlite_engine, ServiceConfig(sentiment_annotation=True, sentiment_fn=stub), logging.getLogger("t")
+        sqlite_engine,
+        ServiceConfig(sentiment_annotation=True, sentiment_fn=stub),
+        logging.getLogger("t"),
     )
     users = {n: services.user_service.register(user_payload(n))["id"] for n in ("u1", "u2")}
     return services, users
@@ -77,7 +79,9 @@ def test_sentiment_rows_grow_linearly_not_exponentially(env, sqlite_engine):
         react(services, users, "u1" if i % 2 else "u2", pid, "like" if i % 3 else "dislike")
     with sqlite_engine.connect() as c:
         total = c.execute(text("SELECT count(*) FROM post_sentiment")).scalar()
-        reactions = c.execute(text("SELECT count(*) FROM post_sentiment WHERE is_reaction=1")).scalar()
+        reactions = c.execute(
+            text("SELECT count(*) FROM post_sentiment WHERE is_reaction=1")
+        ).scalar()
     assert (total, reactions) == (2 + 26, 26)
     assert services.post_repo.get_post(pid)["reaction_count"] == 13
 
@@ -89,6 +93,8 @@ def test_processor_returns_the_id_created(env):
     context = ActionContext(current_round_id=TID, day=1, slot=1)
     ok = processor.process(ActionDTO(users["u2"], "LIKE", {"post_id": pid}), context)
     assert ok.success and len(ok.new_ids) == 1 and ok.metadata["reaction_id"] == ok.new_ids[0]
-    bad = processor.process(ActionDTO(legacy_id("user_mgmt", 999), "LIKE", {"post_id": pid}), context)
+    bad = processor.process(
+        ActionDTO(legacy_id("user_mgmt", 999), "LIKE", {"post_id": pid}), context
+    )
     assert not bad.success and bad.error
     assert not processor.validate(ActionDTO(users["u2"], "LIKE", {}))

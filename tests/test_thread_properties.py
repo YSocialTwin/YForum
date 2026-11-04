@@ -14,12 +14,12 @@ from hypothesis import HealthCheck, given, settings
 from hypothesis import strategies as st
 from sqlalchemy import text
 
+from tests.test_post_service import TID, user_payload
 from YForum.legacy_ids import legacy_id
 from YForum.utils.init_db import create_database_engine
 from YForum.YServer.classes.models import Base
 from YForum.YServer.service_factory import build_services
 from YForum.YServer.services.post_service import resolve_thread_root_id
-from tests.test_post_service import TID, user_payload
 
 pytestmark = pytest.mark.unit
 
@@ -59,7 +59,9 @@ def check_invariants(services, engine):
         members = [i for i, r in by_id.items() if r["thread_id"] == root]
         tree = services.thread_service.get_thread_tree({"post_id": root, "limit": 2000})
         assert tree["thread_root_id"] == root
-        assert [p["post_id"] for p in tree["posts"]] == sorted(members, key=lambda i: by_id[i]["seq"])
+        assert [p["post_id"] for p in tree["posts"]] == sorted(
+            members, key=lambda i: by_id[i]["seq"]
+        )
         assert len(services.thread_service.post_thread({"post_id": root})) == len(members)
 
 
@@ -75,9 +77,7 @@ def test_random_threads_keep_their_invariants(operations):
         engine = create_database_engine({"type": "sqlite", "sqlite": {"filename": "p.db"}}, folder)
         Base.metadata.create_all(engine)
         services = build_services(engine, logger=logging.getLogger("t"))
-        users = [
-            services.user_service.register(user_payload(f"u{i}"))["id"] for i in range(3)
-        ]
+        users = [services.user_service.register(user_payload(f"u{i}"))["id"] for i in range(3)]
         created = []
         for n, (kind, who, pick) in enumerate(operations):
             if kind == "post" or not created:
@@ -90,7 +90,12 @@ def test_random_threads_keep_their_invariants(operations):
                 parent = created[int(pick * len(created))]
                 created.append(
                     services.post_service.create_comment(
-                        {"user_id": users[who], "post_id": parent, "text": f"comment number {n}", "tid": TID}
+                        {
+                            "user_id": users[who],
+                            "post_id": parent,
+                            "text": f"comment number {n}",
+                            "tid": TID,
+                        }
                     )["comment_id"]
                 )
         check_invariants(services, engine)

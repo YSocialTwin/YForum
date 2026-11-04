@@ -11,12 +11,12 @@ import logging
 import pytest
 from sqlalchemy.orm import Session
 
+from tests.test_post_service import user_payload
 from YForum.ids import new_id
 from YForum.legacy_ids import legacy_id
 from YForum.YServer.classes.models import Round, SysMessage
 from YForum.YServer.service_factory import build_services
 from YForum.YServer.services.errors import InvalidRequest
-from tests.test_post_service import user_payload
 
 pytestmark = pytest.mark.unit
 
@@ -47,11 +47,29 @@ def test_filters_user_and_round(env, sqlite_engine):
     """Port of test_get_active_system_messages_filters_user_and_round (rounds are numbered by seq)."""
     services, users, rounds = env
     active = add(
-        sqlite_engine, type="moderation", to_uid=users["u9"], message="Prefix the reply with MOD NOTICE.",
-        from_round=rounds[4], duration=4,
+        sqlite_engine,
+        type="moderation",
+        to_uid=users["u9"],
+        message="Prefix the reply with MOD NOTICE.",
+        from_round=rounds[4],
+        duration=4,
     )
-    add(sqlite_engine, type="moderation", to_uid=users["u9"], message="Too early.", from_round=rounds[10], duration=2)
-    add(sqlite_engine, type="moderation", to_uid=users["u10"], message="Other user.", from_round=rounds[4], duration=4)
+    add(
+        sqlite_engine,
+        type="moderation",
+        to_uid=users["u9"],
+        message="Too early.",
+        from_round=rounds[10],
+        duration=2,
+    )
+    add(
+        sqlite_engine,
+        type="moderation",
+        to_uid=users["u10"],
+        message="Other user.",
+        from_round=rounds[4],
+        duration=4,
+    )
     answer = services.system_message_service.get_active_system_messages(
         {"user_id": users["u9"], "tid": rounds[6]}
     )
@@ -75,7 +93,9 @@ def test_duration_bounds_and_default_round(env, sqlite_engine):
     )
     assert [bool(ask(rounds[n])) for n in (3, 4, 8, 9)] == [False, True, True, False]
     # no tid: the latest round (12) is past the end of the message
-    assert services.system_message_service.get_active_system_messages({"user_id": users["u9"]}) == []
+    assert (
+        services.system_message_service.get_active_system_messages({"user_id": users["u9"]}) == []
+    )
     add(sqlite_engine, type="m", to_uid=users["u9"], message="open", from_round=None, duration=None)
     assert [m["message"] for m in ask(rounds[1])] == ["open"]
 
@@ -84,7 +104,12 @@ def test_returns_empty_list_when_none_match(env):
     """Port of test_get_active_system_messages_returns_empty_list_when_none_match + the golden edge cases."""
     services, users, rounds = env
     svc = services.system_message_service
-    assert svc.get_active_system_messages({"user_id": legacy_id("user_mgmt", 987654), "tid": rounds[6]}) == []
+    assert (
+        svc.get_active_system_messages(
+            {"user_id": legacy_id("user_mgmt", 987654), "tid": rounds[6]}
+        )
+        == []
+    )
     assert svc.get_active_system_messages({"user_id": None}) == []
     assert svc.get_active_system_messages({"user_id": users["u9"], "tid": "x"}) == []
     for bad in (None, [], {"user_id": "abc"}):
@@ -95,8 +120,17 @@ def test_returns_empty_list_when_none_match(env):
 
 def test_unplaced_round_makes_every_message_inactive_but_legacy_round_ids_work(env, sqlite_engine):
     services, users, rounds = env
-    add(sqlite_engine, type="m", to_uid=users["u9"], message="x", from_round=legacy_id("rounds", 2), duration=None)
+    add(
+        sqlite_engine,
+        type="m",
+        to_uid=users["u9"],
+        message="x",
+        from_round=legacy_id("rounds", 2),
+        duration=None,
+    )
     svc = services.system_message_service
     # rounds of the golden replay have no row: the number they were built from is used
     assert svc.get_active_system_messages({"user_id": users["u9"], "tid": legacy_id("rounds", 5)})
-    assert not svc.get_active_system_messages({"user_id": users["u9"], "tid": legacy_id("rounds", 1)})
+    assert not svc.get_active_system_messages(
+        {"user_id": users["u9"], "tid": legacy_id("rounds", 1)}
+    )

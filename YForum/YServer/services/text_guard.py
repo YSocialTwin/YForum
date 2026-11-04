@@ -136,7 +136,6 @@ def payload_has_prompt_scaffold(value):
     return False
 
 
-
 def prompt_scaffold_body(field_name):
     """Body of the 422 answer of a text that is scaffold or empty (same keys as the reference)."""
     return {"status": 422, "error": "prompt_scaffold_detected", "field": str(field_name or "")}

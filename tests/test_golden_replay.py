@@ -45,7 +45,9 @@ def test_every_step_of_an_f3_route_matches_or_is_a_declared_deviation(group, rep
     unexpected, stale = split_outcomes(group, outcomes)
     report = [f"{o.name}: {o.path} expected {o.expected!r} got {o.got!r}" for o in unexpected]
     assert not unexpected, "unexplained differences:\n" + "\n".join(report)
-    assert not stale, "declared deviations that no longer differ: " + ", ".join(o.name for o in stale)
+    assert not stale, "declared deviations that no longer differ: " + ", ".join(
+        o.name for o in stale
+    )
 
 
 @pytest.mark.parametrize("group", GROUPS)
@@ -59,4 +61,6 @@ def test_the_replay_covers_normal_and_edge_steps_of_f3_routes(group, replayed):
     outcomes, _ = replayed(group)
     played = [o for o in outcomes if o.outcome != "skipped"]
     assert played and {o.kind for o in played if not o.seed} <= {"normal", "edge"}
-    assert len(played) + sum(1 for o in outcomes if o.outcome == "skipped") == len(load_steps(group))
+    assert len(played) + sum(1 for o in outcomes if o.outcome == "skipped") == len(
+        load_steps(group)
+    )

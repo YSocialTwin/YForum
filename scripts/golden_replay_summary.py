@@ -26,8 +26,11 @@ from tests.support.route_client import RouteClient  # noqa: E402
 
 
 def summarize() -> dict:
-    result = {"groups": {}, "routes": defaultdict(lambda: {"steps": 0, "pass": 0, "deviating": 0, "unexplained": 0}),
-              "snapshot_problems": []}
+    result = {
+        "groups": {},
+        "routes": defaultdict(lambda: {"steps": 0, "pass": 0, "deviating": 0, "unexplained": 0}),
+        "snapshot_problems": [],
+    }
     declared = declared_deviations()
     for group in GROUPS:
         with tempfile.TemporaryDirectory() as folder:
@@ -69,13 +72,22 @@ def main(argv=None) -> int:
     if args.json:
         print(json.dumps(data))
     else:
-        print(f"{'group':<18}{'steps':>6}{'replayed':>9}{'pass':>6}{'deviating':>10}{'unexplained':>12}{'skipped':>9}")
+        print(
+            f"{'group':<18}{'steps':>6}{'replayed':>9}{'pass':>6}{'deviating':>10}{'unexplained':>12}{'skipped':>9}"
+        )
         for name, g in data["groups"].items():
-            print(f"{name:<18}{g['steps']:>6}{g['replayed']:>9}{g['pass']:>6}{g['deviating']:>10}"
-                  f"{g['unexplained']:>12}{g['skipped_other_phase']:>9}")
-        total = {k: sum(g[k] for g in data["groups"].values()) for k in ("replayed", "pass", "deviating", "unexplained")}
-        print(f"TOTAL replayed={total['replayed']} pass={total['pass']} deviating={total['deviating']} "
-              f"unexplained={total['unexplained']}")
+            print(
+                f"{name:<18}{g['steps']:>6}{g['replayed']:>9}{g['pass']:>6}{g['deviating']:>10}"
+                f"{g['unexplained']:>12}{g['skipped_other_phase']:>9}"
+            )
+        total = {
+            k: sum(g[k] for g in data["groups"].values())
+            for k in ("replayed", "pass", "deviating", "unexplained")
+        }
+        print(
+            f"TOTAL replayed={total['replayed']} pass={total['pass']} deviating={total['deviating']} "
+            f"unexplained={total['unexplained']}"
+        )
         for problem in data["snapshot_problems"]:
             print("snapshot:", problem)
     return 0 if bad == 0 else 1

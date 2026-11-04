@@ -45,7 +45,9 @@ def user_payload(name):
 def world(sqlite_engine):
     def make(config=None):
         services = build_services(sqlite_engine, config, logging.getLogger("t"))
-        users = {n: services.user_service.register(user_payload(n))["id"] for n in ("u1", "u2", "u3")}
+        users = {
+            n: services.user_service.register(user_payload(n))["id"] for n in ("u1", "u2", "u3")
+        }
         return services, users
 
     return make
@@ -156,7 +158,12 @@ def test_comment_idempotency_and_dedupe(env):
     assert again["comment_id"] == first["comment_id"] and again["deduped"] is True
     # another round is a new comment
     later = services.post_service.create_comment(
-        {"user_id": users["u2"], "post_id": root, "text": "Idempotency probe text", "tid": legacy_id("rounds", 4)}
+        {
+            "user_id": users["u2"],
+            "post_id": root,
+            "text": "Idempotency probe text",
+            "tid": legacy_id("rounds", 4),
+        }
     )
     assert later["deduped"] is False and later["comment_id"] != first["comment_id"]
 
@@ -165,9 +172,28 @@ def test_comment_errors(env):
     services, users = env
     root = post(services, users)
     for data, status in (
-        ({"user_id": users["u2"], "post_id": legacy_id("post", 9999), "text": "Orphan", "tid": TID}, 400),
-        ({"user_id": legacy_id("user_mgmt", 999), "post_id": root, "text": "Ghost", "tid": TID}, 400),
-        ({"user_id": users["u2"], "post_id": root, "text": "Memory context says hello", "tid": TID}, 422),
+        (
+            {
+                "user_id": users["u2"],
+                "post_id": legacy_id("post", 9999),
+                "text": "Orphan",
+                "tid": TID,
+            },
+            400,
+        ),
+        (
+            {"user_id": legacy_id("user_mgmt", 999), "post_id": root, "text": "Ghost", "tid": TID},
+            400,
+        ),
+        (
+            {
+                "user_id": users["u2"],
+                "post_id": root,
+                "text": "Memory context says hello",
+                "tid": TID,
+            },
+            422,
+        ),
         ({"user_id": users["u2"], "post_id": root, "text": "   ", "tid": TID}, 422),
         ({"user_id": users["u2"], "post_id": root, "text": "hi"}, 500),
     ):
@@ -201,17 +227,28 @@ def test_thread_views(env):
     assert services.thread_service.post_thread({"post_id": "abc"})["status"] == 400
     assert services.thread_service.post_thread({})["status"] == 400
     assert services.thread_service.post_thread(None)["status"] == 400
-    assert services.thread_service.post_thread({"post_id": legacy_id("post", 9999)})["status"] == 404
+    assert (
+        services.thread_service.post_thread({"post_id": legacy_id("post", 9999)})["status"] == 404
+    )
     tree = services.thread_service.get_thread_tree({"post_id": c1, "limit": 2})
     assert tree["thread_root_id"] == root and [p["username"] for p in tree["posts"]] == ["u1", "u2"]
     assert tree["posts"][0]["comment_to"] is None and tree["posts"][1]["comment_to"] == root
     for limit in (0, -5, "x"):  # out-of-range limits fall back to the default of 200
-        assert len(services.thread_service.get_thread_tree({"post_id": root, "limit": limit})["posts"]) == 3
-    for bad, status in ((None, 400), ({"post_id": None}, 400), ({"post_id": legacy_id("post", 5)}, 404)):
+        assert (
+            len(services.thread_service.get_thread_tree({"post_id": root, "limit": limit})["posts"])
+            == 3
+        )
+    for bad, status in (
+        (None, 400),
+        ({"post_id": None}, 400),
+        ({"post_id": legacy_id("post", 5)}, 404),
+    ):
         with pytest.raises(InvalidRequest) as info:
             services.thread_service.get_thread_tree(bad)
         assert info.value.status == status
-    assert services.thread_service.get_thread_root({"post_id": legacy_id("post", 9999)}) == {"status": 404}
+    assert services.thread_service.get_thread_root({"post_id": legacy_id("post", 9999)}) == {
+        "status": 404
+    }
     with pytest.raises(InvalidRequest):
         services.thread_service.get_thread_root({})
     with pytest.raises(InvalidRequest):
@@ -225,12 +262,16 @@ def test_annotations_follow_the_flags(world, sqlite_engine):
 
     seed_reference_data(sqlite_engine)
     stub = lambda text: {"pos": 0.6, "neg": 0.0, "neu": 0.4, "compound": 0.7}  # noqa: E731
-    services, users = world(ServiceConfig(sentiment_annotation=True, emotion_annotation=True, sentiment_fn=stub))
+    services, users = world(
+        ServiceConfig(sentiment_annotation=True, emotion_annotation=True, sentiment_fn=stub)
+    )
     topic = legacy_id("interests", 1)
     root = post(services, users, topics=[topic], emotions=["joy", "nonsense"])
     child = comment(services, users, "u2", root, "A reply")["comment_id"]
     with sqlite_engine.connect() as c:
-        sentiments = c.execute(sql("SELECT post_id, is_post, is_comment, sentiment_parent FROM post_sentiment")).all()
+        sentiments = c.execute(
+            sql("SELECT post_id, is_post, is_comment, sentiment_parent FROM post_sentiment")
+        ).all()
         emotions = c.execute(sql("SELECT count(*) FROM post_emotions")).scalar()
     assert (root, 1, 0, "") in sentiments and (child, 0, 1, "pos") in sentiments
     assert emotions == 1  # the unknown emotion is ignored

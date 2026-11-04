@@ -150,9 +150,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description="Progress by phase from routes.csv and phases.md")
     parser.add_argument("--routes", default=str(ROOT / "docs" / "parity" / "routes.csv"))
     parser.add_argument("--phases", default=str(ROOT / "docs" / "phases.md"))
-    parser.add_argument(
-        "--route-tests", default=str(ROOT / "docs" / "parity" / "route_tests.csv")
-    )
+    parser.add_argument("--route-tests", default=str(ROOT / "docs" / "parity" / "route_tests.csv"))
     parser.add_argument("--run-tests", action="store_true", help="also execute the listed tests")
     parser.add_argument("--json", action="store_true", help="machine-readable output")
     args = parser.parse_args(argv)

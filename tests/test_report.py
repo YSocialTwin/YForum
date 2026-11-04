@@ -11,6 +11,7 @@ import logging
 import pytest
 from sqlalchemy import create_engine, inspect, text
 
+from tests.test_post_service import TID, post, user_payload
 from YForum.legacy_ids import legacy_id
 from YForum.YClient.classes.ray_models import ActionDTO
 from YForum.YServer.action_processors.base_processor import ActionContext
@@ -18,7 +19,6 @@ from YForum.YServer.action_processors.report_processor import ReportProcessor
 from YForum.YServer.classes.schema_migrations import apply_migrations
 from YForum.YServer.service_factory import build_services
 from YForum.YServer.services.errors import InvalidRequest
-from tests.test_post_service import TID, post, user_payload
 
 pytestmark = pytest.mark.unit
 
@@ -61,8 +61,18 @@ def test_type_is_trimmed_and_lowered_and_checked(env, sqlite_engine):
 def test_unknown_user_or_post_is_404_in_the_body(env):
     services, users = env
     pid = post(services, users, "u1")
-    ghost_post = {"user_id": users["u2"], "post_id": legacy_id("post", 9999), "type": "toxic", "tid": TID}
-    ghost_user = {"user_id": legacy_id("user_mgmt", 999), "post_id": pid, "type": "toxic", "tid": TID}
+    ghost_post = {
+        "user_id": users["u2"],
+        "post_id": legacy_id("post", 9999),
+        "type": "toxic",
+        "tid": TID,
+    }
+    ghost_user = {
+        "user_id": legacy_id("user_mgmt", 999),
+        "post_id": pid,
+        "type": "toxic",
+        "tid": TID,
+    }
     assert services.report_service.report_post(ghost_post) == {"status": 404}
     assert services.report_service.report_post(ghost_user) == {"status": 404}
 
@@ -86,9 +96,13 @@ def test_processor(env, sqlite_engine):
     processor = ReportProcessor(services)
     ok = processor.process(ActionDTO(users["u2"], "REPORT_TOXIC", {"post_id": pid}), context)
     assert ok.success and ok.metadata["report_id"] == ok.new_ids[0]
-    ok = processor.process(ActionDTO(users["u2"], "REPORT", {"post_id": pid, "type": "offensive"}), context)
+    ok = processor.process(
+        ActionDTO(users["u2"], "REPORT", {"post_id": pid, "type": "offensive"}), context
+    )
     assert ok.success
-    bad = processor.process(ActionDTO(users["u2"], "REPORT", {"post_id": pid, "type": "spam"}), context)
+    bad = processor.process(
+        ActionDTO(users["u2"], "REPORT", {"post_id": pid, "type": "spam"}), context
+    )
     assert not bad.success and "invalid report type" in bad.error
     assert [r[0] for r in rows(sqlite_engine)] == ["toxic", "offensive"]
 

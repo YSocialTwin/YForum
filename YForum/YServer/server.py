@@ -392,7 +392,9 @@ def _service_method(name: str, service: str, method: str):
 
     call.__name__ = name
     call.__qualname__ = f"ForumServerCore.{name}"
-    call.__doc__ = f"Route of the reference served by ``{service}.{method}`` (plain data in and out)."
+    call.__doc__ = (
+        f"Route of the reference served by ``{service}.{method}`` (plain data in and out)."
+    )
     return call
 
 

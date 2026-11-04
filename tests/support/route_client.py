@@ -49,8 +49,13 @@ ID_FIELDS = {
 LIST_ID_FIELDS = {"topics": "interests"}
 
 # keys that the reference does not send (the id of what was created): removed from the answer
-HIDDEN_KEYS = {"id": {"/register"}, "post_id": {"/post"}, "reaction_id": {"/reaction"},
-               "follow_id": {"/follow"}, "report_id": {"/report"}}
+HIDDEN_KEYS = {
+    "id": {"/register"},
+    "post_id": {"/post"},
+    "reaction_id": {"/reaction"},
+    "follow_id": {"/follow"},
+    "report_id": {"/report"},
+}
 
 # path -> (server method, True when an empty body is read as {} instead of failing)
 HANDLERS = {
@@ -243,7 +248,10 @@ class RouteClient:
         pk = PRIMARY_KEYS.get(table, "id")
         order = "seq" if table in m.SEQ_TABLES else pk
         with self.engine.connect() as conn:
-            rows = [dict(r._mapping) for r in conn.execute(text(f'SELECT * FROM "{table}" ORDER BY {order}'))]
+            rows = [
+                dict(r._mapping)
+                for r in conn.execute(text(f'SELECT * FROM "{table}" ORDER BY {order}'))
+            ]
         for row in rows:
             row.pop("seq", None)
         return to_reference_ids(rows)

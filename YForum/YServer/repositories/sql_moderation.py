@@ -19,8 +19,6 @@ class SQLReportRepository(SQLRepository, ReportRepository):
         return report_id
 
 
-
-
 class SQLSystemMessageRepository(SQLRepository, SystemMessageRepository):
     def get_system_messages(self, to_uid: str) -> List[Dict[str, Any]]:
         with self.session() as session:
@@ -38,7 +36,9 @@ class SQLSystemMessageRepository(SQLRepository, SystemMessageRepository):
                 for m in messages
             ]
         # sys_messages has no seq: oldest start round first, then id, so the order is stable
-        return sorted(found, key=lambda m: (m["from_round_seq"] is None, m["from_round_seq"] or 0, m["id"]))
+        return sorted(
+            found, key=lambda m: (m["from_round_seq"] is None, m["from_round_seq"] or 0, m["id"])
+        )
 
     def latest_round_seq(self) -> Optional[int]:
         with self.session() as session:

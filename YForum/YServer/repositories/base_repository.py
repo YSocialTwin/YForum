@@ -72,7 +72,9 @@ class PostRepository(BaseRepository):
         """Delete a post (a comment that is left empty after its mentions are stripped)."""
 
     @abstractmethod
-    def find_comment_by_action(self, user_id: str, client_action_id: str) -> Optional[Dict[str, Any]]:
+    def find_comment_by_action(
+        self, user_id: str, client_action_id: str
+    ) -> Optional[Dict[str, Any]]:
         """The post a user created with this idempotency token."""
 
     @abstractmethod
@@ -114,7 +116,9 @@ class PostRepository(BaseRepository):
         """Insert a sentiment row."""
 
     @abstractmethod
-    def get_thread_posts(self, thread_root_id: str, limit: Optional[int] = None) -> List[Dict[str, Any]]:
+    def get_thread_posts(
+        self, thread_root_id: str, limit: Optional[int] = None
+    ) -> List[Dict[str, Any]]:
         """Posts whose ``thread_id`` is the root, oldest first, each with ``username`` and the image description."""
 
     @abstractmethod

@@ -75,7 +75,10 @@ class SQLUserRepository(SQLRepository, UserRepository):
                         session, Reactions, Reactions.post_id == post.id, Reactions.type == "like"
                     ),
                     "dislikes": count(
-                        session, Reactions, Reactions.post_id == post.id, Reactions.type == "dislike"
+                        session,
+                        Reactions,
+                        Reactions.post_id == post.id,
+                        Reactions.type == "dislike",
                     ),
                     "comments": count(session, Post, Post.comment_to == post.id),
                 }

@@ -28,7 +28,11 @@ class SystemMessageService:
             return False
         if start is not None and current < start:
             return False
-        if start is not None and message["duration"] is not None and current > start + int(message["duration"]):
+        if (
+            start is not None
+            and message["duration"] is not None
+            and current > start + int(message["duration"])
+        ):
             return False
         return True
 
@@ -48,7 +52,10 @@ class SystemMessageService:
             current = self.repo.resolve_round_seq(tid)
             placeable = current is not None
         return [
-            {key: message[key] for key in ("id", "type", "message", "to_uid", "from_round", "duration")}
+            {
+                key: message[key]
+                for key in ("id", "type", "message", "to_uid", "from_round", "duration")
+            }
             for message in self.repo.get_system_messages(user_id)
             if self._active(message, current, placeable)
         ]

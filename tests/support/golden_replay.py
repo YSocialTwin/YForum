@@ -46,11 +46,15 @@ def f3_paths() -> set:
 
 
 def load_steps(group: str) -> List[dict]:
-    return json.loads((ROOT / "tests" / "golden" / group / "requests.json").read_text(encoding="utf-8"))
+    return json.loads(
+        (ROOT / "tests" / "golden" / group / "requests.json").read_text(encoding="utf-8")
+    )
 
 
 def load_snapshot(group: str) -> Dict[str, list]:
-    return json.loads((ROOT / "tests" / "golden" / group / "db_snapshot.json").read_text(encoding="utf-8"))
+    return json.loads(
+        (ROOT / "tests" / "golden" / group / "db_snapshot.json").read_text(encoding="utf-8")
+    )
 
 
 def declared_deviations() -> Dict[Tuple[str, str], str]:
@@ -107,7 +111,9 @@ def replay_group(group: str, client: RouteClient) -> List[StepOutcome]:
             outcomes.append(StepOutcome(outcome="skipped", detail="route of a later phase", **base))
             continue
         assert path in HANDLERS or path in SPECIAL, path
-        status, body = client.request(step.get("method", "POST"), path, step.get("json"), step.get("query"))
+        status, body = client.request(
+            step.get("method", "POST"), path, step.get("json"), step.get("query")
+        )
         expected = (step["status"], step["response"] if step["status"] < 500 else "<html>")
         got = (status, body if status < 500 else "<html>")
         ok = matches(step, status, body)
@@ -151,7 +157,9 @@ def snapshot_differences(group: str, client: RouteClient) -> List[str]:
         drop = set(ignored)
 
         def clean(row: dict, columns=None) -> dict:
-            return {k: v for k, v in row.items() if k not in drop and (columns is None or k in columns)}
+            return {
+                k: v for k, v in row.items() if k not in drop and (columns is None or k in columns)
+            }
 
         if table == "reactions":
             # DV-1: the reference keeps a reaction row for a post id that is not a number before it answers 500
@@ -175,5 +183,7 @@ def snapshot_differences(group: str, client: RouteClient) -> List[str]:
         if expected != got:
             extra = [r["id"] for r in got if r not in expected]
             missing = [r["id"] for r in expected if r not in got]
-            problems.append(f"{group}.{table}: ids only in YForum {extra}, only in the reference {missing}")
+            problems.append(
+                f"{group}.{table}: ids only in YForum {extra}, only in the reference {missing}"
+            )
     return problems

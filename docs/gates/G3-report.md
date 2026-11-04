@@ -2,7 +2,7 @@
 
 Esito di G3: **in attesa della persona**.
 
-Controlli automatici: **PASS**. Fase F3: servizi server e processori di azione (nucleo). Commit `a99118e`, 2026-11-04 (UTC).
+Controlli automatici: **PASS**. Fase F3: servizi server e processori di azione (nucleo). Commit `8bbe1c3` (working tree with uncommitted changes), 2026-11-04 (UTC).
 
 Generato da `scripts/run_gate_tests.sh G3`; non si modifica a mano. G3 è un gate **della persona**: lo script raccoglie le evidenze e non decide. Un esito PASS dei controlli automatici non è un'approvazione.
 
@@ -10,14 +10,14 @@ Generato da `scripts/run_gate_tests.sh G3`; non si modifica a mano. G3 è un gat
 
 | Controllo | Esito | Evidenza |
 |---|---|---|
-| Lint come nella CI (flake8, black, isort) | SALTATO | `strumenti di lint non installati in questo ambiente` |
-| Test della CI (marker unit e integration) | PASS | `392 passed, 11 skipped, 6 deselected in 32.64s` |
-| Replay delle tracce d'oro di tutte le rotte di F3 (id mappati, corpo esatto, database finale) | PASS | `18 passed in 2.15s` |
-| Test portati dal riferimento (report, moderazione, messaggi di sistema, contratti dei contenuti) | PASS | `53 passed in 2.28s` |
-| Test di proprieta e scrittori concorrenti (Hypothesis derandomizzato, thread in parallelo) | PASS | `8 passed in 2.52s` |
+| Lint come nella CI (flake8, black, isort) | PASS | `lint passed` |
+| Test della CI (marker unit e integration) | PASS | `392 passed, 11 skipped, 6 deselected in 22.10s` |
+| Replay delle tracce d'oro di tutte le rotte di F3 (id mappati, corpo esatto, database finale) | PASS | `18 passed in 2.50s` |
+| Test portati dal riferimento (report, moderazione, messaggi di sistema, contratti dei contenuti) | PASS | `53 passed in 2.19s` |
+| Test di proprieta e scrittori concorrenti (Hypothesis derandomizzato, thread in parallelo) | PASS | `8 passed in 2.38s` |
 | parity_status: nessuna rotta di una fase chiusa e rossa | PASS | `Routes covered by finished phases: 9/73 (12%)` |
-| Provenienza e indipendenza | PASS | `73 passed in 1.84s` |
-| Scrittori su due attori Ray e regressione G1/G2 (marker ray) | PASS | `5 passed, 404 deselected in 30.87s` |
+| Provenienza e indipendenza | PASS | `73 passed in 1.80s` |
+| Scrittori su due attori Ray e regressione G1/G2 (marker ray) | PASS | `5 passed, 404 deselected in 30.70s` |
 | Nessun processo Ray orfano | PASS | `0 nuovi processi` |
 
 ## Criteri di G3, uno per uno
@@ -35,7 +35,7 @@ Generato da `scripts/run_gate_tests.sh G3`; non si modifica a mano. G3 è un gat
 
 ## Note
 
-- Test CI: `392 passed, 11 skipped, 6 deselected in 32.64s`. Test Ray: `5 passed, 404 deselected in 30.87s`.
+- Test CI: `392 passed, 11 skipped, 6 deselected in 22.10s`. Test Ray: `5 passed, 404 deselected in 30.70s`.
 - Se la riga di lint è SALTATO, black, isort e flake8 non erano installati dove il gate è stato eseguito.
 - I test marcati `ray` restano fuori dalla CI.
 

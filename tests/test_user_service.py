@@ -117,23 +117,26 @@ def test_get_user_id(svc):
 
 def test_update_user_sets_recommenders_and_ignores_unknown(svc):
     svc.register(payload())
-    assert svc.update_user({"username": "g10a", "email": "g10a@example.org", "recsys_type": "x"}) == {
-        "status": 200
-    }
-    assert svc.update_user({"username": "g10a", "email": "g10a@example.org", "frecsys_type": "y"}) == {
-        "status": 200
-    }
+    assert svc.update_user(
+        {"username": "g10a", "email": "g10a@example.org", "recsys_type": "x"}
+    ) == {"status": 200}
+    assert svc.update_user(
+        {"username": "g10a", "email": "g10a@example.org", "frecsys_type": "y"}
+    ) == {"status": 200}
     user = svc.get_user({"username": "g10a", "email": "g10a@example.org"})
     assert (user["rec_sys"], user["frec_sys"]) == ("x", "y")
-    assert svc.update_user({"username": "ghost", "email": "g@x", "recsys_type": "x"}) == {"status": 200}
+    assert svc.update_user({"username": "ghost", "email": "g@x", "recsys_type": "x"}) == {
+        "status": 200
+    }
     with pytest.raises(InvalidRequest):
         svc.update_user({"email": "g10a@example.org"})
 
 
 def test_author_of_a_post_and_timeline(sqlite_engine, svc):
+    from sqlalchemy.orm import Session
+
     from YForum.ids import new_id
     from YForum.YServer.classes.models import Post, Reactions
-    from sqlalchemy.orm import Session
 
     uid = svc.register(payload())["id"]
     other = svc.register(payload("g10b"))["id"]

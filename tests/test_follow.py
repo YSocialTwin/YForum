@@ -9,6 +9,7 @@ import logging
 import pytest
 from sqlalchemy import text
 
+from tests.test_post_service import TID, user_payload
 from YForum.legacy_ids import legacy_id
 from YForum.YClient.classes.ray_models import ActionDTO
 from YForum.YServer.action_processors.base_processor import ActionContext
@@ -16,7 +17,6 @@ from YForum.YServer.action_processors.follow_processor import FollowProcessor
 from YForum.YServer.action_processors.unfollow_processor import UnfollowProcessor
 from YForum.YServer.service_factory import build_services
 from YForum.YServer.services.errors import InvalidRequest
-from tests.test_post_service import TID, user_payload
 
 pytestmark = pytest.mark.unit
 
@@ -25,8 +25,7 @@ pytestmark = pytest.mark.unit
 def env(sqlite_engine):
     services = build_services(sqlite_engine, logger=logging.getLogger("t"))
     users = {
-        n: services.user_service.register(user_payload(n))["id"]
-        for n in ("alice", "bob", "carol")
+        n: services.user_service.register(user_payload(n))["id"] for n in ("alice", "bob", "carol")
     }
     return services, users
 
@@ -126,7 +125,11 @@ def test_processors(env, sqlite_engine):
         ActionDTO(users["alice"], "FOLLOW", {"target": users["alice"]}), context
     )
     assert noop.success and noop.new_ids == []
-    assert not FollowProcessor(services).process(
-        ActionDTO(users["alice"], "FOLLOW", {"target": legacy_id("user_mgmt", 9)}), context
-    ).success
+    assert (
+        not FollowProcessor(services)
+        .process(
+            ActionDTO(users["alice"], "FOLLOW", {"target": legacy_id("user_mgmt", 9)}), context
+        )
+        .success
+    )
     assert not FollowProcessor(services).validate(ActionDTO(users["alice"], "FOLLOW", {}))

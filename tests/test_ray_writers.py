@@ -40,35 +40,55 @@ def test_two_ray_clients_write_in_parallel_without_duplicates_or_losses(tmp_path
         for name in ("w1", "w2"):
             data = dict(user_payload(name), joined_on=state["round_id"])
             users.append(ray.get(server.register_user.remote(data))["id"])
-        root = ray.get(server.add_post.remote({"user_id": users[0], "tweet": "root", "tid": state["round_id"]}))[
-            "post_id"
-        ]
+        root = ray.get(
+            server.add_post.remote({"user_id": users[0], "tweet": "root", "tid": state["round_id"]})
+        )["post_id"]
 
         @ray.remote
         class Writer:
             def __init__(self, server, user_id, root, round_id, name):
-                self.server, self.user_id, self.root, self.round_id, self.name = server, user_id, root, round_id, name
+                self.server, self.user_id, self.root, self.round_id, self.name = (
+                    server,
+                    user_id,
+                    root,
+                    round_id,
+                    name,
+                )
 
             def run(self, count):
                 made = []
                 for n in range(count):
                     answer = ray.get(
                         self.server.add_comment.remote(
-                            {"user_id": self.user_id, "post_id": self.root, "tid": self.round_id,
-                             "text": f"{self.name} comment {n}"}
+                            {
+                                "user_id": self.user_id,
+                                "post_id": self.root,
+                                "tid": self.round_id,
+                                "text": f"{self.name} comment {n}",
+                            }
                         )
                     )
                     made.append(answer["comment_id"])
                     ray.get(
                         self.server.add_reaction.remote(
-                            {"user_id": self.user_id, "post_id": self.root, "type": "like", "tid": self.round_id}
+                            {
+                                "user_id": self.user_id,
+                                "post_id": self.root,
+                                "type": "like",
+                                "tid": self.round_id,
+                            }
                         )
                     )
                 # the same action from both writers: it must exist once
                 shared = ray.get(
                     self.server.add_comment.remote(
-                        {"user_id": self.user_id, "post_id": self.root, "tid": self.round_id,
-                         "text": f"{self.name} says the shared thing", "client_action_id": "shared"}
+                        {
+                            "user_id": self.user_id,
+                            "post_id": self.root,
+                            "tid": self.round_id,
+                            "text": f"{self.name} says the shared thing",
+                            "client_action_id": "shared",
+                        }
                     )
                 )
                 return made, shared
@@ -79,19 +99,30 @@ def test_two_ray_clients_write_in_parallel_without_duplicates_or_losses(tmp_path
         ]
         (made1, shared1), (made2, shared2) = ray.get([w.run.remote(PER_WRITER) for w in writers])
         assert len(set(made1 + made2)) == 2 * PER_WRITER  # ids are all different
-        assert shared1["comment_id"] == shared2["comment_id"] and {shared1["deduped"], shared2["deduped"]} == {
+        assert shared1["comment_id"] == shared2["comment_id"] and {
+            shared1["deduped"],
+            shared2["deduped"],
+        } == {
             True,
             False,
         }
         # the typed path returns the created ids as well
-        results = ray.get(server.submit_actions.remote("c", [ActionDTO(users[1], "POST", {"content": "typed"})]))
+        results = ray.get(
+            server.submit_actions.remote("c", [ActionDTO(users[1], "POST", {"content": "typed"})])
+        )
         assert results[0].success and len(results[0].new_ids) == 1
 
         with sqlite3.connect(tmp_path / "ray_writers.db") as db:
             posts, seqs = db.execute("select count(*), count(distinct seq) from post").fetchone()
-            reactions, rseqs = db.execute("select count(*), count(distinct seq) from reactions").fetchone()
-            count = db.execute("select reaction_count from post where id = ?", (root,)).fetchone()[0]
-        assert posts == seqs == 1 + 2 * PER_WRITER + 1 + 1  # root, comments, the shared action once, the typed post
+            reactions, rseqs = db.execute(
+                "select count(*), count(distinct seq) from reactions"
+            ).fetchone()
+            count = db.execute("select reaction_count from post where id = ?", (root,)).fetchone()[
+                0
+            ]
+        assert (
+            posts == seqs == 1 + 2 * PER_WRITER + 1 + 1
+        )  # root, comments, the shared action once, the typed post
         assert reactions == rseqs == count == 2 * PER_WRITER
         ray.kill(server)
     finally:

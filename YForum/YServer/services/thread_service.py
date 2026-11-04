@@ -48,7 +48,10 @@ class ThreadService:
         root_id = resolve_thread_root_id(self.repo, post)
         if root_id is None:
             return []
-        return [f"@{row['username']} - {self._text(row)}\n" for row in self.repo.get_thread_posts(root_id)]
+        return [
+            f"@{row['username']} - {self._text(row)}\n"
+            for row in self.repo.get_thread_posts(root_id)
+        ]
 
     def get_thread_tree(self, data: Optional[Dict[str, Any]]) -> Dict[str, Any]:
         """``/get_thread_tree``: ``{"status": 200, "thread_root_id", "posts": [...]}`` in insertion order."""

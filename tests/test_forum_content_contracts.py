@@ -14,9 +14,9 @@ import logging
 import pytest
 from sqlalchemy import text
 
+from tests.test_post_service import TID, comment, post, user_payload
 from YForum.legacy_ids import legacy_id
 from YForum.YServer.service_factory import build_services
-from tests.test_post_service import TID, comment, post, user_payload
 
 pytestmark = pytest.mark.unit
 

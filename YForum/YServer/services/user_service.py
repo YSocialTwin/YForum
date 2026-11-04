@@ -48,7 +48,9 @@ class UserService:
         toxicity = require_key(data, "toxicity")
         daily_activity_level = data["daily_activity_level"] if "daily_activity_level" in data else 1
         # quirk of the reference, kept: the profession is read only when daily_activity_level is present
-        profession = require_key(data, "profession") if "daily_activity_level" in data else "unknown"
+        profession = (
+            require_key(data, "profession") if "daily_activity_level" in data else "unknown"
+        )
         is_page = data["is_page"] if "is_page" in data else 0
 
         existing = self.repo.find_user(username=username, email=email)
