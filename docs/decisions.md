@@ -264,3 +264,9 @@ stessa convenzione (`docs/parity/yweb_queries.md`), quindi invertire la memorizz
 Opzioni: A) replicare memorizzazione e risposta (scelta provvisoria: contratto dei dati e tracce d'oro identici, Q-4);
 B) memorizzare nel verso naturale e adattare YWeb in F12; C) replicare la memorizzazione ma correggere solo `username` in
 `/followers`. Raccomandazione: A in F3; la correzione di `username` (C) è una deviazione piccola da decidere a G3.
+
+## Esito G3 (2026-11-04)
+
+La persona ha chiesto di passare a F4 dopo il rapporto G3 senza contestare le voci aperte: registrato come via libera a G3.
+Restano valide le scelte provvisorie: Q-22 = A (ordine dei follow per `seq`), Q-23 = A (follow invertiti e `username` di `/followers` replicati),
+DV-1 e DV-2 (`docs/parity/deviations.md`) accettate. Qualunque obiezione si riapre in `deviations.md`.
