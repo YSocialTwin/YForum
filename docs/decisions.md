@@ -304,3 +304,17 @@ dati Redis di YSimulator (copia dei post recenti con scrittura a doppio canale).
 `leaning` di un utente non cambiano l'impronta; i test girano con un client in memoria, e con un Redis vero solo se
 `YF_REDIS_URL` risponde (qui non c'è: il test relativo è saltato). Raccomandazione: A in F4, B solo se serve davvero la
 velocità di Redis a 100.000 agenti.
+
+## Q-28 — Indici per i recommender a 10.000 utenti (F4)
+
+Misura (differenziale a 10.000 utenti, mediana per richiesta `/read`, `docs/gates/G4-report.md`): senza indici YForum è più lento del
+riferimento in 10 modi su 13 (da 1,2 a 2 volte, `common_user_interests` 146 contro 81 ms) perché il database è 8 volte più grande
+(id UUID di 36 caratteri al posto di interi, D-1) e le interrogazioni del riferimento leggono le tabelle per intero. Con gli indici
+di `PERFORMANCE_INDEXES` (`sql_recsys.py`: `post(reaction_count, seq)`, `post(user_id, seq)`, `post(thread_id)`, `reactions(post_id, type)`,
+`reactions(user_id)`, `follow(user_id, follower_id)`, `follow(follower_id)`, `post_topics(post_id)`, `user_interest(user_id)`,
+`user_interest(interest_id)`) tutti i 13 modi sono sotto la soglia di D-7 (mediana 4,3 ms contro 18,0 ms). Gli indici non fanno
+parte dello schema approvato a G2 (`docs/parity/schema_allowlist.md`: il riferimento non ne ha). Opzioni: A) lasciarli spenti
+(scelta provvisoria: nessun cambio di schema; il criterio dei tempi di G4 non è soddisfatto nella configurazione predefinita);
+B) crearli all'avvio del server (`ServiceConfig(extra={"recsys_indexes": True})` acceso dalla configurazione del server) e
+registrare A-16 in `schema_allowlist.md`; C) dichiararli nei modelli (stessa voce di allowlist, presenti anche nei database creati da
+`create_all`). Raccomandazione: B o C, con A-16; la persona decide con DV-5.

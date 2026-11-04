@@ -6,22 +6,42 @@
 # names a JSON-lines file written by an earlier run (``YF_DIFF_REPORT=<file> pytest -m differential``, with and without
 # ``YF_DIFF_INDEXES=1``): then the file is read and the report says so.
 
+# YF_G4_STATE=<folder>: each check stores its result there and a later run skips the checks already done (for runners that
+# limit the time of one command); delete the folder to start again.
+state="${YF_G4_STATE:-}"; [ -z "$state" ] || mkdir -p "$state"
+rcheck() {
+  local name="$1"
+  if [ -n "$state" ] && [ -f "$state/$name.row" ]; then
+    cat "$state/$name.row" >> "$rows"; cp "$state/$name.log" "$work/$name.log" 2>/dev/null || true
+    if [ -f "$state/$name.fail" ]; then nogo=1; cat "$state/$name.ev" >> "$evidence"; fi
+    echo "[$name] resumed from $state"; return 0
+  fi
+  local rows_before evidence_before; rows_before="$(wc -l < "$rows")"; evidence_before="$(wc -c < "$evidence")"
+  check "$@"
+  if [ -n "$state" ]; then
+    tail -n +"$((rows_before + 1))" "$rows" > "$state/$name.row"; cp "$work/$name.log" "$state/$name.log" 2>/dev/null || true
+    if tail -1 "$state/$name.row" | grep -q '| FAIL |'; then
+      : > "$state/$name.fail"; tail -c +"$((evidence_before + 1))" "$evidence" > "$state/$name.ev"
+    fi
+  fi
+}
+
 if "$PY" -m black --version >/dev/null 2>&1 && "$PY" -m isort --version >/dev/null 2>&1 && "$PY" -m flake8 --version >/dev/null 2>&1; then
-  check lint "Lint come nella CI (flake8, black, isort)" bash -c "
+  rcheck lint "Lint come nella CI (flake8, black, isort)" bash -c "
     $PY -m flake8 YForum run_server.py run_client.py run_offline_gateway.py --count --select=E9,F63,F7,F82 &&
     $PY -m black --check -q YForum tests scripts tools run_server.py run_client.py run_offline_gateway.py &&
     $PY -m isort --check-only -q YForum tests scripts tools run_server.py run_client.py run_offline_gateway.py && echo 'lint passed'"
 else
   echo "| Lint come nella CI (flake8, black, isort) | SALTATO | \`strumenti di lint non installati in questo ambiente\` |" >> "$rows"
 fi
-check ci "Test della CI (marker unit e integration: differenziale a 100 e 1.000 utenti e sul dataset reale ridotto)" $PY -m pytest -q -p no:cacheprovider -m "unit or integration" -rs
-check golden "Replay delle tracce d'oro delle rotte di F3 e F4 (/read, /search, /read_mentions, /follow_suggestions)" bash -c "
+rcheck ci "Test della CI (marker unit e integration: differenziale a 100 e 1.000 utenti e sul dataset reale ridotto)" $PY -m pytest -q -p no:cacheprovider -m "unit or integration" -rs
+rcheck golden "Replay delle tracce d'oro delle rotte di F3 e F4 (/read, /search, /read_mentions, /follow_suggestions)" bash -c "
   $PY -m pytest -q -p no:cacheprovider tests/test_golden_replay.py tests/test_route_client.py &&
   $PY scripts/golden_replay_summary.py > '$work/golden_summary.txt' && tail -3 '$work/golden_summary.txt'"
-check recsys "Test dei recommender, della variante Redis e dei descrittori del client" $PY -m pytest -q -p no:cacheprovider tests/test_recsys_read.py tests/test_recsys_followers.py tests/test_recsys_ranked.py tests/test_recsys_interests.py tests/test_recsys_similar.py tests/test_recsys_search_mentions.py tests/test_recsys_follow.py tests/test_recsys_cache.py tests/test_client_recsys.py tests/test_synth_forum.py -rs
-check parity "parity_status: nessuna rotta di una fase chiusa e rossa" bash -c "$PY scripts/parity_status.py > '$work/parity_table.txt'; rc=\$?; echo \"\$(grep -c ' verde ' '$work/parity_table.txt') routes verde, \$(grep -c 'non ancora' '$work/parity_table.txt') non ancora\"; grep -m1 'Routes covered' '$work/parity_table.txt'; exit \$rc"
-check provenance "Provenienza (hash dei file copiati, tabella) e indipendenza" $PY -m pytest -q -p no:cacheprovider tests/test_provenance.py tests/test_independence.py -rs
-check tiebreak "docs/parity/recsys-tiebreak.md documenta la regola di ordinamento (anche a parità) di ogni modo e rotta" bash -c "
+rcheck recsys "Test dei recommender, della variante Redis e dei descrittori del client" $PY -m pytest -q -p no:cacheprovider tests/test_recsys_read.py tests/test_recsys_followers.py tests/test_recsys_ranked.py tests/test_recsys_interests.py tests/test_recsys_similar.py tests/test_recsys_search_mentions.py tests/test_recsys_follow.py tests/test_recsys_cache.py tests/test_client_recsys.py tests/test_synth_forum.py -rs
+rcheck parity "parity_status: nessuna rotta di una fase chiusa e rossa" bash -c "$PY scripts/parity_status.py > '$work/parity_table.txt'; rc=\$?; echo \"\$(grep -c ' verde ' '$work/parity_table.txt') routes verde, \$(grep -c 'non ancora' '$work/parity_table.txt') non ancora\"; grep -m1 'Routes covered' '$work/parity_table.txt'; exit \$rc"
+rcheck provenance "Provenienza (hash dei file copiati, tabella) e indipendenza" $PY -m pytest -q -p no:cacheprovider tests/test_provenance.py tests/test_independence.py -rs
+rcheck tiebreak "docs/parity/recsys-tiebreak.md documenta la regola di ordinamento (anche a parità) di ogni modo e rotta" bash -c "
   for m in default rchrono rchrono_popularity rchrono_followers rchrono_followers_popularity top hot most_commented rchrono_comments common_interests common_user_interests similar_users_react similar_users_posts '/search' '/read_mentions' '/follow_suggestions'; do
     grep -q \"\\\`\$m\\\`\" docs/parity/recsys-tiebreak.md || { echo \"missing: \$m\"; exit 1; }; done; echo '16 voci presenti: passed'"
 
@@ -33,13 +53,13 @@ if [ -n "$diff_file" ] && [ -s "$diff_file" ]; then
 else
   diff_file="$work/diff10k.jsonl"; : > "$diff_file"
   diff_source="eseguito da questo script"
-  check diff10k "Differenziale a 10.000 utenti, tutti i modi e le rotte (configurazione predefinita)" bash -c "
+  rcheck diff10k "Differenziale a 10.000 utenti, tutti i modi e le rotte (configurazione predefinita)" bash -c "
     YF_DIFF_REPORT='$diff_file' $PY -m pytest -q -p no:cacheprovider -m differential tests/test_recsys_differential.py -rs"
-  check diff10k_idx "Differenziale a 10.000 utenti con gli indici opzionali (Q-28)" bash -c "
+  rcheck diff10k_idx "Differenziale a 10.000 utenti con gli indici opzionali (Q-28)" bash -c "
     YF_DIFF_INDEXES=1 YF_DIFF_REPORT='$diff_file' $PY -m pytest -q -p no:cacheprovider -m differential tests/test_recsys_differential.py -k 'mode_matches or follow_suggestions' -rs"
 fi
 check diffsummary "Differenziale a 10.000 utenti: nessuna differenza in nessun modo e rotta" bash -c "$PY scripts/g4_summary.py '$diff_file' > '$work/g4_table.txt'; rc=\$?; tail -2 '$work/g4_table.txt' | head -1; exit \$rc"
-check ray "Regressione G1/G2/G3 su Ray (marker ray)" $PY -m pytest -q -p no:cacheprovider -m ray
+rcheck ray "Regressione G1/G2/G3 su Ray (marker ray)" $PY -m pytest -q -p no:cacheprovider -m ray
 
 echo "[orphans] checking..."
 for _ in $(seq 1 60); do
