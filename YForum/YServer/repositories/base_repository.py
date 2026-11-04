@@ -1,0 +1,158 @@
+"""Abstract repository interfaces of the forum (same layering as YSimulator ``repositories/base_repository.py``).
+
+A repository owns the persistence of one family of entities and returns plain dicts with string identifiers (D-1),
+so a service never touches a session. The SQL implementations (``sql_*``) serve SQLite and PostgreSQL through
+SQLAlchemy; Redis is not used by the forum (the data of the reference lives in SQL, see ``database_adapter``).
+Insertion order is always ``seq`` (Q-2), never the identifier.
+"""
+
+from abc import ABC, abstractmethod
+from typing import Any, Dict, List, Optional
+
+
+class BaseRepository(ABC):
+    """Common operations."""
+
+    @abstractmethod
+    def health_check(self) -> bool:
+        """True when the database answers."""
+
+
+class UserRepository(BaseRepository):
+    """Users (``user_mgmt``)."""
+
+    @abstractmethod
+    def add_user(self, values: Dict[str, Any]) -> Optional[str]:
+        """Insert a user; the id of the new row, or None when a unique constraint refuses it."""
+
+    @abstractmethod
+    def get_user(self, user_id: str) -> Optional[Dict[str, Any]]:
+        """The user with this id."""
+
+    @abstractmethod
+    def find_user(
+        self, username: Optional[str] = None, email: Optional[str] = None
+    ) -> Optional[Dict[str, Any]]:
+        """The first user (by ``seq``) with the given username and/or email (an argument left None is not tested)."""
+
+    @abstractmethod
+    def update_user(self, user_id: str, values: Dict[str, Any]) -> bool:
+        """Set columns of a user."""
+
+    @abstractmethod
+    def get_post_author(self, post_id: str) -> Optional[Dict[str, Any]]:
+        """The user that wrote a post, None when the post or the user does not exist."""
+
+    @abstractmethod
+    def get_timeline(self, user_id: str) -> List[Dict[str, Any]]:
+        """Posts of a user, newest first (by ``seq``), each with its counts of reposts, likes, dislikes, comments."""
+
+
+class PostRepository(BaseRepository):
+    """Posts, comments, their annotations and the reactions to them."""
+
+    @abstractmethod
+    def get_post(self, post_id: str) -> Optional[Dict[str, Any]]:
+        """The post or comment with this id."""
+
+    @abstractmethod
+    def create_post(self, values: Dict[str, Any]) -> Optional[str]:
+        """Insert a post; the id, or None when a unique constraint refuses it (comment dedupe)."""
+
+    @abstractmethod
+    def update_post(self, post_id: str, values: Dict[str, Any]) -> bool:
+        """Set columns of a post."""
+
+    @abstractmethod
+    def delete_post(self, post_id: str) -> bool:
+        """Delete a post (a comment that is left empty after its mentions are stripped)."""
+
+    @abstractmethod
+    def find_comment_by_action(self, user_id: str, client_action_id: str) -> Optional[Dict[str, Any]]:
+        """The post a user created with this idempotency token."""
+
+    @abstractmethod
+    def find_comment_by_dedupe(
+        self, user_id: str, parent_id: str, round_id: str, dedupe_key: str
+    ) -> Optional[Dict[str, Any]]:
+        """The comment of a user on a parent in a round with this dedupe key."""
+
+    @abstractmethod
+    def add_post_topic(self, post_id: str, topic_id: str) -> str:
+        """Link a post to a topic (community); the id of the link."""
+
+    @abstractmethod
+    def get_post_topic_ids(self, post_id: str) -> List[str]:
+        """Topic ids linked to a post, in insertion order."""
+
+    @abstractmethod
+    def get_topic_names(self, topic_ids: List[str]) -> Dict[str, str]:
+        """Names of the topics (``interests``) that exist."""
+
+    @abstractmethod
+    def add_post_emotion(self, post_id: str, emotion: str) -> bool:
+        """Link a post to a known emotion by name; False when the emotion does not exist."""
+
+    @abstractmethod
+    def link_hashtag(self, post_id: str, hashtag: str) -> str:
+        """Link a post to a hashtag, creating the hashtag (case-insensitive) when new; the id of the hashtag."""
+
+    @abstractmethod
+    def add_mention(self, user_id: str, post_id: str, round_id: str) -> str:
+        """Record that a post mentions a user."""
+
+    @abstractmethod
+    def get_sentiment_rows(self, post_id: str) -> List[Dict[str, Any]]:
+        """Sentiment rows of the text of a post (``is_reaction = 0``, Q-5), in insertion order."""
+
+    @abstractmethod
+    def add_post_sentiment(self, values: Dict[str, Any]) -> str:
+        """Insert a sentiment row."""
+
+    @abstractmethod
+    def get_thread_posts(self, thread_root_id: str, limit: Optional[int] = None) -> List[Dict[str, Any]]:
+        """Posts whose ``thread_id`` is the root, oldest first, each with ``username`` and the image description."""
+
+    @abstractmethod
+    def add_reaction(self, values: Dict[str, Any]) -> Optional[str]:
+        """Insert a reaction; the id, or None when the database refuses it."""
+
+    @abstractmethod
+    def increment_reaction_count(self, post_id: str) -> bool:
+        """Add one to ``post.reaction_count`` (atomically); False when the post does not exist."""
+
+
+class FollowRepository(BaseRepository):
+    """Follow edges (stored as the reference stores them: ``follow.user_id`` follows ``follow.follower_id``)."""
+
+    @abstractmethod
+    def latest_edge(self, user_id: str, follower_id: str) -> Optional[Dict[str, Any]]:
+        """The most recent row (by ``seq``) for exactly this ordered pair."""
+
+    @abstractmethod
+    def add_edge(self, values: Dict[str, Any]) -> str:
+        """Insert a follow or unfollow row."""
+
+    @abstractmethod
+    def list_edges(self, user_id: str) -> List[Dict[str, Any]]:
+        """Every row whose ``user_id`` is this user, oldest first."""
+
+
+class ModerationRepository(BaseRepository):
+    """Reports and system messages."""
+
+    @abstractmethod
+    def add_report(self, values: Dict[str, Any]) -> str:
+        """Insert a report."""
+
+    @abstractmethod
+    def get_system_messages(self, to_uid: str) -> List[Dict[str, Any]]:
+        """System messages addressed to a user, with ``from_round_seq`` (the number of their start round)."""
+
+    @abstractmethod
+    def latest_round(self) -> Optional[Dict[str, Any]]:
+        """The most recent round (highest ``seq``) with its ``id`` and ``seq``."""
+
+    @abstractmethod
+    def resolve_round_seq(self, round_id: Optional[str]) -> Optional[int]:
+        """Number of a round for arithmetic (``rounds.seq``), None when it cannot be placed."""

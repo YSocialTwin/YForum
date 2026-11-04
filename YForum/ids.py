@@ -1,5 +1,5 @@
 # Provenance: adapted from YDating YDating/ids.py (commit 7279981).
-# Changes: namespace string yforum; agent_id_for removed (arrives with the population, F5); docstring
+# Changes: namespace string yforum; agent_id_for removed (arrives with the population, F5); F3: table-aware factory hook (set_table_factory, new_id_for) for the golden replay; docstring
 """Identifiers that are the same in two runs with the same seed (D-1: UUID strings).
 
 Random ``uuid4`` identifiers make two runs of the same experiment differ. ``new_id`` returns a UUID derived
@@ -28,3 +28,22 @@ def new_id() -> str:
         _state["counter"] += 1
         name = f"yforum|{_state['seed']}|{_state['epoch']}|{_state['counter']}"
     return str(uuid.uuid5(uuid.NAMESPACE_URL, name))
+
+
+_table_factory = None
+
+
+def set_table_factory(factory) -> None:
+    """Replace the identifier of the rows that services create (tests only; ``None`` restores ``new_id``).
+
+    ``factory(table)`` returns the id of the next row of ``table``. The golden replay uses it to give the n-th row of a
+    table the UUID that ``legacy_ids`` assigns to integer n, so that traces recorded with integer ids compare exactly.
+    """
+    global _table_factory
+    _table_factory = factory
+
+
+def new_id_for(table: str) -> str:
+    """Identifier of a new row of ``table``: ``new_id()`` unless a table factory is installed."""
+    factory = _table_factory
+    return factory(table) if factory is not None else new_id()

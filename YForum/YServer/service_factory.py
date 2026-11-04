@@ -1,0 +1,73 @@
+"""Service factory: builds the repositories and services of the forum server over one database.
+
+Same role as YSimulator ``YServer/service_factory.py``. ``build_services`` wires the SQL repositories (SQLite or
+PostgreSQL, through the engine of ``DatabaseManager``) into the services and returns the container that the action
+processors and the Ray server use; tests build the same container over a temporary database.
+"""
+
+import logging
+from dataclasses import dataclass, field
+from importlib import import_module
+from typing import Any, Callable, Dict, Optional
+
+# attribute of the container, module, class: repositories first (they take the engine provider)
+REPOSITORY_SPECS = [
+]
+
+# attribute of the container, module, class, names of the repositories (and optional services) it takes
+SERVICE_SPECS = [
+]
+
+
+@dataclass
+class ServiceConfig:
+    """Switches of the services (the annotation flags of the reference configuration, off by default)."""
+
+    sentiment_annotation: bool = False
+    emotion_annotation: bool = False
+    toxicity_annotation: bool = False
+    sentiment_fn: Optional[Callable[[str], Dict[str, float]]] = None
+    extra: Dict[str, Any] = field(default_factory=dict)
+
+    @classmethod
+    def from_simulation(cls, simulation_config: Optional[dict]) -> "ServiceConfig":
+        """The flags of the ``simulation``/root sections of a server configuration."""
+        cfg = simulation_config or {}
+        merged = {**cfg, **(cfg.get("simulation") or {})}
+        return cls(
+            sentiment_annotation=bool(merged.get("sentiment_annotation", False)),
+            emotion_annotation=bool(merged.get("emotion_annotation", False)),
+            toxicity_annotation=bool(merged.get("toxicity_annotation", False)),
+        )
+
+
+class Services:
+    """Container of the repositories and services; an attribute per entry of the specs."""
+
+    def __init__(self, config: ServiceConfig, logger: logging.Logger):
+        self.config = config
+        self.logger = logger
+
+    def health_check(self) -> bool:
+        return all(
+            repo.health_check() for repo in vars(self).values() if hasattr(repo, "health_check")
+        )
+
+
+def _load(module: str, name: str):
+    return getattr(import_module(module), name)
+
+
+def build_services(
+    engine_provider,
+    config: Optional[ServiceConfig] = None,
+    logger: Optional[logging.Logger] = None,
+) -> Services:
+    """Repositories over ``engine_provider`` (an engine or a callable returning the current one), then the services."""
+    logger = logger or logging.getLogger("YForum.services")
+    services = Services(config or ServiceConfig(), logger)
+    for attribute, module, name in REPOSITORY_SPECS:
+        setattr(services, attribute, _load(module, name)(engine_provider))
+    for attribute, module, name in SERVICE_SPECS:
+        setattr(services, attribute, _load(module, name)(services))
+    return services
