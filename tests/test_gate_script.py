@@ -78,7 +78,7 @@ def test_g4_summary_reads_the_differential_lines(tmp_path):
     sys.path.insert(0, str(REPO_ROOT / "scripts"))
     import g4_summary
 
-    def line(kind, ref, got, differences=0, indexes=False, users=10000):
+    def line(kind, ref, got, differences=0, indexes=True, users=10000):
         return json.dumps(
             {
                 "kind": kind,
@@ -94,15 +94,15 @@ def test_g4_summary_reads_the_differential_lines(tmp_path):
     rows += [line(k, 1.0, 1.0) for k in g4_summary.OTHER]
     rows.append(
         line("read:top", 10.0, 12.0)
-    )  # the last line of a kind counts: 20 % slower than the reference
-    rows.append(line("read:top", 10.0, 1.0, indexes=True))
+    )  # repeated lines of a kind: the median of the timings (10.5 and 12.0 -> 11.25, 12 % slower than the reference)
+    rows.append(line("read:top", 10.0, 1.0, indexes=False))  # diagnostic run without the indexes
     rows.append(line("read:hot", 10.0, 99.0, users=100))  # other sizes are ignored
     path = tmp_path / "diff.jsonl"
     path.write_text("\n".join(rows), encoding="utf-8")
     summary = g4_summary.summarize(str(path))
     assert summary["differences"] == 0 and summary["missing"] == []
     assert summary["timing"]["default"]["worse"] == ["read:top"]
-    assert summary["timing"]["indexes"] is None  # only one mode was measured with the indexes
+    assert summary["timing"]["noindex"] is None  # only one mode was measured without the indexes
     path.write_text(
         "\n".join(rows[:-4]), encoding="utf-8"
     )  # without the last lines top is 5 % slower: inside the margin

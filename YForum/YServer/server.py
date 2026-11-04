@@ -214,6 +214,7 @@ class ForumServerCore:
         self.round_manager.day = 1
         self.round_manager.slot = 1
         self.round_manager.initialize_from_persisted_state()
+        self.services.ensure_recsys_indexes()  # Q-28: the new database gets the recommender indexes too
         return info
 
     def get_current_day(self) -> int:

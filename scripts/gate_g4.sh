@@ -4,7 +4,7 @@
 #
 # The 10,000-user differential is long (about 15 minutes with the reference). It runs here unless YF_G4_DIFF_REPORT
 # names a JSON-lines file written by an earlier run (``YF_DIFF_REPORT=<file> pytest -m differential``, with and without
-# ``YF_DIFF_INDEXES=1``): then the file is read and the report says so.
+# ``YF_DIFF_INDEXES=0``): then the file is read and the report says so.
 
 # YF_G4_STATE=<folder>: each check stores its result there and a later run skips the checks already done (for runners that
 # limit the time of one command); delete the folder to start again.
@@ -59,8 +59,8 @@ else
   diff_source="eseguito da questo script"
   rcheck diff10k "Differenziale a 10.000 utenti, tutti i modi e le rotte (configurazione predefinita)" bash -c "
     YF_DIFF_REPORT='$diff_file' $PY -m pytest -q -p no:cacheprovider -m differential tests/test_recsys_differential.py -rs"
-  rcheck diff10k_idx "Differenziale a 10.000 utenti con gli indici opzionali (Q-28)" bash -c "
-    YF_DIFF_INDEXES=1 YF_DIFF_REPORT='$diff_file' $PY -m pytest -q -p no:cacheprovider -m differential tests/test_recsys_differential.py -k 'mode_matches or follow_suggestions' -rs"
+  rcheck diff10k_idx "Differenziale a 10.000 utenti senza gli indici di Q-28 (diagnostica)" bash -c "
+    YF_DIFF_INDEXES=0 YF_DIFF_REPORT='$diff_file' $PY -m pytest -q -p no:cacheprovider -m differential tests/test_recsys_differential.py -k 'mode_matches or follow_suggestions' -rs"
 fi
 check diffsummary "Differenziale a 10.000 utenti: nessuna differenza in nessun modo e rotta" bash -c "$PY scripts/g4_summary.py '$diff_file' > '$work/g4_table.txt'; rc=\$?; tail -2 '$work/g4_table.txt' | head -1; exit \$rc"
 rcheck ray "Regressione G1/G2/G3 su Ray (marker ray)" $PY -m pytest -q -p no:cacheprovider -m ray
@@ -82,12 +82,12 @@ timing="$(echo "$summary_json" | $PY -c "
 import json,sys
 try: d=json.load(sys.stdin)
 except Exception: print('? ? ? ? ?'); sys.exit()
-t=d['timing']; a=t.get('default'); b=t.get('indexes')
+t=d['timing']; a=t.get('default'); b=t.get('noindex')
 f=lambda x: 'n/d' if x is None else ('ok' if not x['worse'] else 'peggiore in %d modi: %s' % (len(x['worse']), ', '.join(m.replace('read:','') for m in x['worse'])))
 print('|'.join([f(a), f(b), str(d['differences']), str(len(d['missing']))]))")"
 IFS='|' read -r t_default t_idx diff_total diff_missing <<< "$timing"
 f4_open="$(grep '^| DV-' docs/parity/deviations.md | grep 'awaiting person' | grep -cE '^\| DV-([3-9]|[1-9][0-9])')"
-f4_open_ids="$(grep '^| DV-' docs/parity/deviations.md | grep 'awaiting person' | grep -oE '^\| DV-[0-9]+' | sed 's/| //' | tr '\n' ' ')"
+f4_open_ids="$(grep '^| DV-' docs/parity/deviations.md | grep 'awaiting person' | grep -oE '^\| DV-([3-9]|[1-9][0-9])' | sed 's/| //' | tr '\n' ' ')"
 golden="$($PY scripts/golden_replay_summary.py --json 2>/dev/null | $PY -c "
 import json,sys
 d=json.load(sys.stdin); g=d['groups'].values()
@@ -125,7 +125,7 @@ if [ "$report" -eq 1 ]; then
     echo "| 13 modi di /read, /search, /read_mentions, /follow_suggestions: liste ordinate uguali al riferimento (anche a parità) su dataset sintetici da 100, 1.000 e 10.000 utenti e su uno reale ridotto | $([ "$diff_total" = 0 ] && [ "$diff_missing" = 0 ] && [ "$auto" = PASS ] && echo soddisfatto || echo NON soddisfatto) | $diff_total differenze nei confronti a 10.000 utenti ($diff_source), confronti a 100/1.000 utenti e sul dataset reale nei test marcati integration (riga \"Test della CI\"); tabella sotto |"
     echo "| Parti casuali (default, random, /search, /read_mentions) | soddisfatto se i controlli sono PASS | confrontate per dimensione e appartenenza all'insieme dei candidati (SQL scritto a mano), mai per ordine; generatore iniettabile e con seed |"
     echo "| Replay delle tracce d'oro delle rotte di F4 | $([ "$gunx" = 0 ] && echo soddisfatto || echo NON soddisfatto) | $replayed passi riprodotti (F3 e F4), $gpass uguali al riferimento, $gdev con deviazione dichiarata, $gunx non spiegati |"
-    echo "| Tempo di una richiesta /read a 10.000 utenti non peggiore del riferimento (D-7: margine di misura 10 %) | $([ "$t_default" = ok ] && echo soddisfatto || echo "NON soddisfatto nella configurazione predefinita") | predefinita: $t_default. Con gli indici opzionali (Q-28): $t_idx. Misure nella tabella sotto |"
+    echo "| Tempo di una richiesta /read a 10.000 utenti non peggiore del riferimento (D-7: margine di misura 10 %) | $([ "$t_default" = ok ] && echo soddisfatto || echo "NON soddisfatto nella configurazione predefinita") | predefinita: $t_default. Senza gli indici di Q-28 (diagnostica): $t_idx. Misure nella tabella sotto |"
     echo "| Regola di ordinamento a parità documentata per ogni modo | verificato dal codice | \`docs/parity/recsys-tiebreak.md\`, riga \"tiebreak\" sopra |"
     echo "| FollowRecommender (4 metodi + random) con leaning_bias e n_neighbors | verificato dal codice | righe \"follow_suggestions\" e \"Test dei recommender\" |"
     echo "| Variante Redis opzionale, spenta di default, coperta dagli stessi test (saltata se Redis manca) | parziale | provata con un client in memoria (\`tests/test_recsys_cache.py\`, differenziale a 100 utenti); il test con un Redis vero è saltato se \`YF_REDIS_URL\` non risponde, qui non c'era (Q-27) |"
@@ -139,7 +139,7 @@ if [ "$report" -eq 1 ]; then
     echo
     cat "$work/g4_table.txt" 2>/dev/null | sed '/^differences:/,$d'
     echo
-    echo "Confronto dei tempi (D-7): configurazione predefinita: $t_default; con indici opzionali: $t_idx."
+    echo "Confronto dei tempi (D-7): configurazione predefinita: $t_default; senza indici (diagnostica): $t_idx."
     echo
     echo "## Note"
     echo

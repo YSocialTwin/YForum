@@ -6,10 +6,11 @@ processors and the Ray server use; tests build the same container over a tempora
 """
 
 import logging
+import os
 import random
 from dataclasses import dataclass, field
 from importlib import import_module
-from typing import Any, Callable, Dict, Optional
+from typing import Any, Callable, Dict, List, Optional
 
 # attribute of the container, module, class: repositories first (they take the engine provider)
 REPOSITORY_SPECS = [
@@ -67,6 +68,11 @@ class ServiceConfig:
             emotion_annotation=bool(merged.get("emotion_annotation", False)),
             toxicity_annotation=bool(merged.get("toxicity_annotation", False)),
             seed=int(merged.get("seed", 0) or 0),
+            extra=(
+                {"recsys_indexes": bool(merged["recsys_indexes"])}
+                if "recsys_indexes" in merged
+                else {}
+            ),
         )
 
 
@@ -78,6 +84,33 @@ class Services:
         self.logger = logger
         # the recommenders draw from this generator instead of SQLite's unseedable random() (F4)
         self.rng = random.Random(config.seed)
+
+    def recsys_indexes_enabled(self) -> bool:
+        """The performance indexes of Q-28 are on unless the configuration or ``YFORUM_RECSYS_INDEXES=0`` says no."""
+        if "recsys_indexes" in self.config.extra:
+            return bool(self.config.extra["recsys_indexes"])
+        return os.environ.get("YFORUM_RECSYS_INDEXES", "1").strip().lower() not in (
+            "0",
+            "false",
+            "no",
+            "off",
+        )
+
+    def ensure_recsys_indexes(self) -> List[str]:
+        """Create the indexes of Q-28 (idempotent) on the current engine; called at start and after a database change.
+
+        A failure (read-only database, missing rights) is logged, never raised: the lists do not depend on the indexes.
+        """
+        provider = getattr(self, "_engine_provider", None)
+        if provider is None or not self.recsys_indexes_enabled():
+            return []
+        from YForum.YServer.repositories.sql_recsys import ensure_performance_indexes
+
+        try:
+            return ensure_performance_indexes(provider() if callable(provider) else provider)
+        except Exception as exc:  # noqa: BLE001
+            self.logger.warning("recsys indexes not created: %s", exc)
+            return []
 
     def health_check(self) -> bool:
         return all(
@@ -113,12 +146,8 @@ def build_services(
     for attribute, module, name in REPOSITORY_SPECS:
         setattr(services, attribute, _load(module, name)(engine_provider))
     _enable_recsys_cache(services, config or ServiceConfig())
-    if (config or ServiceConfig()).extra.get("recsys_indexes"):
-        from YForum.YServer.repositories.sql_recsys import ensure_performance_indexes
-
-        ensure_performance_indexes(
-            engine_provider() if callable(engine_provider) else engine_provider
-        )
+    services._engine_provider = engine_provider
+    services.ensure_recsys_indexes()
     for attribute, module, name in SERVICE_SPECS:
         setattr(services, attribute, _load(module, name)(services))
     return services

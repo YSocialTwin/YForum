@@ -115,9 +115,9 @@ class YForumBackend:
             {"type": "sqlite", "sqlite": {"filename": "yforum.db"}}, self.workdir
         )
         self.report = convert(reference_db, self.engine, id_mapper=self.mapper)
-        self.indexes = bool(
-            os.environ.get("YF_DIFF_INDEXES")
-        )  # run YForum with the optional performance indexes
+        self.indexes = (
+            indexes_enabled()
+        )  # the Q-28 indexes: on by default, YF_DIFF_INDEXES=0 is the diagnostic run without
         self.services = build_services(
             self.engine, ServiceConfig(seed=seed, extra={"recsys_indexes": self.indexes})
         )
@@ -767,6 +767,11 @@ def _random_follow_problem(body, ref, got, leaning, universe) -> Optional[str]:
     return None
 
 
+def indexes_enabled() -> bool:
+    """YForum runs with the Q-28 indexes (the default configuration) unless ``YF_DIFF_INDEXES=0``."""
+    return os.environ.get("YF_DIFF_INDEXES", "1").strip().lower() not in ("0", "false", "no", "off")
+
+
 def record(report: Report, kind: str, dataset: Dataset) -> None:
     """Append one line of results to ``$YF_DIFF_REPORT`` (a JSON-lines file) when the variable is set: comparisons,
     differences and the median time of a request in the reference and in YForum, per ``kind`` and dataset size.
@@ -776,7 +781,7 @@ def record(report: Report, kind: str, dataset: Dataset) -> None:
         return
     line = {
         "kind": kind,
-        "indexes": bool(os.environ.get("YF_DIFF_INDEXES")),
+        "indexes": indexes_enabled(),
         "users": dataset.n_users,
         "comparisons": report.total,
         "differences": report.different,

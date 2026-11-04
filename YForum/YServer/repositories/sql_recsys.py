@@ -520,9 +520,10 @@ class SQLRecsysRepository(SQLRepository, RecsysRepository):
         return ".".join(str(x) for x in parts)
 
 
-# Indexes that make the recommender queries of a large forum (10,000 users and more) fast. The reference has none, and
-# neither has the schema of YForum (``docs/parity/schema_allowlist.md``): they are created only on request, with
-# ``ServiceConfig(extra={"recsys_indexes": True})`` or by calling ``ensure_performance_indexes`` (Q-28, DV-5).
+# Indexes that make the recommender queries of a large forum (10,000 users and more) fast. The reference has none:
+# they are entry A-19 of ``docs/parity/schema_allowlist.md`` (Q-28, DV-5). The server creates them at start-up and after a
+# database change (``CREATE INDEX IF NOT EXISTS``, idempotent); ``ServiceConfig(extra={"recsys_indexes": False})``, the
+# key ``recsys_indexes`` of the simulation configuration or ``YFORUM_RECSYS_INDEXES=0`` turns that off (diagnostics).
 PERFORMANCE_INDEXES = (
     ("ix_recsys_post_popularity", "post", ("reaction_count", "seq")),
     ("ix_recsys_post_user", "post", ("user_id", "seq")),
@@ -538,12 +539,21 @@ PERFORMANCE_INDEXES = (
 
 
 def ensure_performance_indexes(engine) -> List[str]:
-    """Create the indexes of ``PERFORMANCE_INDEXES`` that do not exist yet; the names created."""
-    from sqlalchemy import text
+    """Create the indexes of ``PERFORMANCE_INDEXES`` that do not exist yet; the names handled.
 
+    A table or column that the database does not have (an empty or foreign database) is skipped, not an error.
+    """
+    from sqlalchemy import inspect, text
+
+    inspector = inspect(engine)
+    tables = set(inspector.get_table_names())
     created = []
     with engine.begin() as conn:
         for name, table, columns in PERFORMANCE_INDEXES:
+            if table not in tables or not set(columns) <= {
+                c["name"] for c in inspector.get_columns(table)
+            }:
+                continue
             cols = ", ".join(f'"{c}"' for c in columns)
             conn.execute(text(f'CREATE INDEX IF NOT EXISTS "{name}" ON "{table}" ({cols})'))
             created.append(name)

@@ -318,3 +318,11 @@ parte dello schema approvato a G2 (`docs/parity/schema_allowlist.md`: il riferim
 B) crearli all'avvio del server (`ServiceConfig(extra={"recsys_indexes": True})` acceso dalla configurazione del server) e
 registrare A-16 in `schema_allowlist.md`; C) dichiararli nei modelli (stessa voce di allowlist, presenti anche nei database creati da
 `create_all`). Raccomandazione: B o C, con A-16; la persona decide con DV-5.
+
+**Esito (persona, 2026-11-04): opzione B.** Gli indici di `PERFORMANCE_INDEXES` si creano all'avvio del server e dopo `/change_db`
+(`CREATE INDEX IF NOT EXISTS`, idempotente; `Services.ensure_recsys_indexes`) e sono accesi nella configurazione predefinita.
+Si spengono per la diagnostica con `ServiceConfig(extra={"recsys_indexes": False})`, con la chiave `recsys_indexes` della
+configurazione della simulazione o con `YFORUM_RECSYS_INDEXES=0`. Voce A-19 di `docs/parity/schema_allowlist.md`;
+`scripts/schema_diff.py` la applica (regola A-19: indici non unici di `PERFORMANCE_INDEXES`, e confronta lo schema di un
+database dopo l'avvio). Una tabella o colonna assente (database vuoto) si salta; un errore nella creazione si registra e non
+ferma il server (le liste non dipendono dagli indici). DV-5 è chiusa quando le misure nella configurazione predefinita passano.

@@ -144,23 +144,28 @@ def test_with_a_real_redis(forum):
     assert cached.recsys_repo.hits > 0
 
 
-def test_performance_indexes_are_created_only_on_request(forum):
+def test_performance_indexes_are_created_at_start_and_can_be_switched_off(forum, monkeypatch):
+    """Q-28 / A-19: on by default (idempotent), off with the configuration or YFORUM_RECSYS_INDEXES=0."""
     from sqlalchemy import inspect
 
     from YForum.YServer.repositories.sql_recsys import PERFORMANCE_INDEXES
 
     wanted = {name for name, _, _ in PERFORMANCE_INDEXES}
-    have = lambda: {
-        i["name"]
-        for t in ("post", "reactions", "follow")
-        for i in inspect(forum.engine).get_indexes(t)
-    }  # noqa: E731
+
+    def have():
+        inspector = inspect(forum.engine)
+        return {i["name"] for t in inspector.get_table_names() for i in inspector.get_indexes(t)}
+
+    plain = services(forum, recsys_indexes=False)
+    assert not wanted & have()
+    monkeypatch.setenv("YFORUM_RECSYS_INDEXES", "0")
     services(forum)
     assert not wanted & have()
-    before = reads(forum, services(forum))
-    with_indexes = services(forum, recsys_indexes=True)
-    assert wanted <= have() | {
-        n for n, t, _ in PERFORMANCE_INDEXES if t not in ("post", "reactions", "follow")
-    }
-    assert reads(forum, with_indexes) == before  # same lists with and without
-    services(forum, recsys_indexes=True)  # idempotent
+    monkeypatch.delenv("YFORUM_RECSYS_INDEXES")
+    before = reads(forum, plain)
+    default = services(forum)  # the default configuration creates them
+    assert wanted <= have()
+    assert reads(forum, default) == before  # same lists with and without
+    services(forum)  # idempotent
+    assert wanted <= have()
+    default.ensure_recsys_indexes()  # also after a database change

@@ -315,6 +315,22 @@ def _sentinel_column_without_foreign_key(diff, ref, new, *_):
     )
 
 
+@rule("A-19")
+def _recommender_indexes(diff, ref, new, *_):
+    """The non-unique indexes of ``PERFORMANCE_INDEXES`` (Q-28): the server creates them at start-up."""
+    from YForum.YServer.repositories.sql_recsys import PERFORMANCE_INDEXES
+
+    if diff["kind"] != "index_extra":
+        return False
+    columns, unique, where = diff["item"]
+    return (
+        not unique
+        and where is None
+        and (diff["table"], tuple(columns))
+        in {(table, tuple(cols)) for _, table, cols in PERFORMANCE_INDEXES}
+    )
+
+
 @rule("A-17")
 def _user_unique_constraints(diff, ref, new, *_):
     return (
@@ -344,12 +360,14 @@ def build_yforum_snapshot(federation: bool) -> Dict[str, Any]:
     """Create a fresh YForum database in a temporary folder and describe it."""
     from YForum.YServer.classes.schema_migrations import apply_migrations
     from YForum.YServer.federation.tables import ensure_tables
+    from YForum.YServer.repositories.sql_recsys import ensure_performance_indexes
 
     with tempfile.TemporaryDirectory(prefix="yforum_schema_") as tmp:
         engine = create_engine(f"sqlite:///{Path(tmp) / 'yforum.db'}")
         apply_migrations(engine)
         if federation:
             ensure_tables(engine)
+        ensure_performance_indexes(engine)  # what the server does at start-up (A-19)
         data = snapshot(engine)["tables"]
         engine.dispose()
     return data

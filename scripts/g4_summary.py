@@ -4,8 +4,9 @@
 usage: scripts/g4_summary.py FILE [--json]
 
 Each line is one differential test: ``kind`` (``read:<mode>``, ``search``, ``read_mentions``, ``follow_suggestions``),
-``indexes`` (YForum ran with the optional performance indexes), comparisons, differences and the median time of a request in
-the reference and in YForum. When a kind appears twice the last line counts. The threshold of D-7 is "not slower than the
+``indexes`` (YForum ran with the performance indexes of Q-28: true is the default configuration, false the diagnostic run
+without them), comparisons, differences and the median time of a request in
+the reference and in YForum. When a kind appears more than once (a repeated measurement) the medians of the lines are combined with their median; the differences are the largest of the lines. The threshold of D-7 is "not slower than the
 reference, with a 10 % margin of measurement": ``yforum <= 1.10 * reference``.
 
 Exit code 0 when there is at least one line for every route and mode and none has a difference; the timing verdicts are
@@ -41,15 +42,35 @@ def load(path):
         if line.strip():
             row = json.loads(line)
             if row.get("users") == 10000:
-                latest[(row["kind"], bool(row.get("indexes")))] = row
-    return latest
+                latest.setdefault((row["kind"], bool(row.get("indexes"))), []).append(row)
+    return {key: _combine(rows) for key, rows in latest.items()}
+
+
+def _median(values):
+    values = sorted(values)
+    return (
+        values[len(values) // 2]
+        if len(values) % 2
+        else (values[len(values) // 2 - 1] + values[len(values) // 2]) / 2
+    )
+
+
+def _combine(rows):
+    """One line from the repeated lines of a kind: median of the timings, largest number of differences."""
+    out = dict(rows[-1])
+    out["differences"] = max(r["differences"] for r in rows)
+    out["median_ms"] = {
+        side: _median([r["median_ms"][side] for r in rows]) for side in ("reference", "yforum")
+    }
+    out["runs"] = len(rows)
+    return out
 
 
 def summarize(path):
     latest = load(path)
     out = {"differences": 0, "missing": [], "rows": [], "timing": {}}
     for kind in [f"read:{m}" for m in MODES] + list(OTHER):
-        row = latest.get((kind, False))
+        row = latest.get((kind, True))  # the default configuration
         if row is None:
             out["missing"].append(kind)
             continue
@@ -60,13 +81,13 @@ def summarize(path):
             "differences": row["differences"],
             "reference_ms": row["median_ms"]["reference"],
             "yforum_ms": row["median_ms"]["yforum"],
-            "indexed_ms": None,
+            "noindex_ms": None,
         }
-        indexed = latest.get((kind, True))
-        if indexed is not None:
-            entry["indexed_ms"] = indexed["median_ms"]["yforum"]
-            entry["indexed_differences"] = indexed["differences"]
-            out["differences"] += indexed["differences"]
+        plain = latest.get((kind, False))  # diagnostic run without the indexes (optional)
+        if plain is not None:
+            entry["noindex_ms"] = plain["median_ms"]["yforum"]
+            entry["noindex_differences"] = plain["differences"]
+            out["differences"] += plain["differences"]
         out["rows"].append(entry)
     reads = [r for r in out["rows"] if r["kind"].startswith("read:")]
 
@@ -84,13 +105,13 @@ def summarize(path):
             "median_yforum_ms": sorted(v[1] for v in values)[len(values) // 2],
         }
 
-    out["timing"] = {"default": verdict("yforum_ms"), "indexes": verdict("indexed_ms")}
+    out["timing"] = {"default": verdict("yforum_ms"), "noindex": verdict("noindex_ms")}
     return out
 
 
 def table(summary):
     lines = [
-        "| Rotta o modo | Confronti | Differenze | Riferimento (ms, mediana) | YForum (ms) | YForum con indici opzionali (ms) |",
+        "| Rotta o modo | Confronti | Differenze | Riferimento (ms, mediana) | YForum (ms) | YForum senza indici, diagnostica (ms) |",
         "|---|---|---|---|---|---|",
     ]
     for r in summary["rows"]:
@@ -103,8 +124,8 @@ def table(summary):
         yf = "n/d" if r["yforum_ms"] != r["yforum_ms"] else f"{r['yforum_ms']:.1f}"
         ix = (
             "n/d"
-            if r["indexed_ms"] is None or r["indexed_ms"] != r["indexed_ms"]
-            else f"{r['indexed_ms']:.1f}"
+            if r["noindex_ms"] is None or r["noindex_ms"] != r["noindex_ms"]
+            else f"{r['noindex_ms']:.1f}"
         )
         lines.append(
             f"| {r['kind']} | {r['comparisons']} | {r['differences']} | {ref} | {yf} | {ix} |"
