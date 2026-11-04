@@ -1,0 +1,116 @@
+# Provenance: adapted from YDating run_client.py (commit 7279981).
+# Changes: no prompt overrides, population or agents (they arrive with F5 and F6); names YDating -> YForum; the summary file is named after the client name (no ":" in file names)
+"""Client entry point of YForum.
+
+Reads ``client_config.json`` from the experiment folder, validates it, connects to the Ray cluster
+the server wrote in ``ray_config.temp`` and runs the client until its planned days are done.
+"""
+
+import argparse
+import json
+import logging
+import sys
+import time
+from pathlib import Path
+
+import ray
+
+from YForum.common_utils import validate_config_directory
+from YForum.config_validation import ConfigError, load_config
+from YForum.ray_utils import configure_ray_environment
+from YForum.YClient.client import SimulationClient
+from YForum.YServer.logging_utils import JsonFormatter, rotating_handler
+
+
+def setup_logging(config_dir: Path, client_name: str, logging_config: dict) -> logging.Logger:
+    """Execution log (JSON, rotated and compressed) and optional console mirror."""
+    log_dir = config_dir / "logs"
+    log_dir.mkdir(exist_ok=True)
+    logger = logging.getLogger(f"YForum.Client.{client_name}")
+    logger.setLevel(logging.INFO)
+    logger.handlers = []
+    if logging_config.get("enable_execution_log", True):
+        logger.addHandler(
+            rotating_handler(log_dir / f"{client_name}_execution.log", JsonFormatter())
+        )
+    if logging_config.get("enable_console_log", True):
+        console = logging.StreamHandler()
+        console.setFormatter(
+            logging.Formatter("%(asctime)s - %(name)s - %(levelname)s - %(message)s")
+        )
+        logger.addHandler(console)
+    return logger
+
+
+def wait_for_server_ready(config_dir: Path, timeout_seconds: int = 180) -> None:
+    """Wait for the marker the server writes once its actor answers."""
+    ready_file = config_dir / "ray_ready.temp"
+    deadline = time.monotonic() + max(1, timeout_seconds)
+    while time.monotonic() < deadline:
+        if ready_file.exists():
+            return
+        time.sleep(0.5)
+    raise FileNotFoundError(
+        f"{ready_file} not found after {timeout_seconds} seconds: is the server running?"
+    )
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description="YForum client: runs a group of agents")
+    parser.add_argument(
+        "--config", type=str, default=".", help="Experiment folder containing client_config.json"
+    )
+    parser.add_argument(
+        "--client-name",
+        type=str,
+        default=None,
+        help="Overrides client_name (several clients, one file)",
+    )
+    parser.add_argument(
+        "--client-config",
+        type=str,
+        default=None,
+        help="Client configuration file (default: client_config.json in the experiment folder)",
+    )
+    args = parser.parse_args(argv)
+    configure_ray_environment()
+
+    config_dir = validate_config_directory(
+        args.config, required_files=[args.client_config or "client_config.json"]
+    )
+    client_file = config_dir / (args.client_config or "client_config.json")
+    if args.client_config and Path(args.client_config).is_absolute():
+        client_file = Path(args.client_config)
+    try:
+        config = load_config(client_file, "config/client_config")
+    except ConfigError as exc:
+        print(f"Error: invalid {client_file.name}: {exc}")
+        return 1
+    if args.client_name:
+        config["client_name"] = args.client_name
+
+    client_name = config["client_name"]
+    client_id = f"{config_dir.name}:{client_name}"
+    logger = setup_logging(config_dir, client_name, config["logging"])
+
+    wait_for_server_ready(config_dir)
+    ray_address = config["ray_address"] or (config_dir / "ray_config.temp").read_text().strip()
+    namespace = config["namespace"] or (config_dir / "ray_namespace.temp").read_text().strip()
+    ray.init(
+        address=ray_address, namespace=namespace, ignore_reinit_error=True, include_dashboard=False
+    )
+    server = ray.get_actor("Orchestrator", namespace=namespace)
+
+    client = SimulationClient(config, server, client_id, logger)
+    summary = client.run()
+    logger.info("Client shutdown complete", extra={"extra_data": summary})
+    (config_dir / f"client_summary_{client_name}.json").write_text(
+        json.dumps(summary, indent=2), encoding="utf-8"
+    )
+    print(f"--- {client_id} done: {summary['slots_run']} slots ---")
+    ray.shutdown()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

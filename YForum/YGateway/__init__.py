@@ -3,3 +3,7 @@
 F1 only reserves the package: ``run_offline_gateway.py`` answers 501 until the human-participant
 phase defines the operations.
 """
+
+from .offline import handle_offline
+
+__all__ = ["handle_offline"]
