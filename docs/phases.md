@@ -7,7 +7,7 @@ i gate "persona" aspettano il go esplicito, quelli "automatico" proseguono se tu
 | Fase | Titolo | Gate | Stato |
 |---|---|---|---|
 | F0 | Baseline, congelamento del riferimento, inventario | G0 (persona) | fatta |
-| F1 | Scheletro del repository e ciclo vuoto | G1 (automatico) | in corso |
+| F1 | Scheletro del repository e ciclo vuoto | G1 (automatico) | fatta |
 | F2 | Modello dati, migrazioni, configurazione | G2 (persona) | da fare |
 | F3 | Servizi server e processori di azione (nucleo) | G3 (persona) | da fare |
 | F4 | Recommender di contenuti e di follow | G4 (automatico) | da fare |
