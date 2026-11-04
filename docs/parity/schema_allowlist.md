@@ -2,8 +2,7 @@
 
 Every difference between the YForum schema and the reference schema, grouped into numbered entries. `scripts/schema_diff.py`
 applies exactly these entries (one rule per id) and exits 1 on any difference no entry covers; `tests/test_schema_diff.py`
-checks that this file and the rules list the same ids and that each rule is used. Status of every entry: **awaiting
-approval by the person (gate G2)**.
+checks that this file and the rules list the same ids and that each rule is used. Status of every entry: **approved by the person, 2026-11-04 (gate G2)**.
 
 Reference schemas compared (`docs/parity/ref_schema/`): `clean` (the shipped clean file), `migrated` (after the reference
 start-up migrations and `create_all`), `migrated_federation` (plus the federation tables).

@@ -8,7 +8,7 @@ i gate "persona" aspettano il go esplicito, quelli "automatico" proseguono se tu
 |---|---|---|---|
 | F0 | Baseline, congelamento del riferimento, inventario | G0 (persona) | fatta |
 | F1 | Scheletro del repository e ciclo vuoto | G1 (automatico) | fatta |
-| F2 | Modello dati, migrazioni, configurazione | G2 (persona) | in corso |
+| F2 | Modello dati, migrazioni, configurazione | G2 (persona) | fatta |
 | F3 | Servizi server e processori di azione (nucleo) | G3 (persona) | da fare |
 | F4 | Recommender di contenuti e di follow | G4 (automatico) | da fare |
 | F5 | Client, popolazione, scheduler, agenti rule-based | G5 (automatico) | da fare |
@@ -23,3 +23,9 @@ i gate "persona" aspettano il go esplicito, quelli "automatico" proseguono se tu
 
 Il campo `phase` di `docs/parity/routes.csv` assegna ogni rotta del riferimento a una fase;
 `scripts/parity_status.py` conta le rotte delle fasi `fatta`.
+
+## Note per F12
+
+YWeb si adatta agli id UUID di YForum (Q-17 = A, 2026-11-04): tipi stringa, `seq` per l'ordine, niente `int()` sugli id,
+confronto con `'-1'`, inserimenti con `id` e `seq`, DDL di `reply_inbox_state` con colonne testo. L'elenco puntuale (file, riga,
+funzione) è `docs/parity/yweb_adaptation_f12.md`; il criterio di accettazione è `docs/parity/yweb_compat.md` con tutti i verdetti `same`.

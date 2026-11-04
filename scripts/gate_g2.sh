@@ -38,6 +38,9 @@ if [ -n "${YFORUM_REF_ROOT:-}" ] && [ -d "$YFORUM_REF_ROOT/yweb" ]; then
     $PY tools/extract_yweb_queries.py --root '$YFORUM_REF_ROOT/yweb' --out '$work/q.md' &&
     $PY tools/gen_yweb_compat.py --root '$YFORUM_REF_ROOT/yweb' --out '$work/c.md' &&
     diff -q '$work/q.md' docs/parity/yweb_queries.md && diff -q '$work/c.md' docs/parity/yweb_compat.md && echo '1 passed (up to date)'"
+  check adaptation "Checklist di adattamento di YWeb per F12 aggiornata (rigenerata e confrontata)" bash -c "
+    $PY tools/gen_yweb_adaptation.py --root '$YFORUM_REF_ROOT/yweb' --out '$work/a.md' >/dev/null &&
+    diff -q '$work/a.md' docs/parity/yweb_adaptation_f12.md && echo '1 passed (up to date)'"
 else
   echo "| Inventario YWeb aggiornato | SALTATO | \`YFORUM_REF_ROOT non impostata\` |" >> "$rows"
 fi
@@ -64,15 +67,29 @@ if [ "$yweb_broken" -gt 0 ]; then yweb_state="NON SODDISFATTO"; else yweb_state=
 ci_line="$(last_line "$work/ci.log")"; ray_line="$(last_line "$work/ray.log")"
 parity="$($PY scripts/parity_status.py 2>&1)"
 auto=PASS; [ "$nogo" -eq 0 ] || auto=FAIL
+# the person's answers, read from the files that record them (never typed here)
+allow_state="APERTO, tocca alla persona"; allow_ev="$entries voci in \`docs/parity/schema_allowlist.md\`, nessuna approvata finora"
+if grep -q "Status of every entry: \*\*approved by the person, [0-9-]* (gate G2)" docs/parity/schema_allowlist.md; then
+  allow_date="$(grep -o 'approved by the person, [0-9-]*' docs/parity/schema_allowlist.md | head -1 | sed 's/.*, //')"
+  allow_state="approvata dalla persona ($allow_date)"; allow_ev="$entries voci (A-1 ... A-18) in \`docs/parity/schema_allowlist.md\`; la regola per ogni voce è verificata da \`tests/test_schema_diff.py\`"
+fi
+q17_date="$(grep -A40 '^## Q-17 ' docs/decisions.md | grep -m1 -o 'Esito G2 ([0-9-]*): scelta A, pura' | sed 's/Esito G2 (\(.*\)).*/\1/')"
+q12_date="$(grep -A40 '^## Q-12 ' docs/decisions.md | grep -m1 -o 'Esito G2 ([0-9-]*): scelta B' | sed 's/Esito G2 (\(.*\)).*/\1/')"
+outcome="Esiti delle decisioni della persona non ancora registrati: il gate resta aperto."
+if [ "$auto" = PASS ] && [ -n "$q17_date" ] && [ -n "$q12_date" ] && [ "$allow_state" != "APERTO, tocca alla persona" ]; then
+  outcome="GO su decisioni della persona ($q17_date), limitato alle risposte elencate in questo rapporto; la deviazione sulle query di YWeb (Q-17 = A) è accettata, non superata."
+fi
 
 if [ "$report" -eq 1 ]; then
   mkdir -p docs/gates
   {
     echo "# Rapporto del gate G2 (persona)"
     echo
+    echo "Esito di G2: **$outcome**"
+    echo
     echo "Controlli automatici: **$auto**. Fase F2: modello dati, migrazioni, configurazione. Commit \`$commit\`$dirty, $(date -u +%Y-%m-%d) (UTC)."
     echo
-    echo "Generato da \`scripts/run_gate_tests.sh G2\`; non si modifica a mano. G2 è un gate **della persona**: questo rapporto raccoglie le evidenze e non decide. Un esito PASS dei controlli automatici non è un'approvazione; F3 non parte finché la persona non risponde."
+    echo "Generato da \`scripts/run_gate_tests.sh G2\`; non si modifica a mano. G2 è un gate **della persona**: lo script raccoglie le evidenze e non decide. Un esito PASS dei controlli automatici non è un'approvazione; le risposte della persona sono lette da \`docs/decisions.md\` e da \`docs/parity/schema_allowlist.md\` e il gate vale solo per quelle."
     echo
     echo "## Controlli eseguiti"
     echo
@@ -87,10 +104,10 @@ if [ "$report" -eq 1 ]; then
     echo "| Criterio (piano) | Stato | Evidenza |"
     echo "|---|---|---|"
     echo "| Differenze di schema = 0 fuori dalla lista | verificato dal codice | \`$diff_total\` (tre schemi congelati: clean, migrated, migrated_federation) |"
-    echo "| La persona ha approvato ogni voce della lista | **APERTO, tocca alla persona** | $entries voci distinte attive in \`docs/parity/schema_allowlist.md\` (A-1 ... A-18), nessuna approvata finora |"
+    echo "| Ogni voce della lista approvata dalla persona | **$allow_state** | $allow_ev |"
     echo "| Le migrazioni riescono | verificato dal codice | test di migrazione, conversione e idempotenza (riga \"Migrazioni\" sopra): \`$(last_line "$work/migrations.log" | sed 's/^=* *//; s/ *=*$//')\` |"
-    echo "| Le query di YWeb riescono | **$yweb_state** | vedi sotto: $yweb_broken database su 4 con query in errore o con risultato diverso |"
-    echo "| No-go se una colonna letta da YWeb manca o cambia tipo logico | **condizione verificata** | $types_line; $missing_line |"
+    echo "| Le query di YWeb riescono | **$yweb_state: deviazione nota, accettata dalla persona con Q-17 = A (YWeb si adatta in F12), non un esito positivo** | vedi sotto: $yweb_broken database su 4 con query in errore o con risultato diverso; punti da cambiare in \`docs/parity/yweb_adaptation_f12.md\` |"
+    echo "| No-go se una colonna letta da YWeb manca o cambia tipo logico | **condizione verificata; accettata dalla persona con Q-17 = A** | $types_line; $missing_line |"
     echo
     echo "## Verdetto di YWeb sotto UUID"
     echo
@@ -98,11 +115,14 @@ if [ "$report" -eq 1 ]; then
     echo
     echo "Le cause, le righe di YWeb coinvolte e che cosa dovrebbe cambiare sono in \`docs/parity/yweb_compat.md\` e \`docs/parity/yweb_queries.md\`; la decisione è Q-17 in \`docs/decisions.md\`. YWeb non è stato modificato."
     echo
-    echo "## Da decidere (persona)"
+    echo "## Decisioni della persona (registrate in \`docs/decisions.md\`, righe \"Esito G2\")"
     echo
-    echo "- Approvare o respingere le voci di \`docs/parity/schema_allowlist.md\`."
-    echo "- Q-14 ... Q-21 in \`docs/decisions.md\` (scelte provvisorie, con opzioni)."
-    echo "- Q-17 è la decisione decisiva: i tipi degli id che YWeb legge cambiano per costruzione (D-1)."
+    echo "- Q-17 = A: id UUID, YWeb si adatta in F12; nessun default di database in YForum; Q-16 resta A."
+    echo "- Q-12 = B: \`rounds\` scritta da 0 (giorno 0, ora 0), orologio interno da 1, \`seq\` da 1."
+    echo "- Q-10 = B e Q-11 = B confermate come implementate; Q-14, Q-15, Q-18, Q-19, Q-21: scelte provvisorie accettate."
+    echo "- Q-13 e Q-20: nessuna risposta separata (Q-13 resta provvisoria, Q-20 è risolta da Q-12)."
+    echo "- Le 18 voci A-1 ... A-18 dell'elenco delle differenze di schema sono approvate."
+    echo "- Nessuna approvazione oltre a queste risposte."
     echo
     echo "## Note"
     echo

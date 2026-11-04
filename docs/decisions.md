@@ -94,6 +94,9 @@ Scelta: B, perché è il contratto del riferimento. Nota per F5/F6: l'heartbeat 
 client resta più di `timeout_seconds` dentro uno slot (modelli lenti) viene dato per scaduto: servirà un heartbeat in un
 thread a parte (stessa avvertenza del riferimento).
 
+Esito G2 (2026-11-04): scelta B confermata, come implementata.
+
+
 ## Q-11 — `min_to_start` e client che hanno finito (F1)
 
 Il test a 3 client di G1 ha mostrato un blocco del protocollo del riferimento: `get_instruction` risponde WAIT quando i
@@ -107,6 +110,9 @@ C) usare `min_to_start` solo come condizione di avvio (dopo la prima volta non s
 Scelta provvisoria: B, nel solo codice di YForum (`YServer/server.py`; il livello di coordinamento copiato resta
 identico), con test in `tests/test_server.py`. È una deviazione dal riferimento da confermare a G2; se la persona
 preferisce A o C si cambia una riga. Lo stesso difetto è presente nel riferimento YSimulator e in YDating.
+
+Esito G2 (2026-11-04): scelta B confermata, come implementata.
+
 
 ## Q-12 — Origine del tempo e rotte del tempo in Ray (F1)
 
@@ -129,6 +135,8 @@ la barriera; `force` serviva a riposizionarlo a mano). Il contratto è `tests/te
 è fatto in F1 perché i payload non esistono più in Ray; se lo vuoi come test di contratto, serve un adattatore e la scelta di
 Q-12 (A/B) prima.
 
+Esito G2 (2026-11-04): scelta B. La tabella `rounds` si scrive da 0 (giorno 0, ora 0 per primo, come il riferimento) mentre l'orologio interno resta da 1; `seq` resta da 1. Implementato solo in codice YForum (i file copiati sono identici): `DAY_ORIGIN_OFFSET` in `YForum/YServer/database_adapter.py` converte in scrittura e in lettura; la migrazione degli database F1 (`schema_migrations.upgrade_f1_rounds`) sposta giorno e ora di una unità in giù una sola volta. Il convertitore dei database del riferimento non cambia (il riferimento è già da 0). Test aggiornati: `test_server.py`, `test_server_database.py`, `test_empty_cycle.py` (e il suo helper), `test_migrations.py`; nuovo test `test_rounds_are_stored_from_zero_...`.
+
 
 ## Q-13 — `/reset` e `/change_db` (F2)
 
@@ -146,6 +154,8 @@ rifiuta se ci sono client registrati (`force=True` la aggira; il riferimento acc
 reset l'orologio riparte dal primo slot; dopo un cambio riparte dall'ultimo round del nuovo database. Le migrazioni additive
 girano all'avvio, al reset e al cambio. Deviazione dal riferimento, da confermare a G2; se preferisci A si tolgono due funzioni.
 
+Esito G2 (2026-11-04): nessuna risposta della persona su questa voce; resta la scelta provvisoria B.
+
 
 ## Q-14 — `reset_db` e la sua conversione (F2)
 
@@ -154,6 +164,9 @@ lo tipizza booleano e `translate_config.py` converte la stringa.
 Opzioni: A) booleano, default `false`; B) tenere la stringa come nel riferimento; C) booleano con default `true` (azzera a ogni avvio).
 Scelta provvisoria: A. Un default che cancella i dati senza che nessuno lo chieda è rischioso; chi vuole l'azzeramento lo scrive.
 Il server chiama `database.reset()` solo se la chiave è vera (Q-13).
+
+Esito G2 (2026-11-04): scelta provvisoria accettata.
+
 
 ## Q-15 — Tipo degli identificatori e dei riferimenti (F2)
 
@@ -166,6 +179,9 @@ vecchio intero, `YForum/legacy_ids.py`) che conserva l'ordine dei vecchi id.
 Opzioni: A) quanto sopra; B) NULL al posto del sentinella; C) interi anche per i round delle tabelle di memoria con id UUID.
 Scelta provvisoria: A (il sentinella testuale non cambia le query che confrontano con `-1` su SQLite; B le cambierebbe tutte).
 
+Esito G2 (2026-11-04): scelta provvisoria accettata.
+
+
 ## Q-16 — Ambito di `seq` e chi lo assegna (F2)
 
 `seq` è un intero monotono assegnato dal server sulle 14 tabelle in cui l'ordine conta (`models.SEQ_TABLES`), `NOT NULL` e unico,
@@ -174,6 +190,9 @@ Rischio: uno scrittore fuori dal server (YWeb, uno script SQL) che inserisce sen
 Opzioni: A) `NOT NULL` senza default (scelta attuale: l'errore è esplicito); B) default a livello di database (trigger o sequenza
 PostgreSQL), diverso tra SQLite e PostgreSQL; C) `seq` nullable e ordine per `seq` poi per id.
 Scelta provvisoria: A, in attesa di Q-17 (la scelta dipende da chi scrive davvero nel database).
+
+Esito G2 (2026-11-04): scelta A confermata (`seq` NOT NULL, nessun default nel database).
+
 
 ## Q-17 — Compatibilità di YWeb con gli id UUID (F2, decisivo per G2)
 
@@ -187,11 +206,17 @@ default a livello di database (UUID e `seq` generati dal database) per gli inser
 C) tornare a id interi per le tabelle lette da YWeb (rinuncia a D-1 per quelle tabelle); D) uno strato di viste compatibili.
 Raccomandazione: A con B come ponte, ma la scelta è tua: cambia D-1 o il perimetro di F12. Non ho modificato YWeb.
 
+Esito G2 (2026-11-04): scelta A, pura. Gli id restano UUID; YWeb si adatta in F12 (tipi stringa per gli id, `seq` per l'ordine, niente `int()`), come per YSimulator e le altre piattaforme HPC. Nessun default a livello di database in YForum. La lista dei punti da cambiare in YWeb è `docs/parity/yweb_adaptation_f12.md` (generata da `tools/gen_yweb_adaptation.py`). Il criterio "le query di YWeb riescono" di G2 è una deviazione nota e accettata, non un esito positivo.
+
+
 ## Q-18 — Colonne che YWeb dichiara e il riferimento non ha (F2)
 
 Tre colonne esistono solo nei modelli di YWeb: `post.created_at`, `user_mgmt.activity_profile`, `user_mgmt.archetype` (YWeb le
 aggiunge da sé con `sync_missing_model_columns`). Opzioni: A) non aggiungerle (scelta provvisoria, zero differenze di schema);
 B) aggiungerle come colonne opzionali con una voce della lista. Scelta provvisoria: A.
+
+Esito G2 (2026-11-04): scelta provvisoria accettata.
+
 
 ## Q-19 — Database di riferimento incompleti (F2, estende Q-6)
 
@@ -200,11 +225,17 @@ I test di migrazione usano uno schema congelato popolato (`tests/refdb.py`), una
 è solo un caso di errore atteso. Opzioni: A) lasciare così; B) fornire un database reale di un esperimento completo.
 Scelta provvisoria: A; con B i conteggi e l'idempotenza si verificano su dati veri (`YFORUM_REF_DBS`).
 
+Esito G2 (2026-11-04): scelta provvisoria accettata.
+
+
 ## Q-20 — `rounds.seq` e il tempo (F2, lega Q-12)
 
 `rounds` ha `seq` come le altre tabelle ordinate; `day` e `hour` restano. L'aritmetica dei round (differenze di round, finestre
 "ultimi N round", `Post.round >= giorno*24+ora` di YWeb) deve usare `rounds.seq` (o giorno e ora), mai l'UUID. Se Q-12 sceglie
 B (origine 0-based) l'offset si applica a `day`/`hour`, non a `seq`, che resta da 1. Nota per F3.
+
+Esito G2 (2026-11-04): nessuna risposta separata; la parte sull'origine è risolta da Q-12 = B (`seq` da 1, giorno e ora da 0 nella tabella).
+
 
 ## Q-21 — Risultati su PostgreSQL (F2)
 
@@ -212,3 +243,5 @@ Girando su PostgreSQL 16 sono emersi due fatti: la chiave esterna di `agent_opin
 (tolta, voce A-18) e la DDL di `reply_inbox_state` di YWeb (colonne intere con chiave esterna) fallisce interamente su UUID, quindi
 l'`ensure_experiment_schema` di YWeb non finisce. Opzioni: A) lasciare così e correggere YWeb (Q-17); B) tenere la chiave
 esterna con un'altra strategia per il sentinella (NULL). Scelta provvisoria: A.
+
+Esito G2 (2026-11-04): scelta provvisoria accettata.
