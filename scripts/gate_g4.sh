@@ -34,7 +34,11 @@ if "$PY" -m black --version >/dev/null 2>&1 && "$PY" -m isort --version >/dev/nu
 else
   echo "| Lint come nella CI (flake8, black, isort) | SALTATO | \`strumenti di lint non installati in questo ambiente\` |" >> "$rows"
 fi
-rcheck ci "Test della CI (marker unit e integration: differenziale a 100 e 1.000 utenti e sul dataset reale ridotto)" $PY -m pytest -q -p no:cacheprovider -m "unit or integration" -rs
+rcheck ci_a "Test della CI, parte A (marker unit e integration: differenziale a 100 e 1.000 utenti e sul dataset reale ridotto)" bash -c "$PY -m pytest -q -p no:cacheprovider -m 'unit or integration' -rs \$(ls tests/test_[a-q]*.py)"
+rcheck ci_b "Test della CI, parte B1 (differenziale a 100 utenti e variante Redis)" bash -c "$PY -m pytest -q -p no:cacheprovider -m 'unit or integration' -rs tests/test_recsys_differential.py -k '100_users or redis'"
+rcheck ci_b1k "Test della CI, parte B1 (differenziale a 1.000 utenti e sul dataset reale ridotto)" bash -c "$PY -m pytest -q -p no:cacheprovider -m 'unit or integration' -rs tests/test_recsys_differential.py -k '1000_users'"
+rcheck ci_b2 "Test della CI, parte B2" bash -c "$PY -m pytest -q -p no:cacheprovider -m 'unit or integration' -rs \$(ls tests/test_r*.py tests/test_s[a-x]*.py | grep -v test_recsys_differential)"
+rcheck ci_c "Test della CI, parte C" bash -c "$PY -m pytest -q -p no:cacheprovider -m 'unit or integration' -rs \$(ls tests/test_s[y-z]*.py tests/test_[t-z]*.py)"
 rcheck golden "Replay delle tracce d'oro delle rotte di F3 e F4 (/read, /search, /read_mentions, /follow_suggestions)" bash -c "
   $PY -m pytest -q -p no:cacheprovider tests/test_golden_replay.py tests/test_route_client.py &&
   $PY scripts/golden_replay_summary.py > '$work/golden_summary.txt' && tail -3 '$work/golden_summary.txt'"
@@ -71,7 +75,7 @@ done
 if [ -z "$orphans" ]; then echo "| Nessun processo Ray orfano | PASS | \`0 nuovi processi\` |" >> "$rows"
 else echo "| Nessun processo Ray orfano | FAIL | \`$orphans\` |" >> "$rows"; nogo=1; fi
 
-ci_line="$(last_line "$work/ci.log")"; ray_line="$(last_line "$work/ray.log")"
+ci_line="A: $(last_line "$work/ci_a.log"); B1: $(last_line "$work/ci_b.log") / $(last_line "$work/ci_b1k.log"); B2: $(last_line "$work/ci_b2.log"); C: $(last_line "$work/ci_c.log")"; ray_line="$(last_line "$work/ray.log")"
 parity="$($PY scripts/parity_status.py 2>&1)"
 summary_json="$($PY scripts/g4_summary.py "$diff_file" --json 2>/dev/null || true)"
 timing="$(echo "$summary_json" | $PY -c "

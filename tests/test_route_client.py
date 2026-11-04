@@ -31,7 +31,7 @@ def test_methods_come_from_routes_csv(client):
     assert client.request("GET", "/shutdown")[0] == 405
     assert client.request("POST", "/shutdown")[0] == 500  # nothing hosts the in-process server
     with pytest.raises(KeyError):
-        client.request("POST", "/read", {})
+        client.request("POST", "/heartbeat", {})
 
 
 def test_missing_body_is_500_unless_the_route_reads_it_as_empty(client):
