@@ -1,0 +1,140 @@
+#!/usr/bin/env bash
+# Runs the checks of a phase gate and writes docs/gates/<gate>-report.md.
+#
+#   scripts/run_gate_tests.sh G1 [--no-report]
+#
+# Gates defined so far:
+#   G1  (automatic) empty cycle with 1 and 3 clients on a local Ray cluster, the checks the CI runs (lint, tests
+#       marked unit or integration), provenance and independence tests, offline validation of the example,
+#       no orphan Ray process afterwards. Go when every check passes; no-go on a forbidden import or an orphan.
+#       Writes docs/gates/G1-report.md.
+#
+# Environment: PYTHON (default python3); YFORUM_REF_ROOT (folder with the YSimulator/ and YDating/ checkouts: when it
+# is set the provenance tests also compare the origin hashes with the real files, otherwise those cases are skipped).
+# Exit code: 0 go, 1 no-go, 2 usage error. Needs no input while it runs.
+set -uo pipefail
+
+repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$repo"
+PY="${PYTHON:-python3}"
+export RAY_AUTH_MODE="${RAY_AUTH_MODE:-disabled}"
+
+usage() { sed -n 2,14p "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; }
+
+gate="" report=1
+for arg in "$@"; do
+  case "$arg" in
+    -h|--help) usage; exit 0 ;;
+    --no-report) report=0 ;;
+    G*) gate="$arg" ;;
+    *) echo "unknown argument: $arg" >&2; exit 2 ;;
+  esac
+done
+[ -n "$gate" ] || { usage >&2; exit 2; }
+[ "$gate" = "G1" ] || { echo "gate $gate is not defined yet (defined: G1)" >&2; exit 2; }
+
+work="$(mktemp -d)"
+trap 'rm -rf "$work"' EXIT
+rows="$work/rows.md"       # the table of criteria
+evidence="$work/evidence.md"
+: > "$rows"; : > "$evidence"
+nogo=0
+
+last_line() { grep -E "passed|failed|error" "$1" | tail -1; }
+
+# check <name> <criterion> <logfile> <command...>: runs the command, records PASS or FAIL with its last summary line
+check() {
+  local name="$1" criterion="$2" log="$work/$1.log"; shift 2
+  echo "[$name] running..."
+  if "$@" > "$log" 2>&1; then status=PASS; else status=FAIL; nogo=1; fi
+  local summary; summary="$(last_line "$log")"; summary="${summary:-$(tail -1 "$log")}"
+  echo "| $criterion | $status | \`$summary\` |" >> "$rows"
+  echo "[$name] $status: $summary"
+  if [ "$status" = FAIL ]; then { echo "### $name"; echo '```'; tail -40 "$log"; echo '```'; } >> "$evidence"; fi
+}
+
+ray_pids() { "$PY" -c "from tests.ray_helpers import ray_processes; print(' '.join(str(p) for p in sorted(ray_processes())))"; }
+
+commit="$(git rev-parse --short HEAD 2>/dev/null || echo unknown)"
+dirty=""; [ -n "$(git status --porcelain --untracked-files=no 2>/dev/null)" ] && dirty=" (working tree with uncommitted changes)"
+before="$(ray_pids)"
+
+check lint "Lint as in the CI (flake8, black, isort)" bash -c "
+  $PY -m flake8 YForum run_server.py run_client.py run_offline_gateway.py --count --select=E9,F63,F7,F82 &&
+  $PY -m black --check -q YForum tests scripts run_server.py run_client.py run_offline_gateway.py &&
+  $PY -m isort --check-only -q YForum tests scripts run_server.py run_client.py run_offline_gateway.py && echo 'lint passed'"
+check ci "Tests the CI runs (markers unit and integration, no cluster)" $PY -m pytest -q -p no:cacheprovider -m "unit or integration"
+check provenance "Provenance tests (hashes of the copied files, table)" $PY -m pytest -q -p no:cacheprovider tests/test_provenance.py -rs
+check independence "Independence test: no run-time import of YSimulator, y_web, y_server, y_client" $PY -m pytest -q -p no:cacheprovider tests/test_independence.py
+check validate "Offline validation of example/empty_cycle" bash -c "$PY -m YForum.cli.validate --config example/empty_cycle && echo '1 passed (valid)'"
+check ray "Empty cycle on local Ray with 1 and 3 clients, resume, run_local.sh (marker ray)" $PY -m pytest -q -p no:cacheprovider -m ray -v
+
+# orphan check: any Ray process that was not there before the gate and is still there after the tests (the ray tests
+# also check this per run; this one covers the whole gate)
+echo "[orphans] checking..."
+for _ in $(seq 1 60); do
+  after="$(ray_pids)"; orphans=""
+  for pid in $after; do case " $before " in *" $pid "*) ;; *) orphans="$orphans $pid" ;; esac; done
+  [ -z "$orphans" ] && break
+  sleep 1
+done
+if [ -z "$orphans" ]; then
+  echo "| No orphan Ray process after the gate | PASS | \`0 new Ray processes\` |" >> "$rows"; echo "[orphans] PASS"
+else
+  echo "| No orphan Ray process after the gate | FAIL | \`new Ray processes still running: $orphans\` |" >> "$rows"; nogo=1; echo "[orphans] FAIL:$orphans"
+fi
+
+ref_note="the origin hashes were compared with the reference checkouts"
+if grep -q "is not checked out" "$work/provenance.log"; then
+  ref_note="the reference checkouts were not available: only the hashes recorded in docs/provenance.md were checked (set YFORUM_REF_ROOT to compare with the real files)"
+fi
+ray_detail="$(grep -E "PASSED|FAILED|ERROR" "$work/ray.log" | sed 's/ *\[ *[0-9]*%\]//' | sed 's/^/- `/; s/$/`/')"
+parity="$($PY scripts/parity_status.py 2>&1)"
+
+verdict=GO; [ "$nogo" -eq 0 ] || verdict="NO-GO"
+if [ "$report" -eq 1 ]; then
+  mkdir -p docs/gates
+  {
+    echo "# Rapporto del gate G1 (automatico)"
+    echo
+    echo "Esito: **$verdict**. Fase F1: scheletro del repository e ciclo vuoto. Commit \`$commit\`$dirty, $(date -u +%Y-%m-%d) (UTC)."
+    echo
+    echo "Generato da \`scripts/run_gate_tests.sh G1\`; non si modifica a mano."
+    echo
+    echo "## Criteri del piano"
+    echo
+    echo "| Criterio | Esito | Evidenza |"
+    echo "|---|---|---|"
+    cat "$rows"
+    echo
+    echo "Go se: la run vuota passa a 1 e a 3 client, la CI è verde, i test di provenienza e di non-dipendenza passano."
+    echo "No-go se: compare un import runtime vietato o un processo Ray orfano."
+    echo
+    echo "## Run vuota con Ray"
+    echo
+    echo "$ray_detail"
+    echo
+    echo "## Note"
+    echo
+    echo "- Provenienza: $ref_note."
+    echo "- La CI di GitHub esegue gli stessi comandi di lint e di test (\`.github/workflows/ci.yml\`); qui sono eseguiti in locale, non su GitHub."
+    echo "- I test marcati \`ray\` restano fuori dalla CI, come da convenzione."
+    echo
+    echo "## Avanzamento per fase (\`scripts/parity_status.py\`)"
+    echo
+    echo '```'
+    echo "$parity"
+    echo '```'
+    if [ -s "$evidence" ]; then echo; echo "## Dettaglio dei fallimenti"; echo; cat "$evidence"; fi
+    echo
+    echo "## Come rieseguirlo"
+    echo
+    echo '```bash'
+    echo "pip install -r requirements-dev.txt"
+    echo "scripts/run_gate_tests.sh G1"
+    echo '```'
+  } > "docs/gates/G1-report.md"
+  echo "report: docs/gates/G1-report.md"
+fi
+echo "G1: $verdict"
+[ "$verdict" = GO ]
