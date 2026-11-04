@@ -119,3 +119,25 @@ class ContentRecommender:
         """Most reactions first, ties newest first."""
         rows = self.repo.posts_ordered(ctx.plain(), "popular", ctx.request.limit)
         return [row["id"] for row in rows]
+
+    def _followers_mode(self, ctx: ReadContext, order: str) -> List[str]:
+        """Posts of followed accounts first (quota ``followers_ratio``), completed with posts of everybody else."""
+        request = ctx.request
+        flt = ctx.followers()
+        first = self.repo.posts_ordered(
+            flt, order, request.follower_limit, scope="followed", viewer=ctx.uid
+        )
+        ids = [row["id"] for row in first]
+        if request.additional_limit != 0:
+            # do not repeat the posts already taken from followed accounts
+            more = self.repo.posts_ordered(flt, order, request.additional_limit, exclude_ids=ids)
+            ids += [row["id"] for row in more]
+        return ids
+
+    @mode("rchrono_followers")
+    def _rchrono_followers(self, ctx: ReadContext) -> List[str]:
+        return self._followers_mode(ctx, "recent")
+
+    @mode("rchrono_followers_popularity")
+    def _rchrono_followers_popularity(self, ctx: ReadContext) -> List[str]:
+        return self._followers_mode(ctx, "popular")

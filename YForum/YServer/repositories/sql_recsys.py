@@ -30,6 +30,7 @@ POST_COLUMNS = (
     P.c.reaction_count,
     P.c.thread_id,
 )
+MAX_EXCLUDED = 500
 ORDERS = {
     "recent": (P.c.seq.desc(),),
     "popular": (P.c.reaction_count.desc(), P.c.seq.desc()),
@@ -128,13 +129,21 @@ class SQLRecsysRepository(SQLRepository, RecsysRepository):
                 stmt = stmt.where(P.c.user_id.in_(followed_subquery(viewer)))
             elif scope == "others":
                 stmt = stmt.where(P.c.user_id.not_in(followed_subquery(viewer)))
-            if exclude_ids:
-                stmt = stmt.where(P.c.id.not_in(list(exclude_ids)))
+            excluded = list(exclude_ids)
+            by_list = len(excluded) <= MAX_EXCLUDED
+            if excluded and by_list:
+                stmt = stmt.where(P.c.id.not_in(excluded))
             stmt = stmt.order_by(*ORDERS[order])
             bound = sql_limit(limit)
             if bound is not None:
-                stmt = stmt.limit(bound)
-            return [dict(row._mapping) for row in session.execute(stmt)]
+                # a long exclusion list is applied after the query (the databases cap the number of parameters)
+                stmt = stmt.limit(bound if by_list else bound + len(excluded))
+            rows = [dict(row._mapping) for row in session.execute(stmt)]
+            if excluded and not by_list:
+                skip = set(excluded)
+                rows = [row for row in rows if row["id"] not in skip]
+                rows = rows if bound is None else rows[:bound]
+            return rows
 
     def random_post_ids(self, flt, limit, rng) -> List[str]:
         with self.session() as session:
