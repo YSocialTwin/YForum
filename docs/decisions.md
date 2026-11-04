@@ -293,3 +293,14 @@ Il riferimento salta le mention di post nascosti da shadow ban (`_is_shadow_bann
 federazione non fa parte di F4. Opzioni: A) non implementare il salto finché non esiste lo shadow ban (scelta provvisoria: nessuna
 differenza osservabile senza federazione); B) predisporre ora un ganci nel repository. Raccomandazione: A, e ripresa nella fase che
 porta la federazione.
+
+## Q-27 — Variante Redis dei recommender (F4)
+
+YSimulator tiene in Redis una copia dei post recenti e fa rispondere da lì i suoi recommender (circa 3000 righe di
+`recsys/*_redis.py` più `redis_repository.py`). In YForum la fonte di verità è un database solo. Opzioni: A) cache di lettura
+attorno al repository SQL, con chiave = interrogazione + impronta delle tabelle lette (scelta provvisoria: stesse liste per
+costruzione, spenta di default, `ServiceConfig(extra={"recsys_cache": client})` o `recsys_redis_url`); B) portare il modello
+dati Redis di YSimulator (copia dei post recenti con scrittura a doppio canale). Limiti di A: le modifiche in loco del
+`leaning` di un utente non cambiano l'impronta; i test girano con un client in memoria, e con un Redis vero solo se
+`YF_REDIS_URL` risponde (qui non c'è: il test relativo è saltato). Raccomandazione: A in F4, B solo se serve davvero la
+velocità di Redis a 100.000 agenti.

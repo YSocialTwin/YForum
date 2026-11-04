@@ -247,3 +247,41 @@ def test_follow_suggestions_match_the_reference_on_1000_users(world_1000):
 @pytest.mark.differential
 def test_follow_suggestions_match_the_reference_on_10000_users(world_10000):
     run_follow(world_10000)
+
+
+@pytest.mark.integration
+def test_the_redis_variant_gives_the_same_lists_as_the_sql_one_on_100_users(world_100):
+    """The read-through cache (in-memory client; a real Redis too when YF_REDIS_URL answers) cold and warm, every
+    deterministic mode: the lists equal the SQL ones, hence the reference's."""
+    from tests.test_recsys_cache import MemoryClient
+    from YForum.YServer.service_factory import ServiceConfig, build_services
+
+    clients = [MemoryClient()]
+    url = os.environ.get("YF_REDIS_URL")
+    real = d_redis(url) if url else None
+    if real is not None:
+        real.flushdb()
+        clients.append(real)
+    modes = [m for m in MODES if m != "default"]
+    requests = d.read_requests(world_100.dataset, world_100.users[:30], modes=modes)
+    plain = d.strip_tags(requests)
+    expected = world_100.yforum.run(plain)
+    for client in clients:
+        services = build_services(
+            world_100.yforum.engine, ServiceConfig(extra={"recsys_cache": client})
+        )
+        backend = world_100.yforum
+        saved, backend.services = backend.services, services
+        try:
+            for _ in range(2):  # cold, then warm
+                got = backend.run(plain)
+                assert [g["body"] for g in got] == [e["body"] for e in expected]
+        finally:
+            backend.services = saved
+        assert services.recsys_repo.hits > 0
+
+
+def d_redis(url):
+    from YForum.YServer.repositories.redis_recsys import make_redis_client
+
+    return make_redis_client(url)

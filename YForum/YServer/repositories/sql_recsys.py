@@ -415,3 +415,16 @@ class SQLRecsysRepository(SQLRepository, RecsysRepository):
                 )
                 counts.update({user: int(n) for user, n in session.execute(stmt)})
         return counts
+
+    def fingerprint(self) -> str:
+        """A short string that changes whenever data the recommender queries read changes (the cache key of the Redis variant)."""
+        parts = []
+        with self.session() as session:
+            for table in (P, X, F, M, R, U):
+                parts.append(session.scalar(select(func.max(table.c.seq))))
+            for table in (UI, PT, PH, P):
+                parts.append(session.scalar(select(func.count()).select_from(table)))
+            parts.append(session.scalar(select(func.sum(P.c.reaction_count))))
+            parts.append(session.scalar(select(func.sum(M.c.answered))))
+            parts.append(session.scalar(select(func.sum(F.c.seq))))
+        return ".".join(str(x) for x in parts)

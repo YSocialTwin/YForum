@@ -89,6 +89,19 @@ def _load(module: str, name: str):
     return getattr(import_module(module), name)
 
 
+def _enable_recsys_cache(services: Services, config: ServiceConfig) -> None:
+    """The optional Redis variant of the recommender queries (off unless the configuration gives a client or a URL)."""
+    from YForum.YServer.repositories.redis_recsys import CachedRecsysRepository, make_redis_client
+
+    client = config.extra.get("recsys_cache")
+    if client is None and config.extra.get("recsys_redis_url"):
+        client = make_redis_client(config.extra["recsys_redis_url"])
+        if client is None:
+            services.logger.warning("recsys_redis_url set but Redis is not reachable: using SQL")
+    if client is not None:
+        services.recsys_repo = CachedRecsysRepository(services.recsys_repo, client)
+
+
 def build_services(
     engine_provider,
     config: Optional[ServiceConfig] = None,
@@ -99,6 +112,7 @@ def build_services(
     services = Services(config or ServiceConfig(), logger)
     for attribute, module, name in REPOSITORY_SPECS:
         setattr(services, attribute, _load(module, name)(engine_provider))
+    _enable_recsys_cache(services, config or ServiceConfig())
     for attribute, module, name in SERVICE_SPECS:
         setattr(services, attribute, _load(module, name)(services))
     return services
