@@ -1,0 +1,160 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://ysocial.org/schemas/yforum/server_config.json",
+  "title": "YForum server configuration",
+  "description": "server_config.json: everything the YForum server (Ray orchestrator actor) needs to start an experiment. F1 defines the keys of the empty cycle; the forum keys arrive with F2.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "server_name": {
+      "type": "string",
+      "default": "orchestrator_server",
+      "description": "Name of this server instance; prefix of its log files.",
+      "minLength": 1
+    },
+    "namespace": {
+      "type": "string",
+      "default": "forum_sim",
+      "description": "Base Ray namespace; a hash of the experiment folder is appended so that servers sharing one Ray cluster stay isolated.",
+      "minLength": 1
+    },
+    "address": {
+      "type": "string",
+      "default": "auto",
+      "description": "Ray cluster address: 'auto' reuses a local cluster or starts one, otherwise host or ray:// URL."
+    },
+    "port": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "default": null,
+      "description": "Ray client port when 'address' is a host name.",
+      "minimum": 1,
+      "maximum": 65535
+    },
+    "min_to_start": {
+      "type": "integer",
+      "default": 1,
+      "description": "Minimum number of active clients before the simulation proceeds. With several clients set it to their number so that nobody joins late.",
+      "minimum": 1
+    },
+    "timeout_seconds": {
+      "type": "integer",
+      "default": 60,
+      "description": "Seconds without heartbeat before a client is considered stale and stops blocking the barrier.",
+      "minimum": 1
+    },
+    "seed": {
+      "type": "integer",
+      "default": 0,
+      "description": "Experiment seed; the identifiers and every random stream are derived from it."
+    },
+    "database": {
+      "type": "object",
+      "additionalProperties": false,
+      "default": {},
+      "description": "Database backend: SQLite by default, PostgreSQL optional.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "default": "sqlite",
+          "description": "Backend.",
+          "enum": [
+            "sqlite",
+            "postgresql"
+          ]
+        },
+        "sqlite": {
+          "type": "object",
+          "additionalProperties": false,
+          "default": {},
+          "description": "SQLite settings.",
+          "properties": {
+            "filename": {
+              "type": "string",
+              "default": "database_server.db",
+              "description": "SQLite file, inside the experiment folder.",
+              "minLength": 1
+            }
+          }
+        },
+        "postgresql": {
+          "type": "object",
+          "additionalProperties": false,
+          "default": {},
+          "description": "PostgreSQL settings.",
+          "properties": {
+            "host": {
+              "type": "string",
+              "default": "localhost",
+              "description": "Host."
+            },
+            "port": {
+              "type": "integer",
+              "default": 5432,
+              "description": "Port."
+            },
+            "database": {
+              "type": "string",
+              "default": "yforum",
+              "description": "Database name; the server name is appended."
+            },
+            "username": {
+              "type": "string",
+              "default": "postgres",
+              "description": "User."
+            },
+            "password": {
+              "type": "string",
+              "default": "",
+              "description": "Password."
+            }
+          }
+        }
+      }
+    },
+    "simulation": {
+      "type": "object",
+      "additionalProperties": false,
+      "default": {},
+      "description": "Simulated time.",
+      "properties": {
+        "num_slots_per_day": {
+          "type": "integer",
+          "default": 24,
+          "description": "Slots (rounds) in one simulated day; must match the clients.",
+          "minimum": 1
+        }
+      }
+    },
+    "logging": {
+      "type": "object",
+      "additionalProperties": false,
+      "default": {},
+      "description": "Server logs, in the JSON format YSocial reads.",
+      "properties": {
+        "enable_server_log": {
+          "type": "boolean",
+          "default": true,
+          "description": "Write <server_name>_server.log from run_server.py."
+        },
+        "enable_console_log": {
+          "type": "boolean",
+          "default": true,
+          "description": "Mirror the server log on the console."
+        },
+        "enable_actor_log": {
+          "type": "boolean",
+          "default": true,
+          "description": "Write <server_name>_actor.log from the orchestrator actor."
+        },
+        "enable_request_log": {
+          "type": "boolean",
+          "default": true,
+          "description": "Write _server.log, one JSON line per server request."
+        }
+      }
+    }
+  }
+}

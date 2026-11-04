@@ -1,0 +1,6 @@
+{
+  "client_name": "client_1",
+  "num_days": 2,
+  "num_slots_per_day": 24,
+  "seed": 42
+}

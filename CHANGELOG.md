@@ -6,3 +6,4 @@
 - feat(vendor): coordination layer (`archetype_manager`, `barrier_handler`, `client_manager`, `round_manager`), `prompt_store.py`, `protocol_tokens.py`, `common_utils.py` copied from YSimulator and `ray_utils.py` from YDating (provenance and hashes in `docs/provenance.md`; identical files checked by hash)
 - test: provenance table and hashes, independence from YSimulator, YSocial and the Flask reference stack
 - feat(db): `rounds` table, `schema_migrations` registry, `init_db` (SQLAlchemy engine, SQLite in WAL mode or PostgreSQL), coordination database adapter and seed-derived UUID identifiers (`ids.py`)
+- feat(config): `server_config` and `client_config` JSON Schemas with defaults (`schemas/config/`), `config_validation`, offline validator `python -m YForum.cli.validate` (schemas, consistency of slots per day), `example/empty_cycle`

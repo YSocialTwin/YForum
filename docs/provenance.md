@@ -30,6 +30,8 @@ Regole (vedi `tests/test_provenance.py`):
 | `YForum/ids.py` | YDating | `YDating/ids.py` | `7279981` | `397dcabccf6860f29b47ce51f1077fca879c1aa1990f718b70291110c56eb4b0` | no | namespace yforum; `agent_id_for` rimosso (arriva con la popolazione, F5); docstring |
 | `YForum/YServer/database_adapter.py` | YDating | `YDating/YServer/database_adapter.py` | `7279981` | `38f31f48c572a7ec2efab78ed5a98a15d1bd0be55d69a7fea5bbca4f736ecfa9` | no | import YDating -> YForum; gli hook sugli utenti non restituiscono nulla fino a F2 (nessuna tabella utenti); docstring |
 | `YForum/YServer/classes/schema_migrations.py` | YDating | `YDating/YServer/classes/schema_migrations.py` | `7279981` | `49080744d0fc75fc7d1cbd7438e8210d816f7b86e50095c1a7b8774f475d8fa0` | no | registro ridotto alla versione 1 (rounds); import YDating -> YForum; docstring |
+| `YForum/config_validation.py` | YDating | `YDating/config_validation.py` | `7279981` | `5461df754a427108b9677dd96e6b0e9c779f9139fd83bc4e32f790d56998f26e` | no | nome YForum nel docstring; nessun cambiamento funzionale |
+| `YForum/cli/validate.py` | YDating | `YDating/cli/validate.py` | `7279981` | `aafe2570a572fef8ec4f3ad19b206cf542ff5105ff7a8692ee39fbaa89b17036` | no | controlli su popolazione, prompt e recommender rimossi (arrivano con F5, F6, F4); aggiunto il controllo di coerenza di num_slots_per_day; nomi YDating -> YForum |
 
 File di YForum che non sono copie: `YForum/prompts_internal.json` (pacchetto dei prompt, vuoto in F1: le chiavi
 del forum arrivano in F6) e `YForum/YServer/classes/models.py` (solo la tabella `rounds` in F1; il modello dati è F2).
