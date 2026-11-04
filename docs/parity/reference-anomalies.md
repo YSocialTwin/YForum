@@ -18,6 +18,10 @@ la classe di stato (2xx/4xx/5xx) per input non validi; vedi Q-4 in `../decisions
 - `/news` aggiunge `Post_topics`/`Article_topics` ma li committa solo nel ramo del sentiment (non verificato).
 - `/register`: `profession` è letto solo se `daily_activity_level` è presente; un nome utente duplicato con email diversa risponde HTTP 200 con `{"status": 404}`.
 
+- `POST /reaction`: legge tutte le righe di `post_sentiment` del post, comprese quelle aggiunte da reazioni precedenti, e ne scrive una nuova per ognuna: le righe raddoppiano a ogni reazione (13 reazioni su un post = 8192 righe; una richiesta ha impiegato 93 s). La baseline usa una copia privata del server con la lettura filtrata a `is_reaction=0` (vedi Q-5).
+- L'agente rule-based non segue mai: probabilità di follow a 0 con `YClientBase`, e `FakeAgent.follow` rifiuta gli interi numpy.
+- `YClientWithPages` citato nella configurazione non esiste nell'albero del client.
+
 ## Comportamento con input non validi
 
 - Molte rotte rispondono 500 (pagina HTML generica) invece di 400 per chiavi mancanti, utenti o post inesistenti, valori non numerici (`/get_user_id`, `/timeline`, `/update_time`, `/follow`, `/followers`, `/reaction`, `/cast_preference`, `/get_stress_reward`, `/image_post`, ...).
