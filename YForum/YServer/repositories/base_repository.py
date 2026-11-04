@@ -142,20 +142,24 @@ class FollowRepository(BaseRepository):
         """Every row whose ``user_id`` is this user, oldest first."""
 
 
-class ModerationRepository(BaseRepository):
-    """Reports and system messages."""
+class ReportRepository(BaseRepository):
+    """Moderation reports (``reported``)."""
 
     @abstractmethod
     def add_report(self, values: Dict[str, Any]) -> str:
-        """Insert a report."""
+        """Insert a report; the id of the row."""
+
+
+class SystemMessageRepository(BaseRepository):
+    """System messages addressed to users, and the rounds they refer to."""
 
     @abstractmethod
     def get_system_messages(self, to_uid: str) -> List[Dict[str, Any]]:
-        """System messages addressed to a user, with ``from_round_seq`` (the number of their start round)."""
+        """System messages addressed to a user, oldest first, each with ``from_round_seq`` (None when not placeable)."""
 
     @abstractmethod
-    def latest_round(self) -> Optional[Dict[str, Any]]:
-        """The most recent round (highest ``seq``) with its ``id`` and ``seq``."""
+    def latest_round_seq(self) -> Optional[int]:
+        """``seq`` of the most recent round, None when there is none."""
 
     @abstractmethod
     def resolve_round_seq(self, round_id: Optional[str]) -> Optional[int]:
