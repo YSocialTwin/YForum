@@ -39,6 +39,7 @@ Regole (vedi `tests/test_provenance.py`):
 | `run_server.py` | YDating | `run_server.py` | `7279981` | `b44911003b834db594513b0211d15d15c16acab67cc6ec1a6adaa50b59b01b12` | no | configurazione del server ridotta a seed, simulation e logging; sezioni di federazione e di dominio rimosse; nomi YDating -> YForum |
 | `run_client.py` | YDating | `run_client.py` | `7279981` | `067d66e29f503ffca92f89e969df13fd658f34f67a2549c7ffe6b496a237fd4e` | no | niente override dei prompt, popolazione e agenti (arrivano con F5 e F6); il file di riepilogo prende il nome del client (niente ':' nei nomi dei file); nomi YDating -> YForum |
 | `run_offline_gateway.py` | YDating | `run_offline_gateway.py` | `7279981` | `7bdd3a8eb8db2b4ab419e083926931f7cdcbd3e52393f6f38df591f32e09c4ad` | no | stub che risponde 501: le operazioni arrivano con la fase dei partecipanti umani (F11); nomi YDating -> YForum |
+| `scripts/run_local.sh` | YDating | `scripts/run_local.sh` | `7279981` | `1d3ab45c26029b598fad730311ebd786f2da865bd16283809f786c447f0f3cc6` | sì | nessuna |
 
 File di YForum che non sono copie: `YForum/prompts_internal.json` (pacchetto dei prompt, vuoto in F1: le chiavi
 del forum arrivano in F6) e `YForum/YServer/classes/models.py` (solo la tabella `rounds` in F1; il modello dati è F2).

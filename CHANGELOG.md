@@ -9,3 +9,6 @@
 - feat(config): `server_config` and `client_config` JSON Schemas with defaults (`schemas/config/`), `config_validation`, offline validator `python -m YForum.cli.validate` (schemas, consistency of slots per day), `example/empty_cycle`
 - feat(server): Ray orchestrator actor (`ForumServer`) with the clock, a dynamic barrier, client lifecycle (register, heartbeat, complete, deregister, stale detection), JSON actor and request logs, and resume from the persisted round; no domain actions yet
 - feat(client): slot loop with no actions, heartbeats, progress records and completion (`SimulationClient`); entry points `run_server.py` and `run_client.py`; `run_offline_gateway.py` and `YForum/YGateway` as a stub that answers 501 until F11
+- feat(server): clients that finished their planned days count for `min_to_start`, so a run with `min_to_start` equal to the number of clients no longer stalls when one client completes first (deviation from the reference, Q-11 in `docs/decisions.md`)
+- feat(scripts): `scripts/run_local.sh` (server and N clients, then stop)
+- test(ray): empty cycle through the real entry points on a local Ray cluster with 1 and 3 clients, resume, `run_local.sh`; same rounds, no late client, clean shutdown, no orphan Ray process (marker `ray`, excluded from the default run and from the CI)
