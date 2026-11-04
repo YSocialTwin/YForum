@@ -1,11 +1,15 @@
 # Provenance: adapted from YDating YDating/YServer/database_adapter.py (commit 7279981).
-# Changes: imports YDating -> YForum; users hooks return nothing until F2 (no users table); docstring
+# Changes: imports YDating -> YForum; users hooks return nothing (the forum has no archetypes: the reference user table has no archetype column); optional Redis client and key helpers as in YSimulator (no write-behind: the data of the forum lives in SQL); rebind() for a database change; docstring
 """Database access used by the coordination layer (rounds).
 
 The coordination classes copied from YSimulator talk to a small adapter; this one serves them from the YForum
-database. Redis is not used (the Flask reference keeps everything in SQL), so the end-of-day consolidation and
-cleanup calls of the original contract do nothing. The users table arrives with the data model (F2): until
-then the archetype hooks have no agents to read or update.
+database. A Redis client can be attached (``redis`` section of the server configuration, off by default, as in
+YSimulator) but the forum keeps everything in SQL like the Flask reference, so it holds no data: the end-of-day
+consolidation and cleanup calls of the original contract do nothing. The forum has no archetypes (the reference user
+table has no such column), so the archetype hooks have no agents to read or update.
+
+``rebind`` points the adapter at another engine (database change, ``database_service``): the objects that hold the
+adapter keep working.
 """
 
 import logging
@@ -22,9 +26,23 @@ from YForum.YServer.classes.models import Round
 class DatabaseAdapter:
     """Rounds and the no-op hooks that RoundManager and ArchetypeManager expect."""
 
-    def __init__(self, engine, logger: Optional[logging.Logger] = None):
+    def __init__(self, engine, logger: Optional[logging.Logger] = None, redis_client=None):
         self.engine = engine
         self.logger = logger or logging.getLogger(__name__)
+        self.redis_client = redis_client
+        self.use_redis = redis_client is not None
+
+    def rebind(self, engine) -> None:
+        """Serve from another database (the caller disposes of the old engine)."""
+        self.engine = engine
+
+    def get_redis_key_pattern(self, table: str, pattern: str = "*") -> str:
+        """Redis key pattern for scanning a table (``yforum:<table>:<pattern>``)."""
+        return f"yforum:{table}:{pattern}"
+
+    def _redis_key(self, table: str, id: Any = None) -> str:
+        """Redis key of a table, or of one row of it."""
+        return f"yforum:{table}" if id is None else f"yforum:{table}:{id}"
 
     def get_or_create_round(self, day: int, hour: int) -> str:
         """Return the id of round (day, hour), creating it when it does not exist."""

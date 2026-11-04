@@ -1,5 +1,5 @@
 # Provenance: adapted from YDating YDating/YServer/server.py (commit 7279981); coordination protocol of YSimulator YSimulator/YServer/server.py (commit 2fc1721).
-# Changes: only the empty cycle is kept (clients, clock, barrier, heartbeats, request log); no domain services, action router, humans, memory or federation; no Redis; clients that finished count for min_to_start (Q-11); stale clients are dropped before every barrier check (Q-10); names YDating -> YForum
+# Changes: only the empty cycle is kept (clients, clock, barrier, heartbeats, request log); no domain services, action router, humans, memory or federation; the database is opened by DatabaseManager (migrations, optional Redis) and the server exposes reset_experiment and change_database (Q-13); clients that finished count for min_to_start (Q-11); stale clients are dropped before every barrier check (Q-10); names YDating -> YForum
 """Orchestrator server of YForum: the Ray actor that owns the database and the clock.
 
 The server registers clients, hands out instructions (WAIT or PROCEED with the current day and slot), collects
@@ -17,21 +17,15 @@ from pathlib import Path
 from typing import Any, Dict, Optional
 
 import ray
-from sqlalchemy import func, select
-from sqlalchemy.orm import Session
 
-from YForum import ids
-from YForum.utils.init_db import create_database_engine
 from YForum.YClient.classes.ray_models import SimulationInstruction
-from YForum.YServer.classes import models as m
-from YForum.YServer.classes.schema_migrations import apply_migrations
 from YForum.YServer.coordination import (
     ArchetypeManager,
     BarrierHandler,
     ClientManager,
     RoundManager,
 )
-from YForum.YServer.database_adapter import DatabaseAdapter
+from YForum.YServer.database_service import DatabaseManager
 from YForum.YServer.logging_utils import (
     JsonFormatter,
     RawFormatter,
@@ -76,16 +70,19 @@ class ForumServerCore:
         self._setup_logging()
 
         try:
-            engine = create_database_engine(db_config, self.config_path)
-            apply_migrations(engine)
-            self.engine = engine
-            self.db = DatabaseAdapter(engine, self.logger)
+            self.database = DatabaseManager(
+                db_config,
+                self.config_path,
+                self.logger,
+                self.simulation_config.get("redis"),
+                self.seed,
+            )
         except Exception as exc:
             self.logger.error(f"Failed to open the database: {exc}")
             raise RuntimeError(f"Database initialization failed: {exc}") from exc
-
-        with Session(engine) as session:
-            ids.configure(self.seed, session.scalar(select(func.count()).select_from(m.Round)) or 0)
+        self.engine = self.database.engine
+        self.db = self.database.adapter
+        self.database.configure_ids()
         self.client_manager = ClientManager(
             timeout_seconds=self.timeout_seconds, logger=self.logger
         )
@@ -176,6 +173,33 @@ class ForumServerCore:
             "completed_clients": sorted(self.completed_clients),
             "submitted_clients": sorted(self.submitted_clients),
         }
+
+    # ---------------------------------------------------------- experiment
+
+    def reset_experiment(self, force: bool = False) -> Dict[str, int]:
+        """``/reset``: clear every table of the experiment and start the clock again at the first slot.
+
+        A reset under running clients would leave them in a world that no longer exists, so it is refused while any
+        client is registered unless ``force`` is true (the reference accepts it any time).
+        """
+        if self.registered_clients and not force:
+            raise RuntimeError("clients are registered: stop them first or reset with force=True")
+        deleted = self.database.reset()
+        self.round_manager.day = 1
+        self.round_manager.slot = 1
+        self.round_manager.initialize_first_round()
+        self.client_manager.clear_submitted_clients()
+        self._finished_clients.clear()
+        return deleted
+
+    def change_database(self, db_config: dict) -> Dict[str, Any]:
+        """``/change_db``: switch to another database and resume the clock from its last round."""
+        info = self.database.change(db_config)
+        self.engine = self.database.engine
+        self.round_manager.day = 1
+        self.round_manager.slot = 1
+        self.round_manager.initialize_from_persisted_state()
+        return info
 
     def get_current_day(self) -> int:
         return self.day

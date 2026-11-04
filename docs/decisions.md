@@ -129,3 +129,19 @@ la barriera; `force` serviva a riposizionarlo a mano). Il contratto è `tests/te
 è fatto in F1 perché i payload non esistono più in Ray; se lo vuoi come test di contratto, serve un adattatore e la scelta di
 Q-12 (A/B) prima.
 
+
+## Q-13 — `/reset` e `/change_db` (F2)
+
+Due anomalie del riferimento (`parity/reference-anomalies.md`): `/reset` non svuota tutte le tabelle (restano
+`post_sentiment`, `post_toxicity`, `reported`, `sys_messages`, `agent_custom_features`, `image_posts`, le tabelle `memory_*` e
+quelle di federazione; cancella invece `websites` e `interests`) e `/change_db` risponde 200 ma la sessione continua a
+leggere il vecchio database.
+Opzioni: A) replicare le due anomalie (stesso insieme di tabelle, stessa rotta che non cambia nulla); B) comportamento
+conservativo: il reset svuota **tutte** le tabelle dell'esperimento (restano solo `emotions`, dato di riferimento che si
+rigenera se manca, e il registro delle migrazioni) e il cambio di database cambia davvero: il nuovo database si apre e si
+migra prima di sostituire motore e adattatore, e se qualcosa va storto non cambia nulla; C) come B ma anche con
+un reset automatico all'avvio.
+Scelta provvisoria: B (`YForum/YServer/database_service.py`), con una guardia in più: `ForumServerCore.reset_experiment`
+rifiuta se ci sono client registrati (`force=True` la aggira; il riferimento accetta il reset in qualsiasi momento). Dopo un
+reset l'orologio riparte dal primo slot; dopo un cambio riparte dall'ultimo round del nuovo database. Le migrazioni additive
+girano all'avvio, al reset e al cambio. Deviazione dal riferimento, da confermare a G2; se preferisci A si tolgono due funzioni.
