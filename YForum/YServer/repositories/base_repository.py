@@ -225,3 +225,24 @@ class RecsysRepository(BaseRepository):
     @abstractmethod
     def comment_counts(self, thread_ids: List[str]) -> Dict[str, int]:
         """``{thread_id: number of comments}`` over all rounds (a thread without comments is absent)."""
+
+    @abstractmethod
+    def common_interest_posts(
+        self, flt, user_id: Optional[str], scope: str, limit: int
+    ) -> List[str]:
+        """Posts whose topics match the user's interests, most matching topics first, ties newest first.
+
+        ``scope`` ``"followed"`` keeps the accounts the user follows, ``"others"`` the rest.
+        """
+
+    @abstractmethod
+    def posts_by_reactions(self, flt, users, types, limit: int) -> List[str]:
+        """Posts the ``users`` reacted to with one of ``types``, most reacting users first, ties newest first.
+
+        ``users`` is ``("ids", [user ids])`` or ``("common", user_id, scope)``: the users who share an interest with
+        ``user_id`` and (``scope`` ``"followed"``) are followed by it or (``"others"``) are not.
+        """
+
+    @abstractmethod
+    def fallback_posts(self, flt, limit: int) -> List[str]:
+        """The oldest posts passing ``flt`` (what the reference returns when a reaction query finds nothing)."""

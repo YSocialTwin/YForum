@@ -246,3 +246,39 @@ class ContentRecommender:
             rest = [row for row in ranked if row["id"] not in taken][: request.additional_limit]
             ids += [row["id"] for row in rest]
         return ids
+
+    # ---------------------------------------------------------------- interest modes
+
+    @mode("common_interests")
+    def _common_interests(self, ctx: ReadContext) -> List[str]:
+        """Posts on topics the user is interested in: most matching topics first, ties newest first."""
+        request = ctx.request
+        flt = PostFilter(ctx.visibility, uid=ctx.uid, news_only=ctx.articles)
+        ids = self.repo.common_interest_posts(flt, ctx.uid, "followed", request.follower_limit)
+        if (
+            request.additional_limit > 0
+        ):  # strictly: the reference tests ``> 0`` here, ``!= 0`` elsewhere
+            ids += self.repo.common_interest_posts(flt, ctx.uid, "others", request.additional_limit)
+        return ids
+
+    @mode("common_user_interests")
+    def _common_user_interests(self, ctx: ReadContext) -> List[str]:
+        """Posts reacted to by users who share interests with the user (followed accounts first).
+
+        When no such post exists the reference falls back to the oldest visible posts, separately for each of the two
+        lists: a user without interests therefore gets the same posts twice (``[1, 2, 1, 2]`` in the golden traces).
+        """
+        request = ctx.request
+        flt = PostFilter(ctx.visibility, news_only=ctx.articles)
+        ids: List[str] = []
+        for scope, limit in (
+            ("followed", request.follower_limit),
+            ("others", request.additional_limit),
+        ):
+            if limit == 0:
+                continue
+            found = self.repo.posts_by_reactions(
+                flt, ("common", ctx.uid, scope), ("like", "dislike"), limit
+            )
+            ids += found if found else self.repo.fallback_posts(flt, limit)
+        return ids

@@ -16,9 +16,11 @@ from YForum.YServer.classes.models import (
     NO_VALUE,
     Follow,
     Post,
+    Post_topics,
     Reactions,
     Recommendations,
     Round,
+    User_interest,
     User_mgmt,
 )
 from YForum.YServer.recommendation.types import PostFilter, sql_limit
@@ -30,6 +32,8 @@ R = Round.__table__
 F = Follow.__table__
 U = User_mgmt.__table__
 X = Reactions.__table__
+PT = Post_topics.__table__
+UI = User_interest.__table__
 
 POST_COLUMNS = (
     P.c.id,
@@ -91,8 +95,10 @@ class SQLRecsysRepository(SQLRepository, RecsysRepository):
                 condition = or_(condition, round_column.in_(orphans))
         return stmt.where(condition)
 
-    def _post_stmt(self, session, flt: PostFilter, columns):
+    def _post_stmt(self, session, flt: PostFilter, columns, joins=()):
         stmt = select(*columns).select_from(P)
+        for table, condition in joins:
+            stmt = stmt.join(table, condition)
         stmt = self._visible(session, stmt, P.c.round, flt.visibility)
         if flt.uid is not None:
             stmt = stmt.where(P.c.user_id != flt.uid)
@@ -211,3 +217,56 @@ class SQLRecsysRepository(SQLRepository, RecsysRepository):
                 for thread_id, number in rows:
                     counts[thread_id] = int(number or 0)
         return counts
+
+    def _scope(self, stmt, column, scope: Optional[str], viewer: Optional[str]):
+        if scope == "followed":
+            return stmt.where(column.in_(followed_subquery(viewer)))
+        if scope == "others":
+            return stmt.where(column.not_in(followed_subquery(viewer)))
+        return stmt
+
+    def common_interest_posts(self, flt, user_id, scope, limit) -> List[str]:
+        matches = func.count(PT.c.topic_id).label("matches")
+        with self.session() as session:
+            mine = select(UI.c.interest_id).where(UI.c.user_id == user_id).distinct()
+            stmt = self._post_stmt(
+                session, flt, (P.c.id, matches), joins=((PT, P.c.id == PT.c.post_id),)
+            ).where(PT.c.topic_id.in_(mine))
+            stmt = self._scope(stmt, P.c.user_id, scope, user_id)
+            stmt = stmt.group_by(P.c.id, P.c.seq).order_by(matches.desc(), P.c.seq.desc())
+            bound = sql_limit(limit)
+            if bound is not None:
+                stmt = stmt.limit(bound)
+            return [row.id for row in session.execute(stmt)]
+
+    def _common_users(self, user_id: Optional[str], scope: str):
+        """Users that share an interest with ``user_id`` (itself excluded), split into followed and not followed."""
+        mine = select(UI.c.interest_id).where(UI.c.user_id == user_id)
+        stmt = (
+            select(UI.c.user_id)
+            .select_from(UI.join(U, U.c.id == UI.c.user_id))
+            .where(UI.c.user_id != user_id, UI.c.interest_id.in_(mine))
+        )
+        return self._scope(stmt, UI.c.user_id, scope, user_id).group_by(UI.c.user_id)
+
+    def posts_by_reactions(self, flt, users, types, limit) -> List[str]:
+        total = func.count(X.c.user_id).label("total")
+        kind, *args = users
+        with self.session() as session:
+            who = list(args[0]) if kind == "ids" else self._common_users(args[0], args[1])
+            stmt = self._post_stmt(
+                session, flt, (P.c.id, total), joins=((X, P.c.id == X.c.post_id),)
+            ).where(X.c.user_id.in_(who), X.c.type.in_(list(types)))
+            stmt = stmt.group_by(P.c.id, P.c.seq).order_by(total.desc(), P.c.seq.desc())
+            bound = sql_limit(limit)
+            if bound is not None:
+                stmt = stmt.limit(bound)
+            return [row.id for row in session.execute(stmt)]
+
+    def fallback_posts(self, flt, limit) -> List[str]:
+        with self.session() as session:
+            stmt = self._post_stmt(session, flt, (P.c.id,)).order_by(P.c.seq)
+            bound = sql_limit(limit)
+            if bound is not None:
+                stmt = stmt.limit(bound)
+            return list(session.scalars(stmt))
