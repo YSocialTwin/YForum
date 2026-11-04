@@ -48,6 +48,7 @@ check() {
   echo "[$name] running..."
   if "$@" > "$log" 2>&1; then status=PASS; else status=FAIL; nogo=1; fi
   local summary; summary="$(last_line "$log")"; summary="${summary:-$(tail -1 "$log")}"
+  summary="$(echo "$summary" | sed 's/^=* *//; s/ *=*$//')"
   echo "| $criterion | $status | \`$summary\` |" >> "$rows"
   echo "[$name] $status: $summary"
   if [ "$status" = FAIL ]; then { echo "### $name"; echo '```'; tail -40 "$log"; echo '```'; } >> "$evidence"; fi
