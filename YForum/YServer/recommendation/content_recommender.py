@@ -13,7 +13,13 @@ import random
 from dataclasses import dataclass, field
 from typing import Callable, Dict, List, Optional
 
-from YForum.YServer.recommendation.params import ReadRequest
+from YForum.legacy_ids import decode_legacy_id
+from YForum.YServer.recommendation.hot_rank import (
+    hot_base_score,
+    hot_longtail_boost,
+    hot_stable_uniform_0_1,
+)
+from YForum.YServer.recommendation.params import ReadRequest, parse_hot_params
 from YForum.YServer.recommendation.types import PostFilter
 
 MODE_HANDLERS: Dict[str, Callable] = {}
@@ -141,3 +147,102 @@ class ContentRecommender:
     @mode("rchrono_followers_popularity")
     def _rchrono_followers_popularity(self, ctx: ReadContext) -> List[str]:
         return self._followers_mode(ctx, "popular")
+
+    # ------------------------------------------------------- ranked modes (candidate pool sorted here)
+
+    def _pool(self, ctx: ReadContext) -> List[dict]:
+        """The threads the ranked modes sort: newest first, ``min(4000, max(12 * limit, 400))`` of them."""
+        return self.repo.posts_ordered(
+            ctx.plain(top_level=True), "recent", ctx.request.candidate_limit
+        )
+
+    @staticmethod
+    def _top_ids(ranked: List[tuple], limit: int) -> List[str]:
+        """``ranked`` is ``(score, seq, id)``; best first, ties newest first (``sort(reverse=True)`` on the pair)."""
+        ranked.sort(key=lambda item: (item[0], item[1]), reverse=True)
+        return [item[2] for item in ranked[:limit]]
+
+    @mode("top")
+    def _top(self, ctx: ReadContext) -> List[str]:
+        """Net votes (likes minus dislikes) of the threads, ties newest first."""
+        pool = self._pool(ctx)
+        votes = self.repo.vote_counts([row["id"] for row in pool])
+        ranked = []
+        for row in pool:
+            likes, dislikes = votes.get(row["id"], (0, 0))
+            ranked.append((likes - dislikes, row["seq"], row["id"]))
+        return self._top_ids(ranked, ctx.request.limit)
+
+    def _viewer_number(self, ctx: ReadContext) -> int:
+        """The integer the hot jitter hashes for the viewer: its ``seq``; an unknown id counts by its legacy number."""
+        if ctx.user is not None:
+            return int(ctx.user["seq"])
+        decoded = decode_legacy_id(ctx.uid, ("user_mgmt",)) if ctx.uid is not None else None
+        return decoded[1] if decoded else -1
+
+    @staticmethod
+    def _round_number(row: dict) -> int:
+        number = row.get("round_seq")
+        if number is None:
+            decoded = decode_legacy_id(str(row.get("round")), ("rounds",))
+            number = decoded[1] if decoded else 0
+        return int(number)
+
+    @mode("hot")
+    def _hot(self, ctx: ReadContext) -> List[str]:
+        """Reddit-style score ``sign * log10(|net| + 1) + round / decay`` plus a deterministic jitter for new threads."""
+        tuning = parse_hot_params(ctx.request.raw)
+        pool = self._pool(ctx)
+        votes = self.repo.vote_counts([row["id"] for row in pool])
+        viewer = self._viewer_number(ctx)
+        ranked = []
+        for row in pool:
+            likes, dislikes = votes.get(row["id"], (0, 0))
+            base = hot_base_score(
+                likes - dislikes, self._round_number(row), round_decay=tuning.round_decay
+            )
+            jitter = hot_stable_uniform_0_1(viewer, ctx.current_seq, int(row["seq"]))
+            boost = hot_longtail_boost(
+                likes,
+                dislikes,
+                u01=jitter,
+                vote_thresh1=tuning.vote_thresh1,
+                vote_thresh2=tuning.vote_thresh2,
+                j1=tuning.j1,
+                j2=tuning.j2,
+            )
+            ranked.append((base + boost, row["seq"], row["id"]))
+        return self._top_ids(ranked, ctx.request.limit)
+
+    def _comment_counts(self, pool: List[dict]) -> Dict[str, int]:
+        return self.repo.comment_counts([row["thread_id"] or row["id"] for row in pool])
+
+    @mode("most_commented")
+    def _most_commented(self, ctx: ReadContext) -> List[str]:
+        """Threads by number of comments (all of them, not only the visible ones), ties newest first."""
+        pool = self._pool(ctx)
+        counts = self._comment_counts(pool)
+        ranked = [
+            (counts.get(row["thread_id"] or row["id"], 0), row["seq"], row["id"]) for row in pool
+        ]
+        return self._top_ids(ranked, ctx.request.limit)
+
+    @mode("rchrono_comments")
+    def _rchrono_comments(self, ctx: ReadContext) -> List[str]:
+        """Threads by comments (ties newest first); threads of followed accounts fill the follower quota."""
+        request = ctx.request
+        followed = set(self.repo.followed_ids(ctx.uid))
+        pool = self._pool(ctx)
+        counts = self._comment_counts(pool)
+        ranked = sorted(
+            pool,
+            key=lambda row: (counts.get(row["thread_id"] or row["id"], 0), row["seq"]),
+            reverse=True,
+        )
+        first = [row for row in ranked if row["user_id"] in followed][: request.follower_limit]
+        ids = [row["id"] for row in first]
+        if request.additional_limit != 0:
+            taken = set(ids)
+            rest = [row for row in ranked if row["id"] not in taken][: request.additional_limit]
+            ids += [row["id"] for row in rest]
+        return ids

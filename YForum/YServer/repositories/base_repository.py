@@ -217,3 +217,11 @@ class RecsysRepository(BaseRepository):
     @abstractmethod
     def add_recommendation(self, user_id: str, post_ids: List[str], round_id: str) -> str:
         """Record what was recommended to a user (``recommendations``); the id of the row."""
+
+    @abstractmethod
+    def vote_counts(self, post_ids: List[str]) -> Dict[str, Any]:
+        """``{post_id: (likes, dislikes)}`` for the posts that have at least one like or dislike."""
+
+    @abstractmethod
+    def comment_counts(self, thread_ids: List[str]) -> Dict[str, int]:
+        """``{thread_id: number of comments}`` over all rounds (a thread without comments is absent)."""

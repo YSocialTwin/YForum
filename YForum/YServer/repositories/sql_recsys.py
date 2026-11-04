@@ -5,13 +5,22 @@ The reference runs ORM queries on integer ids; here the same selections run on U
 round is at least the visibility threshold. Queries return plain dicts and ids, never ORM objects.
 """
 
+import sqlite3
 from typing import Any, Dict, List, Optional
 
 from sqlalchemy import func, or_, select
 
 from YForum.ids import new_id_for
 from YForum.legacy_ids import decode_legacy_id
-from YForum.YServer.classes.models import NO_VALUE, Follow, Post, Recommendations, Round, User_mgmt
+from YForum.YServer.classes.models import (
+    NO_VALUE,
+    Follow,
+    Post,
+    Reactions,
+    Recommendations,
+    Round,
+    User_mgmt,
+)
 from YForum.YServer.recommendation.types import PostFilter, sql_limit
 from YForum.YServer.repositories.base_repository import RecsysRepository
 from YForum.YServer.repositories.sql_base import SQLRepository
@@ -20,6 +29,7 @@ P = Post.__table__
 R = Round.__table__
 F = Follow.__table__
 U = User_mgmt.__table__
+X = Reactions.__table__
 
 POST_COLUMNS = (
     P.c.id,
@@ -160,3 +170,44 @@ class SQLRecsysRepository(SQLRepository, RecsysRepository):
                 )
             )
         return row_id
+
+    def _param_limit(self) -> int:
+        """How many values one ``IN`` list may carry on this database."""
+        if self.engine.dialect.name == "sqlite" and sqlite3.sqlite_version_info < (3, 32, 0):
+            return 900
+        return 30000
+
+    def vote_counts(self, post_ids: List[str]) -> Dict[str, Any]:
+        counts: Dict[str, Any] = {}
+        unique = list(dict.fromkeys(post_ids))
+        with self.session() as session:
+            for start in range(0, len(unique), self._param_limit()):
+                chunk = unique[start : start + self._param_limit()]
+                rows = session.execute(
+                    select(X.c.post_id, X.c.type, func.count(X.c.id))
+                    .where(X.c.post_id.in_(chunk), X.c.type.in_(("like", "dislike")))
+                    .group_by(X.c.post_id, X.c.type)
+                )
+                for post_id, kind, number in rows:
+                    likes, dislikes = counts.get(post_id, (0, 0))
+                    if kind == "like":
+                        likes = int(number or 0)
+                    else:
+                        dislikes = int(number or 0)
+                    counts[post_id] = (likes, dislikes)
+        return counts
+
+    def comment_counts(self, thread_ids: List[str]) -> Dict[str, int]:
+        counts: Dict[str, int] = {}
+        unique = list(dict.fromkeys(thread_ids))
+        with self.session() as session:
+            for start in range(0, len(unique), self._param_limit()):
+                chunk = unique[start : start + self._param_limit()]
+                rows = session.execute(
+                    select(P.c.thread_id, func.count(P.c.id))
+                    .where(P.c.thread_id.in_(chunk), P.c.comment_to != NO_VALUE)
+                    .group_by(P.c.thread_id)
+                )
+                for thread_id, number in rows:
+                    counts[thread_id] = int(number or 0)
+        return counts
