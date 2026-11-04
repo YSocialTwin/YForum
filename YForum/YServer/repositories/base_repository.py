@@ -44,6 +44,10 @@ class UserRepository(BaseRepository):
         """The user that wrote a post, None when the post or the user does not exist."""
 
     @abstractmethod
+    def post_exists(self, post_id: str) -> bool:
+        """True when a post or comment with this id exists."""
+
+    @abstractmethod
     def get_timeline(self, user_id: str) -> List[Dict[str, Any]]:
         """Posts of a user, newest first (by ``seq``), each with its counts of reposts, likes, dislikes, comments."""
 
