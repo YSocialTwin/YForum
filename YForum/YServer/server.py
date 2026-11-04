@@ -1,5 +1,5 @@
 # Provenance: adapted from YDating YDating/YServer/server.py (commit 7279981); coordination protocol of YSimulator YSimulator/YServer/server.py (commit 2fc1721).
-# Changes: only the empty cycle is kept (clients, clock, barrier, heartbeats, request log); no domain services, action router, humans, memory or federation; no Redis; names YDating -> YForum
+# Changes: only the empty cycle is kept (clients, clock, barrier, heartbeats, request log); no domain services, action router, humans, memory or federation; no Redis; clients that finished count for min_to_start (Q-11); names YDating -> YForum
 """Orchestrator server of YForum: the Ray actor that owns the database and the clock.
 
 The server registers clients, hands out instructions (WAIT or PROCEED with the current day and slot), collects
@@ -104,6 +104,8 @@ class ForumServerCore:
             logger=self.logger,
         )
         self.round_manager.initialize_from_persisted_state()
+        # clients that finished their planned days (not the stale ones): they still count for min_to_start (Q-11)
+        self._finished_clients: set = set()
 
         self.registered_clients = self.client_manager.registered_clients
         self.completed_clients = self.client_manager.completed_clients
@@ -189,12 +191,15 @@ class ForumServerCore:
     @log_server_request
     def register_client(self, client_id: str, num_days: int = 0) -> dict:
         """Register a client; the answer tells it where the simulation is."""
+        self._finished_clients.discard(client_id)
         return self.client_manager.register_client(client_id, num_days, self.day, self.slot)
 
     @log_server_request
     def complete_client(self, client_id: str) -> bool:
         """A client finished its planned days: it no longer blocks the barrier."""
         result = self.client_manager.complete_client(client_id)
+        if result:
+            self._finished_clients.add(client_id)
         self._check_barrier_and_advance()
         return result
 
@@ -205,6 +210,7 @@ class ForumServerCore:
     @log_server_request
     def deregister_client(self, client_id: str) -> bool:
         result = self.client_manager.deregister_client(client_id)
+        self._finished_clients.discard(client_id)
         self._check_barrier_and_advance()
         return result
 
@@ -212,9 +218,15 @@ class ForumServerCore:
 
     @log_server_request
     def get_instruction(self, client_id: str) -> SimulationInstruction:
-        """WAIT while too few clients are active or this client already submitted, else PROCEED."""
+        """WAIT while too few clients are present or this client already submitted, else PROCEED.
+
+        "Present" means active, plus the clients that finished their planned days: without them the first client
+        to finish would leave the others waiting for ever when ``min_to_start`` equals the number of clients (Q-11).
+        Clients removed as stale do not count, as in the reference.
+        """
         self.client_manager.check_for_stale_clients()
-        if len(self.client_manager.get_active_clients()) < self.min_to_start:
+        present = self.client_manager.get_active_clients() | self._finished_clients
+        if len(present) < self.min_to_start:
             return SimulationInstruction(status="WAIT")
         if client_id in self.submitted_clients:
             return SimulationInstruction(status="WAIT")

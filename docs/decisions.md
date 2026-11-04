@@ -71,3 +71,17 @@ ricontrolla la barriera: se il client scaduto era l'unico a non aver consegnato,
 qualcuno consegna o completa di nuovo. In F1 il comportamento è copiato così com'è (nessun test lo richiede).
 Opzioni: A) lasciarlo; B) chiamare `_check_barrier_and_advance()` dopo la rimozione di un client scaduto.
 Raccomandazione: B, in una fase con un test che lo dimostri (F3), dichiarandolo come deviazione dal riferimento.
+
+## Q-11 — `min_to_start` e client che hanno finito (F1)
+
+Il test a 3 client di G1 ha mostrato un blocco del protocollo del riferimento: `get_instruction` risponde WAIT quando i
+client *attivi* sono meno di `min_to_start`. Con `min_to_start` uguale al numero di client (l'uso consigliato, perché
+nessuno entri in ritardo), il primo client che completa i suoi giorni porta gli attivi sotto la soglia e i client che non
+hanno ancora chiesto l'istruzione dopo l'ultimo slot restano in WAIT per sempre (visto una volta su due in locale;
+l'esito dipende dall'ordine con cui i client interrogano il server). Succede anche con client di durata diversa.
+Opzioni: A) lasciare il comportamento del riferimento (G1 non sarebbe affidabile); B) contare fra i presenti anche i
+client che hanno completato (non quelli rimossi per heartbeat scaduto, che restano fuori come nel riferimento);
+C) usare `min_to_start` solo come condizione di avvio (dopo la prima volta non si controlla più).
+Scelta provvisoria: B, nel solo codice di YForum (`YServer/server.py`; il livello di coordinamento copiato resta
+identico), con test in `tests/test_server.py`. È una deviazione dal riferimento da confermare a G2; se la persona
+preferisce A o C si cambia una riga. Lo stesso difetto è presente nel riferimento YSimulator e in YDating.

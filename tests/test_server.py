@@ -140,3 +140,41 @@ def test_restart_resumes_from_the_persisted_round_with_fresh_ids(tmp_path):
     second.submit_actions("a", [])
     ids = [r[0] for r in sqlite3.connect(tmp_path / "server.db").execute("select id from rounds")]
     assert len(ids) == len(set(ids)) == 4
+
+
+def test_a_client_that_finished_still_counts_for_min_to_start(tmp_path):
+    """Found by the 3-client ray test (Q-11): the last client to ask must still be told the final day.
+
+    With min_to_start equal to the number of clients, the first client that completed made the others see
+    "too few active clients" and WAIT for ever, if they had not yet asked for the instruction after the last slot.
+    """
+    server = make(tmp_path, min_to_start=2, slots=2)
+    server.register_client("a", 1)
+    server.register_client("b", 1)
+    for _ in range(2):
+        server.submit_actions("a", [])
+        server.submit_actions("b", [])
+    assert server.get_instruction("a") == SimulationInstruction(status="PROCEED", day=2, slot=1)
+    server.complete_client("a")  # a saw day 2 >= its last day and finished
+    assert server.get_instruction("b") == SimulationInstruction(status="PROCEED", day=2, slot=1)
+
+
+def test_a_finished_client_that_registers_again_is_an_active_client(tmp_path):
+    server = make(tmp_path, min_to_start=2, slots=2)
+    server.register_client("a", 1)
+    server.register_client("b", 1)
+    server.complete_client("a")
+    server.complete_client("b")
+    server.register_client("a", 1)  # a resumes: one active client plus b, which finished
+    assert server.get_instruction("a").status == "PROCEED"
+    server.deregister_client("b")  # b is gone for good: now a is alone and the minimum is not met
+    assert server.get_instruction("a").status == "WAIT"
+
+
+def test_a_stale_client_still_does_not_count_for_min_to_start(tmp_path):
+    """The reference behaviour for a crashed client is kept: the others pause."""
+    server = make(tmp_path, min_to_start=2, timeout=1)
+    server.register_client("a", 1)
+    server.register_client("b", 1)
+    server.client_manager.last_heartbeat["b"] = time.time() - 10
+    assert server.get_instruction("a").status == "WAIT"
