@@ -1,5 +1,5 @@
 # Provenance: copied from YSimulator YSimulator/utils/init_db.py (commit 2fc1721).
-# Changes: model import path; moderation migration and MySQL removed; SQLite opened in WAL mode; default names yforum.db and yforum
+# Changes: model import path; moderation migration and MySQL removed; SQLite opened in WAL mode; default names yforum.db and yforum; database_url() factored out of create_database_engine; initialize_database runs YForum.YServer.classes.schema_migrations.apply_migrations (tables, additive columns, seed) instead of create_all
 """
 Database initialization script for YForum.
 
@@ -16,20 +16,18 @@ from urllib.parse import quote_plus
 
 from sqlalchemy import create_engine
 
-# Import models
-from YForum.YServer.classes.models import Base
+# Import models and the migrations that create and upgrade them
+from YForum.YServer.classes import models  # noqa: F401  (registers the models)
+from YForum.YServer.classes.schema_migrations import apply_migrations
 
 
-def create_database_engine(db_config: dict, config_path: Path = None):
+def database_url(db_config: dict, config_path: Path = None) -> str:
     """
-    Create SQLAlchemy engine based on database configuration.
+    SQLAlchemy URL of the database described by ``db_config``.
 
     Args:
         db_config: Database configuration dictionary
         config_path: Path to configuration directory (for SQLite)
-
-    Returns:
-        SQLAlchemy engine instance
 
     Raises:
         ValueError: If database configuration is invalid
@@ -42,7 +40,7 @@ def create_database_engine(db_config: dict, config_path: Path = None):
 
         # If config_path provided, use it; otherwise use current directory
         if config_path:
-            db_path = config_path / db_filename
+            db_path = Path(config_path) / db_filename
         else:
             db_path = Path(db_filename)
 
@@ -68,6 +66,26 @@ def create_database_engine(db_config: dict, config_path: Path = None):
 
     else:
         raise ValueError(f"Unsupported database type: {db_type}")
+
+    return connection_string
+
+
+def create_database_engine(db_config: dict, config_path: Path = None):
+    """
+    Create SQLAlchemy engine based on database configuration.
+
+    Args:
+        db_config: Database configuration dictionary
+        config_path: Path to configuration directory (for SQLite)
+
+    Returns:
+        SQLAlchemy engine instance
+
+    Raises:
+        ValueError: If database configuration is invalid
+    """
+    db_type = db_config.get("type", "sqlite")
+    connection_string = database_url(db_config, config_path)
 
     # Create engine
     engine = create_engine(connection_string, echo=False)
@@ -105,8 +123,8 @@ def initialize_database(db_config: dict, config_path: Path = None, logger=None):
         # Create engine
         engine = create_database_engine(db_config, config_path)
 
-        # Create all tables
-        Base.metadata.create_all(engine)
+        # Create the tables, add what an older database lacks and seed the reference data
+        apply_migrations(engine)
 
         if logger:
             logger.info(
