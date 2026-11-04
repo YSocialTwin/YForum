@@ -1,5 +1,5 @@
 # Provenance: adapted from YDating YDating/YServer/server.py (commit 7279981); coordination protocol of YSimulator YSimulator/YServer/server.py (commit 2fc1721).
-# Changes: only the empty cycle is kept (clients, clock, barrier, heartbeats, request log); no domain services, action router, humans, memory or federation; the database is opened by DatabaseManager (migrations, optional Redis) and the server exposes reset_experiment and change_database (Q-13); clients that finished count for min_to_start (Q-11); stale clients are dropped before every barrier check (Q-10); names YDating -> YForum
+# Changes: clients, clock, barrier, heartbeats and request log; F3 adds the domain services (users, posts and threads, reactions, follows, reports, system messages), the action router and the route-named service methods; no humans, memory or federation yet; the database is opened by DatabaseManager (migrations, optional Redis) and the server exposes reset_experiment and change_database (Q-13); clients that finished count for min_to_start (Q-11); stale clients are dropped before every barrier check (Q-10); names YDating -> YForum
 """Orchestrator server of YForum: the Ray actor that owns the database and the clock.
 
 The server registers clients, hands out instructions (WAIT or PROCEED with the current day and slot), collects
@@ -7,18 +7,21 @@ the actions each client submits for the slot and advances the simulation when ev
 submitted (dynamic barrier). Clients decide and generate actions; the server validates them and writes the
 results (F3 onwards).
 
-F1 runs the empty cycle: clock, barrier, heartbeats and logging, with no domain actions. An action that a
-client submits is counted as rejected, since no processor exists yet.
+F3 adds the services of the forum and the action router: the actions a client submits are carried out by one
+processor per action type and the server answers with an ``ActionResult`` for each (the ids that were created). The
+services are also reachable as methods named after the routes of the reference (``register_user``, ``add_post``, ...):
+the reference HTTP API is an adapter over these calls (``tests/support/route_client.py``).
 """
 
 import logging
 import time
 from pathlib import Path
-from typing import Any, Dict, Optional
+from typing import Any, Dict, List, Optional
 
 import ray
 
 from YForum.YClient.classes.ray_models import SimulationInstruction
+from YForum.YServer.action_processors import ActionContext, ActionResult, ActionRouter
 from YForum.YServer.coordination import (
     ArchetypeManager,
     BarrierHandler,
@@ -32,6 +35,7 @@ from YForum.YServer.logging_utils import (
     log_server_request,
     rotating_handler,
 )
+from YForum.YServer.service_factory import ServiceConfig, build_services
 
 
 class _NoInterests:
@@ -104,6 +108,14 @@ class ForumServerCore:
             logger=self.logger,
         )
         self.round_manager.initialize_from_persisted_state()
+        # the engine is read through the database manager, so a database change (Q-13) reaches the services
+        self.services = build_services(
+            lambda: self.database.engine,
+            ServiceConfig.from_simulation(self.simulation_config),
+            self.logger,
+        )
+        self.action_router = ActionRouter(self.services, self.logger)
+        self._shutdown_hook = self._actor_exit_hook()
         # clients that finished their planned days (not the stale ones): they still count for min_to_start (Q-11)
         self._finished_clients: set = set()
 
@@ -260,12 +272,19 @@ class ForumServerCore:
         return SimulationInstruction(status="PROCEED", day=self.day, slot=self.slot)
 
     @log_server_request
-    def submit_actions(self, client_id: str, actions: list) -> None:
-        """Mark the client as done for the slot and test the barrier.
+    def submit_actions(self, client_id: str, actions: list) -> List[ActionResult]:
+        """Carry out the actions of the client for the slot, then mark it done and test the barrier.
 
-        F1 has no action processors: every submitted action is counted as rejected and logged.
+        Each action goes to the processor of its type; the answer lists one ``ActionResult`` per action, in order, with
+        the ids that were created (a client cannot guess a UUID). An action that fails is rejected and logged, and
+        does not stop the others.
         """
         start = time.time()
+        context = ActionContext(
+            current_round_id=self.current_round_id, day=self.day, slot=self.slot
+        )
+        results = [self.action_router.route(action, context) for action in actions]
+        accepted = sum(1 for result in results if result.success)
         self.logger.info(
             "Actions submitted",
             extra={
@@ -274,8 +293,8 @@ class ForumServerCore:
                     "day": self.day,
                     "slot": self.slot,
                     "num_actions": len(actions),
-                    "accepted": 0,
-                    "rejected": len(actions),
+                    "accepted": accepted,
+                    "rejected": len(results) - accepted,
                     "execution_time_ms": (time.time() - start) * 1000,
                 }
             },
@@ -288,6 +307,43 @@ class ForumServerCore:
                 f"Error finalizing action submission for client {client_id}: {exc}",
                 extra={"extra_data": {"client_id": client_id, "error": str(exc)}},
             )
+        return results
+
+    # ------------------------------------------------ services (route-named)
+
+    def get_post_community(self, post_id: str) -> Dict[str, Any]:
+        """Topic ids and names (the community) of a post or comment."""
+        return self.services.thread_service.get_post_community(post_id)
+
+    # ------------------------------------------------------------- shutdown
+
+    @staticmethod
+    def _actor_exit_hook():
+        """``ray.actor.exit_actor`` when the server runs as a Ray actor, else None (nothing to stop)."""
+        try:
+            if ray.is_initialized() and ray.get_runtime_context().get_actor_id():
+                return ray.actor.exit_actor
+        except Exception:
+            pass
+        return None
+
+    def set_shutdown_hook(self, hook) -> None:
+        """Install the function that ends the process that hosts the server (a launcher does this)."""
+        self._shutdown_hook = hook
+
+    def shutdown(self) -> Dict[str, Any]:
+        """``/shutdown``: close the database and end the hosting process.
+
+        The reference stops its Werkzeug server and answers 500 when it does not run under Werkzeug (always so under the
+        test client). Here a server that has no hosting process to end (no Ray actor, no hook) refuses with a
+        ``RuntimeError``; a Ray actor exits after the database is closed.
+        """
+        if self._shutdown_hook is None:
+            raise RuntimeError("the server is not running as a stoppable process")
+        self.logger.info("Shutdown requested")
+        self.database.close()
+        self._shutdown_hook()
+        return {"status": 200}
 
     def _check_barrier_and_advance(self) -> None:
         """Drop the stale clients, then advance the clock when every active client has submitted.
@@ -304,5 +360,43 @@ class ForumServerCore:
         self.round_manager.advance_simulation()
         self.client_manager.clear_submitted_clients()
 
+
+# methods named after the routes of the reference: (method, service, service method)
+SERVICE_METHODS = (
+    ("register_user", "user_service", "register"),
+    ("get_user", "user_service", "get_user"),
+    ("get_user_id", "user_service", "get_user_id"),
+    ("user_exists", "user_service", "user_exists"),
+    ("update_user", "user_service", "update_user"),
+    ("get_user_from_post", "user_service", "get_user_from_post"),
+    ("get_username_from_post", "user_service", "get_username_from_post"),
+    ("get_timeline", "user_service", "timeline"),
+    ("add_post", "post_service", "create_post"),
+    ("add_comment", "post_service", "create_comment"),
+    ("post_thread", "thread_service", "post_thread"),
+    ("get_thread_tree", "thread_service", "get_thread_tree"),
+    ("get_thread_root", "thread_service", "get_thread_root"),
+    ("get_post", "thread_service", "get_post"),
+    ("add_reaction", "reaction_service", "add_reaction"),
+    ("add_follow", "follow_service", "add_follow"),
+    ("check_follow_relationship", "follow_service", "check_follow_relationship"),
+    ("get_followers", "follow_service", "followers"),
+    ("report_post", "report_service", "report_post"),
+    ("get_active_system_messages", "system_message_service", "get_active_system_messages"),
+)
+
+
+def _service_method(name: str, service: str, method: str):
+    def call(self, data=None):
+        return getattr(getattr(self.services, service), method)(data)
+
+    call.__name__ = name
+    call.__qualname__ = f"ForumServerCore.{name}"
+    call.__doc__ = f"Route of the reference served by ``{service}.{method}`` (plain data in and out)."
+    return call
+
+
+for _name, _service, _method in SERVICE_METHODS:
+    setattr(ForumServerCore, _name, _service_method(_name, _service, _method))
 
 ForumServer = ray.remote(ForumServerCore)

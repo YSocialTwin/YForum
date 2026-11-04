@@ -100,7 +100,7 @@ def test_heartbeat_and_deregister(tmp_path):
     assert server.get_state()["registered_clients"] == []
 
 
-def test_actions_are_not_handled_yet_and_are_counted_as_rejected(tmp_path):
+def test_an_action_that_cannot_be_carried_out_is_counted_as_rejected(tmp_path):
     server = make(tmp_path)
     server.register_client("a", 1)
     server.submit_actions("a", [{"action_type": "POST"}])
