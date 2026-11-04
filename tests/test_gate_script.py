@@ -33,12 +33,14 @@ def test_help_names_g2_and_says_it_does_not_decide():
     assert "not that G2 is approved" in result.stdout
 
 
-def test_g2_script_is_valid_bash_and_never_declares_an_approval():
+def test_g2_script_is_valid_bash_and_derives_the_outcome_from_the_recorded_answers():
     gate = REPO_ROOT / "scripts" / "gate_g2.sh"
     assert subprocess.run(["bash", "-n", str(gate)]).returncode == 0
     text = gate.read_text(encoding="utf-8")
-    assert "approved" not in text.lower()
     assert "non è un'approvazione" in text  # the report says what a PASS is not
+    # the outcome line is derived from the files that record the person's answers, not typed
+    assert 'outcome="Esiti delle decisioni della persona non ancora registrati' in text
+    assert "schema_allowlist.md" in text and "docs/decisions.md" in text
 
 
 def test_missing_or_unknown_gate_is_a_usage_error():

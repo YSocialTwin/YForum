@@ -29,6 +29,7 @@ from YForum.YServer.classes.sequences import forget
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "tools"))
 import extract_yweb_queries as inventory  # noqa: E402
+import gen_yweb_adaptation  # noqa: E402
 import gen_yweb_compat  # noqa: E402
 
 pytestmark = pytest.mark.integration
@@ -246,6 +247,16 @@ def test_the_compatibility_report_is_current():
     assert (REPO / "docs" / "parity" / "yweb_compat.md").read_text(
         encoding="utf-8"
     ) == gen_yweb_compat.render(root)
+
+
+def test_the_f12_adaptation_checklist_is_current_and_lists_every_tagged_statement():
+    root = _yweb_root()
+    text = gen_yweb_adaptation.render(root)
+    assert (REPO / "docs" / "parity" / "yweb_adaptation_f12.md").read_text(encoding="utf-8") == text
+    tagged = [r for r in inventory.scan(root) if r["tags"]]
+    assert len(tagged) == 263 and all(
+        f"line {r['line']}, `{r['function']}`" in text for r in tagged
+    )
 
 
 def test_no_column_of_the_reference_is_missing_and_the_type_changes_are_the_id_columns():
