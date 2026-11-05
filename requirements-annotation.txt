@@ -1,0 +1,6 @@
+# Optional packages of the annotation layer (F7). Without them YForum runs (toxicity annotation is off by default and,
+# with the model missing, texts get no toxicity row, as in the reference), but gate G7 cannot pass: the comparison
+# of the toxicity model (annotation_parity, check toxicity_model) is SKIPPED and G7 stays "aperto".
+#     pip install -r requirements-annotation.txt
+# detoxify pulls torch and downloads the "original" model on first use (cache: ~/.cache/ysocial_models).
+detoxify

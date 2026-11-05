@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Runs the checks of a phase gate and writes docs/gates/<gate>-report.md.
 #
-#   scripts/run_gate_tests.sh G1|G2|G3|G4|G5|G6 [--no-report]
+#   scripts/run_gate_tests.sh G1|G2|G3|G4|G5|G6|G7 [--no-report]
 #
 # Gates defined so far:
 #   G1  (automatic) empty cycle with 1 and 3 clients on a local Ray cluster, the checks the CI runs (lint, tests
@@ -26,12 +26,17 @@
 #   G6  (person) LLM layer and language-model agents: prompt hash equivalence, ported tests, the 100 x 3 pilot on both stacks,
 #       the blind-reading material (20 + 20 threads, docs/pilot.md). Never says "superato": the outcome is "in attesa della
 #       persona" when the automatic criteria pass. Resumable with YF_G6_STATE=<folder>. Writes docs/gates/G6-report.md.
+#   G7  (automatic) annotations: ported tests, differential of /get_sentiment and of the annotation rows, annotation_parity on a
+#       fixed corpus of EN/IT texts, the stub pilot with the constraints of the annotation tables compared with the reference.
+#       "superato" only if annotation_parity was EXECUTED with detoxify and torch installed and reports 0 differences; with
+#       them missing the toxicity part is SKIPPED and the outcome is "aperto" (the report says what to run). Resumable with
+#       YF_G7_STATE=<folder>. Writes docs/gates/G7-report.md.
 #   (PostgreSQL: YFORUM_TEST_POSTGRES_URL, else a throw-away cluster is started and stopped; YFORUM_REF_DBS: folder of
 #   reference experiment databases.)
 #
 # Environment: PYTHON (default python3); YFORUM_REF_ROOT (folder with the YSimulator/ and YDating/ checkouts: when it
 # is set the provenance tests also compare the origin hashes with the real files, otherwise those cases are skipped).
-# Resumable gates (G4-G6, YF_G<n>_STATE=<folder>) resume only the steps that passed; failed steps run again unless
+# Resumable gates (G4-G7, YF_G<n>_STATE=<folder>) resume only the steps that passed; failed steps run again unless
 # YF_GATE_KEEP_FAILED=1, and only for the same commit.
 # Preflight (scripts/gate_preflight.py) runs first: Python >= 3.10 and the modules of requirements-dev.txt and
 # requirements-reference.txt; exit 3 with one message when the environment is not ready (nothing runs, no report is written).
@@ -43,7 +48,7 @@ cd "$repo"
 PY="${PYTHON:-python3}"
 export RAY_AUTH_MODE="${RAY_AUTH_MODE:-disabled}"
 
-usage() { sed -n 2,38p "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; }
+usage() { sed -n 2,44p "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; }
 
 gate="" report=1
 for arg in "$@"; do
@@ -55,7 +60,7 @@ for arg in "$@"; do
   esac
 done
 [ -n "$gate" ] || { usage >&2; exit 2; }
-case "$gate" in G1|G2|G3|G4|G5|G6) ;; *) echo "gate $gate is not defined yet (defined: G1, G2, G3, G4, G5, G6)" >&2; exit 2 ;; esac
+case "$gate" in G1|G2|G3|G4|G5|G6|G7) ;; *) echo "gate $gate is not defined yet (defined: G1, G2, G3, G4, G5, G6, G7)" >&2; exit 2 ;; esac
 
 # preflight: the interpreter, the modules, the endpoint of a real model: one clear message and exit before anything runs
 # (no report is written, so a committed report is never overwritten by an environment failure)
@@ -93,6 +98,7 @@ if [ "$gate" = "G3" ]; then . "$repo/scripts/gate_g3.sh"; exit $?; fi
 if [ "$gate" = "G4" ]; then . "$repo/scripts/gate_g4.sh"; exit $?; fi
 if [ "$gate" = "G5" ]; then . "$repo/scripts/gate_g5.sh"; exit $?; fi
 if [ "$gate" = "G6" ]; then . "$repo/scripts/gate_g6.sh"; exit $?; fi
+if [ "$gate" = "G7" ]; then . "$repo/scripts/gate_g7.sh"; exit $?; fi
 
 check lint "Lint as in the CI (flake8, black, isort)" bash -c "
   $PY -m flake8 YForum run_server.py run_client.py run_offline_gateway.py --count --select=E9,F63,F7,F82 &&
