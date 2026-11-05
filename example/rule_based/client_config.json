@@ -1,0 +1,13 @@
+{
+  "client_name": "client_1",
+  "mode": "rule_based",
+  "num_days": 2,
+  "num_slots_per_day": 24,
+  "seed": 1,
+  "simulation": {
+    "name": "rule_based_example",
+    "starting_agents": 100,
+    "actions_likelihood": {"post": 0.2, "comment": 0.5, "read": 0.2, "search": 0.1, "image": 0.0, "share_link": 0.0}
+  },
+  "agents": {"llm_agents": [null], "probability_of_daily_follow": 0.0}
+}
