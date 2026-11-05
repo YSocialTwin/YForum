@@ -1,3 +1,5 @@
+# Provenance: written on the shape of the reference ``y_client/topic_sampling.py`` (commit 7339e56), with ``random.Random`` in place of numpy.
+# Changes: same rule (proportional to ``count``, uniform without counts, ``None`` when empty or all zero) drawn from the stream of the step (``random.Random``) for the rule-based agents of F5; the language-model agents use the copy ``topic_sampling.py`` (numpy, as the reference)
 """Frequency-weighted choice of the single topic of a post (the rule of the reference client)."""
 
 import random

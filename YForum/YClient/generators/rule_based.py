@@ -17,7 +17,7 @@ from typing import Any, Dict, List, Optional, Tuple
 from YForum.YClient.agent import ClientAgent
 from YForum.YClient.classes.ray_models import ActionDTO
 from YForum.YClient.generators.base import BaseGenerator, GeneratorResult
-from YForum.YClient.topic_sampling import pick_topic_index
+from YForum.YClient.topic_sampling_random import pick_topic_index
 
 POST_TEXT = "sample post"
 COMMENT_TEXT = "comment"

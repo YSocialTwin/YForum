@@ -31,14 +31,10 @@ from YForum.hashtag_text import HASHTAG_PATTERN
 from YForum import protocol_tokens
 from YForum.YClient.llm.direct import AssistantAgent
 from YForum.YClient.llm_agent import http_shim
-from YForum.YClient.topic_sampling import pick_topic_index as _pick_topic_index
+from YForum.YClient.topic_sampling import pick_topic_index
 
 get = http_shim.get
 post = http_shim.post
-
-
-def pick_topic_index(data):
-    return _pick_topic_index(data, http_shim.current_rng())
 
 
 def log_execution_time(func):
