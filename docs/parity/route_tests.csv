@@ -4,6 +4,7 @@ path,tests
 /check_follow_relationship,tests/test_follow.py;tests/test_golden_replay.py
 /churn,tests/test_interest_service.py;tests/test_interest_differential.py;tests/test_golden_replay.py
 /comment,tests/test_post_service.py;tests/test_forum_content_contracts.py;tests/test_thread_properties.py;tests/test_concurrent_writers.py;tests/test_golden_replay.py
+/comment_image,tests/test_news_service.py;tests/test_news_differential.py;tests/test_golden_replay.py
 /complete_client,tests/test_sync_barrier.py;tests/test_server.py;tests/test_coordination.py
 /current_time,tests/test_sync_barrier.py;tests/test_server.py;tests/test_coordination.py
 /deregister_client,tests/test_sync_barrier.py;tests/test_server.py;tests/test_coordination.py
@@ -11,6 +12,9 @@ path,tests
 /follow_suggestions,tests/test_recsys_follow.py;tests/test_recsys_differential.py;tests/test_golden_replay.py
 /followers,tests/test_follow.py;tests/test_golden_replay.py
 /get_active_system_messages,tests/test_system_messages.py;tests/test_golden_replay.py
+/get_article,tests/test_news_service.py;tests/test_news_differential.py;tests/test_golden_replay.py
+/get_article_by_title,tests/test_news_service.py;tests/test_news_differential.py;tests/test_golden_replay.py
+/get_image_post,tests/test_news_service.py;tests/test_news_differential.py;tests/test_golden_replay.py
 /get_post,tests/test_post_service.py;tests/test_forum_content_contracts.py;tests/test_thread_properties.py;tests/test_concurrent_writers.py;tests/test_golden_replay.py
 /get_post_topics,tests/test_interest_service.py;tests/test_interest_differential.py;tests/test_golden_replay.py
 /get_post_topics_name,tests/test_interest_service.py;tests/test_interest_differential.py;tests/test_golden_replay.py
@@ -28,6 +32,7 @@ path,tests
 /get_username_from_post,tests/test_user_service.py;tests/test_golden_replay.py
 /get_users_opinions,tests/test_opinion_differential.py;tests/test_golden_replay.py;tests/test_opinion_dynamics.py
 /heartbeat,tests/test_sync_barrier.py;tests/test_server.py;tests/test_coordination.py
+/image_post,tests/test_news_service.py;tests/test_news_differential.py;tests/test_golden_replay.py
 /log/agent_decision,tests/test_memory_service.py;tests/test_memory_differential.py;tests/test_golden_replay.py
 /memory/community/get,tests/test_memory_service.py;tests/test_memory_differential.py;tests/test_golden_replay.py
 /memory/community/update,tests/test_memory_service.py;tests/test_memory_differential.py;tests/test_golden_replay.py
@@ -39,6 +44,7 @@ path,tests
 /memory/search,tests/test_memory_service.py;tests/test_memory_differential.py;tests/test_golden_replay.py
 /memory/social/upsert,tests/test_memory_service.py;tests/test_memory_differential.py;tests/test_golden_replay.py
 /memory/thread/upsert,tests/test_memory_service.py;tests/test_memory_differential.py;tests/test_golden_replay.py
+/news,tests/test_news_service.py;tests/test_news_differential.py;tests/test_golden_replay.py
 /post,tests/test_post_service.py;tests/test_forum_content_contracts.py;tests/test_thread_properties.py;tests/test_concurrent_writers.py;tests/test_golden_replay.py
 /post_thread,tests/test_post_service.py;tests/test_forum_content_contracts.py;tests/test_thread_properties.py;tests/test_concurrent_writers.py;tests/test_golden_replay.py
 /reaction,tests/test_reaction.py;tests/test_golden_replay.py
@@ -54,6 +60,7 @@ path,tests
 /set_user_custom_features,tests/test_opinion_differential.py;tests/test_golden_replay.py;tests/test_opinion_dynamics.py
 /set_user_interests,tests/test_interest_service.py;tests/test_interest_differential.py;tests/test_golden_replay.py
 /set_user_opinions,tests/test_opinion_differential.py;tests/test_golden_replay.py;tests/test_opinion_dynamics.py
+/share,tests/test_news_service.py;tests/test_news_differential.py;tests/test_golden_replay.py
 /shutdown,tests/test_action_router.py;tests/test_golden_replay.py
 /submit_round,tests/test_sync_barrier.py;tests/test_server.py;tests/test_coordination.py
 /timeline,tests/test_user_service.py;tests/test_golden_replay.py

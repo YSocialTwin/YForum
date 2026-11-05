@@ -54,6 +54,8 @@ ID_FIELDS = {
     "left_on": "rounds",
     "round_id": "rounds",
     "content_id": "post",
+    "fetched_on": "rounds",
+    "article_id": "articles",
 }
 LIST_ID_FIELDS = {"topics": "interests", "interests": "interests"}
 
@@ -121,6 +123,14 @@ HANDLERS = {
     "/memory/get_context": ("memory_get_context", True),
     "/memory/events_recent": ("memory_events_recent", True),
     "/log/agent_decision": ("log_agent_decision", True),
+    # F10
+    "/news": ("comment_news", False),
+    "/get_article": ("get_article", False),
+    "/get_article_by_title": ("get_article_by_title", False),
+    "/share": ("share", False),
+    "/image_post": ("create_image_post", False),
+    "/get_image_post": ("get_image_post", False),
+    "/comment_image": ("comment_image", False),
 }
 
 # /memory/*: the rounds are the integers of the clock (not round ids); users and posts are rows of the forum
@@ -314,6 +324,9 @@ class RouteClient:
         self.server.services.interest_repo.legacy_round_ids = True
         # the golden traces are the reference: it answers 500 to get_context with other_user_id (DV-12 fixes it by default)
         self.server.services.memory_service.config.extra["memory_reference_get_context_500"] = True
+        # ... and /news and /get_article_by_title (found) answer 500 on its clean schema (DV-15)
+        self.server.services.news_service.config.extra["news_reference_schema_500"] = True
+        self.server.services.news_service.config.extra["news_reference_title_500"] = True
         ids.set_table_factory(LegacyIdFactory(lambda: self.server.database.engine))
         if seed_admin:
             self.seed_admin()

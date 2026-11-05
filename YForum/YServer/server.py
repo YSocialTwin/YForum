@@ -470,6 +470,14 @@ SERVICE_METHODS = (
     ("memory_get_context", "memory_service", "get_context"),
     ("memory_events_recent", "memory_service", "events_recent"),
     ("log_agent_decision", "decision_log_service", "log_agent_decision"),
+    # F10: news and images
+    ("comment_news", "news_service", "comment_news"),
+    ("get_article", "news_service", "get_article"),
+    ("get_article_by_title", "news_service", "article_by_title"),
+    ("share", "news_service", "share"),
+    ("create_image_post", "image_service", "create_image_post"),
+    ("get_image_post", "image_service", "get_image_post"),
+    ("comment_image", "image_service", "comment_image"),
 )
 
 

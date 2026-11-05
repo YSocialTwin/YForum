@@ -22,6 +22,7 @@ REPOSITORY_SPECS = [
     ("opinion_repo", "YForum.YServer.repositories.sql_opinion", "SQLOpinionRepository"),
     ("stress_repo", "YForum.YServer.repositories.sql_opinion", "SQLStressRewardRepository"),
     ("memory_repo", "YForum.YServer.repositories.sql_memory", "SQLMemoryRepository"),
+    ("news_repo", "YForum.YServer.repositories.sql_news", "SQLNewsRepository"),
     ("report_repo", "YForum.YServer.repositories.sql_moderation", "SQLReportRepository"),
     (
         "system_message_repo",
@@ -56,6 +57,8 @@ SERVICE_SPECS = [
         "YForum.YServer.services.decision_log_service",
         "DecisionLogService",
     ),
+    ("news_service", "YForum.YServer.services.news_service", "NewsService"),
+    ("image_service", "YForum.YServer.services.image_service", "ImageService"),
     (
         "system_message_service",
         "YForum.YServer.services.system_message_service",
@@ -72,6 +75,14 @@ def stress_reward_enabled(cfg: dict, merged: dict) -> bool:
     return bool(merged.get("stress_reward_enabled", merged.get("stress_reward_annotation", False)))
 
 
+def share_enabled(cfg: dict, merged: dict) -> bool:
+    """Sharing of existing posts: ``share.enabled`` or ``share_enabled`` (off by default in the forum)."""
+    raw = cfg.get("share")
+    if isinstance(raw, dict) and "enabled" in raw:
+        return bool(raw.get("enabled", False))
+    return bool(merged.get("share_enabled", False))
+
+
 @dataclass
 class ServiceConfig:
     """Switches of the services (the annotation flags of the reference configuration, off by default)."""
@@ -86,6 +97,9 @@ class ServiceConfig:
     memory_embeddings: Dict[str, Any] = field(default_factory=dict)
     memory_indexer: bool = True
     seed: int = 0
+    modules: Optional[List[str]] = (
+        None  # optional modules loaded (news, image, image_post); None: all, as the default experiment
+    )
     sentiment_fn: Optional[Callable[[str], Dict[str, float]]] = None
     extra: Dict[str, Any] = field(default_factory=dict)
 
@@ -105,11 +119,19 @@ class ServiceConfig:
             memory_embeddings=dict(cfg.get("memory_embeddings") or {}),
             memory_indexer=bool(merged.get("memory_indexer", True)),
             seed=int(merged.get("seed", 0) or 0),
-            extra=(
-                {"recsys_indexes": bool(merged["recsys_indexes"])}
-                if "recsys_indexes" in merged
-                else {}
-            ),
+            modules=(list(merged["modules"]) if merged.get("modules") is not None else None),
+            extra={
+                **(
+                    {"recsys_indexes": bool(merged["recsys_indexes"])}
+                    if "recsys_indexes" in merged
+                    else {}
+                ),
+                **(
+                    {"share_enabled": share_enabled(cfg, merged)}
+                    if share_enabled(cfg, merged)
+                    else {}
+                ),
+            },
         )
 
 

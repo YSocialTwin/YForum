@@ -65,3 +65,13 @@ Le rotte `/memory/*` e `/log/agent_decision` sono riprodotte come le altre (`tes
 * gli id di utenti, post, elementi ed eventi sono tradotti come altrove, anche dentro le stringhe (testi degli eventi, colonne JSON): `to_reference_text`;
 * il replay imposta `memory_reference_get_context_500`: il riferimento risponde 500 a `get_context` con `other_user_id` (DV-13);
 * tre passi di `/memory/search` differiscono per costruzione (DV-12): con id UUID i testi degli eventi contano i token e la lunghezza in modo diverso.
+
+
+## F10: notizie e immagini
+
+Le rotte `/news`, `/get_article`, `/get_article_by_title`, `/share`, `/image_post`, `/get_image_post` e `/comment_image` sono riprodotte come le altre. Differenze di mappatura:
+
+* `fetched_on` è un round, `article_id` è una riga di `articles` (`ID_FIELDS`);
+* sullo schema pulito il riferimento risponde 500 a ogni `/news` che non sia il rifiuto 422 e a `/get_article_by_title` con un titolo esistente: il replay imposta `news_reference_schema_500` e `news_reference_title_500` (DV-15), cosi' i 10 passi di `/news`, i 3 di `/get_article_by_title`, i 6 di `/get_article` e i 2 di `/share` coincidono senza passi dichiarati;
+* il database finale confronta anche `image_posts` e `images` (senza la colonna `article_id`, DV-16: il riferimento conserva l'id di un articolo che non esiste);
+* il confronto riga per riga di notizie, immagini, link condivisi e deduplica con un riferimento che ha le due colonne di `websites` è in `tests/test_news_differential.py`.

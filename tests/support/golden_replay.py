@@ -34,6 +34,8 @@ SNAPSHOT_TABLES = {
     "post_topics": set(),
     "mentions": set(),
     "recommendations": set(),
+    "image_posts": set(),
+    "images": {"article_id"},  # DV-16: no article behind the id the reference stores (F10)
 }
 
 
@@ -41,7 +43,7 @@ SNAPSHOT_TABLES = {
 LATER_PHASE_POST_COLUMNS = ("image_post_id", "image_id", "shared_from", "news_id")
 
 
-SERVED_PHASES = ("F3", "F4", "F5", "F8", "F9")
+SERVED_PHASES = ("F3", "F4", "F5", "F8", "F9", "F10")
 
 
 def f3_paths() -> set:
