@@ -84,42 +84,115 @@ def _pid(value):
 
 METHODS = [
     # text cleaning and extraction
-    "_normalize_post_text", "_normalize_comment_text", "_comment_dedupe_key", "_has_recent_identical_comment",
-    "_record_recent_comment", "_sentence_count", "_trim_text_to_limits", "_is_text_over_limits",
-    "_rewrite_text_to_limits", "_normalize_comment_for_repetition", "_record_generated_comment",
-    "_looks_repetitive_comment", "_is_thread_duplicate", "_enforce_text_limits", "_parse_structured_post_text",
-    "_validate_structured_post_text", "_validate_structured_post_text_legacy", "_repair_structured_post_text",
-    "_build_comment_client_action_id", "_is_recent_duplicate", "_AGENT__record_post", "_AGENT__effify",
-    "_custom_features_persona_clause", "_augment_roleplay_prompt_with_custom_features", "_handler_auto_reply_turns",
-    "_extract_optional_emotion_eval", "_AGENT__extract_components", "_is_prompt_scaffold", "_strip_prompt_scaffold",
-    "_looks_like_emotion_payload", "_extract_chat_messages", "_extract_emotion_chat_content",
-    "_extract_generated_chat_content", "_is_generated_text_usable", "_AGENT__clean_emotion", "_AGENT__clean_text",
+    "_normalize_post_text",
+    "_normalize_comment_text",
+    "_comment_dedupe_key",
+    "_has_recent_identical_comment",
+    "_record_recent_comment",
+    "_sentence_count",
+    "_trim_text_to_limits",
+    "_is_text_over_limits",
+    "_rewrite_text_to_limits",
+    "_normalize_comment_for_repetition",
+    "_record_generated_comment",
+    "_looks_repetitive_comment",
+    "_is_thread_duplicate",
+    "_enforce_text_limits",
+    "_parse_structured_post_text",
+    "_validate_structured_post_text",
+    "_validate_structured_post_text_legacy",
+    "_repair_structured_post_text",
+    "_build_comment_client_action_id",
+    "_is_recent_duplicate",
+    "_AGENT__record_post",
+    "_AGENT__effify",
+    "_custom_features_persona_clause",
+    "_augment_roleplay_prompt_with_custom_features",
+    "_handler_auto_reply_turns",
+    "_extract_optional_emotion_eval",
+    "_AGENT__extract_components",
+    "_is_prompt_scaffold",
+    "_strip_prompt_scaffold",
+    "_looks_like_emotion_payload",
+    "_extract_chat_messages",
+    "_extract_emotion_chat_content",
+    "_extract_generated_chat_content",
+    "_is_generated_text_usable",
+    "_AGENT__clean_emotion",
+    "_AGENT__clean_text",
     "_strip_trailing_emotion_fragment",
     # forum reply quality, thread browsing
-    "_forum_basic_text_quality", "_forum_texts_are_redundant", "_analyze_forum_reply_target",
-    "_filter_forum_browse_candidates", "_build_comment_style_options", "_forum_forced_skip_reason",
-    "_format_forum_target_quality_hint", "_log_comment_style_selection", "_thread_browse_score",
-    "_format_thread_browse_line", "_thread_tree_dfs_order", "_build_thread_analysis_maps", "_parse_choice_number",
-    "_select_comment_style", "_extract_report_type", "_decide_report_type", "_memory_truncate", "__get_fresh_llm_config", "_decode_json_response",
+    "_forum_basic_text_quality",
+    "_forum_texts_are_redundant",
+    "_analyze_forum_reply_target",
+    "_filter_forum_browse_candidates",
+    "_build_comment_style_options",
+    "_forum_forced_skip_reason",
+    "_format_forum_target_quality_hint",
+    "_log_comment_style_selection",
+    "_thread_browse_score",
+    "_format_thread_browse_line",
+    "_thread_tree_dfs_order",
+    "_build_thread_analysis_maps",
+    "_parse_choice_number",
+    "_select_comment_style",
+    "_extract_report_type",
+    "_decide_report_type",
+    "_memory_truncate",
+    "__get_fresh_llm_config",
+    "_decode_json_response",
     # prompt blocks
-    "_stress_likert_bucket", "_stress_prompt_block", "_append_stress_level_to_prompt",
-    "_append_system_messages_to_prompt", "_get_active_system_messages",
+    "_stress_likert_bucket",
+    "_stress_prompt_block",
+    "_append_stress_level_to_prompt",
+    "_append_system_messages_to_prompt",
+    "_get_active_system_messages",
     # per-round writing state
-    "reset_round_post_count", "_get_llm_config_for_write_action", "_record_writing_action",
+    "reset_round_post_count",
+    "_get_llm_config_for_write_action",
+    "_record_writing_action",
     "_consume_proactive_affect_budget",
     # the call sites: they talk to the server through ``post``/``get`` (``http_shim``), which answers reads from the link
     # and turns writes into actions for the batch (the executor sends them)
-    "select_action", "post", "comment", "reply", "reaction", "report", "vote", "follow", "cast",
-    "_AGENT__evaluate_follow", "_AGENT__get_thread", "_AGENT__get_thread_tree", "_AGENT__get_post",
-    "_AGENT__get_interests", "_AGENT__update_user_interests", "get_user_from_post", "get_username_from_post",
-    "_resolve_forum_reply_target_meta", "_select_comment_target_via_thread_browse", "_extract_last_thread_message",
-    "_memory_use_subtle_prompt_mode", "_build_effective_affect_signal",
+    "select_action",
+    "post",
+    "comment",
+    "reply",
+    "reaction",
+    "report",
+    "vote",
+    "follow",
+    "cast",
+    "_AGENT__evaluate_follow",
+    "_AGENT__get_thread",
+    "_AGENT__get_thread_tree",
+    "_AGENT__get_post",
+    "_AGENT__get_interests",
+    "_AGENT__update_user_interests",
+    "get_user_from_post",
+    "get_username_from_post",
+    "_resolve_forum_reply_target_meta",
+    "_select_comment_target_via_thread_browse",
+    "_extract_last_thread_message",
+    "_memory_use_subtle_prompt_mode",
+    "_build_effective_affect_signal",
     # topic freshness and thread roots (the legacy helpers the reference uses when no memory engine is attached)
-    "_memory_get_thread_root_id", "_memory_get_author_id_and_username", "_memory_get_recent_root_posts",
-    "_memory_parse_root_post_text", "_post_root_origin_kind", "_post_topic_fingerprint",
-    "_post_topic_overlap_score", "_post_find_recent_topic_matches", "_post_find_recent_topic_matches_legacy",
-    "_decision_compact_text", "_memory_normalize_toxicity_label", "_memory_is_low_toxicity_profile",
-    "_memory_reply_references_recalled_item", "_memory_reply_references_recalled_item_legacy",
+    "_memory_get_thread_root_id",
+    "_memory_get_author_id_and_username",
+    "_memory_get_recent_root_posts",
+    "_memory_parse_root_post_text",
+    "_post_root_origin_kind",
+    "_post_topic_fingerprint",
+    "_post_topic_overlap_score",
+    "_post_find_recent_topic_matches",
+    "_post_find_recent_topic_matches_legacy",
+    "_decision_compact_text",
+    "_memory_normalize_toxicity_label",
+    "_memory_is_low_toxicity_profile",
+    "_memory_reply_references_recalled_item",
+    "_memory_reply_references_recalled_item_legacy",
+    "_summarize_agent_for_follow_back",
+    "_should_reciprocate_follow_event",
 ]
 
 # module-level constants of the reference that the copied methods use
@@ -127,12 +200,33 @@ CONSTANTS = ["_MEMORY_CALLBACK_STOPWORDS", "_HIGH_AFFECT_CALLBACK_MARKERS"]
 
 
 ID_PATTERNS = [
-    r'node\.get\("post_id"\)', r'candidate\.get\("post_id"\)', r'near_node\.get\("post_id"\)',
-    r'\(p or \{\}\)\.get\("post_id"\)', r'\(node or \{\}\)\.get\("post_id"\)', r'p\.get\("post_id"\)',
-    r"thread_root_id", r"parent_post_id", r"post_id", r"tid", r"self\.user_id", r"parent",
-    r"target", r"seed_post_id", r"target_post_id", r"selected_post_id", r"mention_user_id", r"c",
-    r"selected_post\[0\]", r"selected", r"uid", r"root_id", r"current", r"seed_id", r"candidate_id",
-    r"other_user_id", r"ct",
+    r'node\.get\("post_id"\)',
+    r'candidate\.get\("post_id"\)',
+    r'near_node\.get\("post_id"\)',
+    r'\(p or \{\}\)\.get\("post_id"\)',
+    r'\(node or \{\}\)\.get\("post_id"\)',
+    r'p\.get\("post_id"\)',
+    r"thread_root_id",
+    r"parent_post_id",
+    r"post_id",
+    r"tid",
+    r"self\.user_id",
+    r"parent",
+    r"target",
+    r"seed_post_id",
+    r"target_post_id",
+    r"selected_post_id",
+    r"mention_user_id",
+    r"c",
+    r"selected_post\[0\]",
+    r"selected",
+    r"uid",
+    r"root_id",
+    r"current",
+    r"seed_id",
+    r"candidate_id",
+    r"other_user_id",
+    r"ct",
     r'[a-z_]+\.get\("(?:post_id|user_id)"\)',
     r'target\.get\("post_id", seed_post_id\)',
     r"random\.sample\(candidates, min\(1, len\(candidates\)\)\)\[0\]",
@@ -161,7 +255,16 @@ def use_ids(source: str) -> str:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--reference-client", required=True)
-    ap.add_argument("--out", default=str(Path(__file__).resolve().parent.parent / "YForum" / "YClient" / "llm_agent" / "reference_methods.py"))
+    ap.add_argument(
+        "--out",
+        default=str(
+            Path(__file__).resolve().parent.parent
+            / "YForum"
+            / "YClient"
+            / "llm_agent"
+            / "reference_methods.py"
+        ),
+    )
     args = ap.parse_args(argv)
     source_path = Path(args.reference_client) / "y_client" / "classes" / "base_agent.py"
     text = source_path.read_text(encoding="utf-8")
@@ -201,7 +304,10 @@ def main(argv=None) -> int:
         "class Agent:\n"
         '    """Name kept so that private names (``__clean_text``) mangle as in the reference (``_Agent__clean_text``)."""\n\n'
     )
-    Path(args.out).write_text(header + IMPORTS + "\n\n" + "\n\n".join(constants) + "\n\n\n" + cls_head + body + "\n", encoding="utf-8")
+    Path(args.out).write_text(
+        header + IMPORTS + "\n\n" + "\n\n".join(constants) + "\n\n\n" + cls_head + body + "\n",
+        encoding="utf-8",
+    )
     # the repository is black-formatted (CI): the copy differs from the reference in white space only
     subprocess.run([sys.executable, "-m", "isort", "-q", args.out], check=True)
     subprocess.run([sys.executable, "-m", "black", "-q", "-l", "100", args.out], check=True)

@@ -287,6 +287,28 @@ class LLMClientAgent(ClientAgent, ReferenceMethods):
     def _post_json_api(self, route, payload):
         return http_shim.post(f"{self.base_url}/{route}", data=json.dumps(payload))
 
+    # ---- follow back ------------------------------------------------------------------------------------------
+
+    def handle_reciprocal_follow_event(self, source, action, round_id, link, rng):
+        """The follow or unfollow this agent answers with, as ``handle_reciprocal_follow_event`` of the reference.
+
+        The guards are the reference's (nobody follows itself; no follow back of an existing edge, no unfollow back of a
+        missing one); then, with probability ``probability_of_follow_back``, the model is asked
+        (``_should_reciprocate_follow_event``). The action is returned for the caller to send.
+        """
+        if source is None or not source.user_id or source.user_id == self.user_id:
+            return []
+        action = str(action or "").strip().lower()
+        reverse = self.follows(link, source.user_id)
+        if (action == "follow" and reverse) or (action == "unfollow" and not reverse):
+            return []
+        binding = http_shim.Binding(link, self, rng, round_id=round_id)
+        self.seed_global_random(rng)
+        with http_shim.bind(binding):
+            if not self._should_reciprocate_follow_event(source, action):
+                return []
+        return [{"agent": self, "target": source.user_id, "action": action}]
+
     # ---- hooks of parts that are not in this phase (no-ops) ---------------------------------------------------
 
     def _decision_log(self, payload):

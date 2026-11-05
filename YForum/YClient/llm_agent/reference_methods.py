@@ -5286,3 +5286,80 @@ class Agent:
                 return True, "keyword_overlap"
 
         return False, "missing_callback"
+
+    def _summarize_agent_for_follow_back(self, other_agent) -> str:
+        if other_agent is None:
+            return ""
+        parts = [
+            f"username={getattr(other_agent, 'name', '')}",
+            f"age={getattr(other_agent, 'age', '')}",
+            f"leaning={getattr(other_agent, 'leaning', '')}",
+            f"language={getattr(other_agent, 'language', '')}",
+            f"education={getattr(other_agent, 'education_level', '')}",
+            f"profession={getattr(other_agent, 'profession', '')}",
+            f"toxicity={getattr(other_agent, 'toxicity', '')}",
+        ]
+        interests = getattr(other_agent, "interests", None)
+        if interests:
+            if isinstance(interests, (list, tuple)):
+                parts.append(
+                    "interests="
+                    + ", ".join(str(item) for item in interests[:5] if str(item).strip())
+                )
+            else:
+                parts.append(f"interests={interests}")
+        custom_features = getattr(other_agent, "custom_features", None) or {}
+        if isinstance(custom_features, dict) and custom_features:
+            parts.append(
+                "custom_features="
+                + ", ".join(
+                    f"{key}:{value}"
+                    for key, value in list(custom_features.items())[:5]
+                    if str(key).strip()
+                )
+            )
+        return "\n".join(part for part in parts if part and not part.endswith("="))
+
+    def _should_reciprocate_follow_event(self, source_agent, action: str) -> bool:
+        if self.probability_of_follow_back <= 0:
+            return False
+        if np.random.rand() > self.probability_of_follow_back:
+            return False
+
+        action = str(action or "").strip().lower()
+        requested = "follow them back" if action == "follow" else "unfollow them back"
+        source_summary = self._summarize_agent_for_follow_back(source_agent)
+
+        u1 = AssistantAgent(
+            name=f"{self.name}",
+            llm_config=self.llm_config,
+            system_message=self.__effify(self.prompts["agent_roleplay_simple"]),
+            max_consecutive_auto_reply=1,
+        )
+
+        u2 = AssistantAgent(
+            name="Handler",
+            llm_config=self.llm_config,
+            system_message=self.__effify(self.prompts["handler_instructions_simple"]),
+            max_consecutive_auto_reply=0,
+        )
+
+        u2.initiate_chat(
+            u1,
+            message=(
+                prompt_store.prompt(
+                    "base_agent__should_reciprocate_follow_event__1",
+                    v1="followed" if action == "follow" else "unfollowed",
+                    source_summary=source_summary,
+                    requested=requested,
+                )
+            ),
+            silent=True,
+            max_turns=1,
+        )
+
+        text = str(u1.chat_messages[u2][-1]["content"] or "").replace("!", "")
+        u1.reset()
+        u2.reset()
+
+        return "YES" in set(re.findall(r"[A-Z]+", text.upper()))
