@@ -341,3 +341,36 @@ Gli aggiornamenti di interesse che il client del riferimento fa con `/set_user_i
 I generatori di news (`share_link`), immagini (`share_image`) e voto (`cast`) sono scritti ma restano inerti finché non esistono i pezzi lato
 server di F8/F10 (`cast` ha già il processore `CAST`; `SHARE_LINK` e `SHARE_IMAGE` non hanno processore e il router li rifiuta).
 Esito: provvisoria, approvata da Giulio il 2026-11-05 via "procedi con F5".
+
+## Q-30 — Generatori di azione scritti sulla forma di YSimulator, non copiati; `apply_actions`; azioni inerti (F5)
+
+I generatori di azione (`BaseGenerator`, `ActionGeneratorFactory` e uno per azione) seguono la forma di YSimulator (un generatore per azione,
+una fabbrica, scelta pesata con `actions_likelihood`) ma sono **riscritti** per il dominio forum e per gli id stringa (D-1): il comportamento è quello
+di `fake_base_agent.py` del riferimento, non quello di YSimulator, quindi non c'è file copiato e non c'è riga di provenienza (`docs/provenance.md`
+registra solo `content_store.py` e i dati copiati). Il rollback "per generatore" di F5 si fa togliendo l'azione da `actions_likelihood` o il generatore dalla fabbrica.
+
+- `apply_actions(client_id, actions)` (server): applica azioni nel contesto del round corrente senza segnare il client come "consegnato". Serve agli
+  effetti che il client ordina fra una consegna e l'altra (follow giornaliero, nuovi agenti, risposte alle menzioni); `submit_actions` resta l'unica
+  che chiude il round del client (barriera).
+- Azioni inerti: `share_link`, `share_image`, `image`, `share` non producono nulla e non consumano numeri casuali; `share` è attiva solo con
+  `simulation.share_enabled` (nel riferimento `select_action` la filtra se `federation.share_allowed()` è falso). `news` è mappata su `share_link`.
+- Archetipi: nessuno (il riferimento rule-based non li usa); l'aggancio resta spento per default.
+- Seguire: l'agente rule-based del riferimento non segue mai (anomalia già nota: probabilità 0 sotto `YClientBase`). YForum lo riproduce nella
+  mini-campagna con `probability_of_daily_follow = 0`; `follow` e `follow_back` sono provati dai test portati e da un'esecuzione separata non baseline
+  (`scripts/f5_run.py --daily-follow 0.1 --follow-back`: 347 righe di follow). Non è una deviazione: coincide col comportamento osservabile del riferimento.
+- Dopo un riavvio gli id che il server genera (turni, utenti nuovi) cambiano: il contenuto del database è uguale a meno di quegli id. La riproducibilità
+  esatta vale per due esecuzioni complete con lo stesso seed e un client (verificata sia in-process sia su Ray).
+- Con più client la crescita e il churn si calcolano per client (percentuali sui suoi agenti attivi): a 1.000 agenti x 7 giorni gli utenti registrati sono 1.223, 1.163 e 1.095 a 1, 2 e 4 client.
+Esito: proposta, da rivedere insieme a G5.
+
+## Q-31 — La riga `Admin` del database pulito del riferimento (F5)
+
+Il database pulito del riferimento contiene già un utente `Admin` (id 1). Il suo strumento di metriche (`tools/run_baseline.py`, F0) filtra
+`username != 'admin'` ma, con SQLite che distingue le maiuscole, la riga viene contata: `users_registered` e gli `n` delle distribuzioni per utente della
+baseline contano 100 + nuovi + 1. YForum non crea quella riga all'avvio (il server crea solo lo schema; l'adattatore delle tracce d'oro la inserisce, `golden_replay.md`).
+La mini-campagna di G5 confronta YForum con il riferimento **senza** quella riga (si modifica una copia del database del riferimento, non lo strumento),
+perché è ciò che la baseline voleva misurare; con la riga contata `users_registered` e quattro `n` risultano 1 sotto il riferimento (differenza di
+un utente fissa, non statistica, nei 20 seed). Non cambia le dinamiche (Admin non agisce).
+Domanda per la persona: il database pulito di YForum deve contenere la riga `Admin` come quello del riferimento (utile se YWeb la presuppone, F12)?
+Finché non si decide, non è registrata come deviazione: non altera il comportamento della simulazione.
+Esito: aperta.

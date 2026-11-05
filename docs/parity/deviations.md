@@ -25,3 +25,8 @@ solo nel database finale, oppure `n/a` se le tracce non la mostrano.
   allo stesso modo quando nulla ospita il server (nessun attore Ray, nessun hook): `ForumServerCore.shutdown` solleva `RuntimeError`.
   Il caso di successo (un attore Ray che esce) è in `tests/test_action_router.py` e nel test Ray.
 * `/followers`: memorizzazione invertita e `username` sbagliato replicati (Q-23); l'ordinamento dell'ultimo arco è per `seq` (Q-22).
+
+## Fase F5
+
+Nessuna deviazione di F5. Ciò che si è osservato e perché non lo è: l'agente rule-based non segue mai e YForum lo riproduce (Q-30); la riga `Admin` del database pulito del
+riferimento è una domanda aperta (Q-31) che non altera la simulazione; dopo un riavvio gli id generati dal server cambiano ma il contenuto è lo stesso (Q-30).
