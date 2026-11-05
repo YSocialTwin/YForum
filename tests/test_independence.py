@@ -115,7 +115,13 @@ def _guarded_imports(path):
 
 
 def test_the_declared_memory_package_is_imported_only_where_its_absence_is_handled():
-    offenders = [line for path in _python_files() for line in _guarded_imports(path)]
+    # the tests skip themselves with ``pytest.importorskip("yclient_memory")``; the package code must guard its imports
+    offenders = [
+        line
+        for path in _python_files()
+        if "tests" not in path.relative_to(REPO_ROOT).parts
+        for line in _guarded_imports(path)
+    ]
     assert offenders == []
 
 
