@@ -147,17 +147,30 @@ STYLE_NUM = ["1", "4", "2", "4", "3", "5", "0", "4", "1", "2"]
 _DRAFT_RE = re.compile(r"DRAFT:(?:\\n|\n)+(.*?)(?:\\n|\n)+Rules:", re.S)
 PROACTIVE = ["none", "none", "challenge", "probe", "none", "troll"]
 MENTION_NUM = ["1", "2", "4", "4", "2", "1", "3", "4"]  # 1 REPLY, 2 UPVOTE, 3 DOWNVOTE, 4 IGNORE
+EMOTIONS = [
+    "joy",
+    "amusement, approval",
+    "curiosity",
+    "annoyance",
+    "admiration, joy",
+    "disapproval",
+    "realization",
+]
 MODERATION = ["NONE"] * 18 + ["REPORT_OFFENSIVE", "REPORT_TOXIC"]
 
 
 def classify(system: str, user: str) -> str:
     """Return the kind of request (see module docstring). The order of the tests matters."""
+    if system.startswith("Read the input text and annotate it with the emotions"):
+        return "emotions"
     if "Write a short Reddit submission" in user or "Repair the Reddit submission" in user:
         return "post"
     if "Select one among the following comma-separated words" in user and _INPUT_RE.search(user):
         return "choose_word"
     if "select ONE response style, or 0 to SKIP" in user:
         return "style_number"
+    if user.startswith("You are browsing a Reddit thread like a real human"):
+        return "browse_decision"
     if user.startswith("Write a 1-5 word agreement"):
         return "comment_agree"
     if user.startswith("Write a 1-5 word dismissal"):
@@ -193,6 +206,21 @@ def classify(system: str, user: str) -> str:
     return "generic"
 
 
+_BROWSE_OPTION_RE = re.compile(r"^(\d+)\. (COMMENT|CONTINUE|STOP)\b", re.MULTILINE)
+
+
+def _browse_choice(user: str, n: int) -> str:
+    """The number of an option of a thread-browsing prompt: usually one of the COMMENT options, else keep reading/stop."""
+    options = _BROWSE_OPTION_RE.findall(user)
+    comments = [num for num, kind in options if kind == "COMMENT"]
+    others = [num for num, kind in options if kind != "COMMENT"]
+    if comments and n % 10 < 7:
+        return pick(comments, n // 10)
+    if others:
+        return pick(others, n // 10)
+    return pick(comments, n // 10) if comments else "1"
+
+
 def _comment(kind: str, user: str, n: int) -> str:
     m = _REPLY_TO_RE.search(user)
     author = m.group(1) if m else None
@@ -223,6 +251,10 @@ def answer(kind: str, system: str, user: str, occ: int = 0) -> str:
         return pick(words, n) if words else "NONE"
     if kind == "style_number":
         return pick(STYLE_NUM, n)
+    if kind == "emotions":
+        return pick(EMOTIONS, n)
+    if kind == "browse_decision":
+        return _browse_choice(user, n)
     if kind.startswith("comment_"):
         return _comment(kind, user, n)
     if kind == "critic_yes_no_neutral":

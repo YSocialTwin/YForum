@@ -14,7 +14,7 @@ import json
 import logging
 import random
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
+from typing import Any, Callable, Dict, List, Optional, Sequence, Set, Tuple
 
 from YForum.YClient.agent import ClientAgent
 from YForum.YClient.classes.ray_models import AgentProfile
@@ -55,6 +55,8 @@ class LifecycleManager:
         self.config = config
         self.logger = logger or logging.getLogger(__name__)
         self.owner = owner
+        # builds the agent of a registered profile (the simulator sets it for language-model agents)
+        self.agent_factory: Optional[Callable[[AgentProfile, AgentRecsys], ClientAgent]] = None
         agents = config.get("agents", {})
         recsys = config.get("recsys", {})
         self.content_name = recsys.get("content", DEFAULT_CONTENT)
@@ -120,7 +122,11 @@ class LifecycleManager:
                 continue
             profile.user_id = str(user_id)
             profile.rec_sys, profile.frec_sys = content.name, follow.name
-            agent = ClientAgent(profile, AgentRecsys(profile.user_id, content, follow))
+            recsys_of_agent = AgentRecsys(profile.user_id, content, follow)
+            if self.agent_factory is not None:
+                agent = self.agent_factory(profile, recsys_of_agent)
+            else:
+                agent = ClientAgent(profile, recsys_of_agent)
             agents.append(agent.configure(self.config.get("agents", {})))
         return agents, refused
 

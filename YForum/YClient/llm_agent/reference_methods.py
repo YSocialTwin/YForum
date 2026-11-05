@@ -1,18 +1,44 @@
 # Provenance: copied from YClientReddit y_client/classes/base_agent.py (commit 7339e56).
-# Changes: only the methods listed in tools/extract_llm_agent.py, verbatim, inside a mixin, except int(<id>) -> _pid(<id>) (ids are strings, D-1); module-level names they use
-# are defined at the top; written by tools/extract_llm_agent.py, do not edit by hand.
+# Changes: only the methods listed in tools/extract_llm_agent.py, verbatim, inside a mixin, except int(<id>) -> _pid(<id>) (ids are strings, D-1), the parent test of a post (root sentinels), one id tie-break; formatted with isort and black;
+# module-level names they use are defined at the top; written by tools/extract_llm_agent.py, do not edit by hand.
 """Reference methods of the LLM agent (source sha256 72c434c50f2bdc921afe1392dd6a59a9dfe8fcba276cb6462c4e0fb1c826c84f). See tools/extract_llm_agent.py."""
 
 import hashlib
 import json
+import logging
 import random
 import re
 
 import numpy as np
 
-from YForum import prompt_store
+from YForum import prompt_store, protocol_tokens
 from YForum.hashtag_text import HASHTAG_PATTERN
 from YForum.YClient.llm.direct import AssistantAgent
+from YForum.YClient.llm_agent import http_shim
+from YForum.YClient.topic_sampling import pick_topic_index as _pick_topic_index
+
+get = http_shim.get
+post = http_shim.post
+
+
+def pick_topic_index(data):
+    return _pick_topic_index(data, http_shim.current_rng())
+
+
+def log_execution_time(func):
+    return func
+
+
+class federation:
+    # the forum does not allow reposts and has no federation in F6 (the reference's module answers the same)
+    @staticmethod
+    def share_allowed():
+        return False
+
+    @staticmethod
+    def post_fields(*args, **kwargs):
+        return {}
+
 
 DEFAULT_MAX_THREAD_CONTEXT_CHARS = 3200
 _PROMPT_SCAFFOLD_PATTERNS = [
@@ -38,6 +64,60 @@ def _pid(value):
     if re.fullmatch(r"-?\d+", text):
         return int(text)
     return text
+
+
+_HIGH_AFFECT_CALLBACK_MARKERS = [
+    "i remember",
+    "you said",
+    "last time",
+    "this reminds me",
+    "same thing happened",
+    "again with",
+    "like before",
+    "as before",
+]
+
+_MEMORY_CALLBACK_STOPWORDS = {
+    "about",
+    "after",
+    "again",
+    "against",
+    "because",
+    "before",
+    "being",
+    "between",
+    "could",
+    "every",
+    "first",
+    "from",
+    "have",
+    "just",
+    "last",
+    "make",
+    "many",
+    "much",
+    "only",
+    "other",
+    "really",
+    "same",
+    "some",
+    "that",
+    "their",
+    "there",
+    "these",
+    "they",
+    "this",
+    "those",
+    "very",
+    "what",
+    "when",
+    "where",
+    "which",
+    "while",
+    "with",
+    "would",
+    "your",
+}
 
 
 class Agent:
@@ -1817,3 +1897,3392 @@ class Agent:
             return False
         self._proactive_affect_this_round = used + 1
         return True
+
+    @log_execution_time
+    def select_action(self, tid, actions, max_length_thread_reading=10):
+        """
+        Post a message to the service.
+
+        :param actions: The list of actions to select from.
+        :param tid: The time id.
+        :param max_length_thread_reading: The maximum length of the thread to read.
+        """
+        # Forum experiments do not allow repost/share of other users' content.
+        if not federation.share_allowed():
+            actions = [a for a in actions if str(a).upper() != "SHARE"]
+        if not actions:
+            actions = ["NONE"]
+
+        np.random.shuffle(actions)
+        acts = ",".join(actions)
+
+        u1 = AssistantAgent(
+            name=f"{self.name}",
+            llm_config=self.llm_config,
+            system_message=self.__effify(self.prompts["agent_roleplay_base"]),
+            max_consecutive_auto_reply=1,
+        )
+
+        u2 = AssistantAgent(
+            name=f"Handler",
+            llm_config=self.llm_config,
+            system_message=self.__effify(self.prompts["handler_instructions_simple"]),
+            max_consecutive_auto_reply=0,
+        )
+
+        u2.initiate_chat(
+            u1,
+            message=self.__effify(self.prompts["handler_action"], actions=acts),
+            silent=True,
+            max_turns=1,
+        )
+
+        text = u1.chat_messages[u2][-1]["content"].replace("!", "").upper()
+        u1.reset()
+        u2.reset()
+
+        if protocol_tokens.has_token(text, protocol_tokens.COMMENT):
+            candidates = json.loads(self.read())
+            if len(candidates) > 0:
+                seed_post_id = _pid(random.sample(candidates, min(1, len(candidates)))[0])
+                target = self._select_comment_target_via_thread_browse(seed_post_id, tid=tid)
+
+                # If the agent decided not to comment after reading, still register an engagement vote.
+                if target is None:
+                    self.reaction(_pid(seed_post_id), check_follow=False, tid=tid)
+                else:
+                    target_post_id = _pid(target.get("post_id", seed_post_id))
+                    comment_success = self.comment(
+                        _pid(target_post_id),
+                        max_length_threads=max_length_thread_reading,
+                        tid=tid,
+                        reply_to_username=target.get("username"),
+                        reply_to_text=target.get("text"),
+                        reply_target_depth=target.get("depth"),
+                        reply_target_meta=target.get("quality_meta"),
+                    )
+                    if comment_success:
+                        self.reaction(_pid(target_post_id), check_follow=False, tid=tid)
+                    else:
+                        self.reaction(_pid(seed_post_id), check_follow=False, tid=tid)
+
+        elif protocol_tokens.has_token(text, protocol_tokens.POST):
+            self.post(tid=tid)
+
+        elif protocol_tokens.has_token(text, protocol_tokens.READ):
+            candidates = json.loads(self.read())
+            try:
+                selected_post = random.sample(candidates, min(1, len(candidates)))
+                selected_post_id = _pid(selected_post[0])
+                self.reaction(selected_post_id, tid=tid)
+                self.report(selected_post_id, tid=tid)
+            except:
+                pass
+
+        # elif protocol_tokens.has_token(text, protocol_tokens.REPLY):
+        #    selected_post = json.loads(self.read_mentions())
+        #    if "status" not in selected_post:
+        #        self.comment(
+        #            _pid(selected_post[0]),
+        #            max_length_threads=max_length_thread_reading,
+        #            tid=tid,
+        #        )
+
+        elif protocol_tokens.has_token(text, protocol_tokens.SEARCH):
+            candidates = json.loads(self.search())
+            if "status" not in candidates and len(candidates) > 0:
+                seed_post_id = _pid(random.sample(candidates, min(1, len(candidates)))[0])
+                target = self._select_comment_target_via_thread_browse(seed_post_id, tid=tid)
+
+                if target is None:
+                    self.reaction(_pid(seed_post_id), check_follow=False, tid=tid)
+                else:
+                    target_post_id = _pid(target.get("post_id", seed_post_id))
+                    comment_success = self.comment(
+                        _pid(target_post_id),
+                        max_length_threads=max_length_thread_reading,
+                        tid=tid,
+                        reply_to_username=target.get("username"),
+                        reply_to_text=target.get("text"),
+                        reply_target_depth=target.get("depth"),
+                        reply_target_meta=target.get("quality_meta"),
+                    )
+                    if comment_success:
+                        self.reaction(_pid(target_post_id), check_follow=False, tid=tid)
+                    else:
+                        self.reaction(_pid(seed_post_id), check_follow=False, tid=tid)
+
+        elif protocol_tokens.has_token(text, protocol_tokens.FOLLOW):
+            candidates = self.search_follow()
+            if len(candidates) > 0:
+                tot = sum([float(v) for v in candidates.values()])
+                probs = [v / tot for v in candidates.values()]
+                selected = np.random.choice(
+                    [_pid(c) for c in candidates],
+                    p=probs,
+                    size=1,
+                )[0]
+                self.follow(tid=tid, target=selected, action="follow")
+
+        # Forum keeps backward compatibility with older NEWS probabilities by treating
+        # NEWS as a link-sharing alias.
+        elif protocol_tokens.has_token(text, protocol_tokens.NEWS):
+            article, website = self.select_link(tid=tid)
+            if article and website and not isinstance(article, str):
+                self.share_link(tid=tid, article=article, website=website)
+            else:
+                logging.info(
+                    "Agent %s: No suitable article found for NEWS; skipping action.",
+                    self.name,
+                )
+
+        elif protocol_tokens.has_token(text, protocol_tokens.SHARE_LINK):
+            article, website = self.select_link(tid=tid)
+            if article and website and not isinstance(article, str):
+                self.share_link(tid=tid, article=article, website=website)
+            else:
+                logging.info(
+                    "Agent %s: No suitable article found for SHARE_LINK; skipping action.",
+                    self.name,
+                )
+
+        elif protocol_tokens.has_token(text, protocol_tokens.SHARE_IMAGE):
+            image_post = self.select_standalone_image(tid=tid)
+            if image_post:
+                self.share_image(tid=tid, image_post=image_post)
+            else:
+                logging.info(
+                    "Agent %s: No suitable image found for SHARE_IMAGE; skipping action.",
+                    self.name,
+                )
+
+        elif protocol_tokens.has_token(text, protocol_tokens.SHARE):
+            if not federation.share_allowed():
+                logging.info(
+                    "Agent %s: LLM selected SHARE, but share is disabled; skipping.",
+                    self.name,
+                )
+            else:
+                candidates = json.loads(self.read(article=True))
+                if len(candidates) > 0:
+                    selected_post = random.sample(candidates, 1)
+                    self.share(_pid(selected_post[0]), tid=tid)
+
+        elif protocol_tokens.has_token(text, protocol_tokens.CAST):
+            candidates = json.loads(self.read())
+            try:
+                selected_post = random.sample(candidates, min(1, len(candidates)))
+                self.cast(_pid(selected_post[0]), tid=tid)
+            except:
+                pass
+
+        elif protocol_tokens.has_token(text, protocol_tokens.IMAGE):
+            image, article_id = self.select_image(tid=tid)
+            if image is not None:
+                self.comment_image(image, tid=tid, article_id=article_id)
+
+        return
+
+    @log_execution_time
+    def post(self, tid):
+        """
+        Post a message to the service.
+
+        :param tid: the round id
+        """
+
+        # obtain the most recent (and frequent) interests of the agent
+        interests, interests_id = self.__get_interests(tid)
+
+        # Make sure we have valid interests to avoid template errors
+        if not interests:
+            interests = []
+            interests_id = []
+            print(f"Warning: No interests found for agent {self.name}. Using empty list.")
+
+        # get recent sentiment on the selected interests
+        api_url = f"{self.base_url}/get_sentiment"
+        data = {"user_id": self.user_id, "interests": interests}
+        response = post(
+            f"{api_url}",
+            headers={"Content-Type": "application/x-www-form-urlencoded"},
+            data=json.dumps(data),
+        )
+        sentiment = json.loads(response.__dict__["_content"].decode("utf-8"))
+
+        self.topics_opinions = prompt_store.get("base_agent__post__1")
+        for s in sentiment:
+            self.topics_opinions += f"{s['topic']}: {s['sentiment']} "
+        if len(sentiment) == 0:
+            self.topics_opinions = ""
+
+        # Handle subsequent posts in the same round for topic variation
+        is_subsequent_post = self.posts_this_round > 0
+
+        style_context_text = ""
+        style_context_meta = {
+            "usage": "none",
+            "root_count": 0,
+            "distinct_author_count": 0,
+            "mature": False,
+        }
+
+        # Add variation prompt for subsequent posts to ensure different content
+        post_prompt = self.__effify(self.prompts["handler_post"], interests=interests)
+        if is_subsequent_post:
+            post_prompt = post_prompt + prompt_store.prompt(
+                "base_agent__post__2",
+                v1=self.posts_this_round + 1,
+            )
+
+        # Community style guidance can influence structure and tone, but not the topic.
+        try:
+            if getattr(self, "memory_enabled", False):
+                style_context_text, style_context_meta = self._memory_build_post_style_context(
+                    tid=_pid(tid)
+                )
+                if style_context_text:
+                    post_prompt = style_context_text + "\n\n" + post_prompt
+        except Exception:
+            pass
+
+        try:
+            self._decision_log(
+                {
+                    "decision_type": "post_prompt_memory_usage",
+                    "run_id": getattr(self, "memory_run_id", None),
+                    "agent_user_id": int(getattr(self, "user_id", -1) or -1),
+                    "agent_name": getattr(self, "name", None),
+                    "tid": _pid(tid),
+                    "usage": style_context_meta.get("usage") or "none",
+                    "root_count": int(style_context_meta.get("root_count") or 0),
+                    "distinct_author_count": int(
+                        style_context_meta.get("distinct_author_count") or 0
+                    ),
+                    "mature": bool(style_context_meta.get("mature")),
+                }
+            )
+        except Exception:
+            pass
+
+        max_attempts = 3
+        post_text = ""
+        emotion_eval = ""
+        post_structure_meta = {
+            "valid_first_pass": True,
+            "repair_used": False,
+            "repair_valid": True,
+            "reasons": [],
+        }
+        novelty_avoid_titles = []
+        for attempt in range(1, max_attempts + 1):
+            fresh_config = self._get_llm_config_for_write_action()
+            if attempt > 1:
+                fresh_config["temperature"] = min(
+                    fresh_config["temperature"] + (0.2 * (attempt - 1)),
+                    self._temperature_cap,
+                )
+
+            u1 = AssistantAgent(
+                name=f"{self.name}",
+                llm_config=fresh_config,
+                system_message=self.__effify(self.prompts["agent_roleplay"], interests=interests),
+                max_consecutive_auto_reply=1,
+            )
+
+            u2 = AssistantAgent(
+                name=f"Handler",
+                llm_config=fresh_config,
+                system_message=self.prompts["handler_instructions"],
+                max_consecutive_auto_reply=self._handler_auto_reply_turns(),
+            )
+
+            prompt = post_prompt
+            if attempt > 1:
+                prompt = post_prompt + prompt_store.get("base_agent__post__3")
+            if attempt > 1 and novelty_avoid_titles:
+                prompt += (
+                    "\n\nNOVELTY NOTE: avoid recycling the recent topic family around "
+                    + ", ".join(novelty_avoid_titles[:2])
+                    + ". Pick a different angle or different interest."
+                )
+
+            prompt = self._append_system_messages_to_prompt(
+                base_prompt=prompt,
+                tid=_pid(tid),
+            )
+            prompt = self._append_stress_level_to_prompt(base_prompt=prompt, tid=_pid(tid))
+
+            u2.initiate_chat(
+                u1,
+                message=prompt,
+                silent=True,
+                max_turns=1,
+            )
+
+            post_text = self._extract_generated_chat_content(
+                u2, u1, prompt_hint=prompt, skip_emotion_like=True
+            )
+            post_text = self.__clean_text(post_text)
+            if not self._is_generated_text_usable(post_text):
+                return None
+            # Avoid markdown emphasis causing bold rendering in the UI.
+            post_text = post_text.replace("*", "")
+            post_text, length_meta = self._enforce_text_limits(
+                text=post_text,
+                mode="post",
+                context_text=post_prompt,
+                interests=interests,
+            )
+            try:
+                self._decision_log(
+                    {
+                        "decision_type": "length_enforcement",
+                        "run_id": getattr(self, "memory_run_id", None),
+                        "agent_user_id": int(getattr(self, "user_id", -1) or -1),
+                        "agent_name": getattr(self, "name", None),
+                        "tid": _pid(tid),
+                        "mode": "post",
+                        **length_meta,
+                    }
+                )
+            except Exception:
+                pass
+
+            if len(post_text) < 3:
+                continue
+
+            emotion_eval = self._extract_optional_emotion_eval(u2, u1)
+
+            if getattr(self, "forum_post_structure_strict", False):
+                validation = self._validate_structured_post_text(post_text)
+                post_structure_meta = {
+                    "valid_first_pass": bool(validation.get("valid")),
+                    "repair_used": False,
+                    "repair_valid": bool(validation.get("valid")),
+                    "reasons": list(validation.get("reasons") or []),
+                }
+                if not validation.get("valid"):
+                    repaired = self._repair_structured_post_text(
+                        post_text,
+                        interests=interests,
+                    )
+                    repaired = repaired.replace("*", "")
+                    repaired, _ = self._enforce_text_limits(
+                        text=repaired,
+                        mode="post",
+                        context_text=post_prompt,
+                        interests=interests,
+                    )
+                    repaired_validation = self._validate_structured_post_text(repaired)
+                    post_structure_meta["repair_used"] = True
+                    post_structure_meta["repair_valid"] = bool(repaired_validation.get("valid"))
+                    post_structure_meta["reasons"] = list(
+                        repaired_validation.get("reasons") or validation.get("reasons") or []
+                    )
+                    if repaired_validation.get("valid"):
+                        post_text = repaired
+                    else:
+                        post_text = ""
+
+                try:
+                    self._decision_log(
+                        {
+                            "decision_type": "post_structure_validation",
+                            "run_id": getattr(self, "memory_run_id", None),
+                            "agent_user_id": int(getattr(self, "user_id", -1) or -1),
+                            "agent_name": getattr(self, "name", None),
+                            "tid": _pid(tid),
+                            "attempt": int(attempt),
+                            "post_structure_valid_first_pass": bool(
+                                post_structure_meta.get("valid_first_pass")
+                            ),
+                            "post_structure_repair_used": bool(
+                                post_structure_meta.get("repair_used")
+                            ),
+                            "post_structure_repair_valid": bool(
+                                post_structure_meta.get("repair_valid")
+                            ),
+                            "reasons": list(post_structure_meta.get("reasons") or []),
+                        }
+                    )
+                except Exception:
+                    pass
+
+                if len(post_text) < 3:
+                    continue
+
+                fingerprint, topic_matches = self._post_find_recent_topic_matches(
+                    text_value=post_text,
+                    tid=_pid(tid),
+                )
+                is_stale_topic = bool(topic_matches)
+                try:
+                    self._decision_log(
+                        {
+                            "decision_type": "post_topic_freshness",
+                            "run_id": getattr(self, "memory_run_id", None),
+                            "agent_user_id": int(getattr(self, "user_id", -1) or -1),
+                            "agent_name": getattr(self, "name", None),
+                            "tid": _pid(tid),
+                            "attempt": int(attempt),
+                            "stale_topic": bool(is_stale_topic),
+                            "topic_title": fingerprint.get("title") or "",
+                            "topic_entities": fingerprint.get("entities") or [],
+                            "recent_matches": topic_matches,
+                        }
+                    )
+                except Exception:
+                    pass
+            if is_stale_topic:
+                novelty_avoid_titles = [
+                    match.get("title")
+                    for match in topic_matches
+                    if isinstance(match, dict) and str(match.get("title") or "").strip()
+                ][:2]
+                post_text = ""
+                continue
+
+            if not self._is_recent_duplicate(post_text):
+                break
+            logging.info(
+                f"[{self.name}] Duplicate post detected (attempt {attempt}/{max_attempts}), regenerating..."
+            )
+
+        # avoid posting empty messages
+        if len(post_text) < 3:
+            return
+
+        hashtags = self.__extract_components(post_text, c_type="hashtags")
+        mentions = self.__extract_components(post_text, c_type="mentions")
+
+        st = json.dumps(
+            {
+                "user_id": self.user_id,
+                "tweet": post_text.replace('"', ""),
+                "emotions": emotion_eval,
+                "hashtags": hashtags,
+                "mentions": mentions,
+                "tid": tid,
+                "topics": interests_id,
+                **federation.post_fields(
+                    self.user_id, post_text, self._crosspost_adapt, self._crosspost_decider(), tid
+                ),
+            }
+        )
+
+        u1.reset()
+        u2.reset()
+
+        headers = {"Content-Type": "application/x-www-form-urlencoded"}
+
+        api_url = f"{self.base_url}/post"
+        post(f"{api_url}", headers=headers, data=st)
+        self.__record_post(post_text)
+
+        # Run-scoped memory: record that we authored a post and refresh community digest periodically.
+        try:
+            self._memory_after_post(tid=_pid(tid), post_text=post_text, topics=interests)
+        except Exception:
+            pass
+
+        if getattr(self, "opinions_enabled", False) and interests:
+            try:
+                self._record_self_post_opinions(topic_names=interests, tid=_pid(tid))
+            except Exception:
+                pass
+
+        # update topic of interest with the ones used to generate the post
+        api_url = f"{self.base_url}/set_user_interests"
+        data = {"user_id": self.user_id, "interests": interests, "round": tid}
+        post(f"{api_url}", headers=headers, data=json.dumps(data))
+
+        # Increment post counter for this round
+        self.posts_this_round += 1
+        self._record_writing_action()
+
+    @log_execution_time
+    def comment(
+        self,
+        post_id: int,
+        tid,
+        max_length_threads=None,
+        reply_to_username=None,
+        reply_to_text=None,
+        reply_target_depth=None,
+        reply_target_meta=None,
+    ):
+        """
+        Generate a comment to an existing post
+
+        :param post_id: the post id
+        :param tid: the round id
+        :param max_length_threads: the maximum length of the thread to read for context
+        :param reply_to_username: optional explicit author of the last message (for accurate targeting)
+        :param reply_to_text: optional explicit last message text (for accurate targeting)
+        :param reply_target_depth: optional structured depth of the reply target
+        :param reply_target_meta: optional quality metadata from thread browsing
+        """
+
+        conversation = self.__get_thread(post_id, max_tweets=max_length_threads)
+        conv = "".join(conversation)
+
+        # Ensure the intended reply target is the LAST line in the prompt, even if the thread is long.
+        if reply_to_username and reply_to_text:
+            try:
+                uname = str(reply_to_username).strip().lstrip("@")
+            except Exception:
+                uname = None
+            try:
+                txt = str(reply_to_text).strip()
+            except Exception:
+                txt = ""
+
+            if uname and txt:
+                conv = conv.rstrip() + "\n" + f"@{uname} - {txt}\n"
+
+        # Keep the last part of the thread to reduce context length for Ollama while preserving
+        # the immediate reply target and nearby context.
+        max_chars = (
+            getattr(self, "max_thread_context_chars", DEFAULT_MAX_THREAD_CONTEXT_CHARS)
+            or DEFAULT_MAX_THREAD_CONTEXT_CHARS
+        )
+        if max_chars > 0 and len(conv) > max_chars:
+            conv = conv[-max_chars:]
+
+        conv_raw = conv
+
+        # Get the author of the post being replied to
+        if reply_to_username:
+            parent_author = str(reply_to_username).strip().lstrip("@")
+        else:
+            parent_author = self.get_user_from_post(post_id)
+        self.replying_to = parent_author  # Store for use in __effify
+
+        # Memory context (run-scoped): social + thread + community digest.
+        other_user_id, other_username = (None, None)
+        try:
+            other_user_id, other_username = self._memory_get_author_id_and_username(_pid(post_id))
+        except Exception:
+            other_user_id, other_username = (None, None)
+
+        thread_root_id = None
+        try:
+            thread_root_id = self._memory_get_thread_root_id(_pid(post_id))
+        except Exception:
+            thread_root_id = None
+        if thread_root_id is None:
+            thread_root_id = _pid(post_id)
+        target_quality = (
+            dict(reply_target_meta)
+            if isinstance(reply_target_meta, dict)
+            else self._resolve_forum_reply_target_meta(
+                post_id=_pid(post_id),
+                thread_root_id=_pid(thread_root_id),
+                reply_depth=reply_target_depth,
+                reply_to_text=reply_to_text or "",
+            )
+        )
+        reply_depth = int(
+            target_quality.get(
+                "reply_depth",
+                (
+                    reply_target_depth
+                    if reply_target_depth is not None
+                    else (0 if _pid(post_id) == _pid(thread_root_id) else 1)
+                ),
+            )
+            or 0
+        )
+        subtle_memory_mode = self._memory_use_subtle_prompt_mode()
+
+        memory_text = ""
+        memory_meta = {}
+        memory_cues = {}
+        memory_cues_block = ""
+        memory_plan_hint = ""
+        high_affect_signal = {
+            "is_high_affect": False,
+            "confidence": 0.0,
+            "source": "rules",
+            "triggers": {},
+        }
+        high_affect_flags = ""
+        recalled_pack = {
+            "items": [],
+            "counts_by_bucket": {},
+            "has_usable_memories": False,
+            "prompt_block": "",
+        }
+        recalled_memories_block = ""
+        memory_usage_requirement = ""
+
+        try:
+            if getattr(self, "memory_enabled", False):
+                query_text = self._memory_build_query_text(
+                    "compose a reply in this thread",
+                    conv_raw,
+                    reply_to_text or "",
+                    f"reply_to={other_username or parent_author or ''}",
+                )
+                if subtle_memory_mode:
+                    mem_text, memory_meta = self._memory_build_reply_context(
+                        query_text=query_text,
+                        other_user_id=other_user_id,
+                        thread_root_id=thread_root_id,
+                        other_username=other_username or parent_author,
+                        round_id=tid,
+                    )
+                else:
+                    mem_text, memory_meta = self._memory_build_tiered_context(
+                        query_text=query_text,
+                        other_user_id=other_user_id,
+                        thread_root_id=thread_root_id,
+                        other_username=other_username or parent_author,
+                        round_id=tid,
+                        uncertainty_score=0.55,
+                    )
+                if mem_text:
+                    memory_text = mem_text
+                    if not subtle_memory_mode:
+                        conv = mem_text + "\n\n" + conv
+        except Exception:
+            pass
+
+        # obtain the most recent (and frequent) interests of the agent
+        # interests, _ = self.__get_interests(tid)
+
+        # get the post_id topics
+        api_url = f"{self.base_url}/get_post_topics_name"
+        response = get(
+            f"{api_url}",
+            headers={"Content-Type": "application/x-www-form-urlencoded"},
+            data=json.dumps({"post_id": post_id}),
+        )
+        interests = json.loads(response.__dict__["_content"].decode("utf-8"))
+
+        # get the opinion on the topics (if present)
+        self.topics_opinions = ""
+        if len(interests) > 0:
+            # get recent sentiment on the selected interests
+            api_url = f"{self.base_url}/get_sentiment"
+            data = {"user_id": self.user_id, "interests": interests}
+            response = post(
+                f"{api_url}",
+                headers={"Content-Type": "application/x-www-form-urlencoded"},
+                data=json.dumps(data),
+            )
+            sentiment = json.loads(response.__dict__["_content"].decode("utf-8"))
+
+            self.topics_opinions = prompt_store.get("base_agent__comment__1")
+            for s in sentiment:
+                self.topics_opinions += f"{s['topic']}: {s['sentiment']} "
+            if len(sentiment) == 0:
+                self.topics_opinions = ""
+
+        try:
+            if getattr(self, "memory_nuance_enabled", True):
+                memory_cues = self._memory_build_conversation_cues(
+                    memory_text=memory_text,
+                    memory_meta=memory_meta,
+                    target_username=other_username or parent_author,
+                    mode="comment",
+                )
+                memory_cues_block = self._memory_format_conversation_cues(memory_cues)
+                scope = memory_cues.get("scope") if isinstance(memory_cues, dict) else "none"
+                if (
+                    memory_cues_block
+                    and scope in {"strong", "partial", "degraded"}
+                    and getattr(self, "memory_nuance_planner_enabled", True)
+                    and not subtle_memory_mode
+                ):
+                    memory_plan_hint = self._memory_plan_reply_strategy(
+                        mode="comment",
+                        mention_author=other_username or parent_author or "",
+                        mention_text=reply_to_text or "",
+                        thread_context=conv_raw,
+                        memory_cues_block=memory_cues_block,
+                        interests=interests,
+                    )
+        except Exception:
+            memory_cues = {}
+            memory_cues_block = ""
+            memory_plan_hint = ""
+
+        try:
+            self._decision_log(
+                {
+                    "decision_type": "reply_memory_mode",
+                    "run_id": getattr(self, "memory_run_id", None),
+                    "agent_user_id": int(getattr(self, "user_id", -1) or -1),
+                    "agent_name": getattr(self, "name", None),
+                    "tid": _pid(tid),
+                    "post_id": _pid(post_id),
+                    "mode": "comment",
+                    "memory_prompt_mode": "subtle_forum" if subtle_memory_mode else "legacy",
+                    "cross_thread_callback_used": bool(
+                        memory_meta.get("cross_thread_callback_candidate")
+                    ),
+                    "continuity_text": self._decision_compact_text(
+                        memory_meta.get("continuity_text"), 320
+                    ),
+                }
+            )
+        except Exception:
+            pass
+
+        incoming_text_for_signal = str(reply_to_text or "").strip()
+        incoming_author_for_signal = str(reply_to_username or "").strip().lstrip("@")
+        if not incoming_text_for_signal:
+            incoming_text_for_signal, incoming_author_for_signal = (
+                self._extract_last_thread_message(conv_raw)
+            )
+        if not incoming_author_for_signal:
+            incoming_author_for_signal = (
+                str(other_username or parent_author or "").strip().lstrip("@")
+            )
+
+        try:
+            if getattr(self, "memory_high_affect_enabled", True) and not subtle_memory_mode:
+                high_affect_signal = self._detect_high_affect_signal(
+                    incoming_text=incoming_text_for_signal,
+                    thread_context=conv_raw,
+                    other_user_id=other_user_id,
+                    thread_root_id=thread_root_id,
+                    round_id=tid,
+                    target_username=incoming_author_for_signal,
+                )
+                high_affect_flags = self._memory_format_high_affect_flags(high_affect_signal)
+
+                if bool(high_affect_signal.get("is_high_affect")):
+                    recalled_pack = self._memory_collect_high_affect_recall(
+                        incoming_text=incoming_text_for_signal,
+                        thread_context=conv_raw,
+                        other_user_id=other_user_id,
+                        thread_root_id=thread_root_id,
+                        round_id=tid,
+                        target_username=incoming_author_for_signal,
+                    )
+                    recalled_memories_block = str(recalled_pack.get("prompt_block") or "").strip()
+                    if recalled_memories_block:
+                        requirement_template = (
+                            self.prompts.get("memory_callback_requirements_comment")
+                            if isinstance(self.prompts, dict)
+                            else ""
+                        )
+                        if isinstance(requirement_template, str) and requirement_template.strip():
+                            try:
+                                memory_usage_requirement = requirement_template.format(
+                                    high_affect_flags=high_affect_flags,
+                                    recalled_memories_block=recalled_memories_block,
+                                    incoming_text=incoming_text_for_signal,
+                                    incoming_author=incoming_author_for_signal,
+                                ).strip()
+                            except Exception:
+                                memory_usage_requirement = requirement_template.strip()
+                        else:
+                            memory_usage_requirement = prompt_store.get("base_agent__comment__2")
+                        triggers = high_affect_signal.get("triggers")
+                        if isinstance(triggers, dict) and triggers.get("incoming_anecdote"):
+                            memory_usage_requirement += (
+                                " Since the incoming message used a personal story, "
+                                "mirror with one short relevant memory if available."
+                            )
+        except Exception:
+            high_affect_signal = {
+                "is_high_affect": False,
+                "confidence": 0.0,
+                "source": "rules",
+                "triggers": {},
+            }
+            high_affect_flags = ""
+            recalled_pack = {
+                "items": [],
+                "counts_by_bucket": {},
+                "has_usable_memories": False,
+                "prompt_block": "",
+            }
+            recalled_memories_block = ""
+            memory_usage_requirement = ""
+
+        try:
+            self._decision_log(
+                {
+                    "decision_type": "high_affect_detection",
+                    "run_id": getattr(self, "memory_run_id", None),
+                    "agent_user_id": int(getattr(self, "user_id", -1) or -1),
+                    "agent_name": getattr(self, "name", None),
+                    "tid": _pid(tid),
+                    "post_id": _pid(post_id),
+                    "target_username": incoming_author_for_signal,
+                    "incoming_text": self._decision_compact_text(incoming_text_for_signal, 280),
+                    "high_affect_signal": high_affect_signal,
+                }
+            )
+            if bool(high_affect_signal.get("is_high_affect")):
+                self._decision_log(
+                    {
+                        "decision_type": "high_affect_recall",
+                        "run_id": getattr(self, "memory_run_id", None),
+                        "agent_user_id": int(getattr(self, "user_id", -1) or -1),
+                        "agent_name": getattr(self, "name", None),
+                        "tid": _pid(tid),
+                        "post_id": _pid(post_id),
+                        "counts_by_bucket": recalled_pack.get("counts_by_bucket"),
+                        "has_usable_memories": bool(recalled_pack.get("has_usable_memories")),
+                        "recalled_memories_block": self._decision_compact_text(
+                            recalled_memories_block, 800
+                        ),
+                    }
+                )
+        except Exception:
+            pass
+
+        # Proactive affect detection (personality-driven, complements reactive)
+        proactive_signal = {
+            "is_proactive_high_affect": False,
+            "mode": None,
+            "confidence": 0.0,
+            "reasons": [],
+            "dominant_view_detected": False,
+        }
+        proactive_affect_block = ""
+        proactive_triggered = False
+        try:
+            if getattr(self, "proactive_affect_enabled", True):
+                proactive_signal = self._detect_proactive_high_affect_signal(
+                    thread_context=conv_raw,
+                    round_id=tid,
+                )
+                if proactive_signal.get("is_proactive_high_affect"):
+                    proactive_affect_block = self._format_proactive_affect_block(proactive_signal)
+                    proactive_triggered = True
+        except Exception:
+            pass
+
+        effective_affect_signal = self._build_effective_affect_signal(
+            high_affect_signal, proactive_signal
+        )
+
+        try:
+            if proactive_signal.get("is_proactive_high_affect"):
+                self._decision_log(
+                    {
+                        "decision_type": "proactive_affect_detection",
+                        "run_id": getattr(self, "memory_run_id", None),
+                        "agent_user_id": int(getattr(self, "user_id", -1) or -1),
+                        "agent_name": getattr(self, "name", None),
+                        "tid": _pid(tid),
+                        "post_id": _pid(post_id),
+                        "proactive_signal": proactive_signal,
+                        "general_opinion_fallback_used": bool(
+                            recalled_pack.get("general_opinion_fallback_used")
+                            or memory_meta.get("general_opinion_fallback_used")
+                        ),
+                    }
+                )
+        except Exception:
+            pass
+
+        style_catalog = self._build_comment_style_options(
+            reply_depth=reply_depth,
+            effective_affect_signal=effective_affect_signal,
+        )
+        forced_skip_reason = self._forum_forced_skip_reason(target_quality)
+        if forced_skip_reason:
+            style_selection = {
+                "selected_style": "SKIP",
+                "available_styles": style_catalog.get("style_names") or [],
+                "quick_styles_allowed": bool(style_catalog.get("quick_styles_allowed")),
+                "forced_skip_reason": forced_skip_reason,
+            }
+        else:
+            style_selection = self._select_comment_style(
+                conv,
+                interests,
+                reply_depth=reply_depth,
+                target_quality=target_quality,
+                return_metadata=True,
+                memory_cues_block=memory_cues_block,
+                memory_scope=(
+                    memory_cues.get("scope") if isinstance(memory_cues, dict) else "none"
+                ),
+                memory_callback_hint=(
+                    memory_cues.get("callback_hint") if isinstance(memory_cues, dict) else ""
+                ),
+                memory_argument_hint=(
+                    memory_cues.get("argument_hint") if isinstance(memory_cues, dict) else ""
+                ),
+                memory_tone_hint=(
+                    memory_cues.get("tone_hint") if isinstance(memory_cues, dict) else ""
+                ),
+                high_affect_flags=high_affect_flags,
+                recalled_memories_block=recalled_memories_block,
+                memory_usage_requirement=memory_usage_requirement,
+                effective_affect_signal=effective_affect_signal,
+                proactive_affect_block=proactive_affect_block,
+            )
+        comment_style = style_selection.get("selected_style") or "SKIP"
+        self._log_comment_style_selection(
+            tid=tid,
+            post_id=_pid(post_id),
+            thread_root_id=_pid(thread_root_id),
+            reply_depth=reply_depth,
+            target_quality=target_quality,
+            style_selection=style_selection,
+        )
+
+        # Style skip: LLM decided there's nothing substantive to add
+        if comment_style == "SKIP":
+            logging.info(
+                "[%s] Style selector chose SKIP — declining to comment on post %s",
+                self.name,
+                post_id,
+            )
+            return False
+
+        # Step 2: Get style-specific prompt (fallback to handler_comment if not found)
+        style_prompt_key = f"handler_comment_{comment_style}"
+        if style_prompt_key not in self.prompts:
+            style_prompt_key = "handler_comment"
+
+        fresh_config = self._get_llm_config_for_write_action()
+
+        u1 = AssistantAgent(
+            name=f"{self.name}",
+            llm_config=fresh_config,
+            system_message=self.__effify(
+                self.prompts["agent_roleplay_comments_share"], interests=interests
+            ),
+            max_consecutive_auto_reply=1,
+        )
+
+        u2 = AssistantAgent(
+            name=f"Handler",
+            llm_config=fresh_config,
+            system_message=self.__effify(self.prompts["handler_instructions"]),
+            max_consecutive_auto_reply=self._handler_auto_reply_turns(),
+        )
+
+        conv_for_prompt = conv
+        if proactive_affect_block:
+            conv_for_prompt = proactive_affect_block + "\n\n" + conv_for_prompt
+        if high_affect_flags and not subtle_memory_mode:
+            conv_for_prompt = high_affect_flags + "\n\n" + conv_for_prompt
+        if recalled_memories_block and not subtle_memory_mode:
+            conv_for_prompt = recalled_memories_block + "\n\n" + conv_for_prompt
+        if memory_usage_requirement and not subtle_memory_mode:
+            conv_for_prompt = memory_usage_requirement + "\n\n" + conv_for_prompt
+        if memory_cues_block and not subtle_memory_mode:
+            conv_for_prompt = memory_cues_block + "\n\n" + conv_for_prompt
+        if memory_plan_hint and not subtle_memory_mode:
+            conv_for_prompt = memory_plan_hint + "\n\n" + conv_for_prompt
+
+        comment_prompt = self.__effify(
+            self.prompts[style_prompt_key],
+            conv=conv_for_prompt,
+            memory_cues_block=memory_cues_block,
+            memory_scope=(memory_cues.get("scope") if isinstance(memory_cues, dict) else "none"),
+            memory_callback_hint=(
+                memory_cues.get("callback_hint") if isinstance(memory_cues, dict) else ""
+            ),
+            memory_argument_hint=(
+                memory_cues.get("argument_hint") if isinstance(memory_cues, dict) else ""
+            ),
+            memory_tone_hint=(
+                memory_cues.get("tone_hint") if isinstance(memory_cues, dict) else ""
+            ),
+            memory_plan_hint=memory_plan_hint,
+            high_affect_flags=high_affect_flags,
+            recalled_memories_block=recalled_memories_block,
+            proactive_affect_block=proactive_affect_block,
+            memory_usage_requirement=memory_usage_requirement,
+        )
+        comment_prompt = self._append_system_messages_to_prompt(
+            base_prompt=comment_prompt,
+            tid=_pid(tid),
+        )
+        comment_prompt = self._append_stress_level_to_prompt(
+            base_prompt=comment_prompt,
+            tid=_pid(tid),
+        )
+        u2.initiate_chat(
+            u1,
+            message=comment_prompt,
+            silent=True,
+            max_turns=1,
+        )
+
+        post_text = self._extract_generated_chat_content(
+            u2, u1, prompt_hint=comment_prompt, skip_emotion_like=True
+        )
+
+        # cleaning the post text of some unwanted characters
+        post_text = self.__clean_text(post_text)
+        if not self._is_generated_text_usable(post_text):
+            return False
+        original_post_text = post_text
+
+        memory_required = bool(
+            (not subtle_memory_mode)
+            and bool(high_affect_signal.get("is_high_affect"))
+            and bool(recalled_pack.get("has_usable_memories"))
+            and bool(recalled_pack.get("items"))
+        )
+        callback_ok, callback_reason = self._memory_reply_references_recalled_item(
+            post_text,
+            recalled_pack.get("items"),
+        )
+        callback_retry_used = False
+        callback_retry_ok = callback_ok
+
+        max_retries = int(getattr(self, "memory_high_affect_callback_retry_count", 1) or 0)
+        if subtle_memory_mode:
+            max_retries = 0
+        if memory_required and not callback_ok and max_retries > 0:
+            callback_retry_used = True
+            rewritten = self._memory_rewrite_reply_with_callback(
+                draft_text=post_text,
+                thread_context=conv_for_prompt,
+                recalled_memories_block=recalled_memories_block,
+                memory_usage_requirement=memory_usage_requirement,
+                high_affect_flags=high_affect_flags,
+                interests=interests,
+            )
+            if isinstance(rewritten, str) and rewritten.strip():
+                post_text = rewritten.strip()
+            callback_retry_ok, callback_reason = self._memory_reply_references_recalled_item(
+                post_text,
+                recalled_pack.get("items"),
+            )
+            if not self._is_generated_text_usable(post_text):
+                post_text = original_post_text
+                callback_retry_ok, callback_reason = self._memory_reply_references_recalled_item(
+                    post_text,
+                    recalled_pack.get("items"),
+                )
+
+        try:
+            self._decision_log(
+                {
+                    "decision_type": "memory_callback_check",
+                    "run_id": getattr(self, "memory_run_id", None),
+                    "agent_user_id": int(getattr(self, "user_id", -1) or -1),
+                    "agent_name": getattr(self, "name", None),
+                    "tid": _pid(tid),
+                    "post_id": _pid(post_id),
+                    "memory_required": bool(memory_required),
+                    "callback_ok_first_pass": bool(callback_ok),
+                    "callback_retry_used": bool(callback_retry_used),
+                    "callback_ok_final": bool(callback_retry_ok),
+                    "callback_reason": callback_reason,
+                }
+            )
+        except Exception:
+            pass
+
+        post_text, length_meta = self._enforce_text_limits(
+            text=post_text,
+            mode="comment",
+            context_text=conv_for_prompt,
+            interests=interests,
+        )
+        try:
+            self._decision_log(
+                {
+                    "decision_type": "length_enforcement",
+                    "run_id": getattr(self, "memory_run_id", None),
+                    "agent_user_id": int(getattr(self, "user_id", -1) or -1),
+                    "agent_name": getattr(self, "name", None),
+                    "tid": _pid(tid),
+                    "post_id": _pid(post_id),
+                    **length_meta,
+                }
+            )
+        except Exception:
+            pass
+
+        # avoid posting empty messages or SKIP signals from the LLM
+        if len(post_text) < 3 or post_text.strip().upper() == "SKIP":
+            return False
+
+        emotion_eval = self._extract_optional_emotion_eval(u2, u1)
+
+        payload_text = (
+            post_text.replace('"', "")
+            .replace(f"{self.name}", "")
+            .replace(":", "")
+            .replace("*", "")
+            .strip()
+        )
+        if not self._is_generated_text_usable(payload_text):
+            payload_text = original_post_text
+            payload_text = (
+                payload_text.replace('"', "")
+                .replace(f"{self.name}", "")
+                .replace(":", "")
+                .replace("*", "")
+                .strip()
+            )
+        if len(payload_text) < 3:
+            return False
+
+        hashtags = self.__extract_components(payload_text, c_type="hashtags")
+        mentions = self.__extract_components(payload_text, c_type="mentions")
+
+        # Policy: within the same round and same parent, allow only if text differs.
+        if self._has_recent_identical_comment(tid=tid, parent_post_id=post_id, text=payload_text):
+            logging.info(
+                "[%s] Skipping identical same-round reply on parent %s",
+                self.name,
+                post_id,
+            )
+            return False
+
+        # Thread-level dedup: check if a near-duplicate already exists in the thread.
+        try:
+            if self._is_thread_duplicate(payload_text, conversation):
+                logging.info(
+                    "[%s] Skipping thread-duplicate comment on post %s",
+                    self.name,
+                    post_id,
+                )
+                return False
+        except Exception:
+            pass
+        self._record_generated_comment(payload_text)
+
+        client_action_id = self._build_comment_client_action_id(
+            tid=tid,
+            parent_post_id=post_id,
+            text=payload_text,
+        )
+
+        # Ensure the parent author is notified even if the reply text doesn't include an @ mention.
+        try:
+            if isinstance(parent_author, str) and parent_author and parent_author != self.name:
+                mention_token = f"@{parent_author.lstrip('@')}"
+                if mention_token not in mentions:
+                    mentions.append(mention_token)
+        except Exception:
+            pass
+
+        st = json.dumps(
+            {
+                "user_id": self.user_id,
+                "post_id": post_id,
+                "text": payload_text,
+                "emotions": emotion_eval,
+                "hashtags": hashtags,
+                "mentions": mentions,
+                "tid": tid,
+                "client_action_id": client_action_id,
+            }
+        )
+
+        headers = {"Content-Type": "application/x-www-form-urlencoded"}
+        api_url = f"{self.base_url}/comment"
+        response = post(f"{api_url}", headers=headers, data=st)
+        if int(getattr(response, "status_code", 0) or 0) != 200:
+            return False
+
+        try:
+            self._apply_stress_reward_comment(post_id=post_id, text=payload_text, tid=tid)
+        except Exception as exc:
+            logging.warning("stress/reward comment application failed: %s", exc)
+
+        deduped = False
+        try:
+            parsed = json.loads(response.__dict__["_content"].decode("utf-8"))
+            deduped = bool(parsed.get("deduped", False))
+        except Exception:
+            deduped = False
+
+        self._record_recent_comment(tid=tid, parent_post_id=post_id, text=payload_text)
+
+        if not deduped:
+            self._record_writing_action()
+            if proactive_triggered:
+                self._consume_proactive_affect_budget()
+
+        # Run-scoped memory: record interaction + update social/thread cards.
+        try:
+            target_text = reply_to_text
+            if target_text is None:
+                try:
+                    target_text = self.__get_post(post_id)
+                except Exception:
+                    target_text = ""
+            if other_user_id is not None and thread_root_id is not None:
+                self._memory_after_comment(
+                    tid=_pid(tid),
+                    target_post_id=_pid(post_id),
+                    thread_root_id=_pid(thread_root_id),
+                    other_user_id=_pid(other_user_id),
+                    other_username=str(other_username or parent_author or "").strip().lstrip("@"),
+                    other_text=str(target_text or "").strip(),
+                    my_text=str(post_text or "").strip(),
+                    conv_text=str(conv_raw or ""),
+                )
+        except Exception:
+            pass
+
+        res = self.__evaluate_follow(post_text, post_id, "follow", tid)
+
+        # update topic of interest with the ones from the post
+        # get the root post id
+        api_url = f"{self.base_url}/get_thread_root"
+        response = get(f"{api_url}", headers=headers, data=json.dumps({"post_id": post_id}))
+        data = json.loads(response.__dict__["_content"].decode("utf-8"))
+        self.__update_user_interests(data, tid)
+
+        # if not followed, test unfollow
+        if res is None:
+            self.__evaluate_follow(post_text, post_id, "unfollow", tid)
+
+        if getattr(self, "opinions_enabled", False):
+            try:
+                self.new_opinions(post_id, tid, post_text)
+            except Exception:
+                pass
+
+        return True
+
+    @log_execution_time
+    def reply(self, tid: int, max_length_thread_reading: int = 10):
+        """
+        Handle a mention notification (reply vs upvote/downvote/ignore) with guardrails to prevent
+        infinite A-B-A loops.
+
+        :param tid: current round/time id
+        :param max_length_thread_reading: maximum depth of thread context to read
+        """
+        selected_post = json.loads(self.read_mentions())
+
+        post_id = None
+        if isinstance(selected_post, dict):
+            if selected_post.get("status") == 404:
+                return
+            post_id = selected_post.get("post_id")
+        elif isinstance(selected_post, list):
+            if not selected_post:
+                return
+            post_id = selected_post[0]
+        else:
+            return
+
+        if post_id is None:
+            return
+
+        try:
+            post_id = _pid(post_id)
+        except (TypeError, ValueError):
+            return
+
+        # Fetch mention/comment details for decision + accurate reply targeting.
+        mention_text = None
+        try:
+            mention_text = self.__get_post(post_id)
+        except Exception:
+            mention_text = None
+
+        mention_user_id, mention_username = (None, None)
+        try:
+            mention_user_id, mention_username = self.get_username_from_post(post_id)
+        except Exception:
+            mention_user_id, mention_username = (None, None)
+
+        if not mention_username:
+            try:
+                mention_username = self.get_user_from_post(post_id)
+            except Exception:
+                mention_username = None
+
+        # Thread root id for depth guardrail (fallback to post_id).
+        thread_root_id = None
+        try:
+            headers = {"Content-Type": "application/x-www-form-urlencoded"}
+            api_url = f"{self.base_url}/get_thread_root"
+            response = get(
+                f"{api_url}",
+                headers=headers,
+                data=json.dumps({"post_id": _pid(post_id)}),
+            )
+            thread_root_id = json.loads(response.__dict__["_content"].decode("utf-8"))
+            thread_root_id = _pid(thread_root_id)
+        except Exception:
+            thread_root_id = _pid(post_id)
+
+        other_user_key = mention_user_id if mention_user_id is not None else mention_username
+        subtle_memory_mode = self._memory_use_subtle_prompt_mode()
+
+        # Hard guardrails for replying (votes/ignore still allowed).
+        budget_ok = self.replies_this_round < self.max_replies_per_round
+
+        cooldown_ok = True
+        if other_user_key is not None:
+            last_reply_round = self.last_replied_to.get(other_user_key, -999)
+            cooldown_ok = (tid - last_reply_round) >= self.reply_cooldown_rounds
+
+        depth_ok = True
+        if other_user_key is not None and thread_root_id is not None:
+            depth_key = (_pid(thread_root_id), other_user_key)
+            depth_ok = self.reply_chain_depths.get(depth_key, 0) < int(self.max_reply_chain_depth)
+
+        # Absolute depth limit and thread comment cap: both require the thread tree.
+        abs_depth_ok = True
+        thread_cap_ok = True
+        tree_data = None
+        max_abs_depth = int(getattr(self, "max_absolute_reply_depth", 0) or 0)
+        max_comments = int(getattr(self, "max_comments_per_thread", 0) or 0)
+        if (max_abs_depth > 0 or max_comments > 0) and thread_root_id is not None:
+            try:
+                tree_data = self.__get_thread_tree(_pid(thread_root_id), limit=200)
+            except Exception:
+                tree_data = None
+
+            if isinstance(tree_data, dict) and tree_data.get("posts"):
+                posts_list = tree_data["posts"]
+
+                # Thread comment cap
+                if max_comments > 0 and len(posts_list) >= max_comments:
+                    thread_cap_ok = False
+
+                # Absolute depth computation
+                if max_abs_depth > 0:
+                    try:
+                        parent_map = {}
+                        for p in posts_list:
+                            try:
+                                pid = _pid(p.get("post_id"))
+                                ct = p.get("comment_to")
+                                parent_map[pid] = (
+                                    ct
+                                    if ct is not None and ct not in ("-1", -1, 0, "0", "")
+                                    else None
+                                )
+                            except Exception:
+                                pass
+                        current = _pid(post_id)
+                        post_depth = 0
+                        visited = set()
+                        while (
+                            current in parent_map
+                            and parent_map[current] is not None
+                            and current not in visited
+                        ):
+                            visited.add(current)
+                            current = parent_map[current]
+                            post_depth += 1
+                        if post_depth >= max_abs_depth:
+                            abs_depth_ok = False
+                    except Exception:
+                        pass
+
+        reply_allowed = budget_ok and cooldown_ok and depth_ok and abs_depth_ok and thread_cap_ok
+
+        reply_block_reasons = []
+        if not budget_ok:
+            reply_block_reasons.append("per-round reply budget reached")
+        if not cooldown_ok:
+            reply_block_reasons.append("cooldown active for this user")
+        if not depth_ok:
+            reply_block_reasons.append(prompt_store.get("base_agent__reply__1"))
+        if not abs_depth_ok:
+            reply_block_reasons.append("absolute reply depth limit reached")
+        if not thread_cap_ok:
+            reply_block_reasons.append("thread comment cap reached")
+
+        # Build a compact thread context for the decision model.
+        try:
+            thread_lines = self.__get_thread(post_id, max_tweets=max_length_thread_reading)
+        except Exception:
+            thread_lines = []
+
+        if mention_username and mention_text:
+            thread_lines = list(thread_lines)
+            thread_lines.append(f"@{mention_username} - {str(mention_text).strip()}\n")
+
+        thread_context = "".join(thread_lines)
+        max_chars = (
+            getattr(self, "max_thread_context_chars", DEFAULT_MAX_THREAD_CONTEXT_CHARS)
+            or DEFAULT_MAX_THREAD_CONTEXT_CHARS
+        )
+        if max_chars > 0 and len(thread_context) > max_chars:
+            thread_context = thread_context[-max_chars:]
+
+        # Memory context can influence whether we reply vs upvote/downvote/ignore.
+        memory_injected = False
+        memory_preview = ""
+        memory_meta = {}
+        memory_cues = {}
+        memory_cues_block = ""
+        try:
+            if getattr(self, "memory_enabled", False):
+                query_text = self._memory_build_query_text(
+                    "decide mention action",
+                    mention_text or "",
+                    thread_context,
+                    f"mention_author={mention_username or ''}",
+                )
+                if subtle_memory_mode:
+                    mem_text, memory_meta = self._memory_build_reply_context(
+                        query_text=query_text,
+                        other_user_id=mention_user_id,
+                        thread_root_id=thread_root_id,
+                        other_username=mention_username,
+                        round_id=tid,
+                    )
+                else:
+                    mem_text, memory_meta = self._memory_build_tiered_context(
+                        query_text=query_text,
+                        other_user_id=mention_user_id,
+                        thread_root_id=thread_root_id,
+                        other_username=mention_username,
+                        round_id=tid,
+                        uncertainty_score=0.75,
+                    )
+                if mem_text:
+                    memory_injected = True
+                    memory_preview = mem_text
+                    if not subtle_memory_mode:
+                        thread_context = mem_text + "\n\n" + thread_context
+        except Exception:
+            pass
+
+        try:
+            if getattr(self, "memory_nuance_enabled", True):
+                memory_cues = self._memory_build_conversation_cues(
+                    memory_text=memory_preview,
+                    memory_meta=memory_meta,
+                    target_username=mention_username,
+                    mode="reply_decision",
+                )
+                memory_cues_block = self._memory_format_conversation_cues(memory_cues)
+                if memory_cues_block:
+                    memory_preview = memory_cues_block + (
+                        "\n\n" + memory_preview if memory_preview else ""
+                    )
+                    memory_injected = True
+                    if not subtle_memory_mode:
+                        thread_context = memory_cues_block + "\n\n" + thread_context
+        except Exception:
+            memory_cues = {}
+            memory_cues_block = ""
+
+        try:
+            self._decision_log(
+                {
+                    "decision_type": "reply_memory_mode",
+                    "run_id": getattr(self, "memory_run_id", None),
+                    "agent_user_id": int(getattr(self, "user_id", -1) or -1),
+                    "agent_name": getattr(self, "name", None),
+                    "tid": _pid(tid),
+                    "post_id": _pid(post_id),
+                    "mode": "mention_decision",
+                    "memory_prompt_mode": "subtle_forum" if subtle_memory_mode else "legacy",
+                    "cross_thread_callback_used": bool(
+                        memory_meta.get("cross_thread_callback_candidate")
+                    ),
+                    "continuity_text": self._decision_compact_text(
+                        memory_meta.get("continuity_text"), 320
+                    ),
+                }
+            )
+        except Exception:
+            pass
+
+        # Proactive affect detection for mention/reply path
+        proactive_signal = {
+            "is_proactive_high_affect": False,
+            "mode": None,
+            "confidence": 0.0,
+            "reasons": [],
+            "dominant_view_detected": False,
+        }
+        proactive_affect_block = ""
+        proactive_triggered = False
+        try:
+            if getattr(self, "proactive_affect_enabled", True):
+                proactive_signal = self._detect_proactive_high_affect_signal(
+                    thread_context=thread_context,
+                    round_id=tid,
+                )
+                if proactive_signal.get("is_proactive_high_affect"):
+                    proactive_affect_block = self._format_proactive_affect_block(proactive_signal)
+                    proactive_triggered = True
+        except Exception:
+            proactive_affect_block = ""
+
+        # Get current interests as additional signal for the decision model.
+        try:
+            current_interests, _ = self.__get_interests(tid)
+        except Exception:
+            current_interests = []
+
+        action = "ignore"
+        decision_raw = ""
+        decision_choice = None
+        options_for_log = []
+        decision_prompt_key = "handler_mention_action_decision"
+        decision_fallback_reason = ""
+
+        # LLM chooses between reply/upvote/downvote/ignore.
+        if not self.prompts:
+            action = "ignore"
+            decision_fallback_reason = "no_prompts"
+        else:
+            prompt = self.prompts.get("handler_mention_action_decision")
+            if not prompt:
+                prompt = prompt_store.get("base_agent__reply__2")
+
+            options = []
+            if reply_allowed:
+                options.append(("reply", prompt_store.get("base_agent__reply__3")))
+            options.extend(
+                [
+                    ("upvote", "Upvote the mention comment."),
+                    ("downvote", "Downvote the mention comment."),
+                    ("ignore", "Ignore it and clear the notification."),
+                ]
+            )
+            random.shuffle(options)
+
+            options_text = "\n".join(
+                [f"{i}. {opt[0].upper()} - {opt[1]}" for i, opt in enumerate(options, start=1)]
+            )
+            options_for_log = [{"action": opt[0], "desc": opt[1]} for opt in options]
+
+            interests_str = ", ".join(current_interests) if current_interests else "none"
+            reply_block_reasons_str = (
+                ", ".join(reply_block_reasons) if reply_block_reasons else "none"
+            )
+
+            decision_config = self.__get_fresh_llm_config()
+            decision_config["temperature"] = 0.2
+            decision_config["max_tokens"] = 30
+
+            u1 = AssistantAgent(
+                name=f"{self.name}",
+                llm_config=decision_config,
+                system_message=self.__effify(
+                    self.prompts.get(
+                        "agent_roleplay_comments_share",
+                        self.prompts.get("agent_roleplay_simple", ""),
+                    ),
+                    interests=current_interests,
+                ),
+                # Allow a single LLM response for the decision.
+                max_consecutive_auto_reply=1,
+            )
+
+            u2 = AssistantAgent(
+                name="Handler",
+                llm_config=decision_config,
+                system_message=self.__effify(
+                    self.prompts.get(
+                        "handler_instructions_simple",
+                        prompt_store.get("base_agent__memory_plan_reply_strategy__1"),
+                    )
+                ),
+                max_consecutive_auto_reply=0,
+            )
+
+            u2.initiate_chat(
+                u1,
+                message=self.__effify(
+                    prompt,
+                    mention_author=mention_username or "unknown",
+                    mention_text=mention_text or "",
+                    thread_context=thread_context,
+                    interests_str=interests_str,
+                    reply_allowed=reply_allowed,
+                    reply_block_reasons=reply_block_reasons_str,
+                    options=options_text,
+                    memory_cues_block=memory_cues_block,
+                    memory_scope=(
+                        memory_cues.get("scope") if isinstance(memory_cues, dict) else "none"
+                    ),
+                    memory_callback_hint=(
+                        memory_cues.get("callback_hint") if isinstance(memory_cues, dict) else ""
+                    ),
+                    memory_argument_hint=(
+                        memory_cues.get("argument_hint") if isinstance(memory_cues, dict) else ""
+                    ),
+                    memory_tone_hint=(
+                        memory_cues.get("tone_hint") if isinstance(memory_cues, dict) else ""
+                    ),
+                    proactive_affect_block=proactive_affect_block,
+                ),
+                silent=True,
+                max_turns=1,
+            )
+
+            raw = ""
+            try:
+                raw = u1.chat_messages[u2][-1]["content"].strip()
+            except Exception:
+                raw = ""
+            decision_raw = raw
+
+            u1.reset()
+            u2.reset()
+
+            # Prefer strict "number only" output, but be resilient to minor formatting (e.g. "2.").
+            m = re.match(r"^\s*(\d+)\s*$", raw) or re.search(r"\b(\d+)\b", raw)
+            if m:
+                try:
+                    choice = int(m.group(1))
+                except Exception:
+                    choice = None
+                decision_choice = choice
+                if choice is not None and 1 <= choice <= len(options):
+                    action = options[choice - 1][0]
+                else:
+                    action = "ignore"
+            else:
+                action = "ignore"
+
+        # Structured decision log (best-effort).
+        try:
+            self._decision_log(
+                {
+                    "decision_type": "mention_action_decision",
+                    "run_id": getattr(self, "memory_run_id", None),
+                    "agent_user_id": int(getattr(self, "user_id", -1) or -1),
+                    "agent_name": getattr(self, "name", None),
+                    "tid": _pid(tid),
+                    "prompt_key": decision_prompt_key,
+                    "fallback_reason": decision_fallback_reason,
+                    "mention_post_id": _pid(post_id),
+                    "mention_user_id": (
+                        _pid(mention_user_id) if mention_user_id is not None else None
+                    ),
+                    "mention_username": mention_username,
+                    "mention_text": (
+                        mention_text
+                        if isinstance(mention_text, str)
+                        else (str(mention_text) if mention_text is not None else "")
+                    ),
+                    "thread_root_id": _pid(thread_root_id) if thread_root_id is not None else None,
+                    "reply_allowed": bool(reply_allowed),
+                    "reply_block_reasons": list(reply_block_reasons),
+                    "memory_injected": bool(memory_injected),
+                    "context_preview": memory_preview,
+                    "memory_search_used": (
+                        bool(memory_meta.get("search_used", False))
+                        if isinstance(memory_meta, dict)
+                        else False
+                    ),
+                    "memory_tier_c_used": (
+                        bool(memory_meta.get("tier_c_used", False))
+                        if isinstance(memory_meta, dict)
+                        else False
+                    ),
+                    "memory_retrieved_item_count": (
+                        int(memory_meta.get("retrieved_item_count", 0) or 0)
+                        if isinstance(memory_meta, dict)
+                        else 0
+                    ),
+                    "memory_scope": (
+                        memory_cues.get("scope") if isinstance(memory_cues, dict) else "none"
+                    ),
+                    "memory_callback_hint": (
+                        memory_cues.get("callback_hint") if isinstance(memory_cues, dict) else ""
+                    ),
+                    "memory_argument_hint": (
+                        memory_cues.get("argument_hint") if isinstance(memory_cues, dict) else ""
+                    ),
+                    "memory_tone_hint": (
+                        memory_cues.get("tone_hint") if isinstance(memory_cues, dict) else ""
+                    ),
+                    "memory_callback_enabled": (
+                        bool(memory_cues.get("should_callback", False))
+                        if isinstance(memory_cues, dict)
+                        else False
+                    ),
+                    "options": options_for_log,
+                    "llm_raw": decision_raw,
+                    "parsed_choice": decision_choice,
+                    "selected_action": action,
+                }
+            )
+        except Exception:
+            pass
+
+        if action == "reply":
+            comment_success = self.comment(
+                post_id,
+                max_length_threads=max_length_thread_reading,
+                tid=tid,
+                reply_to_username=mention_username,
+                reply_to_text=mention_text,
+            )
+            if not comment_success:
+                return
+
+            self.replies_this_round += 1
+
+            if other_user_key is not None:
+                self.last_replied_to[other_user_key] = tid
+                if thread_root_id is not None:
+                    depth_key = (_pid(thread_root_id), other_user_key)
+                    self.reply_chain_depths[depth_key] = (
+                        self.reply_chain_depths.get(depth_key, 0) + 1
+                    )
+
+            return
+
+        if action == "upvote":
+            vote_success = self.vote(post_id=post_id, tid=tid, vote_type="like")
+            if vote_success and proactive_triggered:
+                self._consume_proactive_affect_budget()
+            return
+
+        if action == "downvote":
+            vote_success = self.vote(post_id=post_id, tid=tid, vote_type="dislike")
+            if vote_success and proactive_triggered:
+                self._consume_proactive_affect_budget()
+            return
+
+        # ignore (or any unknown action): the server already cleared the notification on read
+        return
+
+    @log_execution_time
+    def reaction(self, post_id: int, tid: int, check_follow=True):
+        """
+        Generate a reaction to a post/comment.
+
+        :param post_id: the post id
+        :param tid: the round id
+        :param check_follow: whether to evaluate a follow cascade action
+        :return: the response from the service
+        """
+
+        post_text = self.__get_post(post_id)
+
+        # Memory context can influence voting/reaction decisions.
+        post_text_for_prompt = post_text
+        try:
+            if getattr(self, "memory_enabled", False):
+                other_user_id, other_username = self._memory_get_author_id_and_username(
+                    _pid(post_id)
+                )
+                thread_root_id = self._memory_get_thread_root_id(_pid(post_id))
+                query_text = self._memory_build_query_text(
+                    "decide reaction: upvote/downvote/neutral",
+                    post_text,
+                    f"author={other_username or ''}",
+                )
+                mem_text, _ = self._memory_build_tiered_context(
+                    query_text=query_text,
+                    other_user_id=other_user_id,
+                    thread_root_id=thread_root_id,
+                    other_username=other_username,
+                    round_id=tid,
+                    uncertainty_score=0.65,
+                )
+                if mem_text:
+                    post_text_for_prompt = mem_text + "\n\nTARGET POST:\n" + str(post_text)
+        except Exception:
+            post_text_for_prompt = post_text
+
+        u1 = AssistantAgent(
+            name=f"{self.name}",
+            llm_config=self.llm_config,
+            system_message=self.__effify(self.prompts["agent_roleplay_simple"]),
+            max_consecutive_auto_reply=1,
+        )
+
+        u2 = AssistantAgent(
+            name=f"Handler",
+            llm_config=self.llm_config,
+            system_message=self.__effify(self.prompts["handler_instructions_simple"]),
+            max_consecutive_auto_reply=0,
+        )
+
+        u2.initiate_chat(
+            u1,
+            message=self.__effify(
+                self.prompts["handler_reactions"], post_text=post_text_for_prompt
+            ),
+            silent=True,
+            max_turns=1,
+        )
+
+        text = (u1.chat_messages[u2][-1]["content"] or "").replace("!", "")
+
+        u1.reset()
+        u2.reset()
+
+        # Be robust to punctuation like "YES." or "NO,".
+        tokens = set(re.findall(r"[A-Z]+", text.upper()))
+
+        if "YES" in tokens:
+            st = json.dumps(
+                {
+                    "user_id": self.user_id,
+                    "post_id": post_id,
+                    "type": "like",
+                    "tid": tid,
+                }
+            )
+            flag = "follow"
+
+        elif "NO" in tokens:
+            st = json.dumps(
+                {
+                    "user_id": self.user_id,
+                    "post_id": post_id,
+                    "type": "dislike",
+                    "tid": tid,
+                }
+            )
+            flag = "unfollow"
+            # always evaluate unfollow in case of dislike
+            self.__evaluate_follow(post_text, post_id, flag, tid)
+        elif "NEUTRAL" in tokens:
+            try:
+                self._decision_log(
+                    {
+                        "decision_type": "reaction_decision",
+                        "run_id": getattr(self, "memory_run_id", None),
+                        "agent_user_id": int(getattr(self, "user_id", -1) or -1),
+                        "agent_name": getattr(self, "name", None),
+                        "tid": _pid(tid),
+                        "post_id": _pid(post_id),
+                        "llm_raw": text,
+                        "tokens": sorted(list(tokens))[:20],
+                        "selected_action": "neutral",
+                    }
+                )
+            except Exception:
+                pass
+            return
+        else:
+            try:
+                self._decision_log(
+                    {
+                        "decision_type": "reaction_decision",
+                        "run_id": getattr(self, "memory_run_id", None),
+                        "agent_user_id": int(getattr(self, "user_id", -1) or -1),
+                        "agent_name": getattr(self, "name", None),
+                        "tid": _pid(tid),
+                        "post_id": _pid(post_id),
+                        "llm_raw": text,
+                        "tokens": sorted(list(tokens))[:20],
+                        "selected_action": "invalid",
+                    }
+                )
+            except Exception:
+                pass
+            return
+
+        try:
+            self._decision_log(
+                {
+                    "decision_type": "reaction_decision",
+                    "run_id": getattr(self, "memory_run_id", None),
+                    "agent_user_id": int(getattr(self, "user_id", -1) or -1),
+                    "agent_name": getattr(self, "name", None),
+                    "tid": _pid(tid),
+                    "post_id": _pid(post_id),
+                    "llm_raw": text,
+                    "tokens": sorted(list(tokens))[:20],
+                    "selected_action": "like" if flag == "follow" else "dislike",
+                }
+            )
+        except Exception:
+            pass
+
+        headers = {"Content-Type": "application/x-www-form-urlencoded"}
+
+        api_url = f"{self.base_url}/reaction"
+        post(f"{api_url}", headers=headers, data=st)
+
+        try:
+            self._apply_stress_reward_reaction(
+                post_id=post_id,
+                reaction_type="like" if flag == "follow" else "dislike",
+                tid=tid,
+            )
+        except Exception as exc:
+            logging.warning("stress/reward reaction application failed: %s", exc)
+
+        # Run-scoped memory: record this vote.
+        try:
+            self._memory_after_vote(
+                tid=_pid(tid),
+                post_id=_pid(post_id),
+                vote_type="like" if flag == "follow" else "dislike",
+            )
+        except Exception:
+            pass
+
+        # evaluate follow only upon explicit request
+        if check_follow and flag == "follow":
+            self.__evaluate_follow(post_text, post_id, flag, tid)
+
+        # update user interests after reaction
+        self.__update_user_interests(post_id, tid)
+
+        if getattr(self, "opinions_enabled", False):
+            try:
+                self.new_opinions(post_id, tid, post_text)
+            except Exception:
+                pass
+
+    @log_execution_time
+    def report(self, post_id: int, tid: int):
+        post_text = self.__get_post(post_id)
+        report_type = self._decide_report_type(post_text)
+        if report_type is None:
+            return None
+
+        st = json.dumps(
+            {
+                "user_id": self.user_id,
+                "post_id": _pid(post_id),
+                "type": report_type,
+                "tid": _pid(tid),
+            }
+        )
+
+        headers = {"Content-Type": "application/x-www-form-urlencoded"}
+        api_url = f"{self.base_url}/report"
+        post(f"{api_url}", headers=headers, data=st)
+        return report_type
+
+    def vote(self, post_id: int, tid: int, vote_type: str) -> bool:
+        """
+        Cast an explicit upvote/downvote (like/dislike) without an additional LLM step.
+
+        Intended for mention notification handling where the LLM already decided the action.
+        """
+        if vote_type not in ("like", "dislike"):
+            return False
+
+        st = json.dumps(
+            {
+                "user_id": self.user_id,
+                "post_id": _pid(post_id),
+                "type": vote_type,
+                "tid": _pid(tid),
+            }
+        )
+
+        headers = {"Content-Type": "application/x-www-form-urlencoded"}
+        api_url = f"{self.base_url}/reaction"
+
+        try:
+            post(f"{api_url}", headers=headers, data=st)
+        except Exception:
+            return False
+
+        try:
+            self._apply_stress_reward_reaction(post_id=post_id, reaction_type=vote_type, tid=tid)
+        except Exception as exc:
+            logging.warning("stress/reward vote application failed: %s", exc)
+
+        # Update interests based on the thread root so reactions reinforce topics.
+        try:
+            api_url = f"{self.base_url}/get_thread_root"
+            response = get(
+                f"{api_url}", headers=headers, data=json.dumps({"post_id": _pid(post_id)})
+            )
+            root_id = json.loads(response.__dict__["_content"].decode("utf-8"))
+            self.__update_user_interests(root_id, tid)
+        except Exception:
+            pass
+
+        # Run-scoped memory: record vote + update social card + digest.
+        try:
+            self._memory_after_vote(tid=_pid(tid), post_id=_pid(post_id), vote_type=str(vote_type))
+        except Exception:
+            pass
+
+        return True
+
+    @log_execution_time
+    def follow(
+        self,
+        tid: int,
+        target: int = None,
+        post_id: int = None,
+        action="follow",
+        reciprocal_check=True,
+    ):
+        """
+        Follow a user
+
+        :param tid: the round id
+        :param action: the action, either follow or unfollow
+        :param post_id: the post id
+        :param post_id: the post id
+        :param target: the target user id
+        """
+
+        if post_id is not None:
+            # YServerReddit /get_user_from_post returns username (string), but /follow expects user_id.
+            uid, _uname = self.get_username_from_post(post_id)
+            target = uid
+
+        if target is None:
+            return
+
+        st = json.dumps(
+            {
+                "user_id": self.user_id,
+                "target": _pid(target),
+                "action": action,
+                "tid": tid,
+            }
+        )
+
+        headers = {"Content-Type": "application/x-www-form-urlencoded"}
+
+        api_url = f"{self.base_url}/follow"
+        post(f"{api_url}", headers=headers, data=st)
+        if reciprocal_check and getattr(self, "simulation_client", None) is not None:
+            try:
+                self.simulation_client.process_reciprocal_follow_event(
+                    actor_agent=self,
+                    target_user_id=_pid(target),
+                    action=str(action or "").strip().lower(),
+                    tid=_pid(tid),
+                )
+            except Exception:
+                pass
+
+    @log_execution_time
+    def cast(self, post_id: int, tid: int):
+        """
+        Cast a voting intention (political simulation)
+
+        :param post_id: the post id
+        :param tid: the round id
+        :return: the response from the service
+        """
+
+        post_text = self.__get_post(post_id)
+
+        u1 = AssistantAgent(
+            name=f"{self.name}",
+            llm_config=self.llm_config,
+            system_message=self.__effify(self.prompts["agent_roleplay_simple"]),
+            max_consecutive_auto_reply=1,
+        )
+
+        u2 = AssistantAgent(
+            name=f"Handler",
+            llm_config=self.llm_config,  # self.llm_config,
+            system_message=self.__effify(self.prompts["handler_instructions_simple"]),
+            max_consecutive_auto_reply=0,
+        )
+
+        u2.initiate_chat(
+            u1,
+            message=self.__effify(self.prompts["handler_cast"], post_text=post_text),
+            silent=True,
+            max_turns=1,
+        )
+
+        text = u1.chat_messages[u2][-1]["content"].replace("!", "").upper()
+
+        u1.reset()
+        u2.reset()
+
+        data = {
+            "user_id": self.user_id,
+            "post_id": post_id,
+            "content_type": "Post",
+            "tid": tid,
+            "content_id": post_id,
+        }
+
+        if protocol_tokens.has_token(text, protocol_tokens.RIGHT):
+            data["vote"] = "R"
+            st = json.dumps(data)
+
+        elif protocol_tokens.has_token(text, protocol_tokens.LEFT):
+            data["vote"] = "D"
+            st = json.dumps(data)
+
+        elif protocol_tokens.has_token(text, protocol_tokens.NONE):
+            data["vote"] = "U"
+            st = json.dumps(data)
+        else:
+            return
+
+        headers = {"Content-Type": "application/x-www-form-urlencoded"}
+
+        api_url = f"{self.base_url}/cast_preference"
+        post(f"{api_url}", headers=headers, data=st)
+
+    def __evaluate_follow(self, post_text, post_id, action, tid):
+        """
+        Evaluate a follow action.
+
+        :param post_text: the post text
+        :param post_id: the post id
+        :param action: the action, either follow or unfollow
+        :param tid: the round id
+        :return: the response from the service
+        """
+
+        u1 = AssistantAgent(
+            name=f"{self.name}",
+            llm_config=self.llm_config,
+            system_message=self.__effify(self.prompts["agent_roleplay_simple"]),
+            max_consecutive_auto_reply=1,
+        )
+
+        u2 = AssistantAgent(
+            name=f"Handler",
+            llm_config=self.llm_config,
+            system_message=self.__effify(self.prompts["handler_instructions_simple"]),
+            max_consecutive_auto_reply=0,
+        )
+
+        u2.initiate_chat(
+            u1,
+            message=self.__effify(
+                self.prompts["handler_follow"], post_text=post_text, action=action
+            ),
+            silent=True,
+            max_turns=1,
+        )
+
+        text = (u1.chat_messages[u2][-1]["content"] or "").replace("!", "")
+
+        u1.reset()
+        u2.reset()
+
+        tokens = set(re.findall(r"[A-Z]+", text.upper()))
+        if "YES" in tokens:
+            if action == "follow":
+                # follow with a probability of 0.2 (@ToDo: make this a parameter?)
+                if np.random.rand() < 0.2:
+                    self.follow(post_id=post_id, action=action, tid=tid)
+                    return action
+            else:
+                self.follow(post_id=post_id, action=action, tid=tid)
+                return action
+        else:
+            return None
+
+    def __get_thread(self, post_id: int, max_tweets=None):
+        """
+        Get the thread of a post.
+
+        :param post_id: The post id to get the thread.
+        :param max_tweets: The maximum number of tweets to read for context.
+        """
+        api_url = f"{self.base_url}/post_thread"
+
+        headers = {"Content-Type": "application/x-www-form-urlencoded"}
+        params = {"post_id": post_id}
+        st = json.dumps(params)
+        response = post(f"{api_url}", headers=headers, data=st)
+
+        res = json.loads(response.__dict__["_content"].decode("utf-8"))
+
+        if max_tweets is not None and len(res) > max_tweets:
+            return res[-max_tweets:]
+
+        return res
+
+    def __get_thread_tree(self, post_id: int, limit: int = None):
+        """
+        Fetch a structured thread representation for sequential traversal (tree order).
+
+        Server response schema (200):
+          {
+            "status": 200,
+            "thread_root_id": <int>,
+            "posts": [
+              {"post_id":int,"comment_to":int|null,"user_id":int,"username":str,
+               "text":str,"round":int|null,"reaction_count":int}
+            ]
+          }
+        """
+        api_url = f"{self.base_url}/get_thread_tree"
+        headers = {"Content-Type": "application/x-www-form-urlencoded"}
+        if limit is None:
+            limit = getattr(self, "thread_browse_max_nodes", 400) or 400
+        st = json.dumps({"post_id": _pid(post_id), "limit": int(limit)})
+        response = post(f"{api_url}", headers=headers, data=st)
+        return json.loads(response.__dict__["_content"].decode("utf-8"))
+
+    def __get_post(self, post_id: int):
+        """
+        Get the thread of a post.
+
+        :param post_id: The post id to get the thread.
+        :return: the post
+        """
+        api_url = f"{self.base_url}/get_post"
+
+        headers = {"Content-Type": "application/x-www-form-urlencoded"}
+        params = {"post_id": post_id}
+        st = json.dumps(params)
+        response = post(f"{api_url}", headers=headers, data=st)
+
+        res = json.loads(response.__dict__["_content"].decode("utf-8"))
+        return res
+
+    def __get_interests(self, tid):
+        headers = {"Content-Type": "application/x-www-form-urlencoded"}
+
+        # current round
+        if tid == -1:
+            # get last round id
+            api_url = f"{self.base_url}/current_time"
+            response = get(f"{api_url}", headers=headers)
+            data = json.loads(response.__dict__["_content"].decode("utf-8"))
+            tid = int(data["id"])
+
+        api_url = f"{self.base_url}/get_user_interests"
+
+        data = {
+            "user_id": self.user_id,
+            "round_id": tid,
+            "n_interests": (
+                self.interests if isinstance(self.interests, int) else len(self.interests)
+            ),
+            "time_window": self.attention_window,
+        }
+        response = get(f"{api_url}", headers=headers, data=json.dumps(data))
+        data = json.loads(response.__dict__["_content"].decode("utf-8"))
+        try:
+            # exactly one topic per post, drawn with probability ~ interaction count (moving window)
+            selected = [pick_topic_index(data)]
+
+            interests = [data[i]["topic"] for i in selected]
+            interests_id = [data[i]["id"] for i in selected]
+        except:
+            return [], []
+
+        return interests, interests_id
+
+    def __update_user_interests(self, post_id, tid):
+        """
+        Update the user interests based on the post topics.
+
+        :param post_id: id of the post
+        :param tid: round id
+        """
+        headers = {"Content-Type": "application/x-www-form-urlencoded"}
+        api_url = f"{self.base_url}/get_post_topics"
+        data = {"post_id": post_id}
+        response = get(f"{api_url}", headers=headers, data=json.dumps(data))
+        data = json.loads(response.__dict__["_content"].decode("utf-8"))
+        if len(data) > 0:
+            api_url = f"{self.base_url}/set_user_interests"
+            data = {"user_id": self.user_id, "interests": data, "round": tid}
+            post(f"{api_url}", headers=headers, data=json.dumps(data))
+
+    def get_user_from_post(self, post_id: int):
+        """
+        Get the user from a post.
+
+        :param post_id: The post id to get the user.
+        :return: the user
+        """
+        api_url = f"{self.base_url}/get_user_from_post"
+
+        headers = {"Content-Type": "application/x-www-form-urlencoded"}
+        params = {"post_id": post_id}
+        st = json.dumps(params)
+        response = post(f"{api_url}", headers=headers, data=st)
+
+        res = json.loads(response.__dict__["_content"].decode("utf-8"))
+        return res
+
+    def get_username_from_post(self, post_id: int):
+        """
+        Get the author's user id and username for a post/comment.
+
+        External Reddit servers historically returned only a username for /get_user_from_post.
+        This helper prefers /get_username_from_post (status + user_id + username) but falls
+        back to /get_user_from_post + /get_user_id.
+
+        :param post_id: The post id to get the author for.
+        :return: (user_id, username)
+        """
+        headers = {"Content-Type": "application/x-www-form-urlencoded"}
+
+        # Preferred: new endpoint returns both id + username
+        try:
+            api_url = f"{self.base_url}/get_username_from_post"
+            st = json.dumps({"post_id": _pid(post_id)})
+            response = post(f"{api_url}", headers=headers, data=st)
+            payload = json.loads(response.__dict__["_content"].decode("utf-8"))
+            if isinstance(payload, dict) and payload.get("status") == 200:
+                uid = payload.get("user_id")
+                uname = payload.get("username")
+                try:
+                    uid = _pid(uid) if uid is not None else None
+                except (TypeError, ValueError):
+                    uid = None
+                if not isinstance(uname, str) or not uname:
+                    uname = None
+                return uid, uname
+        except Exception:
+            pass
+
+        # Fallback: old endpoint returns username only
+        uname = None
+        try:
+            uname = self.get_user_from_post(post_id)
+        except Exception:
+            uname = None
+
+        uid = None
+        if isinstance(uname, str) and uname:
+            try:
+                api_url = f"{self.base_url}/get_user_id"
+                st = json.dumps({"username": uname})
+                response = post(f"{api_url}", headers=headers, data=st)
+                payload = json.loads(response.__dict__["_content"].decode("utf-8"))
+                if isinstance(payload, dict):
+                    uid = payload.get("id")
+                    try:
+                        uid = _pid(uid) if uid is not None else None
+                    except (TypeError, ValueError):
+                        uid = None
+            except Exception:
+                uid = None
+
+        return uid, uname if isinstance(uname, str) and uname else None
+
+    def _resolve_forum_reply_target_meta(
+        self,
+        *,
+        post_id: int,
+        thread_root_id: int = None,
+        reply_depth: int = None,
+        reply_to_text: str = "",
+    ):
+        try:
+            root_id = _pid(thread_root_id) if thread_root_id is not None else _pid(post_id)
+        except Exception:
+            root_id = _pid(post_id)
+        fallback_depth = (
+            int(reply_depth) if reply_depth is not None else (0 if _pid(post_id) == root_id else 1)
+        )
+        fallback_node = {
+            "post_id": _pid(post_id),
+            "comment_to": -1 if _pid(post_id) == root_id else root_id,
+            "text": reply_to_text or "",
+        }
+        fallback_meta = self._analyze_forum_reply_target(
+            fallback_node, fallback_depth, thread_root_id=root_id
+        )
+
+        try:
+            tree = self.__get_thread_tree(
+                root_id, limit=getattr(self, "thread_browse_max_nodes", 400)
+            )
+            if not isinstance(tree, dict) or tree.get("status") != 200 or not tree.get("posts"):
+                return fallback_meta
+            maps = self._build_thread_analysis_maps(
+                tree.get("posts") or [], tree.get("thread_root_id")
+            )
+            target_node = maps["node_by_id"].get(_pid(post_id))
+            if not isinstance(target_node, dict):
+                return fallback_meta
+            depth = maps["depth_by_post_id"].get(_pid(post_id), fallback_depth)
+            return self._analyze_forum_reply_target(
+                target_node,
+                int(depth or 0),
+                thread_root_id=tree.get("thread_root_id"),
+                node_by_id=maps["node_by_id"],
+                children_by_parent=maps["children_by_parent"],
+                ordered_nodes=maps["ordered_nodes"],
+                ordered_index=maps["ordered_index"],
+            )
+        except Exception:
+            return fallback_meta
+
+    def _select_comment_target_via_thread_browse(self, seed_post_id: int, tid: int):
+        """
+        Human-like sequential thread browsing.
+
+        Returns:
+            dict with keys: post_id, username, text
+            or None if the agent decides not to comment.
+        """
+        mode = getattr(self, "thread_browse_mode", "hybrid_llm") or "hybrid_llm"
+        mode_lower = str(mode).lower()
+        if mode_lower in ["off", "disabled", "none"]:
+            return {"post_id": _pid(seed_post_id), "username": None, "text": None}
+        # "hybrid_llm": heuristic shortlist + LLM final choice
+        # "llm": LLM chooses comment target directly from the sequentially-read window (no heuristic filtering)
+        use_heuristic = mode_lower in ["hybrid_llm", "hybrid", "hybrid-llm"]
+
+        # Fetch thread tree from server (fallback to seed if unavailable).
+        tree = None
+        try:
+            tree = self.__get_thread_tree(
+                _pid(seed_post_id), limit=getattr(self, "thread_browse_max_nodes", 400)
+            )
+        except Exception:
+            tree = None
+
+        if not isinstance(tree, dict) or tree.get("status") != 200 or not tree.get("posts"):
+            return {"post_id": _pid(seed_post_id), "username": None, "text": None}
+
+        thread_root_id = tree.get("thread_root_id")
+        posts = tree.get("posts") or []
+
+        # Thread comment cap: if thread already has too many comments, skip commenting entirely.
+        max_comments_per_thread = int(getattr(self, "max_comments_per_thread", 0) or 0)
+        if max_comments_per_thread > 0 and len(posts) >= max_comments_per_thread:
+            logging.info(
+                "[%s] Thread %s has %d comments (cap %d) — skipping comment",
+                self.name,
+                thread_root_id,
+                len(posts),
+                max_comments_per_thread,
+            )
+            return None
+
+        thread_maps = self._build_thread_analysis_maps(posts, thread_root_id)
+        ordered = thread_maps.get("ordered_pairs") or []
+        if not ordered:
+            return {"post_id": _pid(seed_post_id), "username": None, "text": None}
+
+        browse_memory_context = ""
+        browse_memory_meta = {"usage": "none"}
+        try:
+            if getattr(self, "memory_enabled", False) and thread_root_id is not None:
+                browse_memory_context, browse_memory_meta = (
+                    self._memory_build_thread_browse_context(
+                        thread_root_id=_pid(thread_root_id),
+                        tid=_pid(tid),
+                    )
+                )
+        except Exception:
+            browse_memory_context = ""
+            browse_memory_meta = {"usage": "none"}
+
+        # Interests for decision prompt and heuristics.
+        try:
+            current_interests, _ = self.__get_interests(tid)
+        except Exception:
+            current_interests = []
+        interests_lower = [
+            str(x).strip().lower() for x in (current_interests or []) if str(x).strip()
+        ]
+        relationship_priority_enabled = bool(
+            getattr(self, "memory_relationship_priority_enabled", True)
+        )
+        low_toxicity_trust_gate_applied = bool(
+            relationship_priority_enabled and self._memory_is_low_toxicity_profile()
+        )
+        trust_gate_threshold = float(getattr(self, "memory_trust_gate_threshold", 0.15) or 0.15)
+        alignment_gate_threshold = float(
+            getattr(self, "memory_alignment_gate_threshold", 0.0) or 0.0
+        )
+        max_priority_targets = int(
+            getattr(self, "memory_relationship_priority_max_targets", 3) or 3
+        )
+        relationship_signal_cache = {}
+
+        # Shortlist candidates as we read. Map: post_id -> (score, node, depth, seen_idx)
+        shortlist = {}
+
+        def _update_shortlist(node: dict, depth: int, seen_idx: int):
+            try:
+                pid = _pid(node.get("post_id"))
+            except Exception:
+                return
+            score = self._thread_browse_score(node, depth, interests_lower)
+            if score <= -1e6:
+                return
+            prev = shortlist.get(pid)
+            if prev is None or score > prev[0]:
+                shortlist[pid] = (score, node, depth, seen_idx)
+
+        chunk_size = int(getattr(self, "thread_browse_chunk_size", 20) or 20)
+        top_k = int(getattr(self, "thread_browse_top_k", 6) or 6)
+        max_steps = int(getattr(self, "thread_browse_max_llm_steps", 3) or 3)
+        snippet_chars = int(getattr(self, "thread_browse_snippet_chars", 220) or 220)
+        context_window = int(getattr(self, "thread_browse_context_window", 30) or 30)
+
+        # Track what we've "read". Keep only the last context_window lines/nodes.
+        read_lines = []
+        read_nodes = []  # recent window of (node, depth) for LLM-only mode
+
+        cursor = 0
+        step = 0
+
+        while cursor < len(ordered) and step < max_steps:
+            chunk = ordered[cursor : cursor + chunk_size]
+            cursor += chunk_size
+            step += 1
+
+            # Update read log + shortlist from this chunk.
+            for i, (node, depth) in enumerate(chunk):
+                line = self._format_thread_browse_line(node, depth, snippet_chars)
+                read_lines.append(line)
+                read_nodes.append({"node": node, "depth": depth})
+                if len(read_lines) > context_window:
+                    read_lines = read_lines[-context_window:]
+                    read_nodes = read_nodes[-context_window:]
+                if use_heuristic:
+                    _update_shortlist(node, depth, seen_idx=(cursor - len(chunk) + i))
+
+            # Build candidate list.
+            candidates = []
+            if use_heuristic:
+                ranked = sorted(
+                    shortlist.items(), key=lambda kv: (kv[1][0], kv[1][3]), reverse=True
+                )
+                for pid, (score, node, depth, seen_idx) in ranked[:top_k]:
+                    candidates.append(
+                        {"post_id": pid, "node": node, "depth": depth, "score": score}
+                    )
+            else:
+                # No heuristic bias: expose recently-read comments as potential reply targets.
+                seen_pids = set()
+                max_abs_depth_llm = int(getattr(self, "max_absolute_reply_depth", 0) or 0)
+                for rn in reversed(read_nodes):
+                    n = rn.get("node") or {}
+                    try:
+                        pid = _pid(n.get("post_id"))
+                    except Exception:
+                        continue
+                    if pid in seen_pids:
+                        continue
+                    # Skip nodes at or beyond absolute depth limit
+                    node_depth = int(rn.get("depth", 0))
+                    if max_abs_depth_llm > 0 and node_depth >= max_abs_depth_llm:
+                        continue
+                    seen_pids.add(pid)
+                    candidates.append(
+                        {"post_id": pid, "node": n, "depth": node_depth, "score": 0.0}
+                    )
+
+            candidates, filter_stats = self._filter_forum_browse_candidates(
+                candidates,
+                thread_root_id=thread_root_id,
+                node_by_id=thread_maps.get("node_by_id"),
+                children_by_parent=thread_maps.get("children_by_parent"),
+                ordered_nodes=thread_maps.get("ordered_nodes"),
+                ordered_index=thread_maps.get("ordered_index"),
+            )
+
+            priority_post_ids = set()
+            priority_targets_for_log = []
+            options_priority_buckets_for_log = []
+
+            if relationship_priority_enabled and candidates:
+                ranked_targets = []
+                for c in candidates:
+                    n = c.get("node") or {}
+                    try:
+                        uid = _pid(n.get("user_id"))
+                    except Exception:
+                        uid = None
+                    if uid is None:
+                        c["relationship_signal"] = {}
+                        c["priority_score"] = float(c.get("score") or 0.0)
+                        c["priority_eligible"] = False
+                        continue
+
+                    signal = relationship_signal_cache.get(uid)
+                    if not isinstance(signal, dict):
+                        signal = self._memory_get_relationship_signal_for_user(uid, _pid(tid))
+                        relationship_signal_cache[uid] = signal
+
+                    trust_score = float(signal.get("trust_score", 0.0) or 0.0)
+                    affinity_score = float(signal.get("affinity_score", 0.0) or 0.0)
+                    conflict_score = float(signal.get("conflict_score", 0.0) or 0.0)
+                    recency_score = float(signal.get("recency_score", 0.0) or 0.0)
+                    interaction_norm = float(signal.get("interaction_norm", 0.0) or 0.0)
+                    relation_energy = max(
+                        abs(affinity_score), abs(conflict_score), abs(trust_score)
+                    )
+
+                    if low_toxicity_trust_gate_applied:
+                        trust_ok = trust_score >= trust_gate_threshold
+                        align_ok = affinity_score >= alignment_gate_threshold
+                        priority_eligible = bool(trust_ok and align_ok and interaction_norm > 0.0)
+                        priority_score = (
+                            1.7 * trust_score
+                            + 1.4 * affinity_score
+                            + 0.8 * recency_score
+                            + 0.5 * interaction_norm
+                            - 0.9 * max(0.0, conflict_score)
+                        )
+                    else:
+                        trust_ok = True
+                        align_ok = True
+                        priority_eligible = bool(interaction_norm > 0.0 or relation_energy > 0.10)
+                        priority_score = (
+                            1.0 * interaction_norm + 0.8 * recency_score + 0.7 * relation_energy
+                        )
+
+                    c["relationship_signal"] = signal
+                    c["priority_score"] = float(priority_score)
+                    c["priority_eligible"] = bool(priority_eligible)
+                    c["priority_reason"] = (
+                        "low_toxicity_trust_gate"
+                        if low_toxicity_trust_gate_applied
+                        else "toxicity_relaxed_gate"
+                    )
+                    c["priority_gate_passed"] = bool(trust_ok and align_ok)
+
+                    ranked_targets.append(c)
+
+                ranked_targets = sorted(
+                    ranked_targets,
+                    key=lambda item: (
+                        0 if item.get("priority_eligible") else 1,
+                        -float(item.get("priority_score") or 0.0),
+                        -float(item.get("score") or 0.0),
+                    ),
+                )
+                for c in ranked_targets:
+                    if len(priority_post_ids) >= max_priority_targets:
+                        break
+                    if not c.get("priority_eligible"):
+                        continue
+                    try:
+                        priority_post_ids.add(_pid(c.get("post_id")))
+                    except Exception:
+                        continue
+                    signal = (
+                        c.get("relationship_signal")
+                        if isinstance(c.get("relationship_signal"), dict)
+                        else {}
+                    )
+                    priority_targets_for_log.append(
+                        {
+                            "post_id": c.get("post_id"),
+                            "username": (c.get("node") or {}).get("username"),
+                            "user_id": (c.get("node") or {}).get("user_id"),
+                            "priority_score": round(float(c.get("priority_score") or 0.0), 4),
+                            "trust_score": round(float(signal.get("trust_score") or 0.0), 4),
+                            "affinity_score": round(float(signal.get("affinity_score") or 0.0), 4),
+                            "conflict_score": round(float(signal.get("conflict_score") or 0.0), 4),
+                            "interaction_norm": round(
+                                float(signal.get("interaction_norm") or 0.0), 4
+                            ),
+                            "behavior_labels": (
+                                signal.get("behavior_labels")
+                                if isinstance(signal.get("behavior_labels"), list)
+                                else []
+                            ),
+                        }
+                    )
+
+                if priority_post_ids:
+
+                    def _priority_bucket_for_candidate(item):
+                        try:
+                            return 0 if _pid(item.get("post_id")) in priority_post_ids else 1
+                        except Exception:
+                            return 1
+
+                    candidates = sorted(
+                        candidates,
+                        key=lambda item: (
+                            _priority_bucket_for_candidate(item),
+                            -float(item.get("priority_score") or 0.0),
+                            -float(item.get("score") or 0.0),
+                        ),
+                    )
+            restrict_comment_options_to_priority = bool(
+                low_toxicity_trust_gate_applied and bool(priority_post_ids)
+            )
+            filtered_non_priority_candidates = 0
+
+            # If we can't use the LLM (no prompts), fallback to best heuristic candidate.
+            if not getattr(self, "prompts", None):
+                if candidates:
+                    best = candidates[0]["node"]
+                    return {
+                        "post_id": _pid(best.get("post_id")),
+                        "username": best.get("username"),
+                        "text": best.get("text"),
+                    }
+                return {"post_id": _pid(seed_post_id), "username": None, "text": None}
+
+            prompt = self.prompts.get("handler_thread_browse_decision")
+            if not prompt:
+                prompt = prompt_store.get("base_agent__select_comment_target_via_thread_browse__1")
+
+            scan_snippets = "\n".join(read_lines)
+            if browse_memory_context:
+                scan_snippets = browse_memory_context + "\n\n" + scan_snippets
+
+            try:
+                self._decision_log(
+                    {
+                        "decision_type": "browse_memory_usage",
+                        "run_id": getattr(self, "memory_run_id", None),
+                        "agent_user_id": int(getattr(self, "user_id", -1) or -1),
+                        "agent_name": getattr(self, "name", None),
+                        "tid": _pid(tid),
+                        "thread_root_id": (
+                            _pid(thread_root_id) if thread_root_id is not None else None
+                        ),
+                        "usage": browse_memory_meta.get("usage") or "none",
+                    }
+                )
+            except Exception:
+                pass
+
+            options = []
+            # On the final decision step, force a stop-or-comment choice (no infinite reading).
+            if cursor < len(ordered) and step < max_steps:
+                options.append({"type": "continue"})
+            options.append({"type": "stop"})
+
+            for c in candidates:
+                n = c["node"]
+                try:
+                    pid = _pid(n.get("post_id"))
+                except Exception:
+                    continue
+                # Prevent replying to self just in case.
+                try:
+                    if n.get("user_id") == getattr(self, "user_id", None):
+                        continue
+                except Exception:
+                    pass
+                if restrict_comment_options_to_priority and pid not in priority_post_ids:
+                    filtered_non_priority_candidates += 1
+                    continue
+                options.append(
+                    {
+                        "type": "comment",
+                        "post_id": pid,
+                        "username": n.get("username"),
+                        "text": n.get("text"),
+                    }
+                )
+
+            candidate_by_post = {}
+            for c in candidates:
+                try:
+                    candidate_by_post[_pid(c.get("post_id"))] = c
+                except Exception:
+                    continue
+
+            shuffle_temperature = float(
+                getattr(self, "memory_option_shuffle_temperature", 0.35) or 0.35
+            )
+            indexed_options = []
+            for idx, opt in enumerate(options):
+                opt_type = str(opt.get("type") or "")
+                post_id = opt.get("post_id")
+                if opt_type == "comment":
+                    try:
+                        pid = _pid(post_id)
+                    except Exception:
+                        pid = None
+                    cand = candidate_by_post.get(pid) if pid is not None else None
+                    if pid is not None and pid in priority_post_ids:
+                        bucket = 0
+                        base_rank = -float((cand or {}).get("priority_score") or 0.0)
+                    else:
+                        bucket = 1
+                        base_rank = -float((cand or {}).get("score") or 0.0)
+                else:
+                    bucket = 2
+                    base_rank = 0.0
+
+                jitter = random.random() * shuffle_temperature if shuffle_temperature > 0 else 0.0
+                indexed_options.append((bucket, base_rank + jitter, idx, opt))
+                priority_score_for_log = 0.0
+                if opt_type == "comment":
+                    try:
+                        priority_score_for_log = float(
+                            candidate_by_post.get(_pid(post_id), {}).get("priority_score") or 0.0
+                        )
+                    except Exception:
+                        priority_score_for_log = 0.0
+                options_priority_buckets_for_log.append(
+                    {
+                        "type": opt_type,
+                        "post_id": post_id,
+                        "bucket": int(bucket),
+                        "priority_score": round(priority_score_for_log, 4),
+                    }
+                )
+
+            options = [
+                row[3] for row in sorted(indexed_options, key=lambda row: (row[0], row[1], row[2]))
+            ]
+
+            def _opt_line(opt):
+                if opt["type"] == "continue":
+                    return "CONTINUE - keep reading more of the thread."
+                if opt["type"] == "stop":
+                    return "STOP - stop reading without commenting."
+                # comment
+                uname = (opt.get("username") or "unknown").strip()
+                txt = (opt.get("text") or "").strip()
+                if snippet_chars and len(txt) > snippet_chars:
+                    txt = txt[: snippet_chars - 3].rstrip() + "..."
+                return prompt_store.prompt(
+                    "base_agent__opt_line__1",
+                    v1=opt.get("post_id"),
+                    uname=uname,
+                    txt=txt,
+                )
+
+            options_text = "\n".join(
+                [f"{i}. {_opt_line(opt)}" for i, opt in enumerate(options, start=1)]
+            )
+            interests_str = ", ".join(current_interests) if current_interests else "none"
+
+            decision_config = self.__get_fresh_llm_config()
+            decision_config["temperature"] = 0.2
+            decision_config["max_tokens"] = 40
+
+            u1 = AssistantAgent(
+                name=f"{self.name}",
+                llm_config=decision_config,
+                system_message=self.__effify(
+                    self.prompts.get(
+                        "agent_roleplay_comments_share",
+                        self.prompts.get("agent_roleplay_simple", ""),
+                    ),
+                    interests=current_interests,
+                ),
+                # Must allow a single LLM response; otherwise u1 never replies and we only see the prompt.
+                max_consecutive_auto_reply=1,
+            )
+
+            u2 = AssistantAgent(
+                name="Handler",
+                llm_config=decision_config,
+                system_message=self.__effify(
+                    self.prompts.get(
+                        "handler_instructions_simple",
+                        prompt_store.get("base_agent__memory_plan_reply_strategy__1"),
+                    )
+                ),
+                max_consecutive_auto_reply=0,
+            )
+
+            # Dominant view detection for thread browse context
+            dominant_view_block = ""
+            try:
+                if getattr(self, "proactive_affect_enabled", True):
+                    dom = self._detect_dominant_view_pressure(scan_snippets)
+                    if dom.get("dominant_view_detected"):
+                        profile = self._build_persona_affect_profile()
+                        if profile.get("disagree_propensity", 0) > 0.4:
+                            dominant_view_block = (
+                                "This thread shows strong consensus. "
+                                "Your personality may drive you to challenge or probe."
+                            )
+            except Exception:
+                dominant_view_block = ""
+
+            u2.initiate_chat(
+                u1,
+                message=self.__effify(
+                    prompt,
+                    subreddit_vibe=getattr(self, "subreddit_vibe", "") or "",
+                    interests_str=interests_str,
+                    scan_snippets=scan_snippets,
+                    options=options_text,
+                    dominant_view_block=dominant_view_block,
+                ),
+                silent=True,
+                max_turns=1,
+            )
+
+            raw = ""
+            try:
+                raw = u1.chat_messages[u2][-1]["content"].strip()
+            except Exception:
+                raw = ""
+
+            u1.reset()
+            u2.reset()
+
+            # Prefer strict "number only" output, but be resilient to minor formatting (e.g. "2.").
+            m = re.match(r"^\s*(\d+)\s*$", raw) or re.search(r"\b(\d+)\b", raw)
+            choice = None
+            if m:
+                try:
+                    choice = int(m.group(1))
+                except Exception:
+                    choice = None
+
+            # Structured decision log (best-effort) before acting.
+            try:
+                options_for_log = []
+                for opt in options:
+                    if opt.get("type") == "comment":
+                        options_for_log.append(
+                            {
+                                "type": "comment",
+                                "post_id": opt.get("post_id"),
+                                "username": opt.get("username"),
+                            }
+                        )
+                    else:
+                        options_for_log.append({"type": opt.get("type")})
+
+                cand_for_log = []
+                for c in candidates[: min(len(candidates), top_k)]:
+                    n = c.get("node") or {}
+                    signal = (
+                        c.get("relationship_signal")
+                        if isinstance(c.get("relationship_signal"), dict)
+                        else {}
+                    )
+                    quality_meta = (
+                        c.get("quality_meta") if isinstance(c.get("quality_meta"), dict) else {}
+                    )
+                    cand_for_log.append(
+                        {
+                            "post_id": n.get("post_id"),
+                            "username": n.get("username"),
+                            "user_id": n.get("user_id"),
+                            "score": c.get("score"),
+                            "depth": c.get("depth"),
+                            "priority_score": c.get("priority_score"),
+                            "priority_eligible": bool(c.get("priority_eligible", False)),
+                            "trust_score": signal.get("trust_score"),
+                            "affinity_score": signal.get("affinity_score"),
+                            "conflict_score": signal.get("conflict_score"),
+                            "interaction_norm": signal.get("interaction_norm"),
+                            "low_substance": bool(quality_meta.get("low_substance")),
+                            "generic_crowd_reaction": bool(
+                                quality_meta.get("generic_crowd_reaction")
+                            ),
+                            "redundant_branch": bool(quality_meta.get("redundant_branch")),
+                            "reply_depth": quality_meta.get("reply_depth"),
+                        }
+                    )
+
+                valid = bool(choice is not None and 1 <= choice <= len(options))
+                selected_for_log = None
+                if valid:
+                    opt = options[choice - 1]
+                    if opt.get("type") == "comment":
+                        selected_for_log = {
+                            "type": "comment",
+                            "post_id": opt.get("post_id"),
+                            "username": opt.get("username"),
+                        }
+                    else:
+                        selected_for_log = {"type": opt.get("type")}
+
+                self._decision_log(
+                    {
+                        "decision_type": "thread_browse_decision",
+                        "run_id": getattr(self, "memory_run_id", None),
+                        "agent_user_id": int(getattr(self, "user_id", -1) or -1),
+                        "agent_name": getattr(self, "name", None),
+                        "tid": _pid(tid),
+                        "browse_mode": getattr(self, "thread_browse_mode", None),
+                        "heuristic_shortlist": bool(use_heuristic),
+                        "thread_root_id": (
+                            _pid(thread_root_id) if thread_root_id is not None else None
+                        ),
+                        "seed_post_id": _pid(seed_post_id),
+                        "step": int(step),
+                        "cursor": int(cursor),
+                        "ordered_len": int(len(ordered)),
+                        "scan_snippets": scan_snippets,
+                        "candidates": cand_for_log,
+                        "options": options_for_log,
+                        "relationship_priority_enabled": bool(relationship_priority_enabled),
+                        "low_toxicity_trust_gate_applied": bool(low_toxicity_trust_gate_applied),
+                        "restrict_comment_options_to_priority": bool(
+                            restrict_comment_options_to_priority
+                        ),
+                        "filtered_non_priority_candidates": int(filtered_non_priority_candidates),
+                        "filtered_low_substance_candidates": int(
+                            filter_stats.get("filtered_low_substance_candidates", 0)
+                        ),
+                        "filtered_redundant_candidates": int(
+                            filter_stats.get("filtered_redundant_candidates", 0)
+                        ),
+                        "priority_targets": priority_targets_for_log,
+                        "options_priority_buckets": options_priority_buckets_for_log,
+                        "llm_raw": raw,
+                        "parsed_choice": choice,
+                        "valid_choice": valid,
+                        "selected": selected_for_log,
+                    }
+                )
+            except Exception:
+                pass
+
+            if choice is None or not (1 <= choice <= len(options)):
+                # Default: keep reading if possible, else stop.
+                if cursor < len(ordered) and step < max_steps:
+                    continue
+                return None
+
+            selected = options[choice - 1]
+
+            if selected["type"] == "continue":
+                continue
+            if selected["type"] == "stop":
+                return None
+            if selected["type"] == "comment":
+                selected_quality = {}
+                try:
+                    selected_quality = (
+                        candidate_by_post.get(_pid(selected.get("post_id"))).get("quality_meta")
+                        or {}
+                    )
+                except Exception:
+                    selected_quality = {}
+                return {
+                    "post_id": _pid(selected.get("post_id")),
+                    "username": selected.get("username"),
+                    "text": selected.get("text"),
+                    "depth": selected_quality.get("reply_depth"),
+                    "quality_meta": selected_quality,
+                }
+
+        return None
+
+    def _extract_last_thread_message(self, thread_text: str):
+        if not isinstance(thread_text, str) or not thread_text.strip():
+            return "", ""
+        lines = [ln.strip() for ln in thread_text.splitlines() if str(ln).strip()]
+        for line in reversed(lines):
+            parsed = re.match(r"^@?([^\s]+)\s*-\s*(.+)$", line)
+            if parsed:
+                return parsed.group(2).strip(), parsed.group(1).strip().lstrip("@")
+        return lines[-1].strip(), ""
+
+    def _memory_use_subtle_prompt_mode(self):
+        return (
+            str(getattr(self, "memory_prompt_mode", "legacy") or "").strip().lower()
+            == "subtle_forum"
+        )
+
+    @staticmethod
+    def _build_effective_affect_signal(reactive: dict, proactive: dict) -> dict:
+        """Merge reactive + proactive affect signals into one unified signal."""
+        reactive = reactive if isinstance(reactive, dict) else {}
+        proactive = proactive if isinstance(proactive, dict) else {}
+        is_reactive = bool(reactive.get("is_high_affect"))
+        is_proactive = bool(proactive.get("is_proactive_high_affect"))
+        mode = proactive.get("mode") if is_proactive else ("reactive" if is_reactive else None)
+        return {
+            "is_high_affect": is_reactive or is_proactive,
+            "reactive": reactive,
+            "proactive": proactive,
+            "mode": mode,
+            "dominant_view_detected": bool(proactive.get("dominant_view_detected")),
+        }
+
+    def _memory_get_thread_root_id(self, post_id: int):
+        try:
+            headers = {"Content-Type": "application/x-www-form-urlencoded"}
+            api_url = f"{self.base_url}/get_thread_root"
+            response = get(
+                f"{api_url}",
+                headers=headers,
+                data=json.dumps({"post_id": _pid(post_id)}),
+            )
+            root_id = json.loads(response.__dict__["_content"].decode("utf-8"))
+            return _pid(root_id)
+        except Exception:
+            return None
+
+    def _memory_get_author_id_and_username(self, post_id: int):
+        """
+        Return (user_id, username) for a post/comment. Best-effort.
+        """
+        try:
+            uid, uname = self.get_username_from_post(_pid(post_id))
+            try:
+                uid = _pid(uid) if uid is not None else None
+            except Exception:
+                uid = None
+            if uname is not None:
+                try:
+                    uname = str(uname).strip().lstrip("@")
+                except Exception:
+                    uname = None
+            return uid, uname
+        except Exception:
+            pass
+
+        try:
+            uname = self.get_user_from_post(_pid(post_id))
+            if uname is not None:
+                uname = str(uname).strip().lstrip("@")
+        except Exception:
+            uname = None
+
+        return None, uname
+
+    def _memory_get_recent_root_posts(self, *, tid: int, limit: int = 24, rounds_back: int = 12):
+        try:
+            current_round = _pid(tid)
+        except Exception:
+            current_round = 0
+
+        try:
+            candidate_ids = json.loads(self.read()) or []
+        except Exception:
+            candidate_ids = []
+
+        rows = []
+        seen_root_ids = set()
+
+        for candidate_id in candidate_ids:
+            try:
+                post_id = _pid(candidate_id)
+            except Exception:
+                continue
+
+            root_id = self._memory_get_thread_root_id(post_id)
+            if root_id is None:
+                root_id = post_id
+            try:
+                root_id = _pid(root_id)
+            except Exception:
+                continue
+            if root_id in seen_root_ids:
+                continue
+
+            try:
+                tree = self.__get_thread_tree(root_id, limit=1)
+            except Exception:
+                continue
+            if not isinstance(tree, dict):
+                continue
+
+            posts = tree.get("posts") or []
+            root_post = None
+            for post_row in posts:
+                try:
+                    if _pid(post_row.get("post_id")) == root_id:
+                        root_post = post_row
+                        break
+                except Exception:
+                    continue
+            if root_post is None and posts:
+                root_post = posts[0]
+            if not isinstance(root_post, dict):
+                continue
+
+            row_round = root_post.get("round")
+            try:
+                row_round = int(row_round)
+            except Exception:
+                row_round = current_round
+
+            rows.append(
+                {
+                    "id": root_id,
+                    "round": row_round,
+                    "user_id": root_post.get("user_id"),
+                    "news_id": None,
+                    "image_post_id": None,
+                    "image_id": None,
+                    "tweet": root_post.get("text") or "",
+                }
+            )
+            seen_root_ids.add(root_id)
+            if len(rows) >= int(limit or 24):
+                break
+
+        rows.sort(
+            key=lambda row: (
+                -int(row.get("round") or current_round),
+                0,
+            )
+        )
+        return rows
+
+    def _memory_parse_root_post_text(self, text_value: str):
+        raw_text = str(text_value or "").strip()
+        if not raw_text:
+            return {"title": "", "body": "", "combined": ""}
+        validation = self._validate_structured_post_text(raw_text)
+        if validation.get("valid"):
+            title = (validation.get("title") or "").strip()
+            body = (validation.get("body") or "").strip()
+            combined = " ".join([part for part in [title, body] if part]).strip()
+            return {"title": title, "body": body, "combined": combined}
+        if raw_text.lower().startswith("title:"):
+            body_parts = raw_text.split("\n", 1)
+            title = body_parts[0][6:].strip()
+            body = body_parts[1].strip() if len(body_parts) > 1 else ""
+            combined = " ".join([part for part in [title, body] if part]).strip()
+            return {"title": title, "body": body, "combined": combined}
+        raw = re.sub(r"\s+", " ", raw_text)
+        parts = raw_text.split("\n\n", 1)
+        title = parts[0].replace("TITLE:", "").strip() if parts else raw[:120]
+        body = parts[1].strip() if len(parts) > 1 else raw
+        combined = " ".join([part for part in [title, body] if part]).strip()
+        return {"title": title, "body": body, "combined": combined}
+
+    def _post_root_origin_kind(self, row: dict) -> str:
+        if not isinstance(row, dict):
+            return "text_post"
+        if (row.get("news_id") or -1) not in (-1, 0, None):
+            return "share_link"
+        if (row.get("image_post_id") or -1) not in (-1, 0, None) or (
+            row.get("image_id") or -1
+        ) not in (-1, 0, None):
+            return "share_image"
+        return "text_post"
+
+    def _post_topic_fingerprint(self, text_value: str):
+        parsed = self._memory_parse_root_post_text(text_value or "")
+        combined = (parsed.get("combined") or "").lower()
+        entity_matches = re.findall(r"'([^']+)'|\"([^\"]+)\"", text_value or "")
+        entities = []
+        for left, right in entity_matches:
+            value = re.sub(r"\s+", " ", (left or right or "").strip().lower())
+            if value:
+                entities.append(value)
+        title = (parsed.get("title") or "").lower()
+        if title.startswith("title:"):
+            title = title[6:].strip()
+        tokens = [
+            tok
+            for tok in re.findall(r"[a-z0-9]+", combined)
+            if len(tok) >= 3 and tok not in _MEMORY_CALLBACK_STOPWORDS
+        ]
+        return {
+            "title": title,
+            "tokens": tokens[:24],
+            "entities": entities[:4],
+            "combined": combined,
+        }
+
+    def _post_topic_overlap_score(self, left: dict, right: dict) -> float:
+        if not isinstance(left, dict) or not isinstance(right, dict):
+            return 0.0
+        if left.get("title") and right.get("title") and left.get("title") == right.get("title"):
+            return 1.0
+        left_entities = set(left.get("entities") or [])
+        right_entities = set(right.get("entities") or [])
+        if left_entities and right_entities and left_entities.intersection(right_entities):
+            return 0.95
+        left_tokens = set(left.get("tokens") or [])
+        right_tokens = set(right.get("tokens") or [])
+        if not left_tokens or not right_tokens:
+            return 0.0
+        return float(
+            len(left_tokens.intersection(right_tokens))
+            / max(1, min(len(left_tokens), len(right_tokens)))
+        )
+
+    def _post_find_recent_topic_matches(self, *, text_value: str, tid: int):
+        engine = self._memory_get_external_engine()
+        if engine is None:
+            return self._post_find_recent_topic_matches_legacy(text_value=text_value, tid=tid)
+        return engine.post_find_recent_topic_matches(text_value=text_value, round_id=_pid(tid))
+
+    def _post_find_recent_topic_matches_legacy(self, *, text_value: str, tid: int):
+        matches = []
+        fingerprint = self._post_topic_fingerprint(text_value)
+        recent_roots = self._memory_get_recent_root_posts(
+            tid=_pid(tid),
+            limit=30,
+            rounds_back=12,
+        )
+        for row in recent_roots:
+            if self._post_root_origin_kind(row) != "text_post":
+                continue
+            recent_fp = self._post_topic_fingerprint(row.get("tweet") or "")
+            score = self._post_topic_overlap_score(fingerprint, recent_fp)
+            if score < 0.58:
+                continue
+            matches.append(
+                {
+                    "post_id": row.get("id"),
+                    "round": row.get("round"),
+                    "score": round(score, 3),
+                    "title": recent_fp.get("title") or "",
+                }
+            )
+        matches = sorted(
+            matches,
+            key=lambda item: (-float(item.get("score") or 0.0), -int(item.get("round") or 0)),
+        )
+        return fingerprint, matches[:3]
+
+    def _decision_compact_text(self, value, max_chars: int = 180) -> str:
+        """Normalize and truncate text fields for structured decision logs."""
+        if value is None:
+            return ""
+        try:
+            txt = str(value)
+        except Exception:
+            txt = ""
+        txt = re.sub(r"\s+", " ", txt).strip()
+        if len(txt) <= max_chars:
+            return txt
+        return txt[: max_chars - 3].rstrip() + "..."
+
+    def _memory_normalize_toxicity_label(self):
+        val = getattr(self, "toxicity", None)
+        try:
+            s = str(val or "").strip().lower()
+        except Exception:
+            s = ""
+        s = re.sub(r"\s+", " ", s)
+        return s
+
+    def _memory_is_low_toxicity_profile(self):
+        label = self._memory_normalize_toxicity_label()
+        return label in {"no", "absolutely no"}
+
+    def _memory_reply_references_recalled_item(self, reply_text: str, recalled_items):
+        engine = self._memory_get_external_engine()
+        if engine is None or not hasattr(engine, "reply_references_recalled_item"):
+            return self._memory_reply_references_recalled_item_legacy(reply_text, recalled_items)
+        return engine.reply_references_recalled_item(reply_text, recalled_items)
+
+    def _memory_reply_references_recalled_item_legacy(self, reply_text: str, recalled_items):
+        if not isinstance(reply_text, str) or not reply_text.strip():
+            return False, "empty_reply"
+        if not isinstance(recalled_items, list) or not recalled_items:
+            return False, "no_recalled_items"
+
+        norm_reply = re.sub(r"\s+", " ", reply_text).strip().lower()
+        for marker in _HIGH_AFFECT_CALLBACK_MARKERS:
+            if marker in norm_reply:
+                return True, "callback_marker"
+
+        reply_tokens = {
+            tok
+            for tok in re.findall(r"[a-z0-9']+", norm_reply)
+            if len(tok) >= 4 and tok not in _MEMORY_CALLBACK_STOPWORDS
+        }
+        if not reply_tokens:
+            return False, "no_reply_tokens"
+
+        for item in recalled_items:
+            if not isinstance(item, dict):
+                continue
+            mem_text = str(item.get("text") or "").strip().lower()
+            if not mem_text:
+                continue
+            mem_tokens = {
+                tok
+                for tok in re.findall(r"[a-z0-9']+", mem_text)
+                if len(tok) >= 4 and tok not in _MEMORY_CALLBACK_STOPWORDS
+            }
+            if len(mem_tokens) < 2:
+                continue
+            overlap = reply_tokens.intersection(mem_tokens)
+            if len(overlap) >= 2:
+                return True, "keyword_overlap"
+
+        return False, "missing_callback"

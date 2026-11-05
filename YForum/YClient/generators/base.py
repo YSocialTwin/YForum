@@ -30,6 +30,8 @@ class ActionContext:
     reciprocal: Optional[Callable[[ClientAgent, str, str], List[Dict[str, Any]]]] = None
     share_enabled: bool = False
     max_length_thread_reading: int = 10
+    # whole slots since the start (the reference's integer round id, for the reply cooldown and the like)
+    clock: int = 0
 
 
 @dataclass

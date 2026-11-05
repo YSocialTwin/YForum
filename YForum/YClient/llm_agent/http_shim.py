@@ -1,0 +1,176 @@
+"""The ``post``/``get`` the reference agent calls, answered by the server link instead of HTTP.
+
+The reference agent talks to the server with ``requests.post(f"{base_url}/<route>", data=json)``. The call sites of the
+reference (``select_action``, ``post``, ``comment`` ...) are copied verbatim (``reference_methods.py``), so what they
+call has to exist with the same shape. Here:
+
+* a **read** route (``get_post``, ``post_thread``, ``get_thread_tree``, ``get_user_interests`` ...) is a method of the
+  server with the same name; the answer is wrapped in a response object with ``status_code`` and ``_content``;
+* a **write** route (``/post``, ``/comment``, ``/reaction``, ``/follow``, ``/report``, ``/set_user_interests``,
+  ``/cast_preference``) does not reach the server: it appends an ``ActionDTO`` to the list the generator returns, and the
+  round executor sends the batch (the same path as the rule-based agent, so ``apply_actions`` stays the only writer);
+* a route the server does not have yet (``get_sentiment``: F7; news: F8) answers 404 with an empty list, which the
+  reference code treats as "nothing there".
+
+One generator call at a time is bound (``bind``): the client is single-threaded inside an actor.
+"""
+
+import json
+import random
+from contextlib import contextmanager
+from typing import Any, Dict, List, Optional
+
+from YForum.YClient.classes.ray_models import ActionDTO
+
+
+class Response:
+    """What ``requests`` returns, as far as the reference reads it."""
+
+    def __init__(self, content: Any, status_code: int = 200):
+        self.status_code = status_code
+        self._content = json.dumps(content, default=str).encode("utf-8")
+
+    @property
+    def text(self) -> str:
+        return self._content.decode("utf-8")
+
+    def json(self) -> Any:
+        return json.loads(self._content.decode("utf-8"))
+
+
+class Binding:
+    """The link, the actions collected so far, the agent and the random source of the call in progress."""
+
+    def __init__(
+        self, link, agent, rng: random.Random, round_id: str = "", clock: int = 0, reciprocal=None
+    ):
+        self.link = link
+        self.agent = agent
+        self.rng = rng
+        # the reference passes the round as an integer (``tid``) and does arithmetic on it (reply cooldown); the agent
+        # gets the ``clock``, and a read that names the round gets the server's own round id (a string)
+        self.round_id = round_id
+        self.clock = clock
+        self.reciprocal = reciprocal
+        self.actions: List[ActionDTO] = []
+        self.unavailable: Dict[str, int] = {}
+
+
+_current: Optional[Binding] = None
+
+
+@contextmanager
+def bind(binding: Binding):
+    global _current
+    previous = _current
+    _current = binding
+    try:
+        yield binding
+    finally:
+        _current = previous
+
+
+def current() -> Binding:
+    if _current is None:
+        raise RuntimeError("no server link bound: the LLM agent runs inside a generator call")
+    return _current
+
+
+def current_rng() -> random.Random:
+    return current().rng
+
+
+def route_of(url: str) -> str:
+    return str(url).rstrip("/").rsplit("/", 1)[-1]
+
+
+def _dto(action_type: str, **payload: Any) -> ActionDTO:
+    return ActionDTO(agent_id=current().agent.user_id, action_type=action_type, payload=payload)
+
+
+def _write(route: str, body: Dict[str, Any]) -> Optional[Response]:
+    """The write routes: the action is collected, the answer is the success the reference expects."""
+    binding = current()
+    if route == "post":
+        binding.actions.append(
+            _dto(
+                "POST",
+                tweet=body.get("tweet"),
+                emotions=body.get("emotions"),
+                hashtags=body.get("hashtags"),
+                mentions=body.get("mentions"),
+                topics=body.get("topics"),
+            )
+        )
+        return Response({"status": 200})
+    if route == "comment":
+        binding.actions.append(
+            _dto(
+                "COMMENT",
+                post_id=body.get("post_id"),
+                text=body.get("text"),
+                emotions=body.get("emotions"),
+                hashtags=body.get("hashtags"),
+                mentions=body.get("mentions"),
+                client_action_id=body.get("client_action_id"),
+            )
+        )
+        return Response({"status": 200, "deduped": False})
+    if route == "reaction":
+        kind = "LIKE" if str(body.get("type")).lower() == "like" else "DISLIKE"
+        binding.actions.append(_dto(kind, post_id=body.get("post_id")))
+        return Response({"status": 200})
+    if route == "follow":
+        kind = "UNFOLLOW" if str(body.get("action")).lower() == "unfollow" else "FOLLOW"
+        binding.actions.append(_dto(kind, target=str(body.get("target"))))
+        return Response({"status": 200})
+    if route == "report":
+        binding.actions.append(_dto("REPORT", post_id=body.get("post_id"), type=body.get("type")))
+        return Response({"status": 200})
+    if route == "set_user_interests":
+        binding.actions.append(_dto("SET_INTERESTS", topics=list(body.get("interests") or [])))
+        return Response({"status": 200})
+    if route == "cast_preference":
+        binding.actions.append(
+            _dto(
+                "CAST",
+                post_id=body.get("post_id"),
+                vote=body.get("vote"),
+                content_type=body.get("content_type", "Post"),
+            )
+        )
+        return Response({"status": 200})
+    return None
+
+
+WRITE_ROUTES = (
+    "post",
+    "comment",
+    "reaction",
+    "follow",
+    "report",
+    "set_user_interests",
+    "cast_preference",
+)
+
+
+def post(url: str, headers: Any = None, data: Any = None, **kwargs: Any) -> Response:
+    route = route_of(url)
+    body = json.loads(data) if isinstance(data, (str, bytes)) and data else (data or {})
+    if route in WRITE_ROUTES:
+        return _write(route, body)  # type: ignore[return-value]
+    binding = current()
+    if isinstance(body, dict):
+        for key in ("round_id", "tid", "round"):
+            if key in body and body[key] == binding.clock and binding.round_id:
+                body = dict(body, **{key: binding.round_id})
+    try:
+        answer = binding.link.call(route, body)
+    except AttributeError:
+        # a route the server does not serve yet: the reference code reads an empty answer as "nothing"
+        binding.unavailable[route] = binding.unavailable.get(route, 0) + 1
+        return Response([], 404)
+    return Response(answer)
+
+
+get = post

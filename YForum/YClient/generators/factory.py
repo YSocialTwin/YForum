@@ -8,13 +8,18 @@ from YForum.YClient.generators.base import ActionContext, BaseGenerator
 class ActionGeneratorFactory:
     """``get_generator("comment")`` returns a generator bound to the context of the slot."""
 
-    def __init__(self, context: ActionContext):
+    def __init__(self, context: ActionContext, llm: bool = False):
         self.context = context
         self._registry: Dict[str, Type[BaseGenerator]] = {}
         from YForum.YClient.generators.rule_based import DEFAULT_GENERATORS
 
         for name, cls in DEFAULT_GENERATORS.items():
             self.register_generator(name, cls)
+        if llm:
+            from YForum.YClient.generators.llm import LLM_GENERATORS
+
+            for name, cls in LLM_GENERATORS.items():
+                self.register_generator(name, cls)
 
     def register_generator(self, action: str, generator_class: Type[BaseGenerator]) -> None:
         self._registry[action.lower()] = generator_class

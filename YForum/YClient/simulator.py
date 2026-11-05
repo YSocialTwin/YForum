@@ -18,6 +18,7 @@ from YForum.YClient.agent import ClientAgent
 from YForum.YClient.executor import BatchProcessor, RoundExecutor
 from YForum.YClient.lifecycle import LifecycleManager
 from YForum.YClient.link import ServerLink
+from YForum.YClient.llm_agent.agent import LLMClientAgent
 from YForum.YClient.population import (
     generate_from_config,
     generate_profile,
@@ -60,10 +61,19 @@ class Simulator:
             raise ValueError(
                 "simulation.agent_archetypes.enabled: the forum reference has no archetypes and the sampling is not ported"
             )
-        if not is_rule_based(config):
+        self.llm = not is_rule_based(config)
+        mode = config.get("mode", "rule_based")
+        if mode == "llm" and not self.llm:
             raise ValueError(
-                "this phase runs rule-based agents only: set agents.llm_agents to [null] (language-model agents arrive in F6)"
+                "mode llm: agents.llm_agents lists no model (it is [null], the rule-based test)"
             )
+        if mode == "rule_based" and self.llm:
+            raise ValueError(
+                "mode rule_based: agents.llm_agents lists models; set mode to llm or the list to [null]"
+            )
+        self.prompts: Dict[str, str] = {}
+        if self.llm:
+            self.recorder = self._init_llm()
         self.scheduler = AgentScheduler(
             sim.get("hourly_activity", {}), sim.get("actions_likelihood", {}), self.share_enabled
         )
@@ -79,7 +89,13 @@ class Simulator:
             max_length_thread_reading=int(agents_cfg.get("max_length_thread_reading", 10)),
             share_enabled=self.share_enabled,
             client_id=client_id,
+            llm=self.llm,
+            num_slots=self.num_slots,
         )
+        if self.llm:
+            self.lifecycle.agent_factory = lambda profile, recsys: LLMClientAgent(
+                profile, recsys, self.config, self.prompts
+            )
         self.roster: List[ClientAgent] = []
         self.used_names: set = set()
         self.daily_active: Dict[str, None] = {}
@@ -90,6 +106,43 @@ class Simulator:
         self.agents_file = self.base_path / (
             population.get("agents_file") or f"agents_{self.client_name}.json"
         )
+
+    # ---- the language model ---------------------------------------------------------------------------------------
+
+    def _init_llm(self):
+        """The model backend (OpenAI-compatible/Ollama or the deterministic stub) and the prompts of the agents.
+
+        ``llm.backend`` is ``compat`` (the servers of the ``servers`` section) or ``stub`` (``llm.stub_replies``: a file of
+        ``{"contains", "reply"}`` entries tried before the built-in answers). ``llm.prompts_file`` replaces the packaged
+        ``prompts.json``; ``llm.language`` selects the prompt pack (``en`` by default). Returns the recorder of the calls.
+        """
+        import json as _json
+
+        from YForum import prompt_store
+        from YForum.YClient.llm import direct
+        from YForum.YClient.llm.backends import CompatBackend
+        from YForum.YClient.llm.stub import StubBackend
+
+        section = self.config.get("llm", {}) or {}
+        kind = section.get("backend", "compat")
+        if kind == "stub":
+            replies = section.get("stub_replies")
+            backend = StubBackend(replies=(self.base_path / replies) if replies else None)
+        elif kind == "compat":
+            backend = CompatBackend()
+        else:
+            raise ValueError(f"llm.backend: {kind!r} is not one of compat, stub")
+        recorder = direct.Recorder() if section.get("record_calls", False) else None
+        direct.set_backend(backend, recorder)
+        prompt_store.set_language(section.get("language", "en"))
+        file = section.get("prompts_file")
+        path = (
+            (Path(file) if Path(file).is_absolute() else self.base_path / file)
+            if file
+            else Path(__file__).parent / "data" / "prompts.json"
+        )
+        self.prompts = _json.loads(path.read_text(encoding="utf-8"))
+        return recorder
 
     # ---- randomness ---------------------------------------------------------------------------------------------
 

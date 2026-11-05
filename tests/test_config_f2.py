@@ -150,10 +150,29 @@ def test_reference_client_config_translates_to_the_schema_defaults(tmp_path):
     # F5 adds two follow probabilities that the reference configuration file does not have; their default is 0.0, the
     # value the reference agent has as a class attribute
     f5_defaults = ("probability_of_secondary_follow", "probability_of_follow_back")
+    # F6 adds the agent parameters the reference reads with ``agents_cfg.get(name, default)``; the schema default is
+    # that default
+    f6_defaults = (
+        "thread_browse_mode",
+        "thread_browse_order",
+        "thread_browse_max_nodes",
+        "thread_browse_chunk_size",
+        "thread_browse_top_k",
+        "thread_browse_max_llm_steps",
+        "thread_browse_snippet_chars",
+        "thread_browse_context_window",
+        "max_thread_context_chars",
+        "max_replies_per_round",
+        "reply_cooldown_rounds",
+        "max_reply_chain_depth",
+        "max_absolute_reply_depth",
+        "max_comments_per_thread",
+        "mention_decision_mode",
+    )
     client["agents"] = {
         k: v
         for k, v in client["agents"].items()
-        if not (k in f5_defaults and k not in cfg["agents"] and v == 0.0)
+        if not (k not in cfg["agents"] and ((k in f5_defaults and v == 0.0) or k in f6_defaults))
     }
     for section in ("agents", "posts"):
         assert client[section] == cfg[section], section

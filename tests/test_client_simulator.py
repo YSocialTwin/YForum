@@ -219,10 +219,10 @@ def test_a_restart_does_not_give_the_agents_their_interests_twice(tmp_path):
     assert first.sql("select count(*) from user_interest")[0][0] == rows
 
 
-def test_the_client_refuses_agents_with_a_model_until_f6(tmp_path):
+def test_a_rule_based_client_refuses_a_list_of_models(tmp_path):  # from F6 the mode is llm
     cfg = client_config()
     cfg["agents"]["llm_agents"] = ["llama3.2"]
-    with pytest.raises(ValueError, match="rule-based"):
+    with pytest.raises(ValueError, match="mode rule_based"):
         LocalRun(tmp_path, cfg)
 
 

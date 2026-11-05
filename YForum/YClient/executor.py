@@ -52,6 +52,8 @@ class RoundExecutor:
         max_length_thread_reading: int = 10,
         share_enabled: bool = False,
         client_id: str = "",
+        llm: bool = False,
+        num_slots: int = 24,
     ):
         self.link = link
         self.scheduler = scheduler
@@ -60,6 +62,8 @@ class RoundExecutor:
         self.max_length_thread_reading = max_length_thread_reading
         self.share_enabled = share_enabled
         self.client_id = client_id
+        self.llm = llm
+        self.num_slots = num_slots
         self.skipped: Dict[str, int] = {}
 
     def context(self, rng: random.Random, round_id: str, day: int, slot: int) -> ActionContext:
@@ -73,10 +77,25 @@ class RoundExecutor:
             reciprocal=self.reciprocal,
             share_enabled=self.share_enabled,
             max_length_thread_reading=self.max_length_thread_reading,
+            clock=day * self.num_slots + slot,
         )
 
     def step(self, agent: ClientAgent, candidates: Sequence[str], ctx: ActionContext) -> int:
-        """One ``select_action``: choose one of the candidates, generate its actions and send them."""
+        """One ``select_action``: choose one of the candidates, generate its actions and send them.
+
+        A rule-based agent draws the action itself; a language-model agent hands the candidates to the model
+        (``handler_action``), which picks one, and the matching method of the agent runs.
+        """
+        if self.llm and getattr(agent, "is_llm", False):
+            generator = ActionGeneratorFactory(ctx, llm=True).get_generator("select_action")
+            generator.candidates = list(candidates)
+            if not generator.can_generate(agent):
+                return 0
+            result = generator.generate(agent)
+            if result.skipped:
+                self.skipped["select_action"] = self.skipped.get("select_action", 0) + 1
+            self.batch.send(result.actions)
+            return len(result.actions)
         action = self.scheduler.choose(candidates, ctx.rng)
         if action == "NONE":
             return 0
@@ -99,7 +118,10 @@ class RoundExecutor:
             if heartbeat:
                 heartbeat()
             candidates = self.scheduler.candidates(ctx.rng)
-            factory = ActionGeneratorFactory(ctx)
+            factory = ActionGeneratorFactory(ctx, llm=self.llm)
             reply = factory.get_generator("reply").generate(agent)
             self.batch.send(reply.actions)
             self.step(agent, candidates, ctx)
+        if hasattr(agent, "reset_round_post_count"):
+            # the reference resets the post counter and the temperature when the agent's round is complete
+            agent.reset_round_post_count()

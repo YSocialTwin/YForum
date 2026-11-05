@@ -59,7 +59,7 @@ class SimulationClient:
         if not registration["registered"]:
             raise RuntimeError(f"Client registration refused: {registration!r}")
         self._heartbeat(force=True)
-        if self.mode == "rule_based":
+        if self.mode in ("rule_based", "llm"):
             self.simulator = Simulator(
                 self.config,
                 self.link,

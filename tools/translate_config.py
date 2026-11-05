@@ -143,6 +143,11 @@ NEW: List[Tuple[str, str, str]] = [
     ("server", "redis.*", "optional Redis, as in YSimulator"),
     ("server", "logging.*", "log files of the server"),
     ("client", "client_name", "name of the client process (prefix of its logs)"),
+    (
+        "client",
+        "llm.*",
+        "language-model backend of the client (F6): compat or stub, prompts file and language, call recording; the reference reads the servers section and its own prompt files",
+    ),
     ("client", "heartbeat_interval", "seconds between heartbeats (Ray coordination)"),
     ("client", "poll_interval", "seconds between polls when the server answers WAIT"),
     ("client", "seed", "client seed combined with the experiment seed"),
@@ -150,7 +155,11 @@ NEW: List[Tuple[str, str, str]] = [
     ("client", "ray_address", "Ray address of the cluster to join"),
     ("client", "logging.*", "log files of the client"),
     ("client", "mode", "what the client runs: empty cycle (F1) or rule-based agents (F5)"),
-    ("client", "owner", "owner recorded on the agents (the reference takes it from the command line)"),
+    (
+        "client",
+        "owner",
+        "owner recorded on the agents (the reference takes it from the command line)",
+    ),
     (
         "client",
         "population.*",

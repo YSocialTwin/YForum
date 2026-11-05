@@ -14,10 +14,13 @@ import argparse
 import ast
 import hashlib
 import re
+import subprocess
+import sys
 from pathlib import Path
 
 IMPORTS = """import hashlib
 import json
+import logging
 import random
 import re
 
@@ -25,7 +28,33 @@ import numpy as np
 
 from YForum import prompt_store
 from YForum.hashtag_text import HASHTAG_PATTERN
+from YForum import protocol_tokens
 from YForum.YClient.llm.direct import AssistantAgent
+from YForum.YClient.llm_agent import http_shim
+from YForum.YClient.topic_sampling import pick_topic_index as _pick_topic_index
+
+get = http_shim.get
+post = http_shim.post
+
+
+def pick_topic_index(data):
+    return _pick_topic_index(data, http_shim.current_rng())
+
+
+def log_execution_time(func):
+    return func
+
+
+class federation:
+    # the forum does not allow reposts and has no federation in F6 (the reference's module answers the same)
+    @staticmethod
+    def share_allowed():
+        return False
+
+    @staticmethod
+    def post_fields(*args, **kwargs):
+        return {}
+
 
 DEFAULT_MAX_THREAD_CONTEXT_CHARS = 3200
 _PROMPT_SCAFFOLD_PATTERNS = [
@@ -78,18 +107,52 @@ METHODS = [
     # per-round writing state
     "reset_round_post_count", "_get_llm_config_for_write_action", "_record_writing_action",
     "_consume_proactive_affect_budget",
+    # the call sites: they talk to the server through ``post``/``get`` (``http_shim``), which answers reads from the link
+    # and turns writes into actions for the batch (the executor sends them)
+    "select_action", "post", "comment", "reply", "reaction", "report", "vote", "follow", "cast",
+    "_AGENT__evaluate_follow", "_AGENT__get_thread", "_AGENT__get_thread_tree", "_AGENT__get_post",
+    "_AGENT__get_interests", "_AGENT__update_user_interests", "get_user_from_post", "get_username_from_post",
+    "_resolve_forum_reply_target_meta", "_select_comment_target_via_thread_browse", "_extract_last_thread_message",
+    "_memory_use_subtle_prompt_mode", "_build_effective_affect_signal",
+    # topic freshness and thread roots (the legacy helpers the reference uses when no memory engine is attached)
+    "_memory_get_thread_root_id", "_memory_get_author_id_and_username", "_memory_get_recent_root_posts",
+    "_memory_parse_root_post_text", "_post_root_origin_kind", "_post_topic_fingerprint",
+    "_post_topic_overlap_score", "_post_find_recent_topic_matches", "_post_find_recent_topic_matches_legacy",
+    "_decision_compact_text", "_memory_normalize_toxicity_label", "_memory_is_low_toxicity_profile",
+    "_memory_reply_references_recalled_item", "_memory_reply_references_recalled_item_legacy",
 ]
+
+# module-level constants of the reference that the copied methods use
+CONSTANTS = ["_MEMORY_CALLBACK_STOPWORDS", "_HIGH_AFFECT_CALLBACK_MARKERS"]
 
 
 ID_PATTERNS = [
     r'node\.get\("post_id"\)', r'candidate\.get\("post_id"\)', r'near_node\.get\("post_id"\)',
     r'\(p or \{\}\)\.get\("post_id"\)', r'\(node or \{\}\)\.get\("post_id"\)', r'p\.get\("post_id"\)',
     r"thread_root_id", r"parent_post_id", r"post_id", r"tid", r"self\.user_id", r"parent",
+    r"target", r"seed_post_id", r"target_post_id", r"selected_post_id", r"mention_user_id", r"c",
+    r"selected_post\[0\]", r"selected", r"uid", r"root_id", r"current", r"seed_id", r"candidate_id",
+    r"other_user_id", r"ct",
+    r'[a-z_]+\.get\("(?:post_id|user_id)"\)',
+    r'target\.get\("post_id", seed_post_id\)',
+    r"random\.sample\(candidates, min\(1, len\(candidates\)\)\)\[0\]",
+]
+
+# a comparison that only makes sense for integer ids: "a real parent" is anything but the root sentinels
+LITERAL_PATCHES = [
+    (
+        "int(ct) if ct is not None and int(ct) > 0 else None",
+        'ct if ct is not None and ct not in ("-1", -1, 0, "0", "") else None',
+    ),
+    # ids are UUIDs: there is no numeric order to break a tie by, the order of the rows stands
+    ('-int(row.get("id") or 0),', "0,"),
 ]
 
 
 def use_ids(source: str) -> str:
     """``int(<an id>)`` becomes ``_pid(<an id>)``: ids are UUID strings in YForum (D-1)."""
+    for old, new in LITERAL_PATCHES:
+        source = source.replace(old, new)
     for pattern in ID_PATTERNS:
         source = re.sub(r"\bint\((" + pattern + r")\)", r"_pid(\1)", source)
     return source
@@ -120,11 +183,17 @@ def main(argv=None) -> int:
         sources.append(found[name])
     if missing:
         raise SystemExit(f"not found in the reference: {sorted(set(missing))}")
+    constants = []
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and any(
+            isinstance(t, ast.Name) and t.id in CONSTANTS for t in node.targets
+        ):
+            constants.append(ast.get_source_segment(text, node))
     digest = hashlib.sha256(source_path.read_bytes()).hexdigest()
     header = (
         "# Provenance: copied from YClientReddit y_client/classes/base_agent.py (commit 7339e56).\n"
-        "# Changes: only the methods listed in tools/extract_llm_agent.py, verbatim, inside a mixin, except int(<id>) -> _pid(<id>) (ids are strings, D-1); module-level names they use\n"
-        "# are defined at the top; written by tools/extract_llm_agent.py, do not edit by hand.\n"
+        "# Changes: only the methods listed in tools/extract_llm_agent.py, verbatim, inside a mixin, except int(<id>) -> _pid(<id>) (ids are strings, D-1), the parent test of a post (root sentinels), one id tie-break; formatted with isort and black;\n"
+        "# module-level names they use are defined at the top; written by tools/extract_llm_agent.py, do not edit by hand.\n"
         f'"""Reference methods of the LLM agent (source sha256 {digest}). See tools/extract_llm_agent.py."""\n\n'
     )
     body = use_ids("\n\n".join(sources))
@@ -132,7 +201,10 @@ def main(argv=None) -> int:
         "class Agent:\n"
         '    """Name kept so that private names (``__clean_text``) mangle as in the reference (``_Agent__clean_text``)."""\n\n'
     )
-    Path(args.out).write_text(header + IMPORTS + "\n\n" + cls_head + body + "\n", encoding="utf-8")
+    Path(args.out).write_text(header + IMPORTS + "\n\n" + "\n\n".join(constants) + "\n\n\n" + cls_head + body + "\n", encoding="utf-8")
+    # the repository is black-formatted (CI): the copy differs from the reference in white space only
+    subprocess.run([sys.executable, "-m", "isort", "-q", args.out], check=True)
+    subprocess.run([sys.executable, "-m", "black", "-q", "-l", "100", args.out], check=True)
     print(f"{len(sources)} methods written to {args.out}")
     return 0
 

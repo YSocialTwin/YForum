@@ -305,10 +305,30 @@
           "additionalProperties": false,
           "description": "Archetype-based sampling of the active agents, as in YSimulator (simulation.agent_archetypes). Off by default; the forum reference has no archetypes, so enabling it is refused until the sampling is ported.",
           "properties": {
-            "enabled": {"type": "boolean", "default": false, "description": "Enable archetype sampling (refused for now)."},
-            "distribution": {"type": "object", "default": {}, "description": "Share of each archetype."},
-            "agent_downcast": {"type": "boolean", "default": false, "description": "As in YSimulator."}
+            "enabled": {
+              "type": "boolean",
+              "default": false,
+              "description": "Enable archetype sampling (refused for now)."
+            },
+            "distribution": {
+              "type": "object",
+              "default": {},
+              "description": "Share of each archetype."
+            },
+            "agent_downcast": {
+              "type": "boolean",
+              "default": false,
+              "description": "As in YSimulator."
+            }
           }
+        },
+        "emotion_annotation": {
+          "type": "boolean",
+          "default": true
+        },
+        "subreddit_vibe": {
+          "type": "string",
+          "default": ""
         }
       }
     },
@@ -754,6 +774,66 @@
           "maximum": 1,
           "description": "Probability that a followed agent follows back.",
           "default": 0.0
+        },
+        "thread_browse_max_nodes": {
+          "type": "integer",
+          "default": 400
+        },
+        "thread_browse_chunk_size": {
+          "type": "integer",
+          "default": 20
+        },
+        "thread_browse_top_k": {
+          "type": "integer",
+          "default": 6
+        },
+        "thread_browse_max_llm_steps": {
+          "type": "integer",
+          "default": 3
+        },
+        "thread_browse_snippet_chars": {
+          "type": "integer",
+          "default": 220
+        },
+        "thread_browse_context_window": {
+          "type": "integer",
+          "default": 30
+        },
+        "max_thread_context_chars": {
+          "type": "integer",
+          "default": 3200
+        },
+        "max_replies_per_round": {
+          "type": "integer",
+          "default": 2
+        },
+        "reply_cooldown_rounds": {
+          "type": "integer",
+          "default": 2
+        },
+        "max_reply_chain_depth": {
+          "type": "integer",
+          "default": 5
+        },
+        "max_absolute_reply_depth": {
+          "type": "integer",
+          "default": 5
+        },
+        "max_comments_per_thread": {
+          "type": "integer",
+          "default": 0
+        },
+        "thread_browse_mode": {
+          "type": "string",
+          "default": "llm"
+        },
+        "thread_browse_order": {
+          "type": "string",
+          "default": "tree_dfs"
+        },
+        "mention_decision_mode": {
+          "type": "string",
+          "default": "llm"
         }
       }
     },
@@ -833,10 +913,11 @@
       "type": "string",
       "enum": [
         "empty",
-        "rule_based"
+        "rule_based",
+        "llm"
       ],
       "default": "empty",
-      "description": "What the client runs: 'empty' (no agents, F1), 'rule_based' (rule-based agents, F5). Language-model agents arrive with F6."
+      "description": "What the client runs: 'empty' (no agents, F1), 'rule_based' (rule-based agents, F5), 'llm' (language-model agents, F6)."
     },
     "owner": {
       "type": "string",
@@ -927,6 +1008,44 @@
           "description": "Leaning bias of the follow recommender."
         }
       }
+    },
+    "llm": {
+      "type": "object",
+      "default": {},
+      "description": "Language-model agents (F6): the backend, the prompts and the call recording.",
+      "properties": {
+        "backend": {
+          "type": "string",
+          "enum": [
+            "compat",
+            "stub"
+          ],
+          "default": "compat"
+        },
+        "stub_replies": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "prompts_file": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "language": {
+          "type": "string",
+          "default": "en"
+        },
+        "record_calls": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "additionalProperties": false
     }
   }
 }
