@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Callable, Dict, Iterator, List, Tuple
 
 VARIANTS = (0, 1)
+SERVICE_PREFIXES = ("llm_service__", "vllm_service__")
 TOTAL = 200
 
 
@@ -65,6 +66,8 @@ def templates(config_file: Path, internal_dir: Path) -> Iterator[Tuple[str, str,
     italian_path = internal_dir / "prompts_internal.it.json"
     italian = json.loads(italian_path.read_text(encoding="utf-8")) if italian_path.exists() else {}
     for key, text in english.items():
+        if key.startswith(SERVICE_PREFIXES):  # keys of the YSimulator LLM service, not of the reference (Q-33)
+            continue
         langs = {"en": text}
         if key in italian:
             langs["it"] = italian[key]

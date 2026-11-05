@@ -386,3 +386,12 @@ Esito: chiusa per precedente.
 `thresholds.md` definisce σ_rif sui 20 seed e rimanda a F13 la ripetizione della baseline a 20 seed; il piano di F5 parla di una "mini-campagna" a 3 seed. G5 è stato valutato a 20 seed per stack (riferimento rieseguito, seed 1-3 identici alla baseline) e il confronto letterale a 3 seed è riportato come informativo (8 metriche su 47 oltre 1 sigma, rumore di σ_rif da 3 valori).
 Verifica per precedente YSimulator/YDating: **precedente NON chiaro**. YSimulator non ha un criterio di equivalenza con σ del riferimento; YDating usa «3 seed per configurazione, media e intervallo» (`YDating/docs/validation-targets.md:5`) per le proprie regolarità, non per un confronto con un riferimento. Resta la lettura a 20 seed; **da confermare dalla persona**. Se la persona vuole la lettura letterale a 3 seed, G5 non risulta superato (criterio (a) non soddisfatto).
 Esito: provvisoria.
+
+## Q-33 — Moduli del servizio LLM copiati da YSimulator e pacchetto dei prompt unito (F6)
+
+`LLM_interactions/{llm_service,vllm_service,remote_batch_service}.py` e `llm_utils/*` (bilanciatore di carico, tentativi, costi, parser delle risposte, GPU)
+sono copiati da YSimulator con provenienza (solo i percorsi di import cambiano, più la formattazione di black). I due servizi leggono all'importazione
+chiavi `llm_service__*` / `vllm_service__*` del pacchetto di YSimulator: `prompts_internal.json` (e la versione `.it`) di YForum è quindi il pacchetto del
+riferimento (tutte le sue chiavi invariate, ancorate al golden dei 200 contesti) **più** quelle 34 chiavi di YSimulator, senza collisioni (verificato). I
+metodi `generate_*` di quei servizi portano i prompt di YSimulator, non quelli del forum: i generatori LLM di YForum (F6) costruiscono i prompt del riferimento
+(`base_agent.py`) e usano il servizio solo come trasporto (`chat`, vedi `docs/parity/llm-calls.md`). Esito: proposta.
