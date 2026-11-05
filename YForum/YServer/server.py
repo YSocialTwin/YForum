@@ -450,6 +450,14 @@ SERVICE_METHODS = (
     ("churn_agents", "interest_service", "churn_agents"),
     # F7: annotations
     ("get_sentiment", "interest_service", "get_sentiment"),
+    # F8: opinions, custom features, stress/reward
+    ("get_user_opinions", "opinion_service", "get_user_opinions"),
+    ("get_users_opinions", "opinion_service", "get_users_opinions"),
+    ("set_user_opinions", "opinion_service", "set_user_opinions"),
+    ("set_user_custom_features", "opinion_service", "set_user_custom_features"),
+    ("get_user_custom_features", "opinion_service", "get_user_custom_features"),
+    ("get_stress_reward", "stress_reward_service", "get_stress_reward"),
+    ("set_stress_reward_variations", "stress_reward_service", "set_stress_reward_variations"),
 )
 
 

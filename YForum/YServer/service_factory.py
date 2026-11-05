@@ -19,6 +19,8 @@ REPOSITORY_SPECS = [
     ("follow_repo", "YForum.YServer.repositories.sql_follow", "SQLFollowRepository"),
     ("recsys_repo", "YForum.YServer.repositories.sql_recsys", "SQLRecsysRepository"),
     ("interest_repo", "YForum.YServer.repositories.sql_interest", "SQLInterestRepository"),
+    ("opinion_repo", "YForum.YServer.repositories.sql_opinion", "SQLOpinionRepository"),
+    ("stress_repo", "YForum.YServer.repositories.sql_opinion", "SQLStressRewardRepository"),
     ("report_repo", "YForum.YServer.repositories.sql_moderation", "SQLReportRepository"),
     (
         "system_message_repo",
@@ -41,12 +43,26 @@ SERVICE_SPECS = [
     ),
     ("report_service", "YForum.YServer.services.report_service", "ReportService"),
     ("interest_service", "YForum.YServer.services.interest_service", "InterestService"),
+    ("opinion_service", "YForum.YServer.services.opinion_service", "OpinionService"),
+    (
+        "stress_reward_service",
+        "YForum.YServer.services.stress_reward_service",
+        "StressRewardService",
+    ),
     (
         "system_message_service",
         "YForum.YServer.services.system_message_service",
         "SystemMessageService",
     ),
 ]
+
+
+def stress_reward_enabled(cfg: dict, merged: dict) -> bool:
+    """The switch as the reference reads it: ``stress_reward.enabled``, else ``stress_reward_enabled``/``stress_reward_annotation``."""
+    raw = cfg.get("stress_reward")
+    if isinstance(raw, dict) and "enabled" in raw:
+        return bool(raw.get("enabled", False))
+    return bool(merged.get("stress_reward_enabled", merged.get("stress_reward_annotation", False)))
 
 
 @dataclass
@@ -59,6 +75,7 @@ class ServiceConfig:
     perspective_api: Optional[str] = None
     annotation_workers: int = 2
     annotation_queue: int = 64
+    stress_reward_enabled: bool = False
     seed: int = 0
     sentiment_fn: Optional[Callable[[str], Dict[str, float]]] = None
     extra: Dict[str, Any] = field(default_factory=dict)
@@ -75,6 +92,7 @@ class ServiceConfig:
             perspective_api=merged.get("perspective_api") or None,
             annotation_workers=int(merged.get("annotation_workers", 2)),
             annotation_queue=int(merged.get("annotation_queue", 64)),
+            stress_reward_enabled=stress_reward_enabled(cfg, merged),
             seed=int(merged.get("seed", 0) or 0),
             extra=(
                 {"recsys_indexes": bool(merged["recsys_indexes"])}
