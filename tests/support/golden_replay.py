@@ -41,7 +41,7 @@ SNAPSHOT_TABLES = {
 LATER_PHASE_POST_COLUMNS = ("image_post_id", "image_id", "shared_from", "news_id")
 
 
-SERVED_PHASES = ("F3", "F4", "F5", "F8")
+SERVED_PHASES = ("F3", "F4", "F5", "F8", "F9")
 
 
 def f3_paths() -> set:

@@ -23,6 +23,7 @@ answers 405 like Flask does.
 
 import csv
 import logging
+import re
 from pathlib import Path
 from typing import Any, Dict, Optional, Tuple
 
@@ -108,7 +109,33 @@ HANDLERS = {
     "/get_user_custom_features": ("get_user_custom_features", False),
     "/get_stress_reward": ("get_stress_reward", True),
     "/set_stress_reward_variations": ("set_stress_reward_variations", True),
+    # F9
+    "/memory/reset": ("memory_reset", True),
+    "/memory/event": ("memory_event", True),
+    "/memory/social/upsert": ("memory_social_upsert", True),
+    "/memory/thread/upsert": ("memory_thread_upsert", True),
+    "/memory/community/get": ("memory_community_get", True),
+    "/memory/community/update": ("memory_community_update", True),
+    "/memory/item/upsert": ("memory_item_upsert", True),
+    "/memory/search": ("memory_search", True),
+    "/memory/get_context": ("memory_get_context", True),
+    "/memory/events_recent": ("memory_events_recent", True),
+    "/log/agent_decision": ("log_agent_decision", True),
 }
+
+# /memory/*: the rounds are the integers of the clock (not round ids); users and posts are rows of the forum
+MEMORY_ID_FIELDS = {
+    "actor_user_id": "user_mgmt",
+    "target_user_id": "user_mgmt",
+    "agent_user_id": "user_mgmt",
+    "other_user_id": "user_mgmt",
+    "last_thread_root_id": "post",
+    "thread_root_id": "post",
+    "target_post_id": "post",
+    "actor_post_id": "post",
+    "source_event_id": "memory_interaction_events",
+}
+MEMORY_LIST_ID_FIELDS = {"participants_top": "user_mgmt"}
 # routes that are not services of F3 but that change the state the F3 routes read
 SPECIAL = ("/shutdown", "/reset")
 
@@ -206,6 +233,49 @@ def to_yforum_id(table: str, value: Any) -> Any:
     return value
 
 
+_LEGACY_ID_TEXT = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
+
+
+def to_reference_text(value: Any) -> Any:
+    """Like ``to_reference_ids`` and also inside strings (the texts and JSON columns of the memory hold ids)."""
+    value = to_reference_ids(value)
+    if isinstance(value, dict):
+        return {k: to_reference_text(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [to_reference_text(v) for v in value]
+    if isinstance(value, str):
+
+        def swap(match):
+            decoded = decode_legacy_id(match.group(0), ALL_TABLES)
+            return str(decoded[1]) if decoded else match.group(0)
+
+        return _LEGACY_ID_TEXT.sub(swap, value)
+    return value
+
+
+def to_yforum_memory_ids(payload: Any) -> Any:
+    if not isinstance(payload, dict):
+        return payload
+    out = dict(payload)
+    for field, table in MEMORY_ID_FIELDS.items():
+        if field in out:
+            out[field] = to_yforum_id(table, out[field])
+    if "id" in out:
+        out["id"] = to_yforum_id("memory_items", out["id"])
+    for field, table in MEMORY_LIST_ID_FIELDS.items():
+        if isinstance(out.get(field), list):
+            out[field] = [to_yforum_id(table, item) for item in out[field]]
+    meta = out.get("metadata")
+    if isinstance(meta, dict) and isinstance(meta.get("supporting_event_ids"), list):
+        out["metadata"] = dict(
+            meta,
+            supporting_event_ids=[
+                to_yforum_id("memory_interaction_events", i) for i in meta["supporting_event_ids"]
+            ],
+        )
+    return out
+
+
 def to_yforum_ids(payload: Any) -> Any:
     if not isinstance(payload, dict):
         return payload
@@ -242,6 +312,8 @@ class RouteClient:
         # the traces send round numbers that no ``/update_time`` created: the recommenders count them by their number
         self.server.services.recsys_repo.legacy_round_ids = True
         self.server.services.interest_repo.legacy_round_ids = True
+        # the golden traces are the reference: it answers 500 to get_context with other_user_id (DV-12 fixes it by default)
+        self.server.services.memory_service.config.extra["memory_reference_get_context_500"] = True
         ids.set_table_factory(LegacyIdFactory(lambda: self.server.database.engine))
         if seed_admin:
             self.seed_admin()
@@ -277,8 +349,11 @@ class RouteClient:
             if not lenient:
                 return 500, None  # json.loads("") fails in the reference
             payload = {}
-        data = to_yforum_ids(payload)
+        memory = path.startswith("/memory/")
+        data = to_yforum_memory_ids(payload) if memory else to_yforum_ids(payload)
         status, body = self._call(lambda: getattr(self.server, name)(data))
+        if memory:
+            return status, to_reference_text(body)
         return status, self._shape(path, body)
 
     # routes of later phases that only set up state the F4 routes read (the interests of the users)
