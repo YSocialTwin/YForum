@@ -145,9 +145,9 @@ def check(name, status, detail):
 
 
 def build_world(workdir: Path, provider):
-    from sqlalchemy.orm import (
+    from sqlalchemy.orm import (  # noqa: F401  (kept for readers: the MiniForum writes through it)
         Session,
-    )  # noqa: F401  (kept for readers: the MiniForum writes through it)
+    )
 
     from tests.support.mini_forum import MiniForum
     from YForum.utils.init_db import create_database_engine
