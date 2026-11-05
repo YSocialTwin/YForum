@@ -30,3 +30,5 @@ la classe di stato (2xx/4xx/5xx) per input non validi; vedi Q-4 in `../decisions
 - `/read` con `uid` nullo o non numerico risponde 500 (violazione NOT NULL su `recommendations.user_id`); con `similar_users_*` e `uid` sconosciuto risponde 500.
 - `/change_db` con errore include un traceback con percorsi assoluti (normalizzati nei golden).
 - `/shutdown` risponde sempre 500 con il client di test (manca `werkzeug.server.shutdown`).
+
+- `tests/test_length_enforcement.py` del riferimento (commit `7339e56`): 3 test su 6 falliscono (`test_enforce_text_limits_comment_trims_when_over_limit`, `test_enforce_text_limits_post_uses_post_caps`, `test_clean_text_preserves_period_spacing_and_hyphen`): l'agente "nudo" non ha `emotions`, che `_strip_trailing_emotion_fragment` legge. L'agente vero lo ha sempre dalla configurazione; il porting (`tests/test_length_enforcement.py`) lo imposta e i 6 test passano.
