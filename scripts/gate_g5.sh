@@ -77,9 +77,9 @@ rcheck camp_yf_b "Mini-campagna, YForum: seed 11-20" $PY scripts/g5_campaign.py 
 rcheck camp_ref_a "Mini-campagna, riferimento: seed 1-8 (YServerReddit + YClientReddit, un processo ciascuno)" bash -c "$(declare -f refrun); PY='$PY'; refroot='$refroot'; refruns='$refruns'; work='$work'; refrun 1 8"
 rcheck camp_ref_b "Mini-campagna, riferimento: seed 9-16" bash -c "$(declare -f refrun); PY='$PY'; refroot='$refroot'; refruns='$refruns'; work='$work'; refrun 9 16"
 rcheck camp_ref_c "Mini-campagna, riferimento: seed 17-20" bash -c "$(declare -f refrun); PY='$PY'; refroot='$refroot'; refruns='$refruns'; work='$work'; refrun 17 20"
-rcheck camp_k20 "Equivalenza statistica a $K seed per stack (criteri (a) e (b) di thresholds.md, Admin del riferimento escluso)" bash -c "$PY scripts/g5_campaign.py report --out '$runs/campaign' --k $K --ref-runs '$refruns' --json '$work/campaign20.json' --md '$work/campaign20.md'; rc=\$?; cat '$work/campaign20.md' | head -3; exit \$rc"
+rcheck camp_k20 "Equivalenza statistica a $K seed per stack (criteri (a) e (b) di thresholds.md, Admin del riferimento escluso)" bash -c "$PY scripts/g5_campaign.py report --out '$runs/campaign' --k $K --ref-runs '$refruns' --json '$runs/campaign20.json' --md '$runs/campaign20.md'; rc=\$?; cat '$runs/campaign20.md' | head -3; exit \$rc"
 # the literal 3-seed mini-campaign is reported for information: with 3 seeds sigma_ref is itself noisy (see the report)
-"$PY" scripts/g5_campaign.py report --out "$runs/campaign" --k 3 --ref-runs "$refruns" --json "$work/campaign3.json" --md "$work/campaign3.md" > "$work/campaign3.log" 2>&1 || true
+"$PY" scripts/g5_campaign.py report --out "$runs/campaign" --k 3 --ref-runs "$refruns" --json "$runs/campaign3.json" --md "$runs/campaign3.md" > "$runs/campaign3.log" 2>&1 || true
 rcheck summary "Prestazioni (D-7), scalabilità 1-2-4 client e riproducibilità" bash -c "$PY scripts/g5_summary.py --runs '$runs' --campaign '$runs/campaign'"
 rcheck parity "parity_status: nessuna rotta di una fase chiusa e rossa" bash -c "$PY scripts/parity_status.py > '$work/parity_table.txt'; rc=\$?; echo \"\$(grep -c ' verde ' '$work/parity_table.txt') routes verde, \$(grep -c 'non ancora' '$work/parity_table.txt') non ancora\"; exit \$rc"
 rcheck ray "Test su Ray (marker ray, un cluster alla volta): G1-G5" $PY -m pytest -q -p no:cacheprovider -m ray
@@ -130,26 +130,27 @@ if [ "$report" -eq 1 ]; then
     echo "|---|---|---|"
     echo "| 1.000 agenti x 7 giorni a 1, 2 e 4 client completano senza errori | $([ "$(sj "d['runs_clean']")" = True ] && echo soddisfatto || echo "NON soddisfatto") | 1 client: $(sj "d['c1']['rounds_per_second']") round/s, 2 client: $(sj "d['c2']['rounds_per_second']"), 4 client: $(sj "d['c4']['rounds_per_second']"); azioni rifiutate 0, server uscito con 0; il run a 1 client è in 3 segmenti con riavvio |"
     echo "| Seed fisso e un client: due run, stesso contenuto del database | $([ "$(sj "d['reproducible']")" = True ] && echo soddisfatto || echo "NON soddisfatto") | impronta del database (senza orari) uguale fra \`rep_a\` e \`rep_b\`, e test \`test_rule_based_cycle.py\` |"
-    echo "| Mini-campagna di equivalenza: metriche entro le soglie di G0 | $(grep -q '| FAIL |' <<< "$(grep 'Equivalenza statistica' "$rows")" && echo "NON soddisfatto" || echo soddisfatto) | $K seed per stack (soglie definite a $K seed in \`thresholds.md\`): $(head -2 "$work/campaign20.md" 2>/dev/null | tr '\n' ' '). Il confronto letterale a 3 seed: $(head -2 "$work/campaign3.log" | tr '\n' ' ') |"
+    echo "| Mini-campagna di equivalenza: metriche entro le soglie di G0 | $(grep -q '| FAIL |' <<< "$(grep 'Equivalenza statistica' "$rows")" && echo "NON soddisfatto" || echo soddisfatto) | $K seed per stack (soglie definite a $K seed in \`thresholds.md\`): $(head -2 "$runs/campaign20.md" 2>/dev/null | tr '\n' ' '). Il confronto letterale a 3 seed: $(head -2 "$runs/campaign3.log" | tr '\n' ' ') |"
     echo "| Prestazioni (D-7): a 1 client non peggio del riferimento (2,1 round/s, margine 10 %), crescita monotona con 1, 2, 4 client | $([ "$(sj "d['throughput_ok'] and d['scaling_monotone']")" = True ] && echo soddisfatto || echo "NON soddisfatto") | 100x3 a 1 client: $(sj "round(d['throughput_100x3_1client'],1)") round/s; scalabilità 1000x7: monotona = $(sj "d['scaling_monotone']") |"
     echo "| Nessuna deviazione di F5 aperta | $([ "${f5_open:-0}" -eq 0 ] && echo soddisfatto || echo "**APERTO, tocca alla persona**") | in attesa: ${f5_open_ids:-nessuna}; decisioni Q-29..Q-31 in \`docs/decisions.md\` |"
     echo
     echo "## Mini-campagna ($K seed per stack)"
     echo
     echo '```'
-    cat "$work/campaign20.md" 2>/dev/null
+    cat "$runs/campaign20.md" 2>/dev/null
     echo '```'
     echo
     echo "Confronto letterale a 3 seed (la deviazione standard del riferimento su 3 valori è essa stessa rumorosa; il confronto è solo informativo):"
     echo
     echo '```'
-    cat "$work/campaign3.md" 2>/dev/null
+    cat "$runs/campaign3.md" 2>/dev/null
     echo '```'
     echo
     echo "## Note"
     echo
     echo "- Test CI: \`$ci_line\`. Test Ray: \`$ray_line\`."
     echo "- Il riferimento contiene nel database pulito la riga \`Admin\`; il suo strumento di metriche filtra \`username != 'admin'\` (distingue le maiuscole) e quindi la conta. Il confronto la esclude dal riferimento (Q-31)."
+    echo "- Lettura del criterio sulle soglie: \`thresholds.md\` (sezione 2) definisce la deviazione standard del riferimento su $K seed e rimanda a F13 la ripetizione della baseline a $K seed perché con 3 sono pochi. Qui il riferimento è stato rieseguito per $K seed (seed 1-3 identici alla baseline: stesse metriche), nello stesso ambiente. Il confronto a 3 seed è riportato lo stesso: ha 8 metriche su 47 oltre 1 sigma, con |z| fino a 1,97 (più il p90 dei commenti per utente, la cui σ di riferimento è 0), e non regge a $K seed (sono rumore: σ del riferimento da 3 valori). L'unica differenza sistematica emersa a $K seed era la riga \`Admin\` (Q-31)."
     echo "- I test marcati \`ray\` e \`differential\` restano fuori dalla CI."
     echo
     echo "## Avanzamento per fase e per rotta (\`scripts/parity_status.py\`)"
