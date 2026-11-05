@@ -13,6 +13,7 @@ they are rewritten against the server link.
 import argparse
 import ast
 import hashlib
+import re
 from pathlib import Path
 
 IMPORTS = """import hashlib
@@ -38,6 +39,18 @@ _PROMPT_SCAFFOLD_PATTERNS = [
     re.compile(r"\\byour interests\\s*\\(pick one\\)\\b", re.IGNORECASE),
 ]
 NO_EM_EN_DASH_PROMPT_RULE = prompt_store.get("base_agent__module__1")
+
+
+def _pid(value):
+    # an id as the reference uses it (an int) or as YForum has it (a UUID string; -1 is the root sentinel)
+    if isinstance(value, bool):
+        return int(value)
+    if isinstance(value, int):
+        return value
+    text = str(value).strip()
+    if re.fullmatch(r"-?\\d+", text):
+        return int(text)
+    return text
 """
 
 METHODS = [
@@ -68,6 +81,20 @@ METHODS = [
 ]
 
 
+ID_PATTERNS = [
+    r'node\.get\("post_id"\)', r'candidate\.get\("post_id"\)', r'near_node\.get\("post_id"\)',
+    r'\(p or \{\}\)\.get\("post_id"\)', r'\(node or \{\}\)\.get\("post_id"\)', r'p\.get\("post_id"\)',
+    r"thread_root_id", r"parent_post_id", r"post_id", r"tid", r"self\.user_id", r"parent",
+]
+
+
+def use_ids(source: str) -> str:
+    """``int(<an id>)`` becomes ``_pid(<an id>)``: ids are UUID strings in YForum (D-1)."""
+    for pattern in ID_PATTERNS:
+        source = re.sub(r"\bint\((" + pattern + r")\)", r"_pid(\1)", source)
+    return source
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--reference-client", required=True)
@@ -96,11 +123,11 @@ def main(argv=None) -> int:
     digest = hashlib.sha256(source_path.read_bytes()).hexdigest()
     header = (
         "# Provenance: copied from YClientReddit y_client/classes/base_agent.py (commit 7339e56).\n"
-        "# Changes: only the methods listed in tools/extract_llm_agent.py, verbatim, inside a mixin; module-level names they use\n"
+        "# Changes: only the methods listed in tools/extract_llm_agent.py, verbatim, inside a mixin, except int(<id>) -> _pid(<id>) (ids are strings, D-1); module-level names they use\n"
         "# are defined at the top; written by tools/extract_llm_agent.py, do not edit by hand.\n"
         f'"""Reference methods of the LLM agent (source sha256 {digest}). See tools/extract_llm_agent.py."""\n\n'
     )
-    body = "\n\n".join(sources)
+    body = use_ids("\n\n".join(sources))
     cls_head = (
         "class Agent:\n"
         '    """Name kept so that private names (``__clean_text``) mangle as in the reference (``_Agent__clean_text``)."""\n\n'

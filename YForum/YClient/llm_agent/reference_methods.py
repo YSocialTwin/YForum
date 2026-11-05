@@ -1,5 +1,5 @@
 # Provenance: copied from YClientReddit y_client/classes/base_agent.py (commit 7339e56).
-# Changes: only the methods listed in tools/extract_llm_agent.py, verbatim, inside a mixin; module-level names they use
+# Changes: only the methods listed in tools/extract_llm_agent.py, verbatim, inside a mixin, except int(<id>) -> _pid(<id>) (ids are strings, D-1); module-level names they use
 # are defined at the top; written by tools/extract_llm_agent.py, do not edit by hand.
 """Reference methods of the LLM agent (source sha256 72c434c50f2bdc921afe1392dd6a59a9dfe8fcba276cb6462c4e0fb1c826c84f). See tools/extract_llm_agent.py."""
 
@@ -28,6 +28,18 @@ _PROMPT_SCAFFOLD_PATTERNS = [
 NO_EM_EN_DASH_PROMPT_RULE = prompt_store.get("base_agent__module__1")
 
 
+def _pid(value):
+    # an id as the reference uses it (an int) or as YForum has it (a UUID string; -1 is the root sentinel)
+    if isinstance(value, bool):
+        return int(value)
+    if isinstance(value, int):
+        return value
+    text = str(value).strip()
+    if re.fullmatch(r"-?\d+", text):
+        return int(text)
+    return text
+
+
 class Agent:
     """Name kept so that private names (``__clean_text``) mangle as in the reference (``_Agent__clean_text``)."""
 
@@ -48,7 +60,7 @@ class Agent:
         return hashlib.sha1(normalized.encode("utf-8")).hexdigest()
 
     def _has_recent_identical_comment(self, tid: int, parent_post_id: int, text: str) -> bool:
-        key = (int(tid), int(parent_post_id))
+        key = (_pid(tid), _pid(parent_post_id))
         normalized = self._normalize_comment_text(text)
         if not normalized:
             return False
@@ -56,7 +68,7 @@ class Agent:
         return normalized in seen
 
     def _record_recent_comment(self, tid: int, parent_post_id: int, text: str):
-        key = (int(tid), int(parent_post_id))
+        key = (_pid(tid), _pid(parent_post_id))
         normalized = self._normalize_comment_text(text)
         if not normalized:
             return
@@ -464,7 +476,7 @@ class Agent:
     def _build_comment_client_action_id(self, tid: int, parent_post_id: int, text: str) -> str:
         dedupe_key = self._comment_dedupe_key(text)
         run_id = str(getattr(self, "memory_run_id", "") or "no_run")
-        base = f"{run_id}|{int(self.user_id)}|{int(tid)}|{int(parent_post_id)}|{dedupe_key}"
+        base = f"{run_id}|{_pid(self.user_id)}|{_pid(tid)}|{_pid(parent_post_id)}|{dedupe_key}"
         digest = hashlib.sha1(base.encode("utf-8")).hexdigest()
         return f"cmt_{digest[:40]}"
 
@@ -1041,12 +1053,12 @@ class Agent:
         ordered_index = ordered_index or {}
 
         try:
-            post_id = int(node.get("post_id"))
+            post_id = _pid(node.get("post_id"))
         except Exception:
             post_id = None
         parent_post_id = node.get("comment_to", -1)
         try:
-            parent_post_id = int(parent_post_id) if parent_post_id not in (None, "") else -1
+            parent_post_id = _pid(parent_post_id) if parent_post_id not in (None, "") else -1
         except Exception:
             parent_post_id = -1
 
@@ -1058,7 +1070,7 @@ class Agent:
             if not isinstance(candidate, dict):
                 return
             try:
-                cand_id = int(candidate.get("post_id"))
+                cand_id = _pid(candidate.get("post_id"))
             except Exception:
                 cand_id = None
             if cand_id is None or cand_id == post_id or cand_id in nearby_seen:
@@ -1082,13 +1094,13 @@ class Agent:
         for near_node in nearby_nodes:
             near_depth = 1
             try:
-                near_pid = int(near_node.get("post_id"))
+                near_pid = _pid(near_node.get("post_id"))
             except Exception:
                 near_pid = None
             if (
                 near_pid is not None
                 and thread_root_id is not None
-                and near_pid == int(thread_root_id)
+                and near_pid == _pid(thread_root_id)
             ):
                 near_depth = 0
             near_basic = self._forum_basic_text_quality(near_node.get("text", ""), depth=near_depth)
@@ -1136,14 +1148,14 @@ class Agent:
             "filtered_redundant_candidates": 0,
         }
         try:
-            root_id = int(thread_root_id) if thread_root_id is not None else None
+            root_id = _pid(thread_root_id) if thread_root_id is not None else None
         except Exception:
             root_id = None
 
         for candidate in candidates or []:
             node = candidate.get("node") or {}
             try:
-                post_id = int(node.get("post_id"))
+                post_id = _pid(node.get("post_id"))
             except Exception:
                 post_id = None
             depth = candidate.get("depth")
@@ -1254,9 +1266,9 @@ class Agent:
                     "run_id": getattr(self, "memory_run_id", None),
                     "agent_user_id": int(getattr(self, "user_id", -1) or -1),
                     "agent_name": getattr(self, "name", None),
-                    "tid": int(tid),
-                    "post_id": int(post_id),
-                    "thread_root_id": int(thread_root_id) if thread_root_id is not None else None,
+                    "tid": _pid(tid),
+                    "post_id": _pid(post_id),
+                    "thread_root_id": _pid(thread_root_id) if thread_root_id is not None else None,
                     "reply_depth": int(reply_depth or 0),
                     "selected_style": style_selection.get("selected_style"),
                     "available_styles": style_selection.get("available_styles") or [],
@@ -1350,7 +1362,7 @@ class Agent:
             text = text[: max_chars - 3].rstrip() + "..."
         indent = "  " * max(0, int(depth))
         try:
-            pid = int(node.get("post_id"))
+            pid = _pid(node.get("post_id"))
         except Exception:
             pid = node.get("post_id")
         return f"{indent}- (id {pid}) @{username}: {text}"
@@ -1365,7 +1377,7 @@ class Agent:
         order_ids = []
         for p in posts or []:
             try:
-                pid = int(p.get("post_id"))
+                pid = _pid(p.get("post_id"))
             except Exception:
                 continue
             if pid in by_id:
@@ -1373,7 +1385,7 @@ class Agent:
             by_id[pid] = p
             order_ids.append(pid)
 
-        root_id = int(thread_root_id) if thread_root_id is not None else None
+        root_id = _pid(thread_root_id) if thread_root_id is not None else None
         if root_id is None:
             root_id = order_ids[0] if order_ids else None
         if root_id is None:
@@ -1387,7 +1399,7 @@ class Agent:
             if parent in (-1, None):
                 parent = root_id
             try:
-                parent = int(parent)
+                parent = _pid(parent)
             except Exception:
                 parent = root_id
             if parent not in by_id and parent != root_id:
@@ -1424,13 +1436,13 @@ class Agent:
         children_by_parent = {}
 
         try:
-            root_id = int(thread_root_id) if thread_root_id is not None else None
+            root_id = _pid(thread_root_id) if thread_root_id is not None else None
         except Exception:
             root_id = None
 
         for p in posts or []:
             try:
-                pid = int((p or {}).get("post_id"))
+                pid = _pid((p or {}).get("post_id"))
             except Exception:
                 continue
             if pid in node_by_id:
@@ -1444,7 +1456,7 @@ class Agent:
             if parent in (-1, None):
                 parent = root_id
             try:
-                parent = int(parent) if parent is not None else root_id
+                parent = _pid(parent) if parent is not None else root_id
             except Exception:
                 parent = root_id
             if parent not in node_by_id and parent != root_id:
@@ -1457,7 +1469,7 @@ class Agent:
         depth_by_post_id = {}
         for idx, (node, depth) in enumerate(ordered_pairs):
             try:
-                pid = int((node or {}).get("post_id"))
+                pid = _pid((node or {}).get("post_id"))
             except Exception:
                 continue
             ordered_nodes.append(node)
@@ -1732,7 +1744,7 @@ class Agent:
         )
 
     def _append_stress_level_to_prompt(self, *, base_prompt: str, tid: int):
-        stress_block = self._stress_prompt_block(int(tid))
+        stress_block = self._stress_prompt_block(_pid(tid))
         if not stress_block:
             return base_prompt
         return f"{base_prompt}\n\n{stress_block}"
@@ -1751,7 +1763,7 @@ class Agent:
     def _get_active_system_messages(self, tid):
         response = self._post_json_api(
             "get_active_system_messages",
-            {"user_id": int(self.user_id), "tid": int(tid)},
+            {"user_id": _pid(self.user_id), "tid": _pid(tid)},
         )
         payload = self._decode_json_response(response, default=[])
         if not isinstance(payload, list):
