@@ -26,6 +26,10 @@ FORBIDDEN_ROOTS = {
 # a declared dependency, like the reference's ``yclient-memory`` (requirements-memory.txt): used, not copied. It must stay
 # optional at import time (the reference falls back to legacy helpers without it), see the test below.
 DECLARED_OPTIONAL = {"yclient_memory"}
+# the federation SDK (repository YFederation, requirements-federation.txt) is optional too: nothing imports it unless the
+# federation is on, and the one module that needs it at import time is loaded by ``federation.build_gate`` only
+DECLARED_SDK = {"ysocial_federation"}
+SDK_MODULES = {"YForum/YServer/federation/adapter.py"}
 # tools/ is the F0 tooling that drives the frozen reference stack (record_golden.py, run_baseline.py): it imports
 # the reference on purpose and is not part of the run time. Everything else is scanned.
 SKIP_DIRS = {".git", "__pycache__", ".venv", "build", "dist", "golden", "tools"}
@@ -82,7 +86,11 @@ def test_importing_every_module_pulls_in_no_forbidden_package():
         "import importlib, pkgutil, sys\n"
         "import YForum\n"
         "for m in pkgutil.walk_packages(YForum.__path__, 'YForum.'):\n"
-        "    importlib.import_module(m.name)\n"
+        "    try:\n"
+        "        importlib.import_module(m.name)\n"
+        "    except ImportError as exc:\n"
+        f"        if (exc.name or '').split('.')[0] not in {sorted(DECLARED_SDK)!r}:\n"
+        "            raise\n"
         f"bad = sorted({{n.split('.')[0] for n in sys.modules}} & set({sorted(FORBIDDEN_ROOTS)!r}))\n"
         "print(','.join(bad))\n"
         "sys.exit(1 if bad else 0)\n"
@@ -96,7 +104,7 @@ def test_importing_every_module_pulls_in_no_forbidden_package():
     assert result.returncode == 0, result.stdout + result.stderr
 
 
-def _guarded_imports(path):
+def _guarded_imports(path, optional=None):
     """Imports of the declared optional packages that are not inside ``try`` or a function (they would break the import)."""
     tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
     unguarded = []
@@ -106,7 +114,7 @@ def _guarded_imports(path):
             inside = guarded or isinstance(child, (ast.Try, ast.FunctionDef, ast.AsyncFunctionDef))
             if isinstance(child, (ast.Import, ast.ImportFrom)) and not guarded:
                 roots = set(imported_roots(ast.unparse(child)))
-                if roots & DECLARED_OPTIONAL:
+                if roots & (optional or DECLARED_OPTIONAL):
                     unguarded.append(f"{path.relative_to(REPO_ROOT)}:{child.lineno}")
             visit(child, inside)
 
@@ -128,3 +136,19 @@ def test_the_declared_memory_package_is_imported_only_where_its_absence_is_handl
 def test_the_declared_memory_package_is_in_a_requirements_file():
     text = (REPO_ROOT / "requirements-memory.txt").read_text(encoding="utf-8")
     assert any(line.strip().startswith("yclient-memory") for line in text.splitlines())
+
+
+def test_the_federation_sdk_is_imported_only_where_its_absence_is_handled():
+    offenders = [
+        line
+        for path in _python_files()
+        if "tests" not in path.relative_to(REPO_ROOT).parts
+        and str(path.relative_to(REPO_ROOT)) not in SDK_MODULES
+        for line in _guarded_imports(path, DECLARED_SDK)
+    ]
+    assert offenders == []
+
+
+def test_the_federation_sdk_is_in_a_requirements_file():
+    text = (REPO_ROOT / "requirements-federation.txt").read_text(encoding="utf-8")
+    assert any("ysocial" in line and "federation" in line.lower() for line in text.splitlines())

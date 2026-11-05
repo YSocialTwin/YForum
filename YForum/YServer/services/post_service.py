@@ -137,6 +137,15 @@ class PostService:
                 thread_id=post_id,
             )
         )
+        # federation (opt-in): the agent or the person chose to cross-post this post; without a federation the field is ignored
+        adapter = self.config.extra.get("federation_adapter")
+        if data.get("crosspost") and adapter is not None:
+            targets = data.get("crosspost_to")
+            (
+                adapter.mark_for_export(post_id, targets)
+                if isinstance(targets, list)
+                else adapter.mark_for_export(post_id)
+            )
         self._annotate_toxicity(post_id, text)
         sentiment = self._sentiment(text)
         for topic_id in topics:

@@ -28,7 +28,9 @@ from YForum.YServer.coordination import (
     ClientManager,
     RoundManager,
 )
+from YForum.YServer.database_adapter import DAY_ORIGIN_OFFSET
 from YForum.YServer.database_service import DatabaseManager
+from YForum.YServer.federation.visibility import HIDING_ROUTES, NoFederationService, hiding
 from YForum.YServer.logging_utils import (
     JsonFormatter,
     RawFormatter,
@@ -115,6 +117,14 @@ class ForumServerCore:
             self.logger,
         )
         self.action_router = ActionRouter(self.services, self.logger)
+        # federation (F11, opt-in): off, nothing of it is imported and the server is a single forum (INV-01)
+        self._federation_gate = None
+        self._federation_adapter = None
+        self.federation_service = NoFederationService()
+        if (self.simulation_config.get("federation") or {}).get("enabled"):
+            from YForum.YServer.federation import build_gate
+
+            self._federation_gate = build_gate(self, self.simulation_config)
         self._shutdown_hook = self._actor_exit_hook()
         # clients that finished their planned days (not the stale ones): they still count for min_to_start (Q-11)
         self._finished_clients: set = set()
@@ -241,6 +251,8 @@ class ForumServerCore:
         if result:
             self._finished_clients.add(client_id)
         self._check_barrier_and_advance()
+        if self._federation_gate is not None and not self.client_manager.get_active_clients():
+            self._federation_gate.on_finished()
         return result
 
     @log_server_request
@@ -409,8 +421,39 @@ class ForumServerCore:
         )
         if not should_advance:
             return
+        gate = self._federation_gate
+        if gate is not None and not gate.on_barrier_ready(self._federation_round()):
+            return  # the coordinator holds the round back; get_instruction asks again
         self.round_manager.advance_simulation()
         self.client_manager.clear_submitted_clients()
+        if gate is not None:
+            gate.on_round_opened(self._federation_round())
+
+    # ------------------------------------------------------------ federation (F11)
+
+    def _federation_round(self):
+        """The round the gate is told: the stored clock of the rounds table (base 0), as the reference reports it."""
+        return (self.day - DAY_ORIGIN_OFFSET, self.slot - DAY_ORIGIN_OFFSET)
+
+    def federation_inactive_users(self, data=None):
+        """``GET /federation/inactive_users``."""
+        return self.federation_service.inactive_users(data)
+
+    def federation_destinations(self, data=None):
+        """``GET /federation/destinations``."""
+        return self.federation_service.destinations(data)
+
+    def federation_provisioned(self, data=None):
+        """``GET /federation/provisioned``."""
+        return self.federation_service.provisioned(data)
+
+    def federation_provisioned_adopted(self, data=None):
+        """``POST /federation/provisioned/adopted``."""
+        return self.federation_service.provisioned_adopted(data)
+
+    def federation_attention(self, data=None):
+        """``GET /federation/attention``."""
+        return self.federation_service.attention(data)
 
 
 # methods named after the routes of the reference: (method, service, service method)
@@ -483,7 +526,12 @@ SERVICE_METHODS = (
 
 def _service_method(name: str, service: str, method: str):
     def call(self, data=None):
-        return getattr(getattr(self.services, service), method)(data)
+        target = getattr(getattr(self.services, service), method)
+        if name in HIDING_ROUTES and self._federation_adapter is not None:
+            # the accounts that are dormant or left on the federation are left out of what the agents see
+            with hiding(self._federation_adapter.inactive_user_ids()):
+                return target(data)
+        return target(data)
 
     call.__name__ = name
     call.__qualname__ = f"ForumServerCore.{name}"

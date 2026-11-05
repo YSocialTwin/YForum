@@ -20,19 +20,24 @@ class PostProcessor(BaseActionProcessor):
         topics = list(payload.get("topics") or [])
         if payload.get("topic") and payload["topic"] not in topics:
             topics.append(payload["topic"])
+        body = {
+            "user_id": action.agent_id,
+            "tweet": payload.get("content") or payload.get("tweet"),
+            "tid": context.current_round_id,
+            "topics": topics,
+            "hashtags": payload.get("hashtags"),
+            "mentions": payload.get("mentions"),
+            "emotions": payload.get("emotions"),
+        }
+        for key in (
+            "crosspost",
+            "crosspost_to",
+        ):  # federation (F11): where the author wants the post to be seen too
+            if key in payload:
+                body[key] = payload[key]
         return self.run(
             action,
             context,
-            lambda: self.services.post_service.create_post(
-                {
-                    "user_id": action.agent_id,
-                    "tweet": payload.get("content") or payload.get("tweet"),
-                    "tid": context.current_round_id,
-                    "topics": topics,
-                    "hashtags": payload.get("hashtags"),
-                    "mentions": payload.get("mentions"),
-                    "emotions": payload.get("emotions"),
-                }
-            ),
+            lambda: self.services.post_service.create_post(body),
             "post_id",
         )

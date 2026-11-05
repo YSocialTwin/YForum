@@ -1,0 +1,2 @@
+# The federation SDK (optional: without it YForum is a single forum and the federation tests are skipped).
+ysocial-federation @ git+https://github.com/YSocialTwin/YFederation

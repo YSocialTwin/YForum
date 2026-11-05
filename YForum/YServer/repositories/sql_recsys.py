@@ -25,6 +25,7 @@ from YForum.YServer.classes.models import (
     User_interest,
     User_mgmt,
 )
+from YForum.YServer.federation.hidden import current_hidden
 from YForum.YServer.recommendation.types import PostFilter, sql_limit
 from YForum.YServer.repositories.base_repository import RecsysRepository
 from YForum.YServer.repositories.sql_base import SQLRepository
@@ -130,7 +131,16 @@ class SQLRecsysRepository(SQLRepository, RecsysRepository):
             stmt = stmt.where(P.c.user_id.in_(flt.pages))
         if flt.top_level:
             stmt = stmt.where(P.c.comment_to == NO_VALUE)
+        hidden = current_hidden()  # federation: the accounts that are dormant or left are not seen
+        if hidden:
+            stmt = stmt.where(P.c.user_id.not_in(hidden))
         return stmt
+
+    @staticmethod
+    def _not_hidden(column):
+        """The condition that leaves out the accounts of the federation that are not active (none without a federation)."""
+        hidden = current_hidden()
+        return (column.not_in(hidden),) if hidden else ()
 
     # ------------------------------------------------------------- RecsysRepository
 
@@ -376,7 +386,10 @@ class SQLRecsysRepository(SQLRepository, RecsysRepository):
             return []
         with self.session() as session:
             first = session.scalar(
-                select(U.c.id).where(U.c.id != str(user_id)).order_by(U.c.seq).limit(1)
+                select(U.c.id)
+                .where(U.c.id != str(user_id), *self._not_hidden(U.c.id))
+                .order_by(U.c.seq)
+                .limit(1)
             )
         return [first] if first is not None else []
 
@@ -410,7 +423,7 @@ class SQLRecsysRepository(SQLRepository, RecsysRepository):
             first = (
                 select(PH.c.hashtag_id, func.min(P.c.seq).label("first"))
                 .select_from(PH.join(P, P.c.id == PH.c.post_id))
-                .where(PH.c.hashtag_id.in_(used))
+                .where(PH.c.hashtag_id.in_(used), *self._not_hidden(P.c.user_id))
                 .group_by(PH.c.hashtag_id)
                 .order_by("first", PH.c.hashtag_id)
             )
@@ -426,7 +439,11 @@ class SQLRecsysRepository(SQLRepository, RecsysRepository):
             stmt = (
                 select(PH.c.post_id)
                 .select_from(PH.join(P, P.c.id == PH.c.post_id))
-                .where(PH.c.hashtag_id.in_(list(hashtag_ids)), P.c.user_id != str(user_id))
+                .where(
+                    PH.c.hashtag_id.in_(list(hashtag_ids)),
+                    P.c.user_id != str(user_id),
+                    *self._not_hidden(P.c.user_id),
+                )
             )
             stmt = self._visible(session, stmt, P.c.round, visibility)
             return list(session.scalars(stmt))
@@ -434,6 +451,9 @@ class SQLRecsysRepository(SQLRepository, RecsysRepository):
     def open_mentions(self, user_id, visibility) -> List[Dict[str, Any]]:
         with self.session() as session:
             stmt = select(M.c.id, M.c.post_id).where(M.c.user_id == str(user_id), M.c.answered == 0)
+            hidden = current_hidden()
+            if hidden:  # the mentions in the posts of an account that is not seen are not offered
+                stmt = stmt.where(M.c.post_id.not_in(select(P.c.id).where(P.c.user_id.in_(hidden))))
             stmt = self._visible(session, stmt.select_from(M), M.c.round, visibility).order_by(
                 M.c.seq
             )
@@ -450,7 +470,9 @@ class SQLRecsysRepository(SQLRepository, RecsysRepository):
 
     def user_ids_in_order(self) -> List[str]:
         with self.session() as session:
-            return list(session.scalars(select(U.c.id).order_by(U.c.seq)))
+            return list(
+                session.scalars(select(U.c.id).where(*self._not_hidden(U.c.id)).order_by(U.c.seq))
+            )
 
     def user_leanings(self, user_ids) -> Dict[str, Optional[str]]:
         found: Dict[str, Optional[str]] = {}
@@ -469,7 +491,11 @@ class SQLRecsysRepository(SQLRepository, RecsysRepository):
         stmt = (
             select(F.c.follower_id, total.label("total"))
             .select_from(F.join(U, U.c.id == F.c.follower_id))
-            .where(F.c.action == "follow")
+            .where(
+                F.c.action == "follow",
+                *self._not_hidden(F.c.user_id),
+                *self._not_hidden(F.c.follower_id),
+            )
             .group_by(F.c.follower_id, U.c.seq)
             .order_by(total.desc(), U.c.seq.desc())
         )
@@ -486,7 +512,10 @@ class SQLRecsysRepository(SQLRepository, RecsysRepository):
             for start in range(0, len(ids), self.CHUNK):
                 part = ids[start : start + self.CHUNK]
                 stmt = select(F.c.seq, F.c.user_id, F.c.follower_id).where(
-                    F.c.user_id.in_(part), F.c.action == "follow"
+                    F.c.user_id.in_(part),
+                    F.c.action == "follow",
+                    *self._not_hidden(F.c.user_id),
+                    *self._not_hidden(F.c.follower_id),
                 )
                 rows.extend(tuple(row) for row in session.execute(stmt))
         rows.sort()
