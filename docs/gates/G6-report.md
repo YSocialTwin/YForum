@@ -1,6 +1,8 @@
 # Rapporto del gate G6 (decide la persona)
 
-Esito di G6: **in attesa della persona**. Controlli automatici: **PASS**. Fase F6: livello LLM e agenti a modello linguistico. Commit `506a3c9`, 2026-11-05 (UTC).
+Esito di G6: **go dato dalla persona**. Controlli automatici: **PASS**. Fase F6: livello LLM e agenti a modello linguistico. Commit `b64f274`, 2026-11-05 (UTC).
+
+**Decisione della persona** (`docs/gates/G6-decision.md`): G6: go dato dalla persona il 2026-11-05 con "procedi"; l'esito della lettura alla cieca non è stato comunicato nel messaggio.
 
 Generato da `scripts/run_gate_tests.sh G6`; non si modifica a mano. G6 non è automatico: lo script valuta i criteri misurabili e non dice mai "superato"; la lettura alla cieca è della persona (protocollo in `docs/pilot.md`).
 
@@ -9,20 +11,20 @@ Generato da `scripts/run_gate_tests.sh G6`; non si modifica a mano. G6 non è au
 | Controllo | Esito | Evidenza |
 |---|---|---|
 | Lint come nella CI (flake8, black, isort) | PASS | `lint passed` |
-| Hash SHA-256 dei prompt resi: 200 contesti fissi uguali a quelli del riferimento (tests/golden/prompt_hashes.json) | PASS | `214 passed, 39 skipped in 0.32s` |
-| Test portati dal riferimento (test_forum_reply_quality, test_length_enforcement, test_prompt_render_equivalence, test_prompt_store, test_protocol_tokens, test_system_message_prompting, test_langchain_autogen_compat in tests/test_llm_direct.py) | PASS | `52 passed, 39 skipped in 0.49s` |
-| Test dell'agente a modello linguistico e dei suoi generatori (stub deterministico) | PASS | `59 passed in 8.26s` |
+| Hash SHA-256 dei prompt resi: 200 contesti fissi uguali a quelli del riferimento (tests/golden/prompt_hashes.json) | PASS | `214 passed, 39 skipped in 0.65s` |
+| Test portati dal riferimento (test_forum_reply_quality, test_length_enforcement, test_prompt_render_equivalence, test_prompt_store, test_protocol_tokens, test_system_message_prompting, test_langchain_autogen_compat in tests/test_llm_direct.py) | PASS | `52 passed, 39 skipped in 0.99s` |
+| Test dell'agente a modello linguistico e dei suoi generatori (stub deterministico) | PASS | `59 passed in 11.27s` |
 | docs/parity/llm-calls.md aggiornata e con ogni punto di chiamata del riferimento | PASS | `` |
-| Test della CI, parte A (marker unit e integration) | PASS | `165 passed, 2 skipped in 12.81s` |
-| Test della CI, parte B | PASS | `576 passed, 41 skipped, 4 deselected in 21.31s` |
-| Test della CI, parte B2 (differenziale dei recommender a 100 utenti e variante Redis) | PASS | `17 passed, 46 deselected in 90.16s (0:01:30)` |
-| Test della CI, parte C | PASS | `202 passed, 10 skipped, 6 deselected in 11.31s` |
-| Provenienza (hash dei file copiati, tabella) e indipendenza | PASS | `117 passed in 3.05s` |
-| Pilota YForum: 100 agenti LLM x 3 giorni, modello reale (qwen3:4b-instruct), nessuna azione rifiutata | PASS | `segments: 3 rejected: 0` |
-| Pilota riferimento: 100 agenti LLM x 3 giorni (YServerReddit + YClientReddit), stesso modello | PASS | `[stub_model seed=1] wall=2265.0s posts=22 comments=75 reactions=100 follows=9 requests=9927 llm_calls=0 fp=3f2bc151d198` |
+| Test della CI, parte A (marker unit e integration) | PASS | `175 passed in 47.96s` |
+| Test della CI, parte B | PASS | `609 passed, 42 skipped, 4 deselected in 26.06s` |
+| Test della CI, parte B2 (differenziale dei recommender a 100 utenti e variante Redis) | PASS | `17 passed, 46 deselected in 93.63s (0:01:33)` |
+| Test della CI, parte C | PASS | `221 passed, 10 skipped, 6 deselected in 13.77s` |
+| Provenienza (hash dei file copiati, tabella) e indipendenza | PASS | `125 passed in 3.13s` |
+| Pilota YForum: 100 agenti LLM x 3 giorni, stub deterministico (non adatto alla lettura alla cieca), nessuna azione rifiutata | PASS | `segments: 3 rejected: 0` |
+| Pilota riferimento: 100 agenti LLM x 3 giorni (YServerReddit + YClientReddit), stesso modello | PASS | `reference run present: passed` |
 | Esportazione alla cieca: 20 thread YForum + 20 del riferimento, mescolati e anonimizzati, con file chiave | PASS | `40 threads, yforum: 20` |
-| parity_status: nessuna rotta di una fase chiusa e rossa | PASS | `42 routes verde, 31 non ancora` |
-| Test su Ray (marker ray, un cluster alla volta): G1-G5 | PASS | `9 passed, 1060 deselected in 125.64s (0:02:05)` |
+| parity_status: nessuna rotta di una fase chiusa e rossa | PASS | `42 routes verde, 30 non ancora` |
+| Test su Ray (marker ray, un cluster alla volta): G1-G5 | PASS | `9 passed, 1121 deselected in 94.93s (0:01:34)` |
 | Nessun processo Ray orfano | PASS | `0 nuovi processi` |
 
 ## Criteri di G6, uno per uno
@@ -31,12 +33,13 @@ Generato da `scripts/run_gate_tests.sh G6`; non si modifica a mano. G6 non è au
 |---|---|---|
 | Gli hash dei prompt resi coincidono con il riferimento (200 contesti fissi) | soddisfatto | `tests/test_prompt_equivalence.py`; un prompt diverso anche di un carattere senza deviazione approvata è no-go |
 | I test portati passano | soddisfatto | elenco nel controllo "Test portati" |
-| Il pilota (100 agenti x 3 giorni) termina senza errori | soddisfatto | tipo di pilota: modello reale (qwen3:4b-instruct) |
-| La lettura alla cieca (20 + 20 thread) non distingue sistematicamente | **in attesa della persona** | materiale: `blind/blind_threads.md` e chiave `blind/blind_key.json` nella cartella delle esecuzioni (`YF_G6_RUNS`, di norma `$YF_G6_STATE/runs`) (da aprire dopo la lettura); pilota con modello reale: sì |
-| Nessuna deviazione approvata mancante | **in attesa della persona** | DV-6 DV-7 : `docs/parity/deviations.md` |
+| Il pilota (100 agenti x 3 giorni) termina senza errori | soddisfatto | tipo di pilota: stub deterministico (non adatto alla lettura alla cieca) |
+| La lettura alla cieca (20 + 20 thread) non distingue sistematicamente | go dato dalla persona il 2026-11-05 ("procedi"); l'esito della lettura non è stato comunicato nel messaggio | materiale: `blind/blind_threads.md` e chiave `blind/blind_key.json` nella cartella delle esecuzioni (`YF_G6_RUNS`, di norma `$YF_G6_STATE/runs`) (da aprire dopo la lettura); pilota con modello reale: no |
+| Nessuna deviazione approvata mancante | nessuna in attesa | nessuna: `docs/parity/deviations.md` |
 
 ## Note
 
+- Chiamate al modello: con un endpoint reale (`YF_G6_LLM_URL`) il numero di chiamate **non è contato** (solo lo stub conta le proprie: nelle esecuzioni con un modello reale il campo `llm_calls` del riferimento è "non contato", non 0).
 - Se il pilota è col stub, la lettura alla cieca non è significativa: va rifatta con un modello locale (`YF_G6_LLM_URL`, `YF_G6_LLM_MODEL`, vedi `docs/pilot.md`).
 - Limiti dichiarati di F6 (memoria, affetto proattivo, stress, opinioni, immagini, notizie, servizio Ray/bilanciatore non collegati): `docs/parity/llm-calls.md` e `docs/parity/deviations.md`.
 
@@ -50,8 +53,8 @@ F2    fatta           2        2  G2 (persona): Modello dati, migrazioni, config
 F3    fatta          21       21  G3 (persona): Servizi server e processori di azione (nucleo)
 F4    fatta           4        4  G4 (automatico): Recommender di contenuti e di follow
 F5    fatta           8        8  G5 (automatico): Client, popolazione, scheduler, agenti rule-based
-F6    in corso        0        0  G6 (persona): Livello LLM, prompt, agenti LLM
-F7    da fare         1        0  G7 (automatico): Annotazioni
+F6    fatta           0        0  G6 (persona): Livello LLM, prompt, agenti LLM
+F7    in corso        1        0  G7 (automatico): Annotazioni
 F8    da fare         7        0  G8 (automatico): Interessi, opinion dynamics, stress/reward, churn, voting
 F9    da fare        11        0  G9 (automatico): Memoria degli agenti e log delle decisioni
 F10   da fare         7        0  G10 (automatico): Notizie (RSS) e immagini
@@ -66,7 +69,7 @@ Route                             Phase Status      Tests
 /get_post                         F3    verde       test_post_service.py, test_forum_content_contracts.py, test_thread_properties.py, test_concurrent_writers.py, test_golden_replay.py
 /get_post_topics                  F5    verde       test_interest_service.py
 /get_post_topics_name             F5    verde       test_interest_service.py
-/get_sentiment                    F7    non ancora  -
+/get_sentiment                    F7    in corso    test_annotation_differential.py
 /get_thread_root                  F3    verde       test_post_service.py, test_forum_content_contracts.py, test_thread_properties.py, test_concurrent_writers.py, test_golden_replay.py
 /get_thread_tree                  F3    verde       test_post_service.py, test_forum_content_contracts.py, test_thread_properties.py, test_concurrent_writers.py, test_golden_replay.py
 /get_topics                       F5    verde       test_interest_service.py
