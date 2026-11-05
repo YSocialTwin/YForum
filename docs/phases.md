@@ -12,7 +12,7 @@ i gate "persona" aspettano il go esplicito, quelli "automatico" proseguono se tu
 | F3 | Servizi server e processori di azione (nucleo) | G3 (persona) | fatta |
 | F4 | Recommender di contenuti e di follow | G4 (automatico) | fatta |
 | F5 | Client, popolazione, scheduler, agenti rule-based | G5 (automatico) | fatta |
-| F6 | Livello LLM, prompt, agenti LLM | G6 (persona) | in corso: codice e controlli automatici pronti, G6 in attesa della persona |
+| F6 | Livello LLM, prompt, agenti LLM | G6 (persona) | in corso |
 | F7 | Annotazioni | G7 (automatico) | da fare |
 | F8 | Interessi, opinion dynamics, stress/reward, churn, voting | G8 (automatico) | da fare |
 | F9 | Memoria degli agenti e log delle decisioni | G9 (automatico) | da fare |
@@ -20,6 +20,8 @@ i gate "persona" aspettano il go esplicito, quelli "automatico" proseguono se tu
 | F11 | Federazione e partecipanti umani | G11 (persona) | da fare |
 | F12 | Integrazione con YWeb e distribuzione | G12 (persona) | da fare |
 | F13 | Campagna di equivalenza, prestazioni, documentazione, release candidate | G13 (persona) | da fare |
+
+Note sullo stato: F6 è "in corso" finché la persona non decide G6 (codice e controlli automatici pronti, lettura alla cieca in attesa: `docs/gates/G6-report.md`). La colonna *Stato* deve contenere solo uno dei tre valori.
 
 Il campo `phase` di `docs/parity/routes.csv` assegna ogni rotta del riferimento a una fase;
 `scripts/parity_status.py` conta le rotte delle fasi `fatta`.

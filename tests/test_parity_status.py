@@ -159,3 +159,12 @@ def test_the_real_repository_is_consistent():
             assert row["status"] == "verde", row
         elif state[row["phase"]] == "da fare":
             assert row["status"] == "non ancora", row
+
+
+def test_every_status_of_the_real_phases_file_is_one_of_the_three():
+    sys.path.insert(0, str(REPO_ROOT / "scripts"))
+    import parity_status
+
+    phases = parity_status.read_phases(REPO_ROOT / "docs" / "phases.md")
+    assert len(phases) == 14
+    assert [p["phase"] for p in phases if p["status"] not in parity_status.STATUSES] == []
