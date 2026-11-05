@@ -6,7 +6,8 @@ valid root. ``client_action_id`` makes a comment idempotent per author, and ``de
 the same parent in the same round; both answer with the id of the comment that already exists and ``deduped: true``.
 
 Annotations follow the reference configuration: emotions, sentiment and toxicity are written only when their flag is
-on (``ServiceConfig``); toxicity belongs to F7 and is not computed here. The answers carry the id of the row created
+on (``ServiceConfig``). Sentiment (VADER) is computed in the request; toxicity goes to the annotation pool
+(``YForum.YServer.annotation``), which writes the rows in arrival order before the batch is acknowledged. The answers carry the id of the row created
 (``post_id``/``comment_id``): the reference hides the id of a post, the adapter of the traces removes it.
 """
 
@@ -27,12 +28,12 @@ MAX_TEXT = 4000
 
 
 def default_sentiment(text: str) -> Optional[Dict[str, float]]:
-    """VADER polarity scores of a text, None when the package is not installed (the annotations are F7)."""
-    try:
-        from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
-    except ImportError:
+    """VADER polarity scores of a text (the reference function); ``None`` when nltk or its lexicon is unavailable."""
+    from YForum.YServer.annotation import textual_data
+
+    if not textual_data.vader_available():
         return None
-    return SentimentIntensityAnalyzer().polarity_scores(text)
+    return textual_data.vader_sentiment(text)
 
 
 def resolve_thread_root_id(repo, post: Optional[Dict[str, Any]]) -> Optional[str]:
@@ -62,6 +63,12 @@ class PostService:
         self.users = services.user_repo
         self.config = services.config
         self.logger = services.logger
+        self._services = services
+
+    def _annotate_toxicity(self, post_id: str, text: str) -> None:
+        annotator = getattr(self._services, "annotator", None)
+        if annotator is not None and self.config.toxicity_annotation:
+            annotator.submit_toxicity(post_id, text)
 
     # ------------------------------------------------------------------ helpers
 
@@ -130,6 +137,7 @@ class PostService:
                 thread_id=post_id,
             )
         )
+        self._annotate_toxicity(post_id, text)
         sentiment = self._sentiment(text)
         for topic_id in topics:
             self.repo.add_post_topic(post_id, topic_id)
@@ -230,6 +238,7 @@ class PostService:
         if rows:
             compound = rows[0]["compound"]
             parent_sentiment = "pos" if compound > 0.05 else "neg" if compound < -0.05 else "neu"
+        self._annotate_toxicity(comment_id, text)
         sentiment = self._sentiment(text)
         for topic_id in self.repo.get_post_topic_ids(root_id) if root_id else []:
             self.repo.add_post_topic(comment_id, topic_id)

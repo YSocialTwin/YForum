@@ -59,6 +59,28 @@ class InterestService:
             raise InvalidRequest("unknown round", 500)
         return self.repo.user_interest_counts(user_id, max(0, high - window), high)
 
+    def get_sentiment(self, data: Dict[str, Any]) -> List[Dict[str, str]]:
+        """``/get_sentiment``: the latest sentiment of the user on each named interest, thresholded at +-0.05."""
+        user_id = require_key(data, "user_id")
+        interests = require_key(data, "interests")
+        result = []
+        for interest in interests:
+            topic_id = self.repo.find_interest_id(interest)
+            if topic_id is None:
+                continue
+            row = self.posts.latest_sentiment(user_id, topic_id) if is_id(user_id) else None
+            if row is None:
+                continue
+            compound = row["compound"]
+            if compound > 0.05:
+                sentiment = "positive"
+            elif compound < -0.05:
+                sentiment = "negative"
+            else:
+                sentiment = "neutral"
+            result.append({"topic": interest, "sentiment": sentiment})
+        return result
+
     def topics_of_post(self, post_id: str) -> List[str]:
         """Topic ids of a post: its own, else those of the root of its thread (as ``/get_post_topics``)."""
         post = self.posts.get_post(post_id) if is_id(post_id) else None

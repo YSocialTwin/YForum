@@ -9,7 +9,7 @@ call has to exist with the same shape. Here:
 * a **write** route (``/post``, ``/comment``, ``/reaction``, ``/follow``, ``/report``, ``/set_user_interests``,
   ``/cast_preference``) does not reach the server: it appends an ``ActionDTO`` to the list the generator returns, and the
   round executor sends the batch (the same path as the rule-based agent, so ``apply_actions`` stays the only writer);
-* a route the server does not have yet (``get_sentiment``: F7; news: F8) answers 404 with an empty list, which the
+* a route the server does not have yet (news: F8) answers 404 with an empty list, which the
   reference code treats as "nothing there".
 
 One generator call at a time is bound (``bind``): the client is single-threaded inside an actor.

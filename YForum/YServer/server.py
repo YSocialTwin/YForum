@@ -285,6 +285,7 @@ class ForumServerCore:
             current_round_id=self.current_round_id, day=self.day, slot=self.slot
         )
         results = [self.action_router.route(action, context) for action in actions]
+        self.services.annotator.drain()  # the barrier waits for the annotations of the round (F7)
         accepted = sum(1 for result in results if result.success)
         self.logger.info(
             "Actions submitted",
@@ -320,7 +321,9 @@ class ForumServerCore:
         context = ActionContext(
             current_round_id=self.current_round_id, day=self.day, slot=self.slot
         )
-        return [self.action_router.route(action, context) for action in actions]
+        results = [self.action_router.route(action, context) for action in actions]
+        self.services.annotator.drain()  # the annotations of the batch are written before the answer (F7)
+        return results
 
     # ------------------------------------------------ services (route-named)
 
@@ -445,6 +448,8 @@ SERVICE_METHODS = (
     ("get_post_topics_name", "interest_service", "get_post_topics_name"),
     ("cast_preference", "interest_service", "cast_preference"),
     ("churn_agents", "interest_service", "churn_agents"),
+    # F7: annotations
+    ("get_sentiment", "interest_service", "get_sentiment"),
 )
 
 

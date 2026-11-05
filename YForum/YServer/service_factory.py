@@ -56,6 +56,9 @@ class ServiceConfig:
     sentiment_annotation: bool = False
     emotion_annotation: bool = False
     toxicity_annotation: bool = False
+    perspective_api: Optional[str] = None
+    annotation_workers: int = 2
+    annotation_queue: int = 64
     seed: int = 0
     sentiment_fn: Optional[Callable[[str], Dict[str, float]]] = None
     extra: Dict[str, Any] = field(default_factory=dict)
@@ -69,6 +72,9 @@ class ServiceConfig:
             sentiment_annotation=bool(merged.get("sentiment_annotation", False)),
             emotion_annotation=bool(merged.get("emotion_annotation", False)),
             toxicity_annotation=bool(merged.get("toxicity_annotation", False)),
+            perspective_api=merged.get("perspective_api") or None,
+            annotation_workers=int(merged.get("annotation_workers", 2)),
+            annotation_queue=int(merged.get("annotation_queue", 64)),
             seed=int(merged.get("seed", 0) or 0),
             extra=(
                 {"recsys_indexes": bool(merged["recsys_indexes"])}
@@ -152,4 +158,14 @@ def build_services(
     services.ensure_recsys_indexes()
     for attribute, module, name in SERVICE_SPECS:
         setattr(services, attribute, _load(module, name)(services))
+    from YForum.YServer.annotation.pool import AnnotationService
+
+    cfg = config or ServiceConfig()
+    services.annotator = AnnotationService(
+        cfg.toxicity_annotation,
+        services.post_repo.add_post_toxicity,
+        workers=cfg.annotation_workers,
+        queue_size=cfg.annotation_queue,
+        api_key=cfg.perspective_api,
+    )
     return services

@@ -29,6 +29,14 @@ class SQLInterestRepository(SQLRepository):
                 session.add(row)
             return row.iid
 
+    def find_interest_id(self, name: str) -> Optional[str]:
+        """Id of the first interest called ``name``; ``None`` when there is none (nothing is created)."""
+        with self.session() as session:
+            row = session.scalars(
+                select(Interests).where(Interests.interest == name).order_by(Interests.seq)
+            ).first()
+            return row.iid if row is not None else None
+
     def list_interests(self) -> List[Dict[str, Any]]:
         with self.session() as session:
             rows = session.execute(

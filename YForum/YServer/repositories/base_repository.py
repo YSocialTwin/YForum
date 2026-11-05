@@ -116,6 +116,14 @@ class PostRepository(BaseRepository):
         """Insert a sentiment row."""
 
     @abstractmethod
+    def latest_sentiment(self, user_id: str, topic_id: str) -> Optional[Dict[str, Any]]:
+        """The last sentiment row of a user on a topic (any kind), by insertion order."""
+
+    @abstractmethod
+    def add_post_toxicity(self, values: Dict[str, Any]) -> str:
+        """Insert a toxicity row (``post_id`` and the eight scores)."""
+
+    @abstractmethod
     def get_thread_posts(
         self, thread_root_id: str, limit: Optional[int] = None
     ) -> List[Dict[str, Any]]:

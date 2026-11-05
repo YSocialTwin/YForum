@@ -11,6 +11,8 @@ The reference is imported in this process on a database that already holds the d
 reference neither copies nor resets it). Nothing under the reference folder is written (no byte-code, the log goes
 beside the database). One process serves one database: the reference keeps its application in module globals.
 
+``YF_ORACLE_APP_CONFIG``: a JSON object merged into ``app.config`` (the annotation flags, which ``wsgi.py`` sets in the reference).
+
 ``YF_ORACLE_SQLITE_RANDOM_SEED``: when set, SQLite's ``random()`` is replaced on every connection by a seeded stream, so a
 run that depends on ``ORDER BY random()`` can be repeated; the tests compare the random parts by set membership.
 """
@@ -39,6 +41,10 @@ def main(argv) -> int:
     sys.dont_write_bytecode = True
 
     from y_server import app, db  # noqa: E402  (after the environment is set)
+
+    extra = os.environ.get("YF_ORACLE_APP_CONFIG")
+    if extra:  # e.g. {"sentiment_annotation": true}: the flags the reference reads from app.config (F7)
+        app.config.update(json.loads(extra))
 
     seed = os.environ.get("YF_ORACLE_SQLITE_RANDOM_SEED")
     if seed is not None:

@@ -17,6 +17,7 @@ from YForum.YServer.classes.models import (
     Post_hashtags,
     Post_Sentiment,
     Post_topics,
+    Post_Toxicity,
     Reactions,
     User_mgmt,
 )
@@ -142,6 +143,24 @@ class SQLPostRepository(SQLRepository, PostRepository):
         row_id = values.get("id") or new_id_for("post_sentiment")
         with self.session() as session:
             session.add(Post_Sentiment(**{**values, "id": row_id}))
+        return row_id
+
+    def latest_sentiment(self, user_id: str, topic_id: str) -> Optional[Dict[str, Any]]:
+        """The last sentiment row (any kind) of the user on a topic, by insertion order; ``None`` when there is none."""
+        with self.session() as session:
+            row = session.scalars(
+                select(Post_Sentiment)
+                .where(
+                    Post_Sentiment.user_id == str(user_id), Post_Sentiment.topic_id == str(topic_id)
+                )
+                .order_by(Post_Sentiment.seq.desc())
+            ).first()
+            return row_dict(row) if row is not None else None
+
+    def add_post_toxicity(self, values: Dict[str, Any]) -> str:
+        row_id = values.get("id") or new_id_for("post_toxicity")
+        with self.session() as session:
+            session.add(Post_Toxicity(**{**values, "id": row_id}))
         return row_id
 
     def get_thread_posts(self, thread_root_id: str, limit: Optional[int] = None):
