@@ -326,3 +326,18 @@ configurazione della simulazione o con `YFORUM_RECSYS_INDEXES=0`. Voce A-19 di `
 `scripts/schema_diff.py` la applica (regola A-19: indici non unici di `PERFORMANCE_INDEXES`, e confronta lo schema di un
 database dopo l'avvio). Una tabella o colonna assente (database vuoto) si salta; un errore nella creazione si registra e non
 ferma il server (le liste non dipendono dagli indici). DV-5 è chiusa quando le misure nella configurazione predefinita passano.
+
+## Q-29 — Rotte portate in avanti da F7/F8 a F5 (F5)
+
+L'agente rule-based del riferimento (`fake_base_agent.py`) usa rotte che `routes.csv` assegnava a F7 e F8: il post sceglie la sua comunità da
+`/get_user_interests`, dopo ogni azione l'agente aggiorna i suoi interessi con `/set_user_interests`, la rete e il churn usano `/churn`, il voto
+usa `/cast_preference`. Senza queste il ciclo completo di F5 (post con comunità, finestra di attenzione, churn) non gira.
+Perimetro minimo portato in F5 (colonna `phase` di `routes.csv` ora F5): `/set_interests`, `/set_user_interests`, `/get_user_interests`,
+`/get_post_topics`, `/get_post_topics_name`, `/get_topics`, `/churn`, `/cast_preference`; in più i metodi in batch `register_users` e `add_follows`
+(registrazione della popolazione e `network.csv`, senza rotta nel riferimento). Restano in F7: `/get_sentiment` (l'agente rule-based non ne usa il
+risultato: il testo è costante); in F8: opinioni, stress/reward, custom features. La finestra di `/get_user_interests` si misura in `rounds.seq` (Q-20).
+Gli aggiornamenti di interesse che il client del riferimento fa con `/set_user_interests` dopo post, commento e reazione diventano l'azione
+`SET_INTERESTS` (stesso effetto sulle righe di `user_interest`: una per argomento del post), accodata dopo l'azione che la causa.
+I generatori di news (`share_link`), immagini (`share_image`) e voto (`cast`) sono scritti ma restano inerti finché non esistono i pezzi lato
+server di F8/F10 (`cast` ha già il processore `CAST`; `SHARE_LINK` e `SHARE_IMAGE` non hanno processore e il router li rifiuta).
+Esito: provvisoria, approvata da Giulio il 2026-11-05 via "procedi con F5".

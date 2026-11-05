@@ -1,5 +1,5 @@
 # Provenance: adapted from YDating YDating/YServer/server.py (commit 7279981); coordination protocol of YSimulator YSimulator/YServer/server.py (commit 2fc1721).
-# Changes: clients, clock, barrier, heartbeats and request log; F3 adds the domain services (users, posts and threads, reactions, follows, reports, system messages), the action router and the route-named service methods; no humans, memory or federation yet; the database is opened by DatabaseManager (migrations, optional Redis) and the server exposes reset_experiment and change_database (Q-13); clients that finished count for min_to_start (Q-11); stale clients are dropped before every barrier check (Q-10); names YDating -> YForum
+# Changes: clients, clock, barrier, heartbeats and request log; F3 adds the domain services (users, posts and threads, reactions, follows, reports, system messages), the action router and the route-named service methods; no humans, memory or federation yet; the database is opened by DatabaseManager (migrations, optional Redis) and the server exposes reset_experiment and change_database (Q-13); clients that finished count for min_to_start (Q-11); stale clients are dropped before every barrier check (Q-10); F5: interest, vote and churn routes and the batch methods register_users and add_follows (Q-29); names YDating -> YForum
 """Orchestrator server of YForum: the Ray actor that owns the database and the clock.
 
 The server registers clients, hands out instructions (WAIT or PROCEED with the current day and slot), collects
@@ -312,6 +312,21 @@ class ForumServerCore:
 
     # ------------------------------------------------ services (route-named)
 
+    def register_users(self, batch: list) -> list:
+        """Register many users in one call (answers of ``/register``, in order): population start-up (F5)."""
+        return [self.services.user_service.register(item) for item in batch]
+
+    def add_follows(self, batch: list) -> int:
+        """Apply many follow edges (payloads of ``/follow``) in one call; the number that were accepted (F5)."""
+        done = 0
+        for item in batch:
+            try:
+                self.services.follow_service.add_follow(item)
+                done += 1
+            except Exception as exc:  # an edge that cannot be applied does not stop the others
+                self.logger.warning(f"follow edge refused: {exc}")
+        return done
+
     def get_post_community(self, post_id: str) -> Dict[str, Any]:
         """Topic ids and names (the community) of a post or comment."""
         return self.services.thread_service.get_post_community(post_id)
@@ -388,6 +403,15 @@ SERVICE_METHODS = (
     ("read_mentions", "recommendation_service", "read_mentions"),
     ("follow_suggestions", "recommendation_service", "follow_suggestions"),
     ("get_active_system_messages", "system_message_service", "get_active_system_messages"),
+    # brought forward from F7/F8 to F5 (Q-29)
+    ("set_interests", "interest_service", "set_interests"),
+    ("get_topics", "interest_service", "get_topics"),
+    ("set_user_interests", "interest_service", "set_user_interests"),
+    ("get_user_interests", "interest_service", "get_user_interests"),
+    ("get_post_topics", "interest_service", "get_post_topics"),
+    ("get_post_topics_name", "interest_service", "get_post_topics_name"),
+    ("cast_preference", "interest_service", "cast_preference"),
+    ("churn_agents", "interest_service", "churn_agents"),
 )
 
 

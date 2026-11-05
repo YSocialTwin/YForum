@@ -18,6 +18,7 @@ REPOSITORY_SPECS = [
     ("post_repo", "YForum.YServer.repositories.sql_post", "SQLPostRepository"),
     ("follow_repo", "YForum.YServer.repositories.sql_follow", "SQLFollowRepository"),
     ("recsys_repo", "YForum.YServer.repositories.sql_recsys", "SQLRecsysRepository"),
+    ("interest_repo", "YForum.YServer.repositories.sql_interest", "SQLInterestRepository"),
     ("report_repo", "YForum.YServer.repositories.sql_moderation", "SQLReportRepository"),
     (
         "system_message_repo",
@@ -39,6 +40,7 @@ SERVICE_SPECS = [
         "RecommendationService",
     ),
     ("report_service", "YForum.YServer.services.report_service", "ReportService"),
+    ("interest_service", "YForum.YServer.services.interest_service", "InterestService"),
     (
         "system_message_service",
         "YForum.YServer.services.system_message_service",

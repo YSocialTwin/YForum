@@ -1,5 +1,5 @@
 # Provenance: adapted from YSimulator YSimulator/YServer/action_processors/action_router.py (commit 2fc1721).
-# Changes: processors of the forum (POST, COMMENT, reactions, FOLLOW, UNFOLLOW, REPORT); an action type without a processor is rejected instead of being treated as a reaction; a plain dict is accepted as an action; names YSimulator -> YForum
+# Changes: F5: SET_INTERESTS and CAST; processors of the forum (POST, COMMENT, reactions, FOLLOW, UNFOLLOW, REPORT); an action type without a processor is rejected instead of being treated as a reaction; a plain dict is accepted as an action; names YSimulator -> YForum
 """Action router: dispatches each action to the processor of its type (Strategy pattern)."""
 
 import logging
@@ -13,6 +13,10 @@ from YForum.YServer.action_processors.base_processor import (
 )
 from YForum.YServer.action_processors.comment_processor import CommentProcessor
 from YForum.YServer.action_processors.follow_processor import FollowProcessor
+from YForum.YServer.action_processors.interest_processor import (
+    CastProcessor,
+    SetInterestsProcessor,
+)
 from YForum.YServer.action_processors.post_processor import PostProcessor
 from YForum.YServer.action_processors.reaction_processor import REACTION_TYPES, ReactionProcessor
 from YForum.YServer.action_processors.report_processor import ReportProcessor
@@ -44,6 +48,8 @@ class ActionRouter:
             "COMMENT": CommentProcessor(services, logger),
             "FOLLOW": FollowProcessor(services, logger),
             "UNFOLLOW": UnfollowProcessor(services, logger),
+            "SET_INTERESTS": SetInterestsProcessor(services, logger),
+            "CAST": CastProcessor(services, logger),
             "REPORT": ReportProcessor(services, logger),
             "REPORT_TOXIC": ReportProcessor(services, logger),
             "REPORT_OFFENSIVE": ReportProcessor(services, logger),

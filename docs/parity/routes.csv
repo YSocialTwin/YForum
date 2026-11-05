@@ -2,12 +2,12 @@ method,path,module,function,endpoint,request_fields,tables,optional_module,phase
 POST|GET,/comment,content_management,add_comment,add_comment,client_action_id compound emotions hashtags mentions neg neu perspective_api pos post_id text tid user_id,Emotions Hashtags Mentions Post Post_Sentiment Post_emotions Post_hashtags Post_topics User_mgmt,,F3,y_server/routes/content_management.py:1474
 POST,/get_active_system_messages,content_management,get_active_system_messages,get_active_system_messages,tid user_id,Rounds,,F3,y_server/routes/content_management.py:310
 POST|GET,/get_post,content_management,get_post,get_post,post_id,Post,,F3,y_server/routes/content_management.py:3116
-GET,/get_post_topics,content_management,get_post_topics,get_post_topics,post_id,Post Post_topics,,F7,y_server/routes/content_management.py:3230
-GET|POST,/get_post_topics_name,content_management,get_post_topics_name,get_post_topics_name,post_id,Interests Post Post_topics,,F7,y_server/routes/content_management.py:3052
+GET,/get_post_topics,content_management,get_post_topics,get_post_topics,post_id,Post Post_topics,,F5,y_server/routes/content_management.py:3230
+GET|POST,/get_post_topics_name,content_management,get_post_topics_name,get_post_topics_name,post_id,Interests Post Post_topics,,F5,y_server/routes/content_management.py:3052
 POST|GET,/get_sentiment,content_management,get_sentiment,get_sentiment,interests user_id,Interests Post_Sentiment,,F7,y_server/routes/content_management.py:3079
 GET,/get_thread_root,content_management,get_thread_root,get_thread_root,post_id,Post,,F3,y_server/routes/content_management.py:3267
 POST|GET,/get_thread_tree,content_management,get_thread_tree,get_thread_tree,limit post_id,ImagePosts Post User_mgmt,,F3,y_server/routes/content_management.py:1725
-GET|POST,/get_topics,content_management,get_topics,get_topics,,Interests,,F7,y_server/routes/content_management.py:3256
+GET|POST,/get_topics,content_management,get_topics,get_topics,,Interests,,F5,y_server/routes/content_management.py:3256
 POST,/log/agent_decision,content_management,log_agent_decision,log_agent_decision,,,,F9,y_server/routes/content_management.py:1795
 POST,/memory/community/get,content_management,memory_community_get,memory_community_get,run_id,MemoryCommunityDigest,,F9,y_server/routes/content_management.py:2240
 POST,/memory/community/update,content_management,memory_community_update,memory_community_update,round_id run_id,MemoryCommunityDigest,,F9,y_server/routes/content_management.py:2268
@@ -49,19 +49,19 @@ POST,/heartbeat,time_management,heartbeat,heartbeat,client_id,SimulationClient,,
 POST,/register_client,time_management,register_client,register_client,client_id,SimulationClient,,F1,y_server/routes/time_management.py:183
 POST,/submit_round,time_management,submit_round,submit_round,active_clients advanced client_id round round_id submitted_clients,SimulationClient,,F1,y_server/routes/time_management.py:237
 POST,/update_time,time_management,update_time,update_time,day force round,,,F1,y_server/routes/time_management.py:151
-POST,/churn,user_managment,churn_agents,churn_agents,left_on n_users user_id,Post User_mgmt,,F8,y_server/routes/user_managment.py:231
+POST,/churn,user_managment,churn_agents,churn_agents,left_on n_users user_id,Post User_mgmt,,F5,y_server/routes/user_managment.py:231
 POST,/get_user,user_managment,get_user,get_user,email username,User_mgmt,,F3,y_server/routes/user_managment.py:102
 POST,/get_user_custom_features,user_managment,get_user_custom_features,get_user_custom_features,user_id,Agent_Custom_Feature,,F8,y_server/routes/user_managment.py:689
 POST|GET,/get_user_from_post,user_managment,get_user_from_post,get_user_from_post,post_id,Post User_mgmt,,F3,y_server/routes/user_managment.py:322
 GET|POST,/get_user_id,user_managment,get_user_id,get_user_id,username,User_mgmt,,F3,y_server/routes/user_managment.py:85
-GET,/get_user_interests,user_managment,get_user_interests,get_user_interests,n_interests round_id time_window user_id,Interests User_interest,,F8,y_server/routes/user_managment.py:462
+GET,/get_user_interests,user_managment,get_user_interests,get_user_interests,n_interests round_id time_window user_id,Interests User_interest,,F5,y_server/routes/user_managment.py:462
 POST,/get_user_opinions,user_managment,get_user_opinions,get_user_opinions,user_id,Agent_Opinion Interests,,F8,y_server/routes/user_managment.py:508
 POST|GET,/get_username_from_post,user_managment,get_username_from_post,get_username_from_post,post_id,Post User_mgmt,,F3,y_server/routes/user_managment.py:347
 POST,/get_users_opinions,user_managment,get_users_opinions,get_users_opinions,topic user_id,Agent_Opinion Follow Interests,,F8,y_server/routes/user_managment.py:545
 POST,/register,user_managment,register,register,ag age co daily_activity_level education_level email ex gender is_page joined_on language leaning name nationality ne oe owner password profession round_actions toxicity user_type,User_mgmt,,F3,y_server/routes/user_managment.py:149
-POST,/set_interests,user_managment,set_interests,set_interests,,Interests,,F8,y_server/routes/user_managment.py:404
+POST,/set_interests,user_managment,set_interests,set_interests,,Interests,,F5,y_server/routes/user_managment.py:404
 POST,/set_user_custom_features,user_managment,set_user_custom_features,set_user_custom_features,custom_features feature_type key user_id value,Agent_Custom_Feature,,F8,y_server/routes/user_managment.py:664
-POST,/set_user_interests,user_managment,set_user_interests,set_user_interests,interests round user_id,Interests User_interest,,F8,y_server/routes/user_managment.py:423
+POST,/set_user_interests,user_managment,set_user_interests,set_user_interests,interests round user_id,Interests User_interest,,F5,y_server/routes/user_managment.py:423
 POST,/set_user_opinions,user_managment,set_user_opinions,set_user_opinions,id_interacted_with id_post opinions round stubborn_topics user_id,Agent_Opinion Interests,,F8,y_server/routes/user_managment.py:599
 GET,/timeline,user_managment,get_timeline,get_timeline,user_id,Post Reactions User_mgmt,,F3,y_server/routes/user_managment.py:373
 POST,/update_user,user_managment,update_user,update_user,email frecsys_type recsys_type username,User_mgmt,,F3,y_server/routes/user_managment.py:276
@@ -71,4 +71,4 @@ GET,/federation/destinations,visibility,_destinations,federation_destinations,fe
 GET,/federation/inactive_users,visibility,_inactive_users,federation_inactive_users,,,,F11,y_server/federation/visibility.py:49
 GET,/federation/provisioned,visibility,_provisioned,federation_provisioned,all federation_adapter,,,F11,y_server/federation/visibility.py:66
 POST,/federation/provisioned/adopted,visibility,_provisioned_adopted,federation_provisioned_adopted,federation_adapter user_ids,,,F11,y_server/federation/visibility.py:80
-POST,/cast_preference,voting_management,cast_preference,cast_preference,content_id content_type tid user_id vote,Voting,voting,F8,y_server/routes/voting_management.py:10
+POST,/cast_preference,voting_management,cast_preference,cast_preference,content_id content_type tid user_id vote,Voting,voting,F5,y_server/routes/voting_management.py:10
