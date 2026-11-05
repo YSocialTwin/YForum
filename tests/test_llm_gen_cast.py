@@ -44,3 +44,32 @@ def test_the_vote_is_accepted_by_the_server(run):
     result = LLMCastGenerator(step_context(run)).generate(agent)
     outcome = run.link.call("apply_actions", run.client_id, result.actions)
     assert all(o.success for o in outcome), [o.error for o in outcome]
+
+
+def test_voting_runs_end_to_end_when_the_experiment_enables_it(tmp_path):
+    """F8: with ``cast`` in the action likelihoods the whole client (scheduler, generator, batch, server) writes votes."""
+    import sqlite3
+
+    from tests.support.client_stub import LocalRun
+    from tests.support.llm_run import llm_client_config
+
+    config = llm_client_config(
+        simulation={
+            "starting_agents": 40,
+            "actions_likelihood": {
+                "post": 0.2,
+                "comment": 0.2,
+                "read": 0.1,
+                "search": 0.1,
+                "cast": 0.4,
+            },
+        }
+    )
+    run = LocalRun(tmp_path, config).start().run_days(1)
+    assert "CAST" in run.simulator.scheduler.actions
+    con = sqlite3.connect(str(tmp_path / "server.db"))
+    try:
+        votes = con.execute("SELECT COUNT(*) FROM voting").fetchone()[0]
+    finally:
+        con.close()
+    assert votes > 0

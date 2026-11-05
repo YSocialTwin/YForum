@@ -431,3 +431,16 @@ La specifica chiede un pool di attori con coda limitata. Il sentiment VADER è c
 ## F8 avviata con G7 aperto (F8)
 
 F8 avviata su istruzione della persona (2026-11-05, "parti con G8") con G7 ancora aperto (toxicity_model non eseguito; DV-8 e Q-39 ancora in attesa di approvazione: NON considerarle approvate). G7 resta "aperto" in `docs/phases.md` e in `docs/gates/G7-report.md`; i criteri di G7 non sono toccati.
+
+## Q-40 — Definizione di "3 valori per evento" e nomi di OpinionHandler/OpinionManager (F8)
+
+- Domanda: il piano chiede che la sensibilità dei risultati ai "3 valori per evento" sia uguale al riferimento entro una soglia, ma non definisce né i tre valori né la soglia.
+- Lettura più letterale usata (nessuna soglia tocca quelle del piano): per ogni evento della tabella `StressRewardSystem.DEFAULT_CONFIG["events"]` (famiglia.sottotipo, 12 eventi) i due valori base (stress, reward) sono scalati a tre livelli (x0,5, x1, x2) e, per ciascuno, i delta calcolati su una griglia di 4 x 4 x 3 x 3 stati (stress, reward, tratti, relazione) sono confrontati tra riferimento e YForum. Soglia: uguaglianza entro 1e-12 (assoluta) dei delta e dell'ampiezza dei tre risultati; i due codici sono identici per hash AST, quindi la soglia non è stretta per caso. Eseguito da `tests/test_stress_opinion_parity.py::test_sensitivity_to_the_three_values_per_event_is_the_reference_one`.
+- Alternativa non scelta: leggere "3 valori" come i tre campi di un evento di annotazione (tono, direttezza, forza del sostegno). Se la persona intendeva questo, va aggiunto un secondo confronto; il test di griglia dei delta già varia direttezza e sostegno.
+- Nomi: nel riferimento della foresta non esistono classi `OpinionHandler` e `OpinionManager` (la logica è nell'agente di YClientReddit e nelle rotte di YServerReddit); i nomi sono quelli di YSimulator e restano come classi sottili (`YServer/opinion_dynamics/opinion_handler.py`, provenienza in `docs/provenance.md`). Le rotte sono il contratto verificato.
+- Esito: registrata; da confermare con la persona.
+
+## Cosa ha trovato F8 (F8)
+
+- Il test `y_web/tests/test_forum_opinion_topic_fallback.py` legge il sorgente del riferimento con stringhe che il commit fissato (efc237a) non ha più (la risalita alla radice del thread è in `_resolve_thread_root_id`, stesso comportamento); il porting usa le stringhe del commit fissato e verifica il comportamento su YForum. Il secondo test dell'originale richiede un database di esperimento locale (non nel repository): il suo scenario è ricostruito.
+- Divergenze reali emerse dal replay delle tracce d'oro e dichiarate: DV-9, DV-10, DV-11 (tutte "in attesa della persona").
