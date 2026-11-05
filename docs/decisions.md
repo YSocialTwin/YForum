@@ -452,3 +452,7 @@ Un controllo di provenienza fallito sul Mac della persona (G7, "Provenienza ... 
 ## Approvazione di DV-8 e Q-39 (F8)
 
 Il 2026-11-05 la persona ha approvato DV-8 e Q-39 ("approvati"). G7 resta "aperto" finché `toxicity_model` non è eseguito (detoxify e torch assenti sul portatile): il rapporto committato `docs/gates/G7-report.md` non cambia da qui; sarà rigenerato dall'esecuzione sul Mac della persona (con detoxify, torch, nltk, vaderSentiment). `scripts/gate_g7.sh` legge lo stato dalle righe di `docs/parity/deviations.md`: con DV-8 approvata non ci sono più deviazioni di F7 in attesa, quindi G7 può risultare "superato" se `annotation_parity` esegue `toxicity_model` con 0 differenze e i test portati passano. DV-9, DV-10, DV-11 e Q-40 (F8) restano in attesa della persona.
+
+## F9 avviata con G7 e G8 ancora aperti (F9)
+
+F9 avviata su istruzione della persona (2026-11-05, "passa a F9") con G7 e G8 ancora aperti. G7 resta "aperto" fino all'esecuzione di `toxicity_model` sul Mac della persona (DV-8 e Q-39 sono approvate); G8 resta "aperto": DV-9, DV-10, DV-11 e Q-40 sono ancora in attesa della persona e NON sono da considerare approvate. I criteri di G7 e G8 non sono toccati.
