@@ -124,7 +124,11 @@ def wait_ready(out: Path, process, timeout: float = 120.0) -> None:
     deadline = time.monotonic() + timeout
     while not (out / "ray_ready.temp").exists():
         if process.poll() is not None:
-            raise RuntimeError("the server exited before it was ready")
+            log = out / "server.log"
+            tail = log.read_text(errors="replace")[-2000:] if log.exists() else "(no log)"
+            raise RuntimeError(
+                f"the server exited before it was ready (code {process.returncode}); end of {log}:\n{tail}"
+            )
         if time.monotonic() > deadline:
             raise RuntimeError("the server was not ready in time")
         time.sleep(0.2)
@@ -135,12 +139,13 @@ def run_segment(out: Path, state: dict, days: int, timeout: float) -> dict:
     for marker in ("ray_config.temp", "ray_namespace.temp", "ray_ready.temp"):
         (out / marker).unlink(missing_ok=True)
     started = time.time()
+    server_log = open(out / "server.log", "w")
     server = subprocess.Popen(
         [sys.executable, "run_server.py", "--config", str(out)],
         cwd=REPO,
         env=env,
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
+        stdout=server_log,
+        stderr=subprocess.STDOUT,
     )
     clients = []
     try:
@@ -181,6 +186,7 @@ def run_segment(out: Path, state: dict, days: int, timeout: float) -> dict:
             server.wait(timeout=60)
         except subprocess.TimeoutExpired:
             server.kill()
+        server_log.close()
     failed = [(code, text[-2000:]) for code, text in outputs if code != 0]
     if failed:
         raise RuntimeError(f"a client failed: {failed}")

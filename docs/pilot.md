@@ -13,6 +13,24 @@ Il controllo è della persona (gate G6); gli strumenti qui sotto preparano tutto
 * Tempo: con un modello reale un giorno di 100 agenti fa migliaia di chiamate; il comando di un singolo passo dell'harness
   del gate ha un limite, il pilota è riprendibile (un segmento = un giorno, ripartenza dal database).
 
+## Ambiente
+
+Un solo ambiente serve per YForum e per il lato di riferimento del pilota (Python 3.10 o più recente):
+
+```bash
+python -m venv ~/.venvs/yforum && . ~/.venvs/yforum/bin/activate      # oppure: conda create -n yforum python=3.11 && conda activate yforum
+pip install -r requirements-dev.txt -r requirements-reference.txt
+PYTHON=$(which python) scripts/run_gate_tests.sh G6                   # PYTHON deve essere quello dell'ambiente
+```
+
+`requirements-reference.txt` elenca ciò che YServerReddit e YClientReddit richiedono con gli annotatori pesanti spenti
+(Flask e le sue estensioni, vaderSentiment, nltk, feedparser, beautifulsoup4, networkx, psutil; non servono torch,
+sentence-transformers, detoxify, perspective). Il gate controlla l'ambiente prima di fare qualsiasi cosa
+(`scripts/gate_preflight.py`): interprete, moduli, e con `YF_G6_LLM_URL` che `<url>/models` risponda e elenchi il modello.
+Se manca qualcosa stampa un solo messaggio ed esce con codice 3, senza eseguire niente e senza toccare `docs/gates/G6-report.md`.
+Con `YF_G6_STATE` solo i passi riusciti sono ripresi (per lo stesso commit); quelli falliti si rieseguono
+(`YF_GATE_KEEP_FAILED=1` li conserva, per cercare l'errore).
+
 ## Come si esegue
 
 Il modo più corto (esegue anche i controlli automatici di G6 e scrive `docs/gates/G6-report.md`):

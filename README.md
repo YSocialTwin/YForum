@@ -49,6 +49,14 @@ A run is configured by `server_config.json` and `client_config.json` in the expe
 python -m YForum.cli.validate --config example/empty_cycle
 ```
 
+## Environment for the gates and the pilot
+
+```bash
+python -m venv ~/.venvs/yforum && . ~/.venvs/yforum/bin/activate   # Python >= 3.10 (or a conda env)
+pip install -r requirements-dev.txt -r requirements-reference.txt  # the second file: what the reference side needs
+PYTHON=$(which python) scripts/run_gate_tests.sh G6                # a preflight checks the environment first
+```
+
 ## Documentation
 
 - [`docs/phases.md`](docs/phases.md): implementation phases F0-F13 and their gates
