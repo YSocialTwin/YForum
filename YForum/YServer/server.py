@@ -458,6 +458,18 @@ SERVICE_METHODS = (
     ("get_user_custom_features", "opinion_service", "get_user_custom_features"),
     ("get_stress_reward", "stress_reward_service", "get_stress_reward"),
     ("set_stress_reward_variations", "stress_reward_service", "set_stress_reward_variations"),
+    # F9: agent memory and decision log
+    ("memory_reset", "memory_service", "reset"),
+    ("memory_event", "memory_service", "event"),
+    ("memory_social_upsert", "memory_service", "social_upsert"),
+    ("memory_thread_upsert", "memory_service", "thread_upsert"),
+    ("memory_community_get", "memory_service", "community_get"),
+    ("memory_community_update", "memory_service", "community_update"),
+    ("memory_item_upsert", "memory_service", "item_upsert"),
+    ("memory_search", "memory_service", "search"),
+    ("memory_get_context", "memory_service", "get_context"),
+    ("memory_events_recent", "memory_service", "events_recent"),
+    ("log_agent_decision", "decision_log_service", "log_agent_decision"),
 )
 
 

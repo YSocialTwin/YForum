@@ -21,6 +21,7 @@ REPOSITORY_SPECS = [
     ("interest_repo", "YForum.YServer.repositories.sql_interest", "SQLInterestRepository"),
     ("opinion_repo", "YForum.YServer.repositories.sql_opinion", "SQLOpinionRepository"),
     ("stress_repo", "YForum.YServer.repositories.sql_opinion", "SQLStressRewardRepository"),
+    ("memory_repo", "YForum.YServer.repositories.sql_memory", "SQLMemoryRepository"),
     ("report_repo", "YForum.YServer.repositories.sql_moderation", "SQLReportRepository"),
     (
         "system_message_repo",
@@ -49,6 +50,12 @@ SERVICE_SPECS = [
         "YForum.YServer.services.stress_reward_service",
         "StressRewardService",
     ),
+    ("memory_service", "YForum.YServer.services.memory_service", "MemoryService"),
+    (
+        "decision_log_service",
+        "YForum.YServer.services.decision_log_service",
+        "DecisionLogService",
+    ),
     (
         "system_message_service",
         "YForum.YServer.services.system_message_service",
@@ -76,6 +83,8 @@ class ServiceConfig:
     annotation_workers: int = 2
     annotation_queue: int = 64
     stress_reward_enabled: bool = False
+    memory_embeddings: Dict[str, Any] = field(default_factory=dict)
+    memory_indexer: bool = True
     seed: int = 0
     sentiment_fn: Optional[Callable[[str], Dict[str, float]]] = None
     extra: Dict[str, Any] = field(default_factory=dict)
@@ -93,6 +102,8 @@ class ServiceConfig:
             annotation_workers=int(merged.get("annotation_workers", 2)),
             annotation_queue=int(merged.get("annotation_queue", 64)),
             stress_reward_enabled=stress_reward_enabled(cfg, merged),
+            memory_embeddings=dict(cfg.get("memory_embeddings") or {}),
+            memory_indexer=bool(merged.get("memory_indexer", True)),
             seed=int(merged.get("seed", 0) or 0),
             extra=(
                 {"recsys_indexes": bool(merged["recsys_indexes"])}
