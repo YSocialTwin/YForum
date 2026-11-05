@@ -30,3 +30,11 @@ solo nel database finale, oppure `n/a` se le tracce non la mostrano.
 
 Nessuna deviazione di F5. Ciò che si è osservato e perché non lo è: l'agente rule-based non segue mai e YForum lo riproduce (Q-30); la riga `Admin` del database pulito del
 riferimento è una domanda aperta (Q-31) che non altera la simulazione; dopo un riavvio gli id generati dal server cambiano ma il contenuto è lo stesso (Q-30).
+
+## Fase F6
+
+| ID | Rotta/ambito | Tabella | Riferimento | YForum | Perché | Stato |
+|---|---|---|---|---|---|---|
+| DV-6 | agente LLM (F6) | `n/a` | memoria dell'agente, affetto proattivo, stress/ricompensa, dinamica delle opinioni e registro delle decisioni accesi per impostazione predefinita (la memoria fa richiami a discussioni precedenti e riscrive le risposte) | spenti: la configurazione rifiuta di accenderli, i ganci sono vuoti; il resto del comportamento è il codice del riferimento | fuori dallo scopo del piano di F6 (Q-35); nella baseline `/memory/get_context` risponde 500, quindi il richiamo non si manifesta nelle tracce | in attesa della persona (F6) |
+| DV-7 | agente LLM (F6) | `n/a` | tra più candidati con lo stesso punteggio la scelta usa l'id numerico; `get_sentiment` risponde con i valori del sentiment (le opinioni sugli argomenti dei prompt) | l'ordine di riga; `get_sentiment` risponde vuoto, le opinioni sugli argomenti restano vuote | gli id sono UUID (D-1); il sentiment è di F7 | in attesa della persona (F6) |
+

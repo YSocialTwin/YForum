@@ -394,4 +394,20 @@ sono copiati da YSimulator con provenienza (solo i percorsi di import cambiano, 
 chiavi `llm_service__*` / `vllm_service__*` del pacchetto di YSimulator: `prompts_internal.json` (e la versione `.it`) di YForum è quindi il pacchetto del
 riferimento (tutte le sue chiavi invariate, ancorate al golden dei 200 contesti) **più** quelle 34 chiavi di YSimulator, senza collisioni (verificato). I
 metodi `generate_*` di quei servizi portano i prompt di YSimulator, non quelli del forum: i generatori LLM di YForum (F6) costruiscono i prompt del riferimento
-(`base_agent.py`) e usano il servizio solo come trasporto (`chat`, vedi `docs/parity/llm-calls.md`). Esito: proposta.
+(`base_agent.py`) e **non** usano il servizio: in F6 le chiamate al modello sono dirette (`YForum/YClient/llm/direct.py`, trasporto OpenAI-compatibile/Ollama del riferimento, Q-34). I moduli copiati (servizio Ray, vLLM, batch remoto, bilanciatore, tentativi, costi) sono nell'albero con la provenienza ma non sono collegati al client: limite dichiarato (Q-37). Esito: proposta.
+
+## Q-34 — Chiamate dirette al posto di autogen e struttura dell'agente LLM (F6)
+
+Il riferimento fa ogni chiamata come una conversazione a due di autogen (`AssistantAgent` + `initiate_chat`, un turno). YForum la sostituisce con una chiamata diretta che produce la stessa sequenza di messaggi (sistema dell'agente che risponde, messaggio dell'utente, una seconda chiamata se l'handler ha risposte automatiche), con il trasporto del riferimento (`autogen_compat`: OpenAI-compatibile/Ollama). I metodi di `Agent` che decidono e scrivono sono **estratti alla lettera** dal riferimento (`tools/extract_llm_agent.py` → `llm_agent/reference_methods.py`, 103 metodi); cambiano solo gli id (`_pid`: UUID invece di interi, D-1), la sentinella delle radici e le chiamate HTTP, che passano da una shim (`http_shim.py`): le letture vanno alla rotta omonima del server, le scritture diventano `ActionDTO` del lotto. Il risultato di ogni metodo è confrontato con il riferimento dai test portati e dal golden degli hash dei prompt. Esito: proposta.
+
+## Q-35 — Cosa non c'è in F6: memoria, affetto proattivo, stress/ricompensa, opinioni, registro delle decisioni (F6)
+
+Il piano di F6 non nomina questi sottosistemi del riferimento (la memoria è `y_memory_subsystem`, F7 porta il sentiment e le opinioni). Gli interruttori sono spenti e la configurazione rifiuta di accenderli (`ValueError`), i ganci dei metodi copiati sono vuoti. Il riferimento ha la memoria accesa di default; nella baseline la rotta `/memory/get_context` risponde 500 (`reference-anomalies.md`), quindi nel confronto del pilota la differenza riguarda il richiamo di discussioni precedenti. Deviazione DV-6, da approvare. Esito: proposta.
+
+## Q-36 — Stub deterministico del modello e dei pilota (F6)
+
+Lo stub di YForum (`llm/stub.py`) classifica il prompt con regole e risponde con un hash di sha256 del prompt: stessa serie di richieste, stesse risposte. Risponde anche alla scelta del bersaglio nel thread e all'annotazione delle emozioni; lo stub del riferimento (`tools/stub_llm_server.py`) risponde "NONE" alla scelta del bersaglio e non è stato toccato (le baseline ne dipendono). Un pilota fatto con gli stub serve a provare che la corsa termina; la lettura alla cieca richiede un modello reale (`docs/pilot.md`). Esito: proposta.
+
+## Q-37 — Servizio LLM di YSimulator copiato ma non collegato; chiamate sequenziali (F6)
+
+La specifica di F6 elenca un bilanciatore di carico, i tentativi e il conteggio dei costi. I moduli copiati da YSimulator (Q-33) li contengono, ma il client di F6 chiama il modello in sequenza, un agente alla volta, come il riferimento; collegarli richiede un lavoro a lotti per slot (le chiamate di un round sono indipendenti solo fra agenti diversi) che altera l'ordine dei numeri casuali e quindi la riproducibilità dei seed. Non è fatto in F6: la persona decide se è lavoro per F13 (prestazioni). Esito: domanda aperta.
