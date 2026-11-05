@@ -456,3 +456,11 @@ Il 2026-11-05 la persona ha approvato DV-8 e Q-39 ("approvati"). G7 resta "apert
 ## F9 avviata con G7 e G8 ancora aperti (F9)
 
 F9 avviata su istruzione della persona (2026-11-05, "passa a F9") con G7 e G8 ancora aperti. G7 resta "aperto" fino all'esecuzione di `toxicity_model` sul Mac della persona (DV-8 e Q-39 sono approvate); G8 resta "aperto": DV-9, DV-10, DV-11 e Q-40 sono ancora in attesa della persona e NON sono da considerare approvate. I criteri di G7 e G8 non sono toccati.
+
+## Esito di F9 (F9)
+
+G9 è "aperto" (controlli automatici tutti PASS, `docs/gates/G9-report.md`): il recall italiano/inglese con il modello reale (Ollama + `embeddinggemma`) non è eseguito qui (SALTATO) e DV-12, DV-13 e DV-14 attendono la persona. Come per F7 e F8, F9 resta "in corso" in `docs/phases.md` finché il gate non è "superato". Il comando per la persona è nel rapporto.
+
+## F10 avviata con G7, G8 e G9 ancora aperti (F10)
+
+F10 avviata su istruzione della persona (2026-11-05, "prosegui con la fase successiva") con G7, G8 e G9 ancora aperti. Nessuna deviazione in attesa è da considerare approvata.
