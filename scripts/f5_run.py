@@ -57,7 +57,7 @@ def prepare(out: Path, args) -> dict:
     for i in range(args.clients):
         client = {
             "client_name": f"client_{i + 1}",
-            "mode": "rule_based",
+            "mode": "llm" if args.llm_model else "rule_based",
             "num_days": 1,
             "seed": args.seed * 100 + i,
             "simulation": {
@@ -68,6 +68,12 @@ def prepare(out: Path, args) -> dict:
             "agents": {"llm_agents": [None], "probability_of_daily_follow": args.daily_follow},
             "logging": {"enable_console_log": False},
         }
+        if args.llm_model:  # pilot of F6: language-model agents (docs/pilot.md)
+            client["agents"]["llm_agents"] = [args.llm_model]
+            client["simulation"]["emotion_annotation"] = False
+            client["llm"] = {"backend": args.llm_backend}
+            if args.llm_url:
+                client["servers"] = {"llm": args.llm_url}
         if args.follow_back:
             client["agents"].update(
                 probability_of_secondary_follow=1.0, probability_of_follow_back=1.0
@@ -235,6 +241,13 @@ def main(argv=None) -> int:
         "--follow-back",
         action="store_true",
         help="secondary follow and follow back at 1.0 (not the baseline)",
+    )
+    parser.add_argument(
+        "--llm-model", help="language-model agents of this model (omit: rule-based agents)"
+    )
+    parser.add_argument("--llm-backend", choices=["compat", "stub"], default="compat")
+    parser.add_argument(
+        "--llm-url", help="OpenAI-compatible endpoint of the model (backend compat)"
     )
     parser.add_argument("--timeout", type=float, default=160.0, help="seconds a segment may take")
     args = parser.parse_args(argv)

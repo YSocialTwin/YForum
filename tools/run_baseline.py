@@ -147,6 +147,10 @@ def build_configs(a, run_dir: Path, server_port: int, llm_port: int):
     else:
         ag["llm_agents"] = [LLM_MODEL_NAME]
     ag["llm_v_agent"] = [LLM_MODEL_NAME]
+    if getattr(a, "llm_url", None):  # pilot with a real model: same endpoint and model as the YForum side
+        ccfg["servers"].update({"llm": a.llm_url, "llm_v": a.llm_url})
+        if a.scenario != "rule_based":
+            ag["llm_agents"] = [a.llm_model or LLM_MODEL_NAME]
     # The client draws a uuid4 "memory run id" per process (stored in memory_* tables and mixed into comment
     # client_action_id hashes) unless the config provides one: pin it so that databases can be compared byte for byte.
     ag["memory_run_id"] = name
@@ -649,6 +653,8 @@ def main():
     ap.add_argument("--all", action="store_true", help="both scenarios x seeds 1,2,3, sequentially")
     ap.add_argument("--metrics-json", help="with --all (or --aggregate-only): write the aggregated metrics here")
     ap.add_argument("--aggregate-only", action="store_true", help="only aggregate existing <out>/*/seed*/metrics.json")
+    ap.add_argument("--llm-url", help="pilot: OpenAI-compatible endpoint used instead of the stub (e.g. http://127.0.0.1:11434/v1)")
+    ap.add_argument("--llm-model", help="pilot: model name of the agents when --llm-url is given")
     ap.add_argument("--no-repro", action="store_true", help="with --all: skip the repeat of every seed (exact-reproducibility check)")
     ap.add_argument("--timeout", type=int, default=3000, help="client wall-clock limit per run (seconds)")
     ap.add_argument("--dump-prompts", action="store_true", help="debug: stub records every prompt/reply")
