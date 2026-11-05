@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Runs the checks of a phase gate and writes docs/gates/<gate>-report.md.
 #
-#   scripts/run_gate_tests.sh G1|G2|G3|G4 [--no-report]
+#   scripts/run_gate_tests.sh G1|G2|G3|G4|G5 [--no-report]
 #
 # Gates defined so far:
 #   G1  (automatic) empty cycle with 1 and 3 clients on a local Ray cluster, the checks the CI runs (lint, tests
@@ -19,6 +19,10 @@
 #       against the reference (D-7), tie-break documentation, provenance, ray. "superato" only when every criterion is met
 #       and no deviation of F4 is open, else "non superato" with the reasons; exit 0 only for "superato". Writes
 #       docs/gates/G4-report.md.
+#   G5  (automatic) client and rule-based agents: CI tests, ported tests, 1,000 agents x 7 days at 1 (in segments, with restart),
+#       2 and 4 clients, fixed-seed reproducibility, a follow run, the mini-campaign against the reference at 20 seeds per
+#       stack (reference runs included), throughput and scaling (D-7), Ray tests. "superato" only when every criterion is met
+#       and no deviation of F5 is open. Resumable with YF_G5_STATE=<folder>. Writes docs/gates/G5-report.md.
 #   (PostgreSQL: YFORUM_TEST_POSTGRES_URL, else a throw-away cluster is started and stopped; YFORUM_REF_DBS: folder of
 #   reference experiment databases.)
 #
@@ -32,7 +36,7 @@ cd "$repo"
 PY="${PYTHON:-python3}"
 export RAY_AUTH_MODE="${RAY_AUTH_MODE:-disabled}"
 
-usage() { sed -n 2,27p "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; }
+usage() { sed -n 2,31p "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; }
 
 gate="" report=1
 for arg in "$@"; do
@@ -44,7 +48,7 @@ for arg in "$@"; do
   esac
 done
 [ -n "$gate" ] || { usage >&2; exit 2; }
-case "$gate" in G1|G2|G3|G4) ;; *) echo "gate $gate is not defined yet (defined: G1, G2, G3, G4)" >&2; exit 2 ;; esac
+case "$gate" in G1|G2|G3|G4|G5) ;; *) echo "gate $gate is not defined yet (defined: G1, G2, G3, G4, G5)" >&2; exit 2 ;; esac
 
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
@@ -76,6 +80,7 @@ before="$(ray_pids)"
 if [ "$gate" = "G2" ]; then . "$repo/scripts/gate_g2.sh"; exit $?; fi
 if [ "$gate" = "G3" ]; then . "$repo/scripts/gate_g3.sh"; exit $?; fi
 if [ "$gate" = "G4" ]; then . "$repo/scripts/gate_g4.sh"; exit $?; fi
+if [ "$gate" = "G5" ]; then . "$repo/scripts/gate_g5.sh"; exit $?; fi
 
 check lint "Lint as in the CI (flake8, black, isort)" bash -c "
   $PY -m flake8 YForum run_server.py run_client.py run_offline_gateway.py --count --select=E9,F63,F7,F82 &&
