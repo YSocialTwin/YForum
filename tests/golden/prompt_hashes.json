@@ -1,0 +1,1406 @@
+{
+ "reference": "YClientReddit y_client/prompt_store.py",
+ "count": 200,
+ "contexts": [
+  {
+   "source": "config",
+   "key": "/agent_roleplay_base",
+   "language": "en",
+   "variant": 0,
+   "sha256": "e2b6471cd76034933838aa8ff4fc14b37fa0bbce7645586c68382fdad87ca6ee"
+  },
+  {
+   "source": "config",
+   "key": "/style_select_comment",
+   "language": "en",
+   "variant": 0,
+   "sha256": "4caae27756046fc247dc32f33b0372c1a215b0c237971f844a216da6a90801b5"
+  },
+  {
+   "source": "config",
+   "key": "/style_select_share",
+   "language": "en",
+   "variant": 0,
+   "sha256": "250f99627deb7944554866c2d7a26919886458c66e13f6bc5ae5e011314cb69e"
+  },
+  {
+   "source": "config",
+   "key": "/handler_comment_QUICK_AFFIRM",
+   "language": "en",
+   "variant": 0,
+   "sha256": "2eae19bc81a34e2d61d3896458e3180c38c2d3acbffb46ac1bf3dec777fecc6d"
+  },
+  {
+   "source": "config",
+   "key": "/handler_comment_QUICK_DISAGREE",
+   "language": "en",
+   "variant": 0,
+   "sha256": "0492326d38aa27ea3257ba04dbaded2dafd21a849ba0fd0becb17c307ba69f6f"
+  },
+  {
+   "source": "config",
+   "key": "/handler_comment_QUESTION",
+   "language": "en",
+   "variant": 0,
+   "sha256": "9f3d6a883ce33d3601221d6aedfe4f3e2f927d98e9178a9dcfe8d4b057d628a8"
+  },
+  {
+   "source": "config",
+   "key": "/handler_comment_MEDIUM_ENGAGE",
+   "language": "en",
+   "variant": 0,
+   "sha256": "77c25f0908fc0ec221b0ca96683a487420a96ecaf4fd64ef8dfde4e9f4920b2e"
+  },
+  {
+   "source": "config",
+   "key": "/handler_comment_ELABORATE",
+   "language": "en",
+   "variant": 0,
+   "sha256": "eab4542c24b90cb9f1fcdaea7f4b324d07ff9f688ad7436e44ee5acb5483ad06"
+  },
+  {
+   "source": "config",
+   "key": "/handler_comment_PERSONAL_ANECDOTE",
+   "language": "en",
+   "variant": 0,
+   "sha256": "86dfd5581d0c9ac0856a7cd50b3dbea9ed7ff9e2aa2779c815e2d702a1f10e52"
+  },
+  {
+   "source": "config",
+   "key": "/handler_comment_TROLL",
+   "language": "en",
+   "variant": 0,
+   "sha256": "11f8f8b530d68c3bcea445da021acde910153477a63989aa1f042985d757ae8e"
+  },
+  {
+   "source": "config",
+   "key": "/handler_comment_TROLL_SOFT",
+   "language": "en",
+   "variant": 0,
+   "sha256": "93edcf67d8fbacda1544f36c31dcd76b691efc3e8ac3c8296e5d0dbd9b9baab8"
+  },
+  {
+   "source": "config",
+   "key": "/handler_share_CRITICAL_ESSAY",
+   "language": "en",
+   "variant": 0,
+   "sha256": "afc4d83381c1d4bcbfecb1760147a58c88b84d6686f516be35bf6668ebb7498e"
+  },
+  {
+   "source": "config",
+   "key": "/handler_share_ENTHUSIASTIC",
+   "language": "en",
+   "variant": 0,
+   "sha256": "e4154fbb1100680330c09eb116e3110a660f7257820fbfa9fd119b03a2f3c2d8"
+  },
+  {
+   "source": "config",
+   "key": "/handler_share_QUESTIONING",
+   "language": "en",
+   "variant": 0,
+   "sha256": "067ad82a9b46c2587c1542253a46f67d552ba6768b8d42e6b6c647b7c1faed1f"
+  },
+  {
+   "source": "config",
+   "key": "/handler_share_MINIMAL",
+   "language": "en",
+   "variant": 0,
+   "sha256": "ad38792da4e4de4348f60404cf36e5565e59ffcabc25c33d9a683926986de130"
+  },
+  {
+   "source": "config",
+   "key": "/handler_share_SKEPTICAL",
+   "language": "en",
+   "variant": 0,
+   "sha256": "b7e1c39db540ba3c0403fc3ca2f24b0490e122d5f3be56965660a51a493a7616"
+  },
+  {
+   "source": "config",
+   "key": "/handler_share_CONTEXT_ADD",
+   "language": "en",
+   "variant": 0,
+   "sha256": "f97e5482b4ddca047365aed1bb9c50310b5915dbe9e1d6e92dc637d0d77e5928"
+  },
+  {
+   "source": "config",
+   "key": "/agent_roleplay_simple",
+   "language": "en",
+   "variant": 0,
+   "sha256": "58e3eeca5eaf83b9e129f3bf33326a22d8b716211ebc0c570bee86fe6d4b03b4"
+  },
+  {
+   "source": "config",
+   "key": "/agent_roleplay",
+   "language": "en",
+   "variant": 0,
+   "sha256": "35315ba1fbc4a38b696fb7455aaa6ddb2cfc8a7216fe0f4e4b35843170457e7b"
+  },
+  {
+   "source": "config",
+   "key": "/agent_roleplay_comments_share",
+   "language": "en",
+   "variant": 0,
+   "sha256": "6bffc41fe9d751c36609f85dc5d55e3c032d261e691a44d0a0f0f30e76ac8db5"
+  },
+  {
+   "source": "config",
+   "key": "/handler_instructions",
+   "language": "en",
+   "variant": 0,
+   "sha256": "9707a6f1d38964e51223015cad90cd1aef903342189f1f9a4eccf42154dc999d"
+  },
+  {
+   "source": "config",
+   "key": "/handler_instructions_topics",
+   "language": "en",
+   "variant": 0,
+   "sha256": "ddfbdcbd506a1195bed3e3fc048de76976143014191c02583fc542a40545d03f"
+  },
+  {
+   "source": "config",
+   "key": "/handler_instructions_simple",
+   "language": "en",
+   "variant": 0,
+   "sha256": "c458fbd73f7249e1f50b32c719d4e360d4b7a921ec59d75ae3af92be2a1c1d3a"
+  },
+  {
+   "source": "config",
+   "key": "/handler_mention_action_decision",
+   "language": "en",
+   "variant": 0,
+   "sha256": "286152b9675c1e7fd08cf476514d7dc2e41d9feddd7c395e3a349c37572a0c52"
+  },
+  {
+   "source": "config",
+   "key": "/handler_thread_browse_decision",
+   "language": "en",
+   "variant": 0,
+   "sha256": "aabda92ea30aa062f0d3988235516b5e8d1f75fe35014d71048a7eb2ae92f41b"
+  },
+  {
+   "source": "config",
+   "key": "/handler_post",
+   "language": "en",
+   "variant": 0,
+   "sha256": "37ff62951864dfb90cb6c7a254d832ccfeb819243d406448b36b63ffa4d1cb4b"
+  },
+  {
+   "source": "config",
+   "key": "/handler_news",
+   "language": "en",
+   "variant": 0,
+   "sha256": "ae78dedc5045fa210e32388a200681439bd07a5ad4283a99be64a34677a37cba"
+  },
+  {
+   "source": "config",
+   "key": "/handler_comment_image",
+   "language": "en",
+   "variant": 0,
+   "sha256": "65e72ab490e49af97efdbb765849d8ccbe059564c7afe8008fd6fb3d05446fa6"
+  },
+  {
+   "source": "config",
+   "key": "/handler_image_post",
+   "language": "en",
+   "variant": 0,
+   "sha256": "c51b05cda9dbf31085509ff2d51c4639bf8eeb361068f4a75317e529cbc5fb7d"
+  },
+  {
+   "source": "config",
+   "key": "/handler_comment",
+   "language": "en",
+   "variant": 0,
+   "sha256": "912045389ef4296194a37f721c8fe87d2575e39283561db138a6e6cd6ae21c74"
+  },
+  {
+   "source": "config",
+   "key": "/handler_share",
+   "language": "en",
+   "variant": 0,
+   "sha256": "ed96cba91cffa5d1fe5db7418ababe561dede1b1e38abd52b83e7f59b6f1a9e5"
+  },
+  {
+   "source": "config",
+   "key": "/handler_reactions",
+   "language": "en",
+   "variant": 0,
+   "sha256": "7a63a6af5fe3ff41305ae79c8538d5d96bc330ecaabf4e2e72df1f188984b55a"
+  },
+  {
+   "source": "config",
+   "key": "/handler_follow",
+   "language": "en",
+   "variant": 0,
+   "sha256": "d45d9240c186dabe6f201748199d63761f2ad8efec75be5996e347a4c8ddc9d9"
+  },
+  {
+   "source": "config",
+   "key": "/handler_action",
+   "language": "en",
+   "variant": 0,
+   "sha256": "796b53b63b615e9f58181d9ba4b1b41263205c0decd76e29f7bb0eae03877316"
+  },
+  {
+   "source": "config",
+   "key": "/handler_cast",
+   "language": "en",
+   "variant": 0,
+   "sha256": "625d94ae7e70c326eb05d137efec09f9522ca214ce3caa3fd35583e2f86d7c78"
+  },
+  {
+   "source": "config",
+   "key": "/page_roleplay",
+   "language": "en",
+   "variant": 0,
+   "sha256": "35c329de1780bf78340feb16c98531426260308cd242f85f5afaed0722550057"
+  },
+  {
+   "source": "config",
+   "key": "/handler_share_page",
+   "language": "en",
+   "variant": 0,
+   "sha256": "fb769e1c2945925db833764500853960dcf2ef2b881e4875f2b0aa8ad3dfbe8c"
+  },
+  {
+   "source": "config",
+   "key": "/handler_memory_reply_planner",
+   "language": "en",
+   "variant": 0,
+   "sha256": "266f49a41223abf5d7da46680474a90b5bdab879761ac7a3ed2d661a5f7ba2de"
+  },
+  {
+   "source": "config",
+   "key": "/handler_memory_interaction_note",
+   "language": "en",
+   "variant": 0,
+   "sha256": "6669ecc83d16894fe2538ee7a4e928f2b6dc964992315790af62f79e514ede87"
+  },
+  {
+   "source": "config",
+   "key": "/handler_memory_resummarize_social_card",
+   "language": "en",
+   "variant": 0,
+   "sha256": "4a206e714ad1948c515ab1f7ba87aca7b9f3e16205c4362186a3cd39c103e7df"
+  },
+  {
+   "source": "config",
+   "key": "/handler_memory_update_thread_card",
+   "language": "en",
+   "variant": 0,
+   "sha256": "58d5a5f8643a792c6a1c9930b043ff25a4db6107a840f1c1fa425a7d1d36b93b"
+  },
+  {
+   "source": "config",
+   "key": "/handler_memory_update_community_digest",
+   "language": "en",
+   "variant": 0,
+   "sha256": "c01b3b02a699a95765cbdb35b8ad94618e5b346a076d89c558b21fc4b3a956a7"
+  },
+  {
+   "source": "config",
+   "key": "/handler_memory_generate_reflections",
+   "language": "en",
+   "variant": 0,
+   "sha256": "4ea285083c9ad83cb9396860ae94d54a94ed84433d04fb6092a2ee4bedcd6081"
+  },
+  {
+   "source": "config",
+   "key": "/handler_high_affect_classifier",
+   "language": "en",
+   "variant": 0,
+   "sha256": "bed135f2cde58e64ff99db651418bd2654abc547e4dd146bf5fcd1783599ac08"
+  },
+  {
+   "source": "config",
+   "key": "/handler_proactive_high_affect_classifier",
+   "language": "en",
+   "variant": 0,
+   "sha256": "192b94f20c151686ee16751decc10e9b757e9fadafc196e7c396562cb2a7ddeb"
+  },
+  {
+   "source": "config",
+   "key": "/handler_memory_callback_rewrite",
+   "language": "en",
+   "variant": 0,
+   "sha256": "4b44c5ed29065e70febc1f18d8645f20345f00a42dcb6ba061869279c6ace085"
+  },
+  {
+   "source": "config",
+   "key": "/memory_callback_requirements_comment",
+   "language": "en",
+   "variant": 0,
+   "sha256": "051b40cdd33beaf38f413e4a68b9854561ac0bded32f39c0945c4461f69602f2"
+  },
+  {
+   "source": "config",
+   "key": "/handler_reply_length_rewrite",
+   "language": "en",
+   "variant": 0,
+   "sha256": "dbd8eca45e7bb849999620de16658de72970fb976196d71d718e80934ef84173"
+  },
+  {
+   "source": "config",
+   "key": "/handler_post_structure_repair",
+   "language": "en",
+   "variant": 0,
+   "sha256": "e4ce6ff46b68bb31e86ebe7d84e8e7dda23e377d441c3eb399997cb3f5e36757"
+  },
+  {
+   "source": "config",
+   "key": "/agent_comment_stress_reward_annotation",
+   "language": "en",
+   "variant": 0,
+   "sha256": "137987096763d9117accc8d430567881b79b1fd5adad9ee6223b62399807ba12"
+  },
+  {
+   "source": "config",
+   "key": "/agent_post_stress_reward_annotation",
+   "language": "en",
+   "variant": 0,
+   "sha256": "540703a4d52d6c06ef78cf237df71740faa30043422a8c35e5d8d6805f24e164"
+  },
+  {
+   "source": "internal",
+   "key": "annotator__annotate__1",
+   "language": "en",
+   "variant": 0,
+   "sha256": "4c0551be943230b935949ef3a61d8fc4f9d3275e59933c23fee2a4ed8af5ac68"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__module__1",
+   "language": "en",
+   "variant": 0,
+   "sha256": "286bf8694f42738a188f0356bb60084fe3908094eb5e2fb2816d3de4be564618"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__annotate_stress_reward_text__1",
+   "language": "en",
+   "variant": 0,
+   "sha256": "8b1c4e0818943db44c25fec55bb771910897cb9a6f9ca06ec25be2e3ffb52edb"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__stress_prompt_block__1",
+   "language": "en",
+   "variant": 0,
+   "sha256": "ca3d81f4559211b06de2891280242baf1c0e9a4b71d8c901590611ca3e785850"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__post__1",
+   "language": "en",
+   "variant": 0,
+   "sha256": "52d81859bf211b54403619eeb7ddf29a18445b1d8b9d979119edad6fdbf8c47b"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__append_system_messages_to_prompt__1",
+   "language": "en",
+   "variant": 0,
+   "sha256": "4cc33748a09afa8481825e761af43765fda1bc299ad6c16f9cd2f9c99690c911"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__memory_build_post_style_context_legacy__1",
+   "language": "en",
+   "variant": 0,
+   "sha256": "8e439bdfa4fd532a747fbd31c582d022484be29ef03b96d222474d138fa7b13f"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__memory_build_conversation_cues__1",
+   "language": "en",
+   "variant": 0,
+   "sha256": "55ffa2d7b5d8aaad1fe42dcd81c496198a5f5fccb407983d3b17aaa3d96b2768"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__memory_build_conversation_cues__2",
+   "language": "en",
+   "variant": 0,
+   "sha256": "40bd19388a7243973c5a26ae3c9cade10abb6b2dbffb939a856f7ad9e57cb47c"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__memory_maybe_generate_reflections__1",
+   "language": "en",
+   "variant": 0,
+   "sha256": "f7cb781638409e8e639651929dc92691108de39e893800c0d6533e4515c9bbad"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__memory_llm_interaction_note__1",
+   "language": "en",
+   "variant": 0,
+   "sha256": "8d185c6a2ba70121e703e5c3adf385b642cdda6cf5614128cf5f948178bfb884"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__memory_maybe_update_community_digest__1",
+   "language": "en",
+   "variant": 0,
+   "sha256": "eb578017842c5cfb1098e405c3c840e8a730566a61c41a6460e720638f7a0018"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__comment__1",
+   "language": "en",
+   "variant": 0,
+   "sha256": "c1d0f5be8ebe6fd59828b6f0805bb0e471e9d0a767283e5115624aef1349599f"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__share__1",
+   "language": "en",
+   "variant": 0,
+   "sha256": "982f05a0a983c759fa8a40d1024e3c416c1ce0fc905c5bb97600b4d1c72721d1"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__memory_build_conversation_cues__3",
+   "language": "en",
+   "variant": 0,
+   "sha256": "c5e3e6395a27604a0de1af6eb2fd938d7caaacd5f88f67e08f3633aa70f95b5f"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__memory_upsert_social_card__1",
+   "language": "en",
+   "variant": 0,
+   "sha256": "c302fb9ee6afb1ddb06c055481b4ba5cee925bde04280cb2b68af26c901893b7"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__memory_maybe_update_thread_card__1",
+   "language": "en",
+   "variant": 0,
+   "sha256": "1eb2be89d50df1d2d2e6c93bece067653c419060676df6a2b43b439b98b065e9"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__post__2",
+   "language": "en",
+   "variant": 0,
+   "sha256": "c4c94f89320d6d8fe67243f471bd06ef88395c1026250f5daaa19b7ad0fec316"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__share_image__1",
+   "language": "en",
+   "variant": 0,
+   "sha256": "b7c5ab882887d207e0f87c917aab8934529ebbdacbf82f7acbf35f450e7c1cb4"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__select_comment_target_via_thread_browse__1",
+   "language": "en",
+   "variant": 0,
+   "sha256": "75722c7905861332c84c419ead01241294db9c30a111a04170caea343e784023"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__opt_line__1",
+   "language": "en",
+   "variant": 0,
+   "sha256": "c2cb48ac43c317650f3d95a2ea4a37d8ca925b4ec473f560f034912ade4070b5"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__select_comment_style__1",
+   "language": "en",
+   "variant": 0,
+   "sha256": "59461faa32e9ed0fd7f7584c4d1d5290a34d23f6f1214b63110c6a8f9a6b79a4"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__select_share_style__1",
+   "language": "en",
+   "variant": 0,
+   "sha256": "eea2205e6de55c6e2d2f6578a21059e2f810e9971d20b70b0c39c72546ec8fd3"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__decide_report_type__1",
+   "language": "en",
+   "variant": 0,
+   "sha256": "2e444a037c91a3622ece9a1cca6e03bcda0adf4228423d34edb47ce8c9024914"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__should_reciprocate_follow_event__1",
+   "language": "en",
+   "variant": 0,
+   "sha256": "6d1d40bd4bb605c6d3e636abdfa2f8e903f9ce36068f79828095d3dba9550612"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__reply__1",
+   "language": "en",
+   "variant": 0,
+   "sha256": "fe82ee447282e3592e4a07282b6fe32322d3af149c1c5f7bab7ac6c7547cd687"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__reply__2",
+   "language": "en",
+   "variant": 0,
+   "sha256": "7f7a7926d67d018364986ae88f5f6f6d938724286220de997922a4d4e0f7c059"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__memory_build_conversation_cues__4",
+   "language": "en",
+   "variant": 0,
+   "sha256": "0114e69dbf1f98f021e3925b717312e35cd9b7e7afc81122143987991b45c88a"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__memory_build_conversation_cues__5",
+   "language": "en",
+   "variant": 0,
+   "sha256": "6200e16ee3d47e81a5a1d42a3d93e6fe29a9a6f8b2dc6216ece9e9d3989098b2"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__post__3",
+   "language": "en",
+   "variant": 0,
+   "sha256": "6afc88f4820435df5bf47290618fca165278d196f109fc49a308f0d013c3c476"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__build_comment_style_options__1",
+   "language": "en",
+   "variant": 0,
+   "sha256": "1456a662fb2e18ba829fca3dff37698ade44093feaff3ef87518a7d350730866"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__decide_report_type__2",
+   "language": "en",
+   "variant": 0,
+   "sha256": "befbe7fa3c2675900e22a98b972cda36c95a532d01e4ce28ec1bbe8b973e3a02"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__memory_plan_reply_strategy__1",
+   "language": "en",
+   "variant": 0,
+   "sha256": "c458fbd73f7249e1f50b32c719d4e360d4b7a921ec59d75ae3af92be2a1c1d3a"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__reply__3",
+   "language": "en",
+   "variant": 0,
+   "sha256": "729431ced1841d9f23a28f820c9d4af6d91adf9722da7aafe4d26d2d969df775"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__comment__2",
+   "language": "en",
+   "variant": 0,
+   "sha256": "3861a40d3689df0eb95ca532cc53e7ab4caad37cf853d9f93b3fda879b73b531"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__memory_build_conversation_cues__6",
+   "language": "en",
+   "variant": 0,
+   "sha256": "b39702adb2225210631227386f2bb69dfdd01f5018e18b4e896072bbf0dd763a"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__memory_build_conversation_cues__7",
+   "language": "en",
+   "variant": 0,
+   "sha256": "cc0de8d21f5da3651b52fe1cfe166fcbf5067648b6c41120012d6a6e28fd57c8"
+  },
+  {
+   "source": "internal",
+   "key": "fake_page_agent__effify__1",
+   "language": "en",
+   "variant": 0,
+   "sha256": "c2c161d65f1ce5ab282868f2f96fb56790a4863e951d4f9caabf97ef50c9e252"
+  },
+  {
+   "source": "internal",
+   "key": "llm_evaluation__llm_evaluation__1",
+   "language": "en",
+   "variant": 0,
+   "sha256": "d1dc5a4e29c56144a9ebbea79bb88eec1e63b3c6905c0af5e1fd86bba9b00439"
+  },
+  {
+   "source": "internal",
+   "key": "custom_features_persona",
+   "language": "en",
+   "variant": 0,
+   "sha256": "5faee3fa62b4d92ce7dfea33cdd84de97e05b4147b93afd62584ec4970db71ad"
+  },
+  {
+   "source": "internal",
+   "key": "crosspost_adapt_microblogging",
+   "language": "en",
+   "variant": 0,
+   "sha256": "0bd0c3b5673dbdc474fe34fb95f167e4e0244575d145125ef2aef9ae3253dcd2"
+  },
+  {
+   "source": "internal",
+   "key": "crosspost_adapt_forum",
+   "language": "en",
+   "variant": 0,
+   "sha256": "04d3c5a5124c9b7c4b330336b23d7e7322486a9e230694224023bcf335be76f8"
+  },
+  {
+   "source": "internal",
+   "key": "crosspost_adapt_photo_sharing",
+   "language": "en",
+   "variant": 0,
+   "sha256": "7a079645c801cf5d5c70506fd02e8f2ce96f97aeac5cf14a6d196f583ac87440"
+  },
+  {
+   "source": "internal",
+   "key": "crosspost_adapt_instant_messaging",
+   "language": "en",
+   "variant": 0,
+   "sha256": "5cf7ac8d50188c353deb0a5e8e80a53cccfc3b6e28d15a5ecd3be3d147fb3776"
+  },
+  {
+   "source": "internal",
+   "key": "crosspost_adapt_dating",
+   "language": "en",
+   "variant": 0,
+   "sha256": "1f59d23f2758d6d32bd3621d76453bdf0250f1a7cb3a50413bf39060efd5ad08"
+  },
+  {
+   "source": "internal",
+   "key": "crosspost_decide",
+   "language": "en",
+   "variant": 0,
+   "sha256": "c6f94614c45d32d27f8a20d7f46fcc262fb44c32841e93f9d3f9e373dc1e9dfa"
+  },
+  {
+   "source": "internal",
+   "key": "crosspost_decide_publish",
+   "language": "en",
+   "variant": 0,
+   "sha256": "ab16283e659f0e5ad0218fa4ddb78031bd1e38f3eee3fbdc9d4c4e28b2e61eb9"
+  },
+  {
+   "source": "internal",
+   "key": "crosspost_decide_interaction",
+   "language": "en",
+   "variant": 0,
+   "sha256": "4ae87f1bbd780cb62d3cd198d6f382a77c5cffa481436946bb303a8d44d3e45d"
+  },
+  {
+   "source": "internal",
+   "key": "crosspost_decide_action_share",
+   "language": "en",
+   "variant": 0,
+   "sha256": "eff07beb0551274fd31e470b2804cebb081114eb265b81d336547f9793cc105f"
+  },
+  {
+   "source": "internal",
+   "key": "crosspost_decide_action_comment",
+   "language": "en",
+   "variant": 0,
+   "sha256": "08b9d668934c849b2c26c45da4bb557c7f50f61934bc8f5d947a911821208bee"
+  },
+  {
+   "source": "internal",
+   "key": "crosspost_decide_action_reply",
+   "language": "en",
+   "variant": 0,
+   "sha256": "c6e8f228cc252f0206b89d0edaefe2a56aa6a0afcad99cbe99ea601a4ac2e087"
+  },
+  {
+   "source": "internal",
+   "key": "crosspost_decide_action_reaction",
+   "language": "en",
+   "variant": 0,
+   "sha256": "2e70388f7669d5b5c4910f617df392bedc6b99631e5b80058f0e532b68487861"
+  },
+  {
+   "source": "internal",
+   "key": "annotator__annotate__1",
+   "language": "it",
+   "variant": 1,
+   "sha256": "151fc6e9da5c70c4787095fbd0c99afae8706928ba003bd5df54b371dc20d799"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__module__1",
+   "language": "it",
+   "variant": 1,
+   "sha256": "1fd5cbb1f76252e1460f76f31c2fb0085ea36012172399564846c4d194a125a9"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__annotate_stress_reward_text__1",
+   "language": "it",
+   "variant": 1,
+   "sha256": "7a10a6bd2457ecef7f37d2f549d1994cb5d048d7845961127bdd668b23177da1"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__stress_prompt_block__1",
+   "language": "it",
+   "variant": 1,
+   "sha256": "4b53b7ba108e289a619af07a4e96fa1f0c3c50959dd0555abee49dc359c61894"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__post__1",
+   "language": "it",
+   "variant": 1,
+   "sha256": "51854cc8fdb871df25b0b34b8b003bb9df5230ff31f1b55110b0a00639f69265"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__append_system_messages_to_prompt__1",
+   "language": "it",
+   "variant": 1,
+   "sha256": "3bb2cf42a720aebc83c84152edc900fd23877d3d1be504da0dde12fef6291cb1"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__memory_build_post_style_context_legacy__1",
+   "language": "it",
+   "variant": 1,
+   "sha256": "913affa7b48088741384308f9665580c5a5a4f84b312df58d55cdd570d86ce52"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__memory_build_conversation_cues__1",
+   "language": "it",
+   "variant": 1,
+   "sha256": "dd7616faac0383f0000b33875d1eeb1692b9a57a925f5cae88a69d454191bee9"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__memory_build_conversation_cues__2",
+   "language": "it",
+   "variant": 1,
+   "sha256": "c289107eb4e5d65d792d46d442aa6b922e7758632a5fae8626d4bb6a80a19bee"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__memory_maybe_generate_reflections__1",
+   "language": "it",
+   "variant": 1,
+   "sha256": "7cdd0d76f949e331b7f162b07958e4befe7889681be9314cba011f4e125e7039"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__memory_llm_interaction_note__1",
+   "language": "it",
+   "variant": 1,
+   "sha256": "72fde7d8d58574ca3cedcba312391c318d083949b5222ec441aec900349e48eb"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__memory_maybe_update_community_digest__1",
+   "language": "it",
+   "variant": 1,
+   "sha256": "f38fc759f51c95f0a3a860724d066cab67457a1d8bf9ed789d62aff12d1df0ef"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__comment__1",
+   "language": "it",
+   "variant": 1,
+   "sha256": "b9717210e558001f4e592584259d2a1978018b635570104765a2ab84928ff372"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__share__1",
+   "language": "it",
+   "variant": 1,
+   "sha256": "b9717210e558001f4e592584259d2a1978018b635570104765a2ab84928ff372"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__memory_build_conversation_cues__3",
+   "language": "it",
+   "variant": 1,
+   "sha256": "3b5182114407950afec03e6b2d1d7d85ac8014649e8d3eeacac6b344e49dca3d"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__memory_upsert_social_card__1",
+   "language": "it",
+   "variant": 1,
+   "sha256": "64d0a6457f7cf8284abc2fdece66cd8f77bb3f364a1dd5b86d3d1c45ab3d75d4"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__memory_maybe_update_thread_card__1",
+   "language": "it",
+   "variant": 1,
+   "sha256": "4aa8bfcbfe371923524872f7a71bd0862e41137539547147eb8937000372ce0a"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__post__2",
+   "language": "it",
+   "variant": 1,
+   "sha256": "10986a3adc6170dcd08dc23715047893329267bd39326b183c46cc3b7790e1bb"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__share_image__1",
+   "language": "it",
+   "variant": 1,
+   "sha256": "7a1eb892b98745474fd22fe908d77b26ef519e4bba47753098a013372b07403e"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__select_comment_target_via_thread_browse__1",
+   "language": "it",
+   "variant": 1,
+   "sha256": "4da7b261172f96865e3372dbef26f310e7a445c3e07e4399fb14140c9216ecde"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__opt_line__1",
+   "language": "it",
+   "variant": 1,
+   "sha256": "1b0c27e41102191d17fc1fce05b6c4bd4873b2013f46278299dcc57755c75a4a"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__select_comment_style__1",
+   "language": "it",
+   "variant": 1,
+   "sha256": "6e502b301fe0f3b74d3609444befcc1b8a953dc5dbd394aba40aa20d856f4298"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__select_share_style__1",
+   "language": "it",
+   "variant": 1,
+   "sha256": "18168736d312e5501a7abfaa87d4fabf1521626dafbb6e625191c2a92667f2d7"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__decide_report_type__1",
+   "language": "it",
+   "variant": 1,
+   "sha256": "f1d54f8e0bc455a51d6a2d83d432a2310bb182688be61ec99ff452ba48459a62"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__should_reciprocate_follow_event__1",
+   "language": "it",
+   "variant": 1,
+   "sha256": "058f26251c3fb616e807e285dff6926840da8facf772f71b158e750af71ddb5e"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__reply__1",
+   "language": "it",
+   "variant": 1,
+   "sha256": "6d381bf100fc1cd04dc0a148b25764aea70e42e30f64abe8dca4197bace495fd"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__reply__2",
+   "language": "it",
+   "variant": 1,
+   "sha256": "f56393707b85c8a175f77facdd4324c23000540ac8dee4291655dd4b326f519b"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__memory_build_conversation_cues__4",
+   "language": "it",
+   "variant": 1,
+   "sha256": "46570eb8ba9eae7db8f2cd013cb836e4d047a73bdcceaec7b85e0bb249b2e7cb"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__memory_build_conversation_cues__5",
+   "language": "it",
+   "variant": 1,
+   "sha256": "efe1ef84702e4fa9cf65ca6c965e9aeb496260ae20095734c279ce25ae4cafcb"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__post__3",
+   "language": "it",
+   "variant": 1,
+   "sha256": "d23003c5f46d584337ab0864d6ca979ee1b5bf33792ecb1b7ec4bf8ac3741aca"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__build_comment_style_options__1",
+   "language": "it",
+   "variant": 1,
+   "sha256": "aa4ba61f23bbc09e85a587bac69e5f1c080f343172c6f29f7be1c45d7cef3b03"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__decide_report_type__2",
+   "language": "it",
+   "variant": 1,
+   "sha256": "5ef2f2d1844d66c01e8763a793f49dbc775f4a320a9c688e0439d3945b6e74b2"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__memory_plan_reply_strategy__1",
+   "language": "it",
+   "variant": 1,
+   "sha256": "033d1184c099c563d1f0c8a2a9d267480e13244fe18cb20794c54fa1377aaac7"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__reply__3",
+   "language": "it",
+   "variant": 1,
+   "sha256": "7d94805c55c2ccba577b2aaa0a6c20a135f7a2c02a79c170c5fbebeb6b75b1d2"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__comment__2",
+   "language": "it",
+   "variant": 1,
+   "sha256": "d7ad4be4a162117be3623b110246f99e66e5d15832c1abff6c90ef9724daeb11"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__memory_build_conversation_cues__6",
+   "language": "it",
+   "variant": 1,
+   "sha256": "04ee51668ce21c4da1eab6333ecaee5bf5aac097dcf74e92d0b2226e471fe542"
+  },
+  {
+   "source": "internal",
+   "key": "base_agent__memory_build_conversation_cues__7",
+   "language": "it",
+   "variant": 1,
+   "sha256": "4784c29bbc0be0060e454802e57f3826cca27227acf0cded17a7502b82aa3354"
+  },
+  {
+   "source": "internal",
+   "key": "fake_page_agent__effify__1",
+   "language": "it",
+   "variant": 1,
+   "sha256": "a0b61674456cc451feedd71703e1c73a0500a7a063d21e14cf7d544684050f2e"
+  },
+  {
+   "source": "internal",
+   "key": "llm_evaluation__llm_evaluation__1",
+   "language": "it",
+   "variant": 1,
+   "sha256": "784af6c2801238bdad9f784bf3390902905128c72cbb2c2c9700e8f23cee10ac"
+  },
+  {
+   "source": "internal",
+   "key": "custom_features_persona",
+   "language": "it",
+   "variant": 1,
+   "sha256": "819fb479aa61dff051315d4942e75f9ebcc6107c2101ebb4d340d11f98667bda"
+  },
+  {
+   "source": "internal",
+   "key": "crosspost_adapt_microblogging",
+   "language": "it",
+   "variant": 1,
+   "sha256": "b935ac9adb92e8c1799a9ff755afca064000c30deee20e3aa3d3a40c61528f79"
+  },
+  {
+   "source": "internal",
+   "key": "crosspost_adapt_forum",
+   "language": "it",
+   "variant": 1,
+   "sha256": "23f314ddb6229c432726b593f4000d41e28ef1b654f3160ec5db9850f1ec359e"
+  },
+  {
+   "source": "internal",
+   "key": "crosspost_adapt_photo_sharing",
+   "language": "it",
+   "variant": 1,
+   "sha256": "381d23af0598e3c33422c0a01ff29982da79ef1933ca405668ddd921bc1e1ecb"
+  },
+  {
+   "source": "internal",
+   "key": "crosspost_adapt_instant_messaging",
+   "language": "it",
+   "variant": 1,
+   "sha256": "397e35e922eaa86db673bd50dde481127bb5343e5c96fc1c1bf653ba284f1127"
+  },
+  {
+   "source": "internal",
+   "key": "crosspost_adapt_dating",
+   "language": "it",
+   "variant": 1,
+   "sha256": "23724c3a882223bc2be8ecc8922a29e03673b5ad827751d20d2ef3727ad02205"
+  },
+  {
+   "source": "internal",
+   "key": "crosspost_decide",
+   "language": "it",
+   "variant": 1,
+   "sha256": "786d777dd2403fec232fcfd4e473be4d1160fa0be6ee4a18b5af0252fb71d279"
+  },
+  {
+   "source": "internal",
+   "key": "crosspost_decide_publish",
+   "language": "it",
+   "variant": 1,
+   "sha256": "8b90dcf76e26fe0d6332c1b3019403633943b3d00f6a4334bf6f05ff2975099a"
+  },
+  {
+   "source": "internal",
+   "key": "crosspost_decide_interaction",
+   "language": "it",
+   "variant": 1,
+   "sha256": "796ce3836edaf38446ff712e7aeab30f138ca129f89a1755c5816b456595f921"
+  },
+  {
+   "source": "internal",
+   "key": "crosspost_decide_action_share",
+   "language": "it",
+   "variant": 1,
+   "sha256": "a455beb4feaba754d6bf24f454070e2877f3ef941bad62a48c95ab80a6dd72b9"
+  },
+  {
+   "source": "internal",
+   "key": "crosspost_decide_action_comment",
+   "language": "it",
+   "variant": 1,
+   "sha256": "184d7b3157daf10434e523e328144052cc8f47d341f8bfc23a54f0813e2b6351"
+  },
+  {
+   "source": "internal",
+   "key": "crosspost_decide_action_reply",
+   "language": "it",
+   "variant": 1,
+   "sha256": "52e9a010791856b53c8c74734b8959c59f98156fc58da20212509e26ac526318"
+  },
+  {
+   "source": "internal",
+   "key": "crosspost_decide_action_reaction",
+   "language": "it",
+   "variant": 1,
+   "sha256": "1a7a0d4ec8166583a30eaddfe91c70cda499307c9b7474d7e3d7286b55054a69"
+  },
+  {
+   "source": "config",
+   "key": "/agent_roleplay_base",
+   "language": "en",
+   "variant": 1,
+   "sha256": "e2b6471cd76034933838aa8ff4fc14b37fa0bbce7645586c68382fdad87ca6ee"
+  },
+  {
+   "source": "config",
+   "key": "/style_select_comment",
+   "language": "en",
+   "variant": 1,
+   "sha256": "37876ee1b95db0efd8705cf1d7da4a0df1ed08d54cf602a2050bcfb0bcae6884"
+  },
+  {
+   "source": "config",
+   "key": "/style_select_share",
+   "language": "en",
+   "variant": 1,
+   "sha256": "2ef7964bd910a9efdd55428de36f182250a17d1193b8c8e90a2b985097a2d2b5"
+  },
+  {
+   "source": "config",
+   "key": "/handler_comment_QUICK_AFFIRM",
+   "language": "en",
+   "variant": 1,
+   "sha256": "162bb6fb60bd4063525f5217ffab7862fc00bbde1717ec4ce01b7e1663bd2ff6"
+  },
+  {
+   "source": "config",
+   "key": "/handler_comment_QUICK_DISAGREE",
+   "language": "en",
+   "variant": 1,
+   "sha256": "15a05ad3a986f26d099479c9a0780ee561cdad38a11fae968bce1c729f63c146"
+  },
+  {
+   "source": "config",
+   "key": "/handler_comment_QUESTION",
+   "language": "en",
+   "variant": 1,
+   "sha256": "b3d11fe0c052c05b96291d29003f3315fecee0a911cb43affefad8a52738a855"
+  },
+  {
+   "source": "config",
+   "key": "/handler_comment_MEDIUM_ENGAGE",
+   "language": "en",
+   "variant": 1,
+   "sha256": "2264752347a204a79d4fbe7709d394138c2d99ecdaa20e7ec8d536ae4f8aa7d0"
+  },
+  {
+   "source": "config",
+   "key": "/handler_comment_ELABORATE",
+   "language": "en",
+   "variant": 1,
+   "sha256": "cc0d2fa7eda62102d476490752570fad20bd1c8882369f67d1af9b86482af8f0"
+  },
+  {
+   "source": "config",
+   "key": "/handler_comment_PERSONAL_ANECDOTE",
+   "language": "en",
+   "variant": 1,
+   "sha256": "0c5b8898dbc2ff4f5421055314e129b27a1223a344373576eb46c30a8c84ce0b"
+  },
+  {
+   "source": "config",
+   "key": "/handler_comment_TROLL",
+   "language": "en",
+   "variant": 1,
+   "sha256": "eb1e8c06003428200496341b7f99c67b4a53e6169dd8ee866b30a95a6e3f9866"
+  },
+  {
+   "source": "config",
+   "key": "/handler_comment_TROLL_SOFT",
+   "language": "en",
+   "variant": 1,
+   "sha256": "92bf2280624ccb6a4b1c01aa3cd2a564b69322f159138906c26e5fc1d9dfa9f1"
+  },
+  {
+   "source": "config",
+   "key": "/handler_share_CRITICAL_ESSAY",
+   "language": "en",
+   "variant": 1,
+   "sha256": "6c8a9acdba94697cabd18a50e1602439e021872811ab01473a9376f80abc25bd"
+  },
+  {
+   "source": "config",
+   "key": "/handler_share_ENTHUSIASTIC",
+   "language": "en",
+   "variant": 1,
+   "sha256": "33ef5dfd06918e43625eeb16d27d87f98f497e573d14638aff039700240fe1f2"
+  },
+  {
+   "source": "config",
+   "key": "/handler_share_QUESTIONING",
+   "language": "en",
+   "variant": 1,
+   "sha256": "bca4e51cdb8d006d25346badb87898f01f2ee5aa996643a64c669d8eabd7cb63"
+  },
+  {
+   "source": "config",
+   "key": "/handler_share_MINIMAL",
+   "language": "en",
+   "variant": 1,
+   "sha256": "639ad0326daea7816469ed4544276af37cd0d0fb370956bb8307195c02ae5dd8"
+  },
+  {
+   "source": "config",
+   "key": "/handler_share_SKEPTICAL",
+   "language": "en",
+   "variant": 1,
+   "sha256": "c2b23f4db08259d6858ead04b7fadeef3da3891b47c9a0166cab33ccef0dbd96"
+  },
+  {
+   "source": "config",
+   "key": "/handler_share_CONTEXT_ADD",
+   "language": "en",
+   "variant": 1,
+   "sha256": "fdaf8cddfc86e6d7dff659b18f3175f68afb409a75bb96189985061ace2b095b"
+  },
+  {
+   "source": "config",
+   "key": "/agent_roleplay_simple",
+   "language": "en",
+   "variant": 1,
+   "sha256": "8264cc658c88df6b4cc55e3b40a96bb0eec0452bc4b57da0bbcdb7dd3f730322"
+  },
+  {
+   "source": "config",
+   "key": "/agent_roleplay",
+   "language": "en",
+   "variant": 1,
+   "sha256": "3134aab11be3cf2f6b5ae70fa70deab655a8c72aee46d66723e17bda11d54e40"
+  },
+  {
+   "source": "config",
+   "key": "/agent_roleplay_comments_share",
+   "language": "en",
+   "variant": 1,
+   "sha256": "8d3a54eada23dbf0b7678f1c7e1ebf7361a9d251e7370cf84cdee8e25920864d"
+  },
+  {
+   "source": "config",
+   "key": "/handler_instructions",
+   "language": "en",
+   "variant": 1,
+   "sha256": "9707a6f1d38964e51223015cad90cd1aef903342189f1f9a4eccf42154dc999d"
+  },
+  {
+   "source": "config",
+   "key": "/handler_instructions_topics",
+   "language": "en",
+   "variant": 1,
+   "sha256": "ddfbdcbd506a1195bed3e3fc048de76976143014191c02583fc542a40545d03f"
+  },
+  {
+   "source": "config",
+   "key": "/handler_instructions_simple",
+   "language": "en",
+   "variant": 1,
+   "sha256": "c458fbd73f7249e1f50b32c719d4e360d4b7a921ec59d75ae3af92be2a1c1d3a"
+  },
+  {
+   "source": "config",
+   "key": "/handler_mention_action_decision",
+   "language": "en",
+   "variant": 1,
+   "sha256": "eb722857f504e7a9504b3ef139933cc4376b039f6d1407b373c6803a5ee832de"
+  },
+  {
+   "source": "config",
+   "key": "/handler_thread_browse_decision",
+   "language": "en",
+   "variant": 1,
+   "sha256": "1307efb1a9391d7f39face8da0bace1808c832339735599ab300d327f5fe009a"
+  },
+  {
+   "source": "config",
+   "key": "/handler_post",
+   "language": "en",
+   "variant": 1,
+   "sha256": "27283610c4a813fb51025ec72fd9a22391fa75da2ccfed9d670dc043f6d7e1f3"
+  },
+  {
+   "source": "config",
+   "key": "/handler_news",
+   "language": "en",
+   "variant": 1,
+   "sha256": "01cd2066096b014259420af883604d0631b5c36ce2b7c5a3bae5dadddd38e4a0"
+  },
+  {
+   "source": "config",
+   "key": "/handler_comment_image",
+   "language": "en",
+   "variant": 1,
+   "sha256": "621f5b158faa6b24189e2e89eae3c18870cf4b2e973545ed4f0c896bc4a97e83"
+  },
+  {
+   "source": "config",
+   "key": "/handler_image_post",
+   "language": "en",
+   "variant": 1,
+   "sha256": "b141b392a4cb4b1c3bc83822d42621b82827d3971e7b544bf8c72f92d57b4d11"
+  },
+  {
+   "source": "config",
+   "key": "/handler_comment",
+   "language": "en",
+   "variant": 1,
+   "sha256": "ab5f5625552e8edfa46db4e9b74ceadd3e9148dc4ac30f9f7a5294195fc1694a"
+  },
+  {
+   "source": "config",
+   "key": "/handler_share",
+   "language": "en",
+   "variant": 1,
+   "sha256": "470b17a6e617c258f2ac0aa3e4412da0fc7007fe90e7727f2adc981802a372d9"
+  },
+  {
+   "source": "config",
+   "key": "/handler_reactions",
+   "language": "en",
+   "variant": 1,
+   "sha256": "6fcb1f5c09178270ea2b84cf69c5368f0bc1b3621ae20145adc040c7d17846d2"
+  },
+  {
+   "source": "config",
+   "key": "/handler_follow",
+   "language": "en",
+   "variant": 1,
+   "sha256": "71bd301cf6f6a1844007489d92e3b5b20d13ff91f5436a38c30de1f14bb63b39"
+  },
+  {
+   "source": "config",
+   "key": "/handler_action",
+   "language": "en",
+   "variant": 1,
+   "sha256": "dda09746a18200d8d57f3eb41b9a0eb4ce18f3b322c9ee44f05468f1a50640de"
+  },
+  {
+   "source": "config",
+   "key": "/handler_cast",
+   "language": "en",
+   "variant": 1,
+   "sha256": "4dd0070556657546ab19b0a86b9a1ed4a5743a98dc21a483ffba363b9751223c"
+  },
+  {
+   "source": "config",
+   "key": "/page_roleplay",
+   "language": "en",
+   "variant": 1,
+   "sha256": "35c329de1780bf78340feb16c98531426260308cd242f85f5afaed0722550057"
+  },
+  {
+   "source": "config",
+   "key": "/handler_share_page",
+   "language": "en",
+   "variant": 1,
+   "sha256": "bf47de4be47f47ca1ba48ca9043949fe717208d1768949a2e14415895d5d5259"
+  },
+  {
+   "source": "config",
+   "key": "/handler_memory_reply_planner",
+   "language": "en",
+   "variant": 1,
+   "sha256": "c5e234020e5a51762fe25883e4db1cb53913746632bd8055976aff3483fb194b"
+  },
+  {
+   "source": "config",
+   "key": "/handler_memory_interaction_note",
+   "language": "en",
+   "variant": 1,
+   "sha256": "5a9f18bc65c0f866ec2230080c41f7379d299d2027d0f1dff110b9a3a9d247f3"
+  },
+  {
+   "source": "config",
+   "key": "/handler_memory_resummarize_social_card",
+   "language": "en",
+   "variant": 1,
+   "sha256": "1c9f8877f191c19ad818fa3cad101e4a0e7fe403c72d416168517e05df1dac40"
+  },
+  {
+   "source": "config",
+   "key": "/handler_memory_update_thread_card",
+   "language": "en",
+   "variant": 1,
+   "sha256": "33a4bef888550874a0758b08061e1e62dfba81fbc0f65d511a3449e978ccfc02"
+  },
+  {
+   "source": "config",
+   "key": "/handler_memory_update_community_digest",
+   "language": "en",
+   "variant": 1,
+   "sha256": "19a72dc4558b313e007580818c415febfdd84879d21c5d100a5b86d830d1e69a"
+  },
+  {
+   "source": "config",
+   "key": "/handler_memory_generate_reflections",
+   "language": "en",
+   "variant": 1,
+   "sha256": "80fd58a32ef01b35af65857dfe4304c96fb9ff8c3396e3e7e1c20cfb40f40680"
+  },
+  {
+   "source": "config",
+   "key": "/handler_high_affect_classifier",
+   "language": "en",
+   "variant": 1,
+   "sha256": "8b356aa6b460a18d459c25be6c1fe15110dd8ba777d7a6144089039ac89b9a78"
+  },
+  {
+   "source": "config",
+   "key": "/handler_proactive_high_affect_classifier",
+   "language": "en",
+   "variant": 1,
+   "sha256": "36865d160972a55a886ff165e5b96cbf56d32f19bb59da0ece0777b93e97e166"
+  }
+ ]
+}

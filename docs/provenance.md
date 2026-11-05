@@ -53,9 +53,11 @@ Regole (vedi `tests/test_provenance.py`):
 | `YForum/YServer/action_processors/action_router.py` | YSimulator | `YSimulator/YServer/action_processors/action_router.py` | `2fc1721` | `ff22daa08bd0007cc8e33b82640c78cb73cd68dbfc92be920c29fdd75d0631d5` | no | processori del forum (POST, COMMENT, reazioni, FOLLOW, UNFOLLOW, REPORT); un tipo senza processore è rifiutato invece di essere trattato come reazione; un dict è accettato come azione; F5: SET_INTERESTS e CAST; nomi YSimulator -> YForum |
 | `YForum/YClient/data/nationality_locale.json` | YClientReddit | `config_files/nationality_locale.json` | `7339e56` | `f9283368eb2b221551fd3afe761f8acd8feb4722a45a0d807e64884caebb9eee` | sì | nessuna |
 | `YForum/YClient/content_store.py` | YClientReddit | `y_client/content_store.py` | `7339e56` | `201cc199cb7487a74de3655d2e98d844f2333ec04b2b94dfd3633f42fd603205` | no | i modelli di `y_client/news_feeds/client_modals.py` sono nello stesso file (siti, articoli, immagini, post con immagine); le tabelle sono create dai modelli invece di essere copiate da `data_schema/database_clean_client.db`; niente prompt personalizzati degli agenti né tabella stress/reward (F6, F8); il percorso del database è nella cartella dell'esperimento; base dichiarativa di SQLAlchemy 2; nomi y_client -> YForum |
+| `YForum/prompts_internal.json` | YClientReddit | `y_client/prompts_internal.json` | `7339e56` | `1a036f2521f3fe2a2e4b5732e39229711a358b956b3a7b3a1e3ffc799cfdcdea` | sì | nessuna |
+| `YForum/prompts_internal.it.json` | YClientReddit | `y_client/prompts_internal.it.json` | `7339e56` | `fb5890c9a8ac7d31892a263074e31dbfac734c48bebb428cc90850a3356a8f26` | sì | nessuna |
+| `YForum/YClient/data/prompts.json` | YClientReddit | `config_files/prompts.json` | `7339e56` | `533e8f3f04a12782587adfe96b4cacb19e1f15f325dfc80637e3d319046d8fda` | sì | nessuna |
 
-File di YForum che non sono copie: `YForum/prompts_internal.json` (pacchetto dei prompt, vuoto in F1: le chiavi
-del forum arrivano in F6), i modelli (`YForum/YServer/classes/models.py`, `sequences.py`, `YForum/YServer/federation/tables.py`:
+File di YForum che non sono copie: i modelli (`YForum/YServer/classes/models.py`, `sequences.py`, `YForum/YServer/federation/tables.py`:
 i 33 modelli e le 11 tabelle di federazione di YServerReddit con gli identificatori di D-1, scritti da zero a partire da
 `docs/parity/schema.md`), `YForum/legacy_ids.py`, `YForum/utils/schema_snapshot.py` e `YForum/YServer/classes/seed_data.py`
 (le 28 emozioni della tabella `emotions` di `data_schema/database_clean_server.db`: l'uguaglianza si verifica per contenuto in
