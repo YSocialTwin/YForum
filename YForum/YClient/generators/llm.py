@@ -171,6 +171,25 @@ class LLMReadGenerator(LLMGenerator):
         return self.run(agent, call)
 
 
+class LLMFollowGenerator(LLMGenerator):
+    """Follow one of the suggested users, drawn by the suggestion weights."""
+
+    action = "follow"
+
+    def generate(self, agent) -> GeneratorResult:
+        def call():
+            import numpy as np
+
+            candidates = agent.search_follow()
+            if len(candidates) > 0:
+                total = sum(float(v) for v in candidates.values())
+                probs = [float(v) / total for v in candidates.values()]
+                selected = np.random.choice([_pid(c) for c in candidates], p=probs, size=1)[0]
+                agent.follow(tid=self.context.clock, target=str(selected), action="follow")
+
+        return self.run(agent, call)
+
+
 LLM_GENERATORS = {
     cls.action: cls
     for cls in (
@@ -180,5 +199,6 @@ LLM_GENERATORS = {
         LLMCommentGenerator,
         LLMSearchGenerator,
         LLMReadGenerator,
+        LLMFollowGenerator,
     )
 }
