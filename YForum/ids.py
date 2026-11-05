@@ -47,3 +47,15 @@ def new_id_for(table: str) -> str:
     """Identifier of a new row of ``table``: ``new_id()`` unless a table factory is installed."""
     factory = _table_factory
     return factory(table) if factory is not None else new_id()
+
+
+def new_ids_for(table: str, count: int) -> list:
+    """Identifiers of ``count`` rows of ``table`` that are written together (before the first one is committed).
+
+    The same as ``count`` calls of ``new_id_for``, except that a table factory that has a ``many(table, count)`` method
+    is asked once: ids it derives from the stored rows would otherwise be the same for every row of the batch.
+    """
+    factory = _table_factory
+    if factory is not None and hasattr(factory, "many"):
+        return list(factory.many(table, count))
+    return [new_id_for(table) for _ in range(count)]

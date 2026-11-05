@@ -20,12 +20,11 @@ class InterestService:
         self.users = services.user_repo
 
     def set_interests(self, data: List[str]) -> Dict[str, Any]:
-        """``/set_interests``: the global topics of the experiment (one row per name, as the reference writes them)."""
-        existing = {item["name"] for item in self.repo.list_interests()}
+        """``/set_interests``: one row per name given, duplicates included (the reference has no uniqueness on the name)."""
+        if data is None or isinstance(data, (int, float, bool)):
+            raise InvalidRequest("a list of names is expected", 500)
         for name in data:
-            if name not in existing:
-                self.repo.ensure_interest(name)
-                existing.add(name)
+            self.repo.add_interest(str(name))
         return {"status": 200}
 
     def get_topics(self, data=None) -> List[Dict[str, Any]]:

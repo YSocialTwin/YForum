@@ -7,6 +7,7 @@ from typing import Any, Dict, List, Optional, Sequence
 from YForum.YClient.agent import ClientAgent
 from YForum.YClient.classes.ray_models import ActionDTO
 from YForum.YClient.generators import ActionContext, ActionGeneratorFactory
+from YForum.YClient.generators.llm import LLMGenerator
 from YForum.YClient.link import ServerLink
 from YForum.YClient.scheduler import AgentScheduler
 
@@ -112,11 +113,73 @@ class RoundExecutor:
         self.batch.send(result.actions)
         return len(result.actions)
 
+    def affect_gate(self, agent: ClientAgent, ctx: ActionContext, daily: bool = False) -> float:
+        """The churn and the activity effect of stress/reward (F8), as the reference client applies them to an agent.
+
+        ``0.0`` when the agent leaves the system or skips its turn; else the action multiplier (``1.0`` when the module
+        is off, so nothing changes without it). ``daily`` is the check before the daily follow round, which
+        also draws against the multiplier. Every draw uses the global ``random`` of the step, as the reference.
+        """
+        if not (
+            self.llm
+            and getattr(agent, "is_llm", False)
+            and getattr(agent, "stress_reward_enabled", False)
+        ):
+            return 1.0
+        gen = LLMGenerator(ctx)
+
+        def check():
+            try:
+                if agent.evaluate_stress_reward_churn(ctx.clock):
+                    return None
+            except Exception:  # the reference ignores a failing evaluation
+                pass
+            if daily:
+                try:
+                    agent.refresh_stress_reward_state(ctx.clock, force=True)
+                except Exception:
+                    pass
+            try:
+                return agent.current_stress_reward_activity_effect(ctx.clock, force=not daily)
+            except Exception:
+                return {"action_multiplier": 1.0, "skip_probability": 0.0}
+
+        effect, actions = gen.bound(agent, check)
+        self.batch.send(actions)
+        if effect is None:
+            return 0.0
+        skip = max(0.0, min(1.0, float(effect.get("skip_probability", 0.0) or 0.0)))
+        multiplier = max(0.01, min(1.0, float(effect.get("action_multiplier", 1.0) or 1.0)))
+        if daily:
+            if (skip > 0.0 and random.random() < skip) or random.random() >= multiplier:
+                return 0.0
+            return multiplier
+        if skip > 0.0 and random.random() < skip:
+            return 0.0
+        return multiplier
+
+    def refresh_affect(self, agent: ClientAgent, ctx: ActionContext) -> None:
+        """Before each action the reference refreshes the stress/reward state of the agent (F8)."""
+        if not (
+            self.llm
+            and getattr(agent, "is_llm", False)
+            and getattr(agent, "stress_reward_enabled", False)
+        ):
+            return
+        LLMGenerator(ctx).bound(
+            agent, lambda: agent.refresh_stress_reward_state(ctx.clock, force=True)
+        )
+
     def agent_turn(self, agent: ClientAgent, ctx: ActionContext, heartbeat=None) -> None:
         """An active agent: ``round_actions`` steps, each preceded by the reply to a mention."""
-        for _ in range(max(1, agent.round_actions)):
+        multiplier = self.affect_gate(agent, ctx)
+        if multiplier <= 0.0:
+            return
+        steps = max(1, int(round(float(agent.round_actions) * multiplier)))
+        for _ in range(steps):
             if heartbeat:
                 heartbeat()
+            self.refresh_affect(agent, ctx)
             candidates = self.scheduler.candidates(ctx.rng)
             factory = ActionGeneratorFactory(ctx, llm=self.llm)
             reply = factory.get_generator("reply").generate(agent)

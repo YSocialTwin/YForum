@@ -9,8 +9,9 @@ from elsewhere:
 * the profile (``name``, ``age``, ``leaning`` ...) is the ``AgentProfile`` of the client;
 * ``read``/``search``/``read_mentions``/``search_follow`` ask the recommenders of the agent through the server link;
 * the calls to the server go through ``http_shim`` (reads answered by the link, writes collected as actions);
-* the memory engine, opinion dynamics, stress/reward state, decision log and federation are **not** part of this phase:
-  their switches are off and the hooks the copied methods call are no-ops (listed in ``docs/parity/llm-calls.md``).
+* opinion dynamics and stress/reward (F8) are the reference methods, copied; both are off unless the configuration turns
+  them on. The memory engine, the proactive affect, the decision log and federation are **not** part of this phase: their
+  switches are off and the hooks the copied methods call are no-ops (listed in ``docs/parity/llm-calls.md``).
 """
 
 import copy
@@ -47,7 +48,6 @@ THREAD_BROWSE = {
 UNSUPPORTED_ON = (
     "memory_enabled",
     "proactive_affect_enabled",
-    "stress_reward_enabled",
     "decision_logging_enabled",
 )
 
@@ -148,6 +148,15 @@ class LLMClientAgent(ClientAgent, ReferenceMethods):
             DEFAULT_MAX_THREAD_CONTEXT_CHARS,
         )
         self.custom_features = {}
+        # opinion dynamics and stress/reward (F8): as the constructor of the reference agent sets them up
+        self.stubborn_topics = self._normalize_stubborn_topics(
+            getattr(profile, "stubborn_topics", None)
+        )
+        self.opinions = getattr(profile, "opinions", None)
+        self.opinion_dynamics = sim_cfg.get("opinion_dynamics", {}) or {}
+        self.opinions_enabled = bool(self.opinion_dynamics.get("enabled", False))
+        self._opinions_seeded = not self.opinions_enabled or bool(profile.is_page)
+        self._init_stress_reward_config(config)
         # model and sampling parameters
         seed_source = random.Random(f"{config.get('seed', 0)}|{profile.name}|llm_seed")
         self.llm_config = {
@@ -314,9 +323,6 @@ class LLMClientAgent(ClientAgent, ReferenceMethods):
     def _decision_log(self, payload):
         return None
 
-    def refresh_stress_reward_state(self, tid, *, force=False, user_id=None):
-        return None
-
     def _memory_get_external_engine(self):
         return None
 
@@ -324,15 +330,6 @@ class LLMClientAgent(ClientAgent, ReferenceMethods):
         return text
 
     def _crosspost_decider(self):
-        return None
-
-    def _apply_stress_reward_reaction(self, post_id, reaction_type, tid):
-        return None
-
-    def _apply_stress_reward_comment(self, post_id, text, tid):
-        return None
-
-    def _apply_stress_reward_share(self, post_id, text, tid):
         return None
 
     def _memory_after_post(self, **kwargs):

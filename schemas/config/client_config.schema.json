@@ -331,6 +331,26 @@
           "type": "string",
           "default": "",
           "description": "Language-model agents: free text on the tone of the community, inserted in the prompts that use it (reference: simulation.subreddit_vibe)."
+        },
+        "stress_reward": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Stress and reward of the agents (reference: stress_reward read by the client and by wsgi.py). Off by default: the server answers the neutral payload and the agents ignore stress. No default is filled in: an absent key means off (a key under simulation wins over the same key at the top level, as in the reference). No default is filled in: an absent key means off (a key under simulation wins over the same key at the top level, as in the reference).",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "description": "Compute and persist stress and reward, apply the activity effect and the optional churn."
+            },
+            "backward_rounds": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Rounds the agent looks back when it asks the server for its current stress and reward."
+            },
+            "system": {
+              "type": "object",
+              "description": "Overrides of StressRewardSystem.DEFAULT_CONFIG (traits, coupling, churn, activity_impact, events), merged key by key."
+            }
+          }
         }
       }
     },
@@ -1068,6 +1088,26 @@
         }
       },
       "additionalProperties": false
+    },
+    "stress_reward": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Stress and reward of the agents (reference: stress_reward read by the client and by wsgi.py). Off by default: the server answers the neutral payload and the agents ignore stress. No default is filled in: an absent key means off (a key under simulation wins over the same key at the top level, as in the reference).",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "description": "Compute and persist stress and reward, apply the activity effect and the optional churn."
+        },
+        "backward_rounds": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Rounds the agent looks back when it asks the server for its current stress and reward."
+        },
+        "system": {
+          "type": "object",
+          "description": "Overrides of StressRewardSystem.DEFAULT_CONFIG (traits, coupling, churn, activity_impact, events), merged key by key."
+        }
+      }
     }
   }
 }

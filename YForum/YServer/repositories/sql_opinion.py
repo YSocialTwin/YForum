@@ -9,7 +9,7 @@ from typing import Any, Dict, Iterable, List, Optional, Set
 
 from sqlalchemy import delete, select
 
-from YForum.ids import new_id_for
+from YForum.ids import new_id_for, new_ids_for
 from YForum.YServer.classes.models import (
     Agent_Custom_Feature,
     Agent_Opinion,
@@ -112,8 +112,8 @@ class SQLOpinionRepository(SQLRepository):
 
     def add_opinions(self, rows: List[Dict[str, Any]]) -> int:
         with self.session() as session:
-            for values in rows:
-                session.add(Agent_Opinion(id=new_id_for("agent_opinion"), **values))
+            for row_id, values in zip(new_ids_for("agent_opinion", len(rows)), rows):
+                session.add(Agent_Opinion(id=row_id, **values))
         return len(rows)
 
     # ---- custom features -------------------------------------------------------------------------------------------
@@ -127,12 +127,10 @@ class SQLOpinionRepository(SQLRepository):
             session.execute(
                 delete(Agent_Custom_Feature).where(Agent_Custom_Feature.user_id == str(user_id))
             )
-            for feature in features:
-                session.add(
-                    Agent_Custom_Feature(
-                        id=new_id_for("agent_custom_features"), user_id=str(user_id), **feature
-                    )
-                )
+            for row_id, feature in zip(
+                new_ids_for("agent_custom_features", len(features)), features
+            ):
+                session.add(Agent_Custom_Feature(id=row_id, user_id=str(user_id), **feature))
 
     def custom_features(self, user_id: str) -> List[Dict[str, Any]]:
         with self.session() as session:
@@ -211,10 +209,10 @@ class SQLStressRewardRepository(SQLRepository):
         self, user_id: str, round_id: str, action: Optional[str], rows: List[Dict[str, Any]]
     ) -> int:
         with self.session() as session:
-            for row in rows:
+            for row_id, row in zip(new_ids_for("stress_reward", len(rows)), rows):
                 session.add(
                     StressReward(
-                        id=new_id_for("stress_reward"),
+                        id=row_id,
                         uid=str(user_id),
                         variable=row["variable"],
                         value=row["value"],

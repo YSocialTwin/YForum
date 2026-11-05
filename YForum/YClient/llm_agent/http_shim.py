@@ -130,6 +130,30 @@ def _write(route: str, body: Dict[str, Any]) -> Optional[Response]:
     if route == "set_user_interests":
         binding.actions.append(_dto("SET_INTERESTS", topics=list(body.get("interests") or [])))
         return Response({"status": 200})
+    if route == "set_user_opinions":
+        binding.actions.append(
+            _dto(
+                "SET_OPINIONS",
+                opinions=dict(body.get("opinions") or {}),
+                id_interacted_with=body.get("id_interacted_with", -1),
+                id_post=body.get("id_post", -1),
+                stubborn_topics=list(body.get("stubborn_topics") or []),
+            )
+        )
+        return Response({"status": 200})
+    if route == "set_stress_reward_variations":
+        binding.actions.append(
+            _dto(
+                "STRESS_VARIATION",
+                user_id=str(body.get("user_id")),
+                variations=list(body.get("variations") or []),
+                action=body.get("action"),
+            )
+        )
+        return Response({"status": 200, "written": len(body.get("variations") or [])})
+    if route == "churn":
+        binding.actions.append(_dto("CHURN"))
+        return Response({"status": 200})
     if route == "cast_preference":
         binding.actions.append(
             _dto(
@@ -151,6 +175,9 @@ WRITE_ROUTES = (
     "report",
     "set_user_interests",
     "cast_preference",
+    "set_user_opinions",
+    "set_stress_reward_variations",
+    "churn",
 )
 
 
@@ -162,7 +189,7 @@ def post(url: str, headers: Any = None, data: Any = None, **kwargs: Any) -> Resp
     binding = current()
     if isinstance(body, dict):
         for key in ("round_id", "tid", "round"):
-            if key in body and body[key] == binding.clock and binding.round_id:
+            if key in body and str(body[key]) == str(binding.clock) and binding.round_id:
                 body = dict(body, **{key: binding.round_id})
     try:
         answer = binding.link.call(route, body)

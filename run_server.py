@@ -51,6 +51,8 @@ def build_server_simulation_config(config: dict) -> dict:
         "toxicity_annotation",
         "annotation_workers",
         "annotation_queue",
+        "stress_reward",
+        "stress_reward_enabled",
     ):
         if key in config:
             result[key] = json.loads(json.dumps(config[key]))

@@ -74,7 +74,7 @@ def test_profile_values_are_the_attributes_the_prompts_read():
 
 
 def test_parts_the_phase_does_not_have_are_refused_not_ignored():
-    for key in ("memory_enabled", "proactive_affect_enabled", "stress_reward_enabled"):
+    for key in ("memory_enabled", "proactive_affect_enabled", "decision_logging_enabled"):
         config = llm_client_config()
         config["agents"][key] = True
         with pytest.raises(ValueError, match=key):

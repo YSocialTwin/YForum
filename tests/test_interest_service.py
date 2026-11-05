@@ -21,12 +21,13 @@ def world(sqlite_engine):
     return forum, rounds, users, services
 
 
-def test_set_interests_is_idempotent_and_lists_in_order(world):
+def test_set_interests_inserts_every_name_again_and_lists_in_order(world):
     _, _, _, services = world
     svc = services.interest_service
     svc.set_interests(["a", "b"])
     svc.set_interests(["b", "c"])
-    assert [t["name"] for t in svc.get_topics()] == ["a", "b", "c"]
+    # the reference has no uniqueness on the name: a repeated name is a second row (golden replay, F8)
+    assert [t["name"] for t in svc.get_topics()] == ["a", "b", "b", "c"]
 
 
 def test_user_interests_count_inside_the_window(world):

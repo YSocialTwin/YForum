@@ -31,7 +31,9 @@ from YForum.hashtag_text import HASHTAG_PATTERN
 from YForum import protocol_tokens
 from YForum.YClient.llm.direct import AssistantAgent
 from YForum.YClient.llm_agent import http_shim
+from YForum.YClient.stress_reward.update_system import StressRewardSystem, deep_update
 from YForum.YClient.topic_sampling import pick_topic_index
+import YForum.YClient.opinion_dynamics as op_dynamics
 
 get = http_shim.get
 post = http_shim.post
@@ -76,6 +78,11 @@ def _pid(value):
     if re.fullmatch(r"-?\\d+", text):
         return int(text)
     return text
+
+
+def _no_id(value):
+    # "no user": None, zero or the -1 sentinel (the reference tests ``<= 0``)
+    return value is None or str(value).strip() in ("", "0", "-1")
 """
 
 METHODS = [
@@ -138,6 +145,32 @@ METHODS = [
     "__get_fresh_llm_config",
     "_decode_json_response",
     # prompt blocks
+    # opinion dynamics and stress/reward (F8): the state kept by the agent and what it asks of / writes to the server
+    "_cold_start_opinion_value",
+    "_ensure_opinion_map",
+    "_normalize_stubborn_topics",
+    "_is_stubborn_topic",
+    "_post_json_api",
+    "_init_stress_reward_config",
+    "_stress_reward_clamp01",
+    "refresh_stress_reward_state",
+    "current_stress_reward_churn_probability",
+    "current_stress_reward_activity_effect",
+    "evaluate_stress_reward_churn",
+    "_stress_reward_extract_json_obj",
+    "_annotate_stress_reward_text",
+    "_persist_stress_reward_variations",
+    "_apply_stress_reward_reaction",
+    "_apply_stress_reward_comment",
+    "_apply_stress_reward_share",
+    "_get_user_opinions_map",
+    "_persist_user_opinions",
+    "_get_post_topic_names",
+    "_build_current_opinion_payload",
+    "_seed_initial_opinions_if_needed",
+    "new_opinions",
+    "_record_self_post_opinions",
+    "churn_system",
     "_stress_likert_bucket",
     "_stress_prompt_block",
     "_append_stress_level_to_prompt",
@@ -193,6 +226,8 @@ METHODS = [
 
 # module-level constants of the reference that the copied methods use
 CONSTANTS = ["_MEMORY_CALLBACK_STOPWORDS", "_HIGH_AFFECT_CALLBACK_MARKERS"]
+# module-level functions of the reference that the copied methods use
+FUNCTIONS = ["_stress_reward_settings_from_config"]
 
 
 ID_PATTERNS = [
@@ -236,6 +271,25 @@ LITERAL_PATCHES = [
     ),
     # ids are UUIDs: there is no numeric order to break a tie by, the order of the rows stands
     ('-int(row.get("id") or 0),', "0,"),
+    # F8: user ids of the stress/reward and opinion code are UUID strings; "no user" is None, 0 or the -1 sentinel
+    (
+        'int(user_id if user_id is not None else getattr(self, "user_id", 0) or 0)',
+        '_pid(user_id if user_id is not None else getattr(self, "user_id", 0) or 0)',
+    ),
+    ("if target_user_id <= 0:", "if _no_id(target_user_id):"),
+    ("target_user_id = int(target_user_id)", "target_user_id = _pid(target_user_id)"),
+    (
+        'if target_user_id <= 0 or target_user_id == getattr(self, "user_id", None):',
+        'if _no_id(target_user_id) or target_user_id == getattr(self, "user_id", None):',
+    ),
+    ('"user_id": int(target_user_id),', '"user_id": _pid(target_user_id),'),
+    ('{"user_id": int(user_id)}', '{"user_id": _pid(user_id)}'),
+    (
+        "int(id_interacted_with if id_interacted_with is not None else -1)",
+        "_pid(id_interacted_with if id_interacted_with is not None else -1)",
+    ),
+    ("int(id_post if id_post is not None else -1)", "_pid(id_post if id_post is not None else -1)"),
+    ("author_id = int(legacy_author)", "author_id = _pid(legacy_author)"),
 ]
 
 
@@ -282,6 +336,10 @@ def main(argv=None) -> int:
         sources.append(found[name])
     if missing:
         raise SystemExit(f"not found in the reference: {sorted(set(missing))}")
+    functions = []
+    for node in tree.body:
+        if isinstance(node, ast.FunctionDef) and node.name in FUNCTIONS:
+            functions.append(ast.get_source_segment(text, node))
     constants = []
     for node in tree.body:
         if isinstance(node, ast.Assign) and any(
@@ -301,7 +359,16 @@ def main(argv=None) -> int:
         '    """Name kept so that private names (``__clean_text``) mangle as in the reference (``_Agent__clean_text``)."""\n\n'
     )
     Path(args.out).write_text(
-        header + IMPORTS + "\n\n" + "\n\n".join(constants) + "\n\n\n" + cls_head + body + "\n",
+        header
+        + IMPORTS
+        + "\n\n"
+        + "\n\n".join(constants)
+        + "\n\n\n"
+        + "\n\n\n".join(functions)
+        + "\n\n\n"
+        + cls_head
+        + body
+        + "\n",
         encoding="utf-8",
     )
     # the repository is black-formatted (CI): the copy differs from the reference in white space only

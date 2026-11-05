@@ -4,7 +4,7 @@ from typing import Any, Dict, List, Optional
 
 from sqlalchemy import func, select
 
-from YForum.ids import new_id_for
+from YForum.ids import new_id_for, new_ids_for
 from YForum.YServer.classes.models import (
     Interests,
     Post,
@@ -15,6 +15,7 @@ from YForum.YServer.classes.models import (
     Voting,
 )
 from YForum.YServer.repositories.sql_base import SQLRepository
+from YForum.YServer.services.common import round_seq
 
 
 class SQLInterestRepository(SQLRepository):
@@ -27,6 +28,13 @@ class SQLInterestRepository(SQLRepository):
             if row is None:
                 row = Interests(iid=new_id_for("interests"), interest=name)
                 session.add(row)
+            return row.iid
+
+    def add_interest(self, name: str) -> str:
+        """A new interest row (a second one with the same name is allowed, as in the reference)."""
+        with self.session() as session:
+            row = Interests(iid=new_id_for("interests"), interest=name)
+            session.add(row)
             return row.iid
 
     def find_interest_id(self, name: str) -> Optional[str]:
@@ -50,10 +58,10 @@ class SQLInterestRepository(SQLRepository):
 
     def add_user_interests(self, user_id: str, interest_ids: List[str], round_id: str) -> int:
         with self.session() as session:
-            for iid in interest_ids:
+            for row_id, iid in zip(new_ids_for("user_interest", len(interest_ids)), interest_ids):
                 session.add(
                     User_interest(
-                        id=new_id_for("user_interest"),
+                        id=row_id,
                         user_id=user_id,
                         interest_id=iid,
                         round_id=round_id,
@@ -61,8 +69,13 @@ class SQLInterestRepository(SQLRepository):
                 )
         return len(interest_ids)
 
+    # set by the replay of the golden traces: round ids made by ``legacy_ids`` with no row in ``rounds``
+    legacy_round_ids = False
+
     def round_seq(self, round_id: str) -> Optional[int]:
         with self.session() as session:
+            if self.legacy_round_ids:
+                return round_seq(session, round_id)
             row = session.scalar(select(Round.seq).where(Round.id == str(round_id)))
             return int(row) if row is not None else None
 
@@ -72,6 +85,8 @@ class SQLInterestRepository(SQLRepository):
         """Interests of the user between two round numbers (inclusive), most frequent first (ties: first created)."""
         count = func.count(User_interest.id)
         with self.session() as session:
+            if self.legacy_round_ids:
+                return self._counts_by_legacy_round(session, user_id, low_seq, high_seq)
             rows = session.execute(
                 select(User_interest.interest_id, Interests.interest, count.label("n"))
                 .join(Interests, User_interest.interest_id == Interests.iid)
@@ -85,6 +100,27 @@ class SQLInterestRepository(SQLRepository):
                 .order_by(count.desc(), Interests.seq)
             ).all()
             return [{"id": r[0], "topic": r[1], "count": int(r[2])} for r in rows]
+
+    def _counts_by_legacy_round(
+        self, session, user_id: str, low_seq: int, high_seq: int
+    ) -> List[Dict[str, Any]]:
+        counts: Dict[str, int] = {}
+        for interest_id, round_id in session.execute(
+            select(User_interest.interest_id, User_interest.round_id).where(
+                User_interest.user_id == str(user_id)
+            )
+        ).all():
+            seq = round_seq(session, round_id)
+            if seq is not None and low_seq <= seq <= high_seq:
+                counts[interest_id] = counts.get(interest_id, 0) + 1
+        names = {
+            iid: (name, seq)
+            for iid, name, seq in session.execute(
+                select(Interests.iid, Interests.interest, Interests.seq)
+            ).all()
+        }
+        ordered = sorted((i for i in counts if i in names), key=lambda i: (-counts[i], names[i][1]))
+        return [{"id": i, "topic": names[i][0], "count": counts[i]} for i in ordered]
 
     def post_topics(self, post_id: str) -> List[str]:
         with self.session() as session:

@@ -266,6 +266,19 @@
       "default": 64,
       "minimum": 1,
       "description": "Texts in flight in the toxicity pool before submit writes the oldest results (back-pressure)."
+    },
+    "stress_reward": {
+      "type": "object",
+      "additionalProperties": false,
+      "default": {},
+      "description": "Stress and reward routes (reference: stress_reward.enabled of the experiment file, or app.config stress_reward_enabled). Off by default: /get_stress_reward answers 0.0 and /set_stress_reward_variations writes nothing.",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "Serve and store stress and reward."
+        }
+      }
     }
   }
 }

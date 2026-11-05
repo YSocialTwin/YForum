@@ -65,6 +65,12 @@ class AgentProfile:
     profession: str = ""
     activity_profile: str = "Always On"
     interests: List[str] = field(default_factory=list)
+    opinions: Optional[Dict[str, float]] = (
+        None  # initial opinion per topic name (opinion dynamics, F8)
+    )
+    stubborn_topics: List[str] = field(
+        default_factory=list
+    )  # topics whose opinion never changes (F8)
     rec_sys: Optional[str] = None
     frec_sys: Optional[str] = None
     user_id: str = ""

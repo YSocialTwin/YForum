@@ -258,6 +258,8 @@ class Simulator:
             self.heartbeat()
             self.daily_active[agent.name] = None
             self.executor.agent_turn(agent, ctx, self.heartbeat)
+        # agents that left on their own (stress/reward churn) are out of the roster
+        self.roster = [a for a in self.roster if a.left_on is None]
         if slot == self.num_slots:
             self.end_of_day(day, slot)
         self.batch.finish_slot()
@@ -272,7 +274,10 @@ class Simulator:
         selected = [a for a in self.roster if a.name in self.daily_active and rng.random() < p]
         for agent in selected:
             self.heartbeat()
+            if self.executor.affect_gate(agent, ctx, daily=True) <= 0.0:
+                continue
             self.executor.step(agent, ["FOLLOW", "NONE"], ctx)
+        self.roster = [a for a in self.roster if a.left_on is None]
         self.roster = self.lifecycle.churn(self.roster, self._round_id)
         pct = self.lifecycle.percentage_new
         if pct > 0:

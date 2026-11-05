@@ -12,7 +12,7 @@ branches are the ones of ``select_action`` (the reference lines are in ``docs/pa
 """
 
 import json
-from typing import Callable, List, Optional
+from typing import Any, Callable, List, Optional
 
 from YForum.YClient.agent import ClientAgent
 from YForum.YClient.generators.base import BaseGenerator, GeneratorResult
@@ -32,7 +32,12 @@ class LLMGenerator(BaseGenerator):
     def can_generate(self, agent: ClientAgent) -> bool:
         return getattr(agent, "is_llm", False) and super().can_generate(agent)
 
-    def run(self, agent, call: Callable[[], None]) -> GeneratorResult:
+    def generate(self, agent: ClientAgent) -> GeneratorResult:
+        """The helper itself generates nothing; the subclasses below are the actions."""
+        return GeneratorResult()
+
+    def bound(self, agent, call: Callable[[], Any]):
+        """Run ``call`` with the link and the random stream bound; ``(its value, the writes it collected)``."""
         ctx = self.context
         agent.seed_global_random(ctx.rng)
         binding = http_shim.Binding(
@@ -44,9 +49,25 @@ class LLMGenerator(BaseGenerator):
             reciprocal=ctx.reciprocal,
         )
         with http_shim.bind(binding):
+            value = call()
+        return value, list(binding.actions)
+
+    def run(self, agent, call: Callable[[], None]) -> GeneratorResult:
+        seeded = []
+
+        def work():
+            # the initial opinions of the agent are written once, at its first turn (F8; the reference does it in its constructor)
+            if getattr(agent, "opinions_enabled", False) and not getattr(
+                agent, "_opinions_seeded", True
+            ):
+                agent._opinions_seeded = True
+                agent._seed_initial_opinions_if_needed()
+                seeded.append(len(http_shim.current().actions))
             call()
-        result = GeneratorResult(list(binding.actions))
-        if not binding.actions:
+
+        _, actions = self.bound(agent, work)
+        result = GeneratorResult(actions)
+        if len(actions) == (seeded[0] if seeded else 0):
             result.skipped = "the agent did nothing"
         return result
 

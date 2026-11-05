@@ -151,8 +151,23 @@ NEW: List[Tuple[str, str, str]] = [
         "annotation_*",
         "annotation pool (F7): worker threads and bounded queue of the toxicity scoring; the reference scores inside the request",
     ),
+    (
+        "server",
+        "stress_reward.*",
+        "stress/reward switch of the server (F8): the reference reads stress_reward.enabled from the experiment file (or app.config); off by default",
+    ),
     ("server", "logging.*", "log files of the server"),
     ("client", "client_name", "name of the client process (prefix of its logs)"),
+    (
+        "client",
+        "stress_reward.*",
+        "stress/reward settings of the agents (F8): the reference reads stress_reward (or simulation.stress_reward) in base_agent.py although its shipped configuration does not list it; off by default",
+    ),
+    (
+        "client",
+        "simulation.stress_reward.*",
+        "same settings under simulation (F8), as the reference accepts them",
+    ),
     (
         "client",
         "llm.*",

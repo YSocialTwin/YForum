@@ -54,6 +54,8 @@ def prepare(out: Path, args) -> dict:
     ):  # F7: the annotation flags of the reference server (wsgi.py), sentiment and emotions
         server.update(sentiment_annotation=True, emotion_annotation=True)
         server["toxicity_annotation"] = bool(getattr(args, "toxicity", False))
+    if getattr(args, "stress_reward", False):  # F8: stress/reward on the server and on the agents
+        server["stress_reward"] = {"enabled": True}
     (out / "server_config.json").write_text(json.dumps(server, indent=2))
     per_client = [
         args.agents // args.clients + (1 if i < args.agents % args.clients else 0)
@@ -81,6 +83,14 @@ def prepare(out: Path, args) -> dict:
             client["llm"] = {"backend": args.llm_backend}
             if args.llm_url:
                 client["servers"] = {"llm": args.llm_url}
+        if getattr(args, "stress_reward", False):
+            client["stress_reward"] = {"enabled": True, "system": {"churn": {"enabled": True}}}
+        if getattr(args, "opinions", False):
+            client["simulation"]["opinion_dynamics"] = {
+                "enabled": True,
+                "model_name": "bounded_confidence",
+                "parameters": {"epsilon": 0.5, "mu": 0.5, "theta": 0.1, "cold_start": "neutral"},
+            }
         if args.follow_back:
             client["agents"].update(
                 probability_of_secondary_follow=1.0, probability_of_follow_back=1.0
@@ -265,6 +275,16 @@ def main(argv=None) -> int:
     )
     parser.add_argument(
         "--toxicity", action="store_true", help="with --annotations: toxicity too (needs detoxify)"
+    )
+    parser.add_argument(
+        "--stress-reward",
+        action="store_true",
+        help="stress/reward on the server and the agents, with the churn of the stress model (F8; language-model agents)",
+    )
+    parser.add_argument(
+        "--opinions",
+        action="store_true",
+        help="opinion dynamics (bounded confidence) on the agents (F8; language-model agents)",
     )
     parser.add_argument(
         "--client-emotions",

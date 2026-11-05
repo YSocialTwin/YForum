@@ -41,11 +41,11 @@ SNAPSHOT_TABLES = {
 LATER_PHASE_POST_COLUMNS = ("image_post_id", "image_id", "shared_from", "news_id")
 
 
-SERVED_PHASES = ("F3", "F4")
+SERVED_PHASES = ("F3", "F4", "F5", "F8")
 
 
 def f3_paths() -> set:
-    """Paths of the routes the replay serves (phases F3 and F4)."""
+    """Paths of the routes the replay serves (phases F3, F4, F5 and F8)."""
     with (ROOT / "docs" / "parity" / "routes.csv").open(newline="", encoding="utf-8") as handle:
         return {row["path"] for row in csv.DictReader(handle) if row["phase"] in SERVED_PHASES}
 
@@ -102,8 +102,17 @@ def close_enough(expected: Any, got: Any, tolerance: float = 1e-9) -> bool:
     return expected == got
 
 
+# The traces were written with sorted keys, so the key order of a dict-form request is lost: the reference stored the
+# features in the order of the original request (hobby, pet, n) and the replay can only send them sorted (hobby, n, pet).
+# The order of those rows is compared against the live reference by tests/test_opinion_differential.py.
+UNORDERED_STEPS = {"get_user_custom_features user 8"}
+
+
 def matches(step: dict, status: int, body: Any) -> bool:
     expected = step["status"]
+    if step["name"] in UNORDERED_STEPS and isinstance(body, list):
+        key = lambda item: json.dumps(item, sort_keys=True)  # noqa: E731
+        return status == expected and sorted(body, key=key) == sorted(step["response"], key=key)
     if expected >= 500:
         return status >= 500
     if expected == 405:

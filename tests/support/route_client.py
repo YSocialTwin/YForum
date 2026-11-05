@@ -45,9 +45,16 @@ ID_FIELDS = {
     "follower_id": "user_mgmt",
     "post_id": "post",
     "tid": "rounds",
+    "round": "rounds",
+    "agent_id": "user_mgmt",
+    "id_interacted_with": "user_mgmt",
+    "id_post": "post",
     "joined_on": "rounds",
+    "left_on": "rounds",
+    "round_id": "rounds",
+    "content_id": "post",
 }
-LIST_ID_FIELDS = {"topics": "interests"}
+LIST_ID_FIELDS = {"topics": "interests", "interests": "interests"}
 
 # keys that the reference does not send (the id of what was created): removed from the answer
 HIDDEN_KEYS = {
@@ -84,6 +91,23 @@ HANDLERS = {
     "/search": ("search", False),
     "/read_mentions": ("read_mentions", False),
     "/follow_suggestions": ("follow_suggestions", False),
+    # F5 (brought forward, Q-29): interests, topics, votes, churn
+    "/set_interests": ("set_interests", False),
+    "/get_topics": ("get_topics", True),
+    "/set_user_interests": ("set_user_interests", False),
+    "/get_user_interests": ("get_user_interests", True),
+    "/get_post_topics": ("get_post_topics", False),
+    "/get_post_topics_name": ("get_post_topics_name", False),
+    "/cast_preference": ("cast_preference", False),
+    "/churn": ("churn_agents", False),
+    # F8
+    "/get_user_opinions": ("get_user_opinions", False),
+    "/get_users_opinions": ("get_users_opinions", False),
+    "/set_user_opinions": ("set_user_opinions", False),
+    "/set_user_custom_features": ("set_user_custom_features", False),
+    "/get_user_custom_features": ("get_user_custom_features", False),
+    "/get_stress_reward": ("get_stress_reward", True),
+    "/set_stress_reward_variations": ("set_stress_reward_variations", True),
 }
 # routes that are not services of F3 but that change the state the F3 routes read
 SPECIAL = ("/shutdown", "/reset")
@@ -128,7 +152,7 @@ class LegacyIdFactory:
     def __init__(self, engine_provider):
         self.engine_provider = engine_provider
 
-    def __call__(self, table: str) -> str:
+    def highest(self, table: str) -> int:
         pk = PRIMARY_KEYS.get(table, "id")
         highest = 0
         with self.engine_provider().connect() as conn:
@@ -136,7 +160,15 @@ class LegacyIdFactory:
                 decoded = decode_legacy_id(value, (table,))
                 if decoded:
                     highest = max(highest, decoded[1])
-        return legacy_id(table, highest + 1)
+        return highest
+
+    def __call__(self, table: str) -> str:
+        return legacy_id(table, self.highest(table) + 1)
+
+    def many(self, table: str, count: int) -> list:
+        """The ids of ``count`` rows written together (the next integers after the highest one stored)."""
+        start = self.highest(table) + 1
+        return [legacy_id(table, start + i) for i in range(count)]
 
 
 def _reference_key(key: Any) -> Any:
@@ -181,6 +213,12 @@ def to_yforum_ids(payload: Any) -> Any:
     for field, table in ID_FIELDS.items():
         if field in out:
             out[field] = to_yforum_id(table, out[field])
+    if isinstance(out.get("opinions"), dict):
+        # the keys of the opinions are interest names, or the id of an interest as a string of digits
+        out["opinions"] = {
+            (to_yforum_id("interests", key) if key.isdigit() else key): value
+            for key, value in out["opinions"].items()
+        }
     for field, table in LIST_ID_FIELDS.items():
         if isinstance(out.get(field), list):
             out[field] = [to_yforum_id(table, item) for item in out[field]]
@@ -203,6 +241,7 @@ class RouteClient:
         self.methods = route_methods()
         # the traces send round numbers that no ``/update_time`` created: the recommenders count them by their number
         self.server.services.recsys_repo.legacy_round_ids = True
+        self.server.services.interest_repo.legacy_round_ids = True
         ids.set_table_factory(LegacyIdFactory(lambda: self.server.database.engine))
         if seed_admin:
             self.seed_admin()

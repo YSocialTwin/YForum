@@ -11,10 +11,12 @@ import re
 
 import numpy as np
 
+import YForum.YClient.opinion_dynamics as op_dynamics
 from YForum import prompt_store, protocol_tokens
 from YForum.hashtag_text import HASHTAG_PATTERN
 from YForum.YClient.llm.direct import AssistantAgent
 from YForum.YClient.llm_agent import http_shim
+from YForum.YClient.stress_reward.update_system import StressRewardSystem, deep_update
 from YForum.YClient.topic_sampling import pick_topic_index
 
 get = http_shim.get
@@ -60,6 +62,11 @@ def _pid(value):
     if re.fullmatch(r"-?\d+", text):
         return int(text)
     return text
+
+
+def _no_id(value):
+    # "no user": None, zero or the -1 sentinel (the reference tests ``<= 0``)
+    return value is None or str(value).strip() in ("", "0", "-1")
 
 
 _HIGH_AFFECT_CALLBACK_MARKERS = [
@@ -114,6 +121,50 @@ _MEMORY_CALLBACK_STOPWORDS = {
     "would",
     "your",
 }
+
+
+def _stress_reward_settings_from_config(config):
+    settings = {
+        "enabled": False,
+        "backward_rounds": 24,
+        "system": {},
+    }
+    if not isinstance(config, dict):
+        return settings
+
+    simulation_cfg = config.get("simulation", {})
+    if not isinstance(simulation_cfg, dict):
+        simulation_cfg = {}
+
+    top_level_cfg = config.get("stress_reward")
+    if isinstance(top_level_cfg, dict):
+        settings["system"] = deep_update(settings["system"], top_level_cfg.get("system") or {})
+        if "enabled" in top_level_cfg:
+            settings["enabled"] = bool(top_level_cfg.get("enabled"))
+        if "backward_rounds" in top_level_cfg:
+            settings["backward_rounds"] = int(top_level_cfg.get("backward_rounds"))
+
+    simulation_sr_cfg = simulation_cfg.get("stress_reward")
+    if isinstance(simulation_sr_cfg, dict):
+        settings["system"] = deep_update(settings["system"], simulation_sr_cfg.get("system") or {})
+        if "enabled" in simulation_sr_cfg:
+            settings["enabled"] = bool(simulation_sr_cfg.get("enabled"))
+        if "backward_rounds" in simulation_sr_cfg:
+            settings["backward_rounds"] = int(simulation_sr_cfg.get("backward_rounds"))
+
+    if "stress_reward_enabled" in config:
+        settings["enabled"] = bool(config.get("stress_reward_enabled"))
+    if "stress_reward_enabled" in simulation_cfg:
+        settings["enabled"] = bool(simulation_cfg.get("stress_reward_enabled"))
+    if "stress_reward_annotation" in config:
+        settings["enabled"] = bool(config.get("stress_reward_annotation"))
+    if "stress_reward_annotation" in simulation_cfg:
+        settings["enabled"] = bool(simulation_cfg.get("stress_reward_annotation"))
+
+    if settings["backward_rounds"] < 0:
+        settings["backward_rounds"] = 24
+
+    return settings
 
 
 class Agent:
@@ -1786,6 +1837,551 @@ class Agent:
             return json.loads(response.__dict__["_content"].decode("utf-8"))
         except Exception:
             return default
+
+    def _cold_start_opinion_value(self):
+        params = (self.opinion_dynamics or {}).get("parameters") or {}
+        mode = str(params.get("cold_start") or "neutral").strip().lower()
+        if mode == "random":
+            return float(np.random.random())
+        if mode == "positive":
+            return 0.75
+        if mode == "negative":
+            return 0.25
+        if mode == "author":
+            return None
+        return 0.5
+
+    def _ensure_opinion_map(self):
+        if isinstance(self.opinions, dict) and self.opinions:
+            return
+        topics = self.interests if isinstance(self.interests, list) else []
+        self.opinions = {
+            str(topic): float(np.random.random()) for topic in topics if str(topic).strip()
+        }
+
+    @staticmethod
+    def _normalize_stubborn_topics(raw_topics):
+        if isinstance(raw_topics, dict):
+            return {
+                str(topic).strip()
+                for topic, is_stubborn in raw_topics.items()
+                if str(topic).strip() and bool(is_stubborn)
+            }
+        if isinstance(raw_topics, (list, tuple, set)):
+            return {str(topic).strip() for topic in raw_topics if str(topic).strip()}
+        return set()
+
+    def _is_stubborn_topic(self, topic_name):
+        return str(topic_name or "").strip() in getattr(self, "stubborn_topics", set())
+
+    def _post_json_api(self, route, payload):
+        headers = {"Content-Type": "application/x-www-form-urlencoded"}
+        api_url = f"{self.base_url}/{route.lstrip('/')}"
+        return post(api_url, headers=headers, data=json.dumps(payload))
+
+    def _init_stress_reward_config(self, config):
+        settings = _stress_reward_settings_from_config(config)
+        self.stress_reward_settings = settings
+        self.stress_reward_enabled = bool(settings.get("enabled", False))
+        self.stress_reward_system = StressRewardSystem(settings.get("system") or {})
+        self.stress_reward_churn_enabled = bool(self.stress_reward_system.churn_enabled())
+        self.current_stress = 0.0
+        self.current_reward = 0.0
+        self.current_churn_probability = 0.0
+        self.current_stress_reward = {"stress": 0.0, "reward": 0.0}
+        self._current_stress_reward_activity_effect = {
+            "action_multiplier": 1.0,
+            "skip_probability": 0.0,
+        }
+        self.current_stress_reward_activity_multiplier = 1.0
+        self.current_stress_reward_skip_probability = 0.0
+        self._stress_reward_last_tid = None
+        self.left_on = None
+
+    @staticmethod
+    def _stress_reward_clamp01(value):
+        try:
+            return max(0.0, min(1.0, float(value)))
+        except Exception:
+            return 0.0
+
+    def refresh_stress_reward_state(self, tid, *, force=False, user_id=None):
+        if not getattr(self, "stress_reward_enabled", False):
+            return dict(getattr(self, "current_stress_reward", {"stress": 0.0, "reward": 0.0}))
+
+        target_user_id = _pid(user_id if user_id is not None else getattr(self, "user_id", 0) or 0)
+        if _no_id(target_user_id):
+            return {"stress": 0.0, "reward": 0.0}
+
+        tid_int = _pid(tid)
+        if (
+            not force
+            and user_id is None
+            and getattr(self, "_stress_reward_last_tid", None) == tid_int
+        ):
+            return dict(getattr(self, "current_stress_reward", {"stress": 0.0, "reward": 0.0}))
+
+        try:
+            state = self.stress_reward_system.compute_current_stress_reward(
+                base_url=self.base_url.rstrip("/"),
+                agent_id=str(target_user_id),
+                current_tid=str(tid_int),
+                backward_rounds=int(self.stress_reward_settings.get("backward_rounds", 24)),
+            )
+        except Exception as exc:
+            logging.warning("stress/reward refresh failed for user %s: %s", target_user_id, exc)
+            state = {"stress": 0.0, "reward": 0.0}
+
+        normalized = {
+            "stress": self._stress_reward_clamp01(state.get("stress", 0.0)),
+            "reward": self._stress_reward_clamp01(state.get("reward", 0.0)),
+        }
+        if user_id is None or target_user_id == getattr(self, "user_id", None):
+            self.current_stress = normalized["stress"]
+            self.current_reward = normalized["reward"]
+            self.current_stress_reward = dict(normalized)
+            self._stress_reward_last_tid = tid_int
+        return normalized
+
+    def current_stress_reward_churn_probability(self, tid, *, force=False):
+        if not getattr(self, "stress_reward_enabled", False):
+            return 0.0
+        if not getattr(self, "stress_reward_churn_enabled", False):
+            return 0.0
+
+        state = self.refresh_stress_reward_state(tid, force=force)
+        try:
+            probability = float(
+                self.stress_reward_system.compute_churn_probability(
+                    current_stress=state.get("stress", 0.0),
+                    current_reward=state.get("reward", 0.0),
+                )
+            )
+        except Exception as exc:
+            logging.warning("stress/reward churn probability failed: %s", exc)
+            probability = 0.0
+        probability = self._stress_reward_clamp01(probability)
+        self.current_churn_probability = probability
+        return probability
+
+    def current_stress_reward_activity_effect(self, tid, *, force=False):
+        if not getattr(self, "stress_reward_enabled", False):
+            effect = {"action_multiplier": 1.0, "skip_probability": 0.0}
+            self._current_stress_reward_activity_effect = dict(effect)
+            self.current_stress_reward_activity_multiplier = 1.0
+            self.current_stress_reward_skip_probability = 0.0
+            return effect
+
+        if not bool(getattr(self.stress_reward_system, "activity_impact_enabled", lambda: True)()):
+            effect = {"action_multiplier": 1.0, "skip_probability": 0.0}
+            self._current_stress_reward_activity_effect = dict(effect)
+            self.current_stress_reward_activity_multiplier = 1.0
+            self.current_stress_reward_skip_probability = 0.0
+            return effect
+
+        state = self.refresh_stress_reward_state(tid, force=force)
+        try:
+            effect = dict(
+                self.stress_reward_system.compute_activity_effect(
+                    current_stress=state.get("stress", 0.0),
+                    current_reward=state.get("reward", 0.0),
+                )
+            )
+        except Exception as exc:
+            logging.warning("stress/reward activity effect failed: %s", exc)
+            effect = {"action_multiplier": 1.0, "skip_probability": 0.0}
+
+        action_multiplier = self._stress_reward_clamp01(effect.get("action_multiplier", 1.0))
+        if action_multiplier <= 0.0:
+            action_multiplier = 0.01
+        skip_probability = self._stress_reward_clamp01(effect.get("skip_probability", 0.0))
+        normalized = {
+            "action_multiplier": action_multiplier,
+            "skip_probability": skip_probability,
+        }
+        self._current_stress_reward_activity_effect = dict(normalized)
+        self.current_stress_reward_activity_multiplier = action_multiplier
+        self.current_stress_reward_skip_probability = skip_probability
+        return normalized
+
+    def evaluate_stress_reward_churn(self, tid, *, rng=None):
+        if getattr(self, "left_on", None) is not None:
+            return False
+        probability = self.current_stress_reward_churn_probability(tid, force=True)
+        if probability <= 0.0:
+            return False
+        draw = random.random() if rng is None else rng.random()
+        if draw >= probability:
+            return False
+        try:
+            self.churn_system(tid)
+            self.left_on = _pid(tid)
+            return True
+        except Exception as exc:
+            logging.warning("stress/reward churn action failed: %s", exc)
+            return False
+
+    @staticmethod
+    def _stress_reward_extract_json_obj(raw_text):
+        if isinstance(raw_text, dict):
+            return raw_text
+        if not isinstance(raw_text, str):
+            return {}
+        text = raw_text.strip()
+        if not text:
+            return {}
+        try:
+            data = json.loads(text)
+            return data if isinstance(data, dict) else {}
+        except Exception:
+            pass
+        start = text.find("{")
+        end = text.rfind("}")
+        if start == -1 or end == -1 or end <= start:
+            return {}
+        try:
+            data = json.loads(text[start : end + 1])
+            return data if isinstance(data, dict) else {}
+        except Exception:
+            return {}
+
+    def _annotate_stress_reward_text(self, prompt_key, text, *, target_user_id=None):
+        if not getattr(self, "stress_reward_enabled", False):
+            return {}
+        prompts = getattr(self, "prompts", {}) or {}
+        system_prompt = prompts.get(prompt_key)
+        if not isinstance(system_prompt, str) or not system_prompt.strip():
+            return {}
+        annotator = AssistantAgent(
+            name="StressRewardAnnotator",
+            llm_config=self.llm_config,
+            system_message=system_prompt,
+            max_consecutive_auto_reply=1,
+        )
+        prompt = prompt_store.prompt(
+            "base_agent__annotate_stress_reward_text__1",
+            v1=getattr(self, "user_id", ""),
+            v2=target_user_id if target_user_id is not None else "",
+            text=text,
+        )
+        try:
+            response = annotator._generate_reply(prompt)
+        except Exception as exc:
+            logging.warning("stress/reward annotation failed: %s", exc)
+            return {}
+        data = self._stress_reward_extract_json_obj(response)
+        tone = str(data.get("tone") or "").strip().lower()
+        return {
+            "tone": tone,
+            "directness": self._stress_reward_clamp01(data.get("directness", 1.0)),
+            "support_strength": self._stress_reward_clamp01(data.get("support_strength", 0.0)),
+        }
+
+    def _persist_stress_reward_variations(self, target_user_id, tid, delta_payload, *, action=None):
+        variations = []
+        delta_stress = float(delta_payload.get("delta_stress", 0.0) or 0.0)
+        delta_reward = float(delta_payload.get("delta_reward", 0.0) or 0.0)
+        if abs(delta_stress) > 1e-9:
+            variations.append({"variable": "stress", "value": delta_stress})
+        if abs(delta_reward) > 1e-9:
+            variations.append({"variable": "reward", "value": delta_reward})
+        if not variations:
+            return False
+        response = self._post_json_api(
+            "set_stress_reward_variations",
+            {
+                "user_id": _pid(target_user_id),
+                "tid": _pid(tid),
+                "variations": variations,
+                "action": str(action).strip() if action is not None else None,
+            },
+        )
+        payload = self._decode_json_response(response, default={})
+        return str(payload.get("status")) == "200"
+
+    def _apply_stress_reward_reaction(self, post_id, reaction_type, tid):
+        if not getattr(self, "stress_reward_enabled", False):
+            return False
+        try:
+            target_user_id, _ = self.get_username_from_post(_pid(post_id))
+            target_user_id = _pid(target_user_id)
+        except Exception:
+            return False
+        if _no_id(target_user_id) or target_user_id == getattr(self, "user_id", None):
+            return False
+        target_state = self.refresh_stress_reward_state(tid, force=True, user_id=target_user_id)
+        try:
+            deltas = self.stress_reward_system.compute_reaction_delta(
+                reaction=str(reaction_type or "").strip().lower(),
+                current_stress=target_state["stress"],
+                current_reward=target_state["reward"],
+            )
+        except Exception as exc:
+            logging.warning("stress/reward reaction delta failed: %s", exc)
+            return False
+        normalized_reaction = str(reaction_type or "").strip().lower()
+        return self._persist_stress_reward_variations(
+            target_user_id,
+            tid,
+            deltas,
+            action=f"reaction:{normalized_reaction}",
+        )
+
+    def _apply_stress_reward_comment(self, post_id, text, tid):
+        if not getattr(self, "stress_reward_enabled", False):
+            return False
+        try:
+            target_user_id, _ = self.get_username_from_post(_pid(post_id))
+            target_user_id = _pid(target_user_id)
+        except Exception:
+            return False
+        if _no_id(target_user_id) or target_user_id == getattr(self, "user_id", None):
+            return False
+        annotation = self._annotate_stress_reward_text(
+            "agent_comment_stress_reward_annotation",
+            text,
+            target_user_id=target_user_id,
+        )
+        tone = annotation.get("tone")
+        if tone not in {"positive", "neutral", "critical", "hostile", "supportive"}:
+            return False
+        target_state = self.refresh_stress_reward_state(tid, force=True, user_id=target_user_id)
+        try:
+            deltas = self.stress_reward_system.compute_comment_delta(
+                tone=tone,
+                current_stress=target_state["stress"],
+                current_reward=target_state["reward"],
+                directness=annotation.get("directness", 1.0),
+                support_strength=annotation.get("support_strength", 0.0),
+            )
+        except Exception as exc:
+            logging.warning("stress/reward comment delta failed: %s", exc)
+            return False
+        return self._persist_stress_reward_variations(
+            target_user_id,
+            tid,
+            deltas,
+            action=f"comment:{tone}",
+        )
+
+    def _apply_stress_reward_share(self, post_id, text, tid):
+        if not getattr(self, "stress_reward_enabled", False):
+            return False
+        try:
+            target_user_id, _ = self.get_username_from_post(_pid(post_id))
+            target_user_id = _pid(target_user_id)
+        except Exception:
+            return False
+        if _no_id(target_user_id) or target_user_id == getattr(self, "user_id", None):
+            return False
+        annotation = self._annotate_stress_reward_text(
+            "agent_post_stress_reward_annotation",
+            text,
+            target_user_id=target_user_id,
+        )
+        tone = annotation.get("tone")
+        if tone == "supportive":
+            tone = "positive"
+        if tone not in {"positive", "hostile"}:
+            return False
+        target_state = self.refresh_stress_reward_state(tid, force=True, user_id=target_user_id)
+        try:
+            deltas = self.stress_reward_system.compute_share_delta(
+                tone=tone,
+                current_stress=target_state["stress"],
+                current_reward=target_state["reward"],
+                public_exposure=max(0.1, annotation.get("directness", 1.0)),
+            )
+        except Exception as exc:
+            logging.warning("stress/reward share delta failed: %s", exc)
+            return False
+        return self._persist_stress_reward_variations(
+            target_user_id,
+            tid,
+            deltas,
+            action=f"share:{tone}",
+        )
+
+    def _get_user_opinions_map(self, user_id):
+        if user_id is None:
+            return {}
+        response = self._post_json_api("get_user_opinions", {"user_id": _pid(user_id)})
+        payload = self._decode_json_response(response, default={})
+        if not isinstance(payload, dict):
+            return {}
+
+        parsed = {}
+        for topic_name, raw_value in payload.items():
+            opinion_value = raw_value
+            if isinstance(raw_value, (list, tuple)) and raw_value:
+                opinion_value = raw_value[0]
+            elif isinstance(raw_value, dict):
+                opinion_value = raw_value.get("opinion")
+            try:
+                parsed[str(topic_name)] = float(opinion_value)
+            except (TypeError, ValueError):
+                continue
+        return parsed
+
+    def _persist_user_opinions(self, opinions, *, tid, id_interacted_with=-1, id_post=-1):
+        if not opinions:
+            return False
+        stubborn_topics = sorted(
+            topic_name for topic_name in opinions.keys() if self._is_stubborn_topic(topic_name)
+        )
+        response = self._post_json_api(
+            "set_user_opinions",
+            {
+                "user_id": _pid(self.user_id),
+                "opinions": opinions,
+                "round": _pid(tid),
+                "id_interacted_with": _pid(
+                    id_interacted_with if id_interacted_with is not None else -1
+                ),
+                "id_post": _pid(id_post if id_post is not None else -1),
+                "stubborn_topics": stubborn_topics,
+            },
+        )
+        payload = self._decode_json_response(response, default={})
+        return str(payload.get("status")) == "200"
+
+    def _get_post_topic_names(self, post_id):
+        response = self._post_json_api("get_post_topics_name", {"post_id": _pid(post_id)})
+        payload = self._decode_json_response(response, default=[])
+        if not isinstance(payload, list):
+            return []
+        return [str(topic) for topic in payload if str(topic).strip()]
+
+    def _build_current_opinion_payload(self, topic_names, fallback_value=None):
+        if not topic_names:
+            return {}
+        self._ensure_opinion_map()
+        payload = {}
+        for topic_name in topic_names:
+            current = self.opinions.get(topic_name) if isinstance(self.opinions, dict) else None
+            if current is None:
+                current = fallback_value
+            if current is None:
+                current = self._cold_start_opinion_value()
+            if current is None:
+                current = 0.5
+            current = max(0.0, min(1.0, float(current)))
+            if isinstance(self.opinions, dict):
+                self.opinions[topic_name] = current
+            payload[str(topic_name)] = current
+        return payload
+
+    def _seed_initial_opinions_if_needed(self):
+        if not getattr(self, "opinions_enabled", False) or self.is_page:
+            return
+        self._ensure_opinion_map()
+        if not self.opinions:
+            return
+        existing = self._get_user_opinions_map(self.user_id)
+        if existing:
+            self.opinions.update(existing)
+            return
+        seed_round = getattr(self, "joined_on", None)
+        try:
+            seed_round = int(seed_round)
+        except (TypeError, ValueError):
+            seed_round = 1
+        if seed_round <= 0:
+            seed_round = 1
+        self._persist_user_opinions(self.opinions, tid=seed_round)
+
+    def new_opinions(self, post_id, tid, text=""):
+        if not getattr(self, "opinions_enabled", False) or self.is_page:
+            return
+        self._ensure_opinion_map()
+        if not self.opinions:
+            return
+        topic_names = self._get_post_topic_names(post_id)
+        if not topic_names:
+            return
+        author_id, _author_username = self.get_username_from_post(post_id)
+        if author_id is None:
+            legacy_author = self.get_user_from_post(post_id)
+            try:
+                author_id = _pid(legacy_author)
+            except (TypeError, ValueError):
+                author_id = None
+        if author_id is None:
+            return
+
+        author_opinions = self._get_user_opinions_map(author_id)
+        if not author_opinions:
+            return
+        params = dict((self.opinion_dynamics or {}).get("parameters") or {})
+        method_name = str(
+            (self.opinion_dynamics or {}).get("model_name") or "bounded_confidence"
+        ).strip()
+        update_fn = getattr(op_dynamics, method_name, op_dynamics.bounded_confidence)
+
+        updated = {}
+        for topic_name in topic_names:
+            if self._is_stubborn_topic(topic_name):
+                continue
+            author_opinion = author_opinions.get(topic_name)
+            if author_opinion is None:
+                continue
+            current = self.opinions.get(topic_name)
+            new_value = update_fn(
+                uid=self.user_id,
+                x=current,
+                y=float(author_opinion),
+                text=text,
+                topic=topic_name,
+                group_classes=(self.opinion_dynamics or {}).get("opinion_groups"),
+                base_url=self.base_url,
+                llm_config=getattr(self, "llm_config", None),
+                **params,
+            )
+            if new_value is None:
+                new_value = current
+            if new_value is None:
+                new_value = self._cold_start_opinion_value()
+            if new_value is None:
+                new_value = 0.5
+            new_value = max(0.0, min(1.0, float(new_value)))
+            self.opinions[topic_name] = new_value
+            updated[topic_name] = new_value
+
+        self._persist_user_opinions(
+            updated,
+            tid=tid,
+            id_interacted_with=author_id,
+            id_post=post_id,
+        )
+
+    def _record_self_post_opinions(self, *, topic_ids=None, topic_names=None, tid):
+        if not getattr(self, "opinions_enabled", False) or self.is_page:
+            return
+        topics = topic_names or topic_ids
+        if not topics:
+            return
+        opinions = self._build_current_opinion_payload(topics)
+        self._persist_user_opinions(
+            opinions,
+            tid=tid,
+            id_interacted_with=self.user_id,
+            id_post=-1,
+        )
+
+    def churn_system(self, tid):
+        """
+        Leave the system.
+
+        :return:
+        """
+        st = json.dumps({"user_id": self.user_id, "left_on": tid})
+
+        headers = {"Content-Type": "application/x-www-form-urlencoded"}
+
+        api_url = f"{self.base_url}/churn"
+        response = post(f"{api_url}", headers=headers, data=st)
+
+        return response.__dict__["_content"].decode("utf-8")
 
     @staticmethod
     def _stress_likert_bucket(value):
