@@ -127,11 +127,26 @@ class LLMPostGenerator(LLMGenerator):
         return self.run(agent, lambda: agent.post(tid=self.context.clock))
 
 
+class LLMCommentGenerator(LLMGenerator):
+    """Read the feed, browse the thread of a post, choose a style and comment."""
+
+    action = "comment"
+
+    def generate(self, agent) -> GeneratorResult:
+        def call():
+            seed = self.pick_one(agent.read())
+            if seed is not None:
+                self.comment_on(agent, _pid(seed))
+
+        return self.run(agent, call)
+
+
 LLM_GENERATORS = {
     cls.action: cls
     for cls in (
         LLMSelectActionGenerator,
         LLMReplyGenerator,
         LLMPostGenerator,
+        LLMCommentGenerator,
     )
 }
