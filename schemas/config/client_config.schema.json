@@ -324,7 +324,8 @@
         },
         "emotion_annotation": {
           "type": "boolean",
-          "default": true
+          "default": true,
+          "description": "Language-model agents: the handler answers the first reply with the emotions of the text (a second model call per written text, as the reference). The reference baseline sets it to false."
         },
         "subreddit_vibe": {
           "type": "string",
