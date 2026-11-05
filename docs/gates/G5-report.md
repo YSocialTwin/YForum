@@ -2,7 +2,7 @@
 
 Esito di G5: **superato**.
 
-Controlli automatici: **PASS**. Fase F5: client, popolazione, scheduler, agenti rule-based. Commit `7d882fd` (working tree with uncommitted changes), 2026-11-05 (UTC).
+Controlli automatici: **PASS**. Fase F5: client, popolazione, scheduler, agenti rule-based. Commit `c4d11eb`, 2026-11-05 (UTC).
 
 Generato da `scripts/run_gate_tests.sh G5`; non si modifica a mano. G5 è automatico: è "superato" solo se ogni criterio è soddisfatto e nessuna deviazione di F5 è aperta. Le soglie di `docs/parity/thresholds.md` non vengono cambiate.
 
@@ -11,14 +11,14 @@ Generato da `scripts/run_gate_tests.sh G5`; non si modifica a mano. G5 è automa
 | Controllo | Esito | Evidenza |
 |---|---|---|
 | Lint come nella CI (flake8, black, isort) | PASS | `lint passed` |
-| Test della CI, parte A (marker unit e integration) | PASS | `166 passed in 16.01s` |
-| Test della CI, parte B | PASS | `229 passed, 2 skipped, 4 deselected in 12.25s` |
-| Test della CI, parte B2 (differenziale dei recommender a 100 utenti e variante Redis) | PASS | `17 passed, 46 deselected in 93.34s (0:01:33)` |
-| Test della CI, parte B3 (differenziale a 1.000 utenti) | PASS | `16 passed, 47 deselected in 74.75s (0:01:14)` |
-| Test della CI, parte B4 (differenziale sul dataset reale ridotto) | PASS | `14 passed, 49 deselected in 10.13s` |
-| Test della CI, parte C | PASS | `199 passed, 10 skipped, 6 deselected in 11.88s` |
+| Test della CI, parte A (marker unit e integration) | PASS | `167 passed in 15.87s` |
+| Test della CI, parte B | PASS | `229 passed, 2 skipped, 4 deselected in 12.15s` |
+| Test della CI, parte B2 (differenziale dei recommender a 100 utenti e variante Redis) | PASS | `17 passed, 46 deselected in 92.55s (0:01:32)` |
+| Test della CI, parte B3 (differenziale a 1.000 utenti) | PASS | `16 passed, 47 deselected in 74.77s (0:01:14)` |
+| Test della CI, parte B4 (differenziale sul dataset reale ridotto) | PASS | `14 passed, 49 deselected in 10.07s` |
+| Test della CI, parte C | PASS | `199 passed, 10 skipped, 6 deselected in 11.74s` |
 | Test portati dal riferimento (test_agent_follow_defaults, test_content_recsys, test_content_store, test_follow_back_pipeline) | PASS | `45 passed in 0.80s` |
-| Test del client: popolazione, generatori, scheduler, simulatore (riavvio e riproducibilità in-process), client | PASS | `50 passed in 8.52s` |
+| Test del client: popolazione, generatori, scheduler, simulatore (riavvio e riproducibilità in-process), client | PASS | `51 passed in 8.61s` |
 | Provenienza (hash dei file copiati, tabella) e indipendenza | PASS | `79 passed in 2.11s` |
 | 1.000 agenti x 7 giorni, 1 client, in 3 segmenti (3+3+1 giorni: riavvio e ripresa dal roster), nessuna azione rifiutata | PASS | `segments: 3 rejected: 0` |
 | 1.000 agenti x 7 giorni, 2 client, nessuna azione rifiutata | PASS | `segments: 1 rejected: 0` |
@@ -34,7 +34,7 @@ Generato da `scripts/run_gate_tests.sh G5`; non si modifica a mano. G5 è automa
 | Equivalenza statistica a 20 seed per stack (criteri (a) e (b) di thresholds.md, Admin del riferimento escluso) | PASS | `(b) Mann-Whitney / KS, Holm, alpha 0.05: met (smallest possible p with 20 v 20 seeds: 0.0041)` |
 | Prestazioni (D-7), scalabilità 1-2-4 client e riproducibilità | PASS | `throughput_ok: True` |
 | parity_status: nessuna rotta di una fase chiusa e rossa | PASS | `42 routes verde, 31 non ancora` |
-| Test su Ray (marker ray, un cluster alla volta): G1-G5 | PASS | `9 passed, 670 deselected in 86.39s (0:01:26)` |
+| Test su Ray (marker ray, un cluster alla volta): G1-G5 | PASS | `9 passed, 671 deselected in 87.82s (0:01:27)` |
 | Nessun processo Ray orfano | PASS | `0 nuovi processi` |
 
 ## Criteri di G5, uno per uno
@@ -45,7 +45,7 @@ Generato da `scripts/run_gate_tests.sh G5`; non si modifica a mano. G5 è automa
 | Seed fisso e un client: due run, stesso contenuto del database | soddisfatto | impronta del database (senza orari) uguale fra `rep_a` e `rep_b`, e test `test_rule_based_cycle.py` |
 | Mini-campagna di equivalenza: metriche entro le soglie di G0 | soddisfatto | 20 seed per stack (soglie definite a 20 seed in `thresholds.md`): metrics compared: 84 (scalar and per-day), 6 per-slot profiles (a) |mean_YF - mean_ref| <= 1 sigma_ref: met (0 of 47 outside), seeds per stack: 20 . Il confronto letterale a 3 seed: metrics compared: 84 (scalar and per-day), 6 per-slot profiles (a) |mean_YF - mean_ref| <= 1 sigma_ref: NOT met (8 of 47 outside), seeds per stack: 3  |
 | Prestazioni (D-7): a 1 client non peggio del riferimento (2,1 round/s, margine 10 %), crescita monotona con 1, 2, 4 client | soddisfatto | 100x3 a 1 client: 23.3 round/s; scalabilità 1000x7: monotona = True |
-| Nessuna deviazione di F5 aperta | soddisfatto | in attesa: nessuna; decisioni Q-29..Q-31 in `docs/decisions.md` |
+| Nessuna deviazione di F5 aperta | soddisfatto | in attesa: nessuna; decisioni Q-29..Q-32 in `docs/decisions.md` |
 
 ## Mini-campagna (20 seed per stack)
 
@@ -73,7 +73,7 @@ metrics compared: 84 (scalar and per-day), 6 per-slot profiles
 
 ## Note
 
-- Test CI: `A: 166 passed in 16.01s; B: 229 passed, 2 skipped, 4 deselected in 12.25s; B2-B4: 17 passed, 46 deselected in 93.34s (0:01:33) / 16 passed, 47 deselected in 74.75s (0:01:14) / 14 passed, 49 deselected in 10.13s; C: 199 passed, 10 skipped, 6 deselected in 11.88s`. Test Ray: `9 passed, 670 deselected in 86.39s (0:01:26)`.
+- Test CI: `A: 167 passed in 15.87s; B: 229 passed, 2 skipped, 4 deselected in 12.15s; B2-B4: 17 passed, 46 deselected in 92.55s (0:01:32) / 16 passed, 47 deselected in 74.77s (0:01:14) / 14 passed, 49 deselected in 10.07s; C: 199 passed, 10 skipped, 6 deselected in 11.74s`. Test Ray: `9 passed, 671 deselected in 87.82s (0:01:27)`.
 - Il riferimento contiene nel database pulito la riga `Admin`; il suo strumento di metriche filtra `username != 'admin'` (distingue le maiuscole) e quindi la conta. Il confronto la esclude dal riferimento (Q-31).
 - Lettura del criterio sulle soglie: `thresholds.md` (sezione 2) definisce la deviazione standard del riferimento su 20 seed e rimanda a F13 la ripetizione della baseline a 20 seed perché con 3 sono pochi. Qui il riferimento è stato rieseguito per 20 seed (seed 1-3 identici alla baseline: stesse metriche), nello stesso ambiente. Il confronto a 3 seed è riportato lo stesso: ha 8 metriche su 47 oltre 1 sigma, con |z| fino a 1,97 (più il p90 dei commenti per utente, la cui σ di riferimento è 0), e non regge a 20 seed (sono rumore: σ del riferimento da 3 valori). L'unica differenza sistematica emersa a 20 seed era la riga `Admin` (Q-31).
 - I test marcati `ray` e `differential` restano fuori dalla CI.
