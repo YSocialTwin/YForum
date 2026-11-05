@@ -31,7 +31,11 @@
 #
 # Environment: PYTHON (default python3); YFORUM_REF_ROOT (folder with the YSimulator/ and YDating/ checkouts: when it
 # is set the provenance tests also compare the origin hashes with the real files, otherwise those cases are skipped).
-# Exit code: 0 go, 1 no-go, 2 usage error. Needs no input while it runs.
+# Resumable gates (G4-G6, YF_G<n>_STATE=<folder>) resume only the steps that passed; failed steps run again unless
+# YF_GATE_KEEP_FAILED=1, and only for the same commit.
+# Preflight (scripts/gate_preflight.py) runs first: Python >= 3.10 and the modules of requirements-dev.txt and
+# requirements-reference.txt; exit 3 with one message when the environment is not ready (nothing runs, no report is written).
+# Exit code: 0 go, 1 no-go, 2 usage error, 3 environment not ready. Needs no input while it runs.
 set -uo pipefail
 
 repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -39,7 +43,7 @@ cd "$repo"
 PY="${PYTHON:-python3}"
 export RAY_AUTH_MODE="${RAY_AUTH_MODE:-disabled}"
 
-usage() { sed -n 2,34p "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; }
+usage() { sed -n 2,38p "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; }
 
 gate="" report=1
 for arg in "$@"; do
@@ -52,6 +56,10 @@ for arg in "$@"; do
 done
 [ -n "$gate" ] || { usage >&2; exit 2; }
 case "$gate" in G1|G2|G3|G4|G5|G6) ;; *) echo "gate $gate is not defined yet (defined: G1, G2, G3, G4, G5, G6)" >&2; exit 2 ;; esac
+
+# preflight: the interpreter, the modules, the endpoint of a real model: one clear message and exit before anything runs
+# (no report is written, so a committed report is never overwritten by an environment failure)
+"$PY" "$repo/scripts/gate_preflight.py" "$gate" || exit 3
 
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
@@ -77,7 +85,7 @@ check() {
 ray_pids() { "$PY" -c "from tests.ray_helpers import ray_processes; print(' '.join(str(p) for p in sorted(ray_processes())))"; }
 
 commit="$(git rev-parse --short HEAD 2>/dev/null || echo unknown)"
-dirty=""; [ -n "$(git status --porcelain --untracked-files=no 2>/dev/null)" ] && dirty=" (working tree with uncommitted changes)"
+dirty=""; [ -n "$(git status --porcelain --untracked-files=no -- . ':!docs/gates' 2>/dev/null)" ] && dirty=" (working tree with uncommitted changes)"
 before="$(ray_pids)"
 
 if [ "$gate" = "G2" ]; then . "$repo/scripts/gate_g2.sh"; exit $?; fi
