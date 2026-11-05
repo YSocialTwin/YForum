@@ -94,3 +94,28 @@ __all__ = [
     "prompts",
     "stub",
 ]
+
+
+# ---- a small world: a server, a client with language-model agents and one day of activity -------------------------------
+
+
+def world(folder, agents: int = 60, days: int = 1, **overrides: Any):
+    """A ``LocalRun`` with language-model agents that already lived ``days`` day(s): there are posts and comments to read."""
+    from tests.support.client_stub import LocalRun
+
+    folder = Path(folder)
+    folder.mkdir(parents=True, exist_ok=True)
+    config = llm_client_config(simulation={"starting_agents": agents}, **overrides)
+    return LocalRun(folder, config).start().run_days(days)
+
+
+def step_context(run, seed: int = 5, slot: int = 5):
+    """The context the executor gives a generator in ``slot`` of the current day."""
+    return run.simulator.executor.context(
+        random.Random(seed), run.server.get_current_round_id(), 1, slot
+    )
+
+
+def answers(*rules):
+    """Install a stub that tries ``(contains, reply)`` rules first, then answers like the built-in stub; returns the recorder."""
+    return stub([{"contains": c, "reply": r} for c, r in rules])

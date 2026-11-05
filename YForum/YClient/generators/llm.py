@@ -118,10 +118,20 @@ class LLMReplyGenerator(LLMGenerator):
         )
 
 
+class LLMPostGenerator(LLMGenerator):
+    """A structured post with validation and repair."""
+
+    action = "post"
+
+    def generate(self, agent) -> GeneratorResult:
+        return self.run(agent, lambda: agent.post(tid=self.context.clock))
+
+
 LLM_GENERATORS = {
     cls.action: cls
     for cls in (
         LLMSelectActionGenerator,
         LLMReplyGenerator,
+        LLMPostGenerator,
     )
 }
