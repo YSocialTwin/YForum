@@ -415,3 +415,15 @@ La specifica di F6 elenca un bilanciatore di carico, i tentativi e il conteggio 
 ## Gate G6: go della persona (F6)
 
 G6: go dato dalla persona il 2026-11-05 con "procedi"; l'esito della lettura alla cieca non è stato comunicato nel messaggio. Interpretazione di "procedi" (coordinatore): si accettano le proposte del rapporto di G6, cioè DV-6 e DV-7 approvate come deviazioni, Q-33..Q-36 approvate, Q-37 rinviata a F13. Nel rapporto `docs/gates/G6-report.md` il campo del conteggio delle chiamate al modello del riferimento con un modello reale era 0: il contatore è quello dello stub (`/stats`), che con `--llm-url` non vede nulla. Ora il valore è "non contato" e il rapporto lo dichiara; nessuna cifra di chiamate con un modello reale è riportata.
+
+## Q-38 — Servizio di annotazione: pool di thread, non attori Ray (F7)
+
+La specifica chiede un pool di attori con coda limitata. Il sentiment VADER è calcolato dentro la richiesta (i commenti e `/get_sentiment` lo leggono subito); la tossicità va a un pool di thread con coda limitata (`annotation/pool.py`), con un solo scorer Detoxify caricato in modo pigro e condiviso. Le righe sono scritte nell'ordine di sottomissione da `drain()`, chiamato alla fine di `apply_actions` e `submit_actions` prima che il client sia contato al barrier: il database è deterministico e il barrier attende le annotazioni del round. Con `annotation_workers=0` è sincrono come il riferimento. Un attore Ray per modello darebbe lo stesso effetto con più cerimonia; si può aggiungere se a 1.000.000 di agenti la tossicità diventa il collo di bottiglia (F13). Deviazione DV-8, in attesa della persona.
+
+## Q-39 — Cosa ha trovato F7 (F7)
+
+- Il sentiment di F3 (`default_sentiment`) usava il pacchetto `vaderSentiment`, che dà punteggi diversi da `nltk.sentiment.SentimentIntensityAnalyzer` del riferimento. Ora `textual_data.vader_sentiment` usa nltk; il lessico, se manca, è ricavato da quello di `vaderSentiment` (assunzione: stesso file; `annotation_parity` dichiara da dove viene). Il differenziale prova l'uguaglianza delle righe scritte.
+- La scelta del tema è divisa come nel riferimento: `topic_sampling.py` (numpy, copia identica) per l'agente LLM, `topic_sampling_random.py` per quello a regole; il seme numpy globale è fissato a ogni passo.
+- I test `test_toxicity_runtime`, `test_hashtag_normalization`, `test_one_topic_per_post`, `test_weighted_topic_selection`, `test_image_annotation_regressions` non esistono con quei nomi nel riferimento: sono scritti nuovi sulle stesse funzioni copiate (il test delle immagini ha un caso saltato fino a F10).
+- Le opzioni `sentiment_annotation`, `toxicity_annotation`, `emotion_annotation`, `annotation_workers`, `annotation_queue` sono nello schema di configurazione e nella traduzione; prima non arrivavano all'attore del server (corretto in `run_server.py`).
+- Esito: da approvare dalla persona con Q-38 e DV-8.

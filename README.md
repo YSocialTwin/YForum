@@ -55,6 +55,7 @@ python -m YForum.cli.validate --config example/empty_cycle
 python -m venv ~/.venvs/yforum && . ~/.venvs/yforum/bin/activate   # Python >= 3.10 (or a conda env)
 pip install -r requirements-dev.txt -r requirements-reference.txt  # the second file: what the reference side needs
 PYTHON=$(which python) scripts/run_gate_tests.sh G6                # a preflight checks the environment first
+pip install -r requirements-annotation.txt                          # optional: detoxify/torch, needed for a passing G7
 ```
 
 ## Documentation
