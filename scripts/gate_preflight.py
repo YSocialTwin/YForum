@@ -11,6 +11,7 @@ of the working tree, and, for G6 with ``YF_G6_LLM_URL``, that the endpoint lists
 """
 
 import importlib
+import importlib.util
 import json
 import os
 import subprocess
@@ -93,6 +94,17 @@ def check_endpoint(url, model):
     return None
 
 
+def reference_checks():
+    """The reference checkouts against the frozen commits: ``{"lines": [...], "problems": [...]}``."""
+    spec = importlib.util.spec_from_file_location(
+        "frozen_refs", REPO / "scripts" / "frozen_refs.py"
+    )
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    rows = module.inspect_all()
+    return {"lines": [module.describe(r) for r in rows], "problems": module.problems(rows)}
+
+
 def main(argv=None) -> int:
     gate = (argv or sys.argv[1:] or ["G6"])[0]
     problems = []
@@ -116,6 +128,20 @@ def main(argv=None) -> int:
             f"[preflight] optional for {gate}, required for a passing {gate}: {name} is missing: "
             f"{OPTIONAL[gate][name]}; without it that check is SKIPPED and the gate stays open"
         )
+    refs = reference_checks()
+    for line in refs["lines"]:
+        print(f"[preflight] reference {line}")
+    if refs["problems"]:
+        if os.environ.get("YF_ALLOW_REF_MISMATCH") == "1":
+            print(
+                "[preflight] YF_ALLOW_REF_MISMATCH=1: the mismatch above is only a warning; those checks compare with other code"
+            )
+        else:
+            problems.extend(refs["problems"])
+            problems.append(
+                "the reference checkouts must be the frozen ones (D-2, docs/parity/frozen_references.json); "
+                "check them out, or set YF_ALLOW_REF_MISMATCH=1 to run anyway (the gate then does not compare with the frozen code)"
+            )
     commit, changed = git_state()
     print(
         f"[preflight] {gate}: python {sys.version.split()[0]} at {sys.executable}; commit {commit}; "

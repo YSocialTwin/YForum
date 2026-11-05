@@ -6,6 +6,8 @@ checkout is present, the origin hash is checked against it too (otherwise those 
 """
 
 import hashlib
+import importlib.util
+import os
 import re
 
 import pytest
@@ -19,6 +21,21 @@ SKIP_DIRS = {".git", "__pycache__", ".pytest_cache", "tools"}
 ROW = re.compile(
     r"^\| `([^`]+)` \| ([^|]+) \| `([^`]+)` \| `([0-9a-f]{7,40})` \| `([0-9a-f]{64})` \| (sì|no) \| (.*) \|$"
 )
+
+
+def _frozen_refs():
+    spec = importlib.util.spec_from_file_location(
+        "frozen_refs", REPO_ROOT / "scripts" / "frozen_refs.py"
+    )
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def _reference_state():
+    """``{repo: row}`` of scripts/frozen_refs.py for the reference folder of this run."""
+    module = _frozen_refs()
+    return {row["repo"]: row for row in module.inspect_all(reference_root())}, module
 
 
 def _rows():
@@ -66,13 +83,42 @@ def test_copied_file_is_consistent_with_its_row(row):
             ), f"{file}: header and table disagree"
 
 
+def test_reference_checkouts_are_at_the_frozen_commits():
+    """The origin hashes of the table are those of the frozen reference commits (D-2): a checkout that moved on, or
+    with modified tracked files, makes the comparison below meaningless, so it is reported here once and clearly.
+    ``YF_ALLOW_REF_MISMATCH=1`` turns the failure into a skip (the hashes are then not compared)."""
+    states, module = _reference_state()
+    problems = module.problems(list(states.values()))
+    if problems and os.environ.get("YF_ALLOW_REF_MISMATCH") == "1":
+        pytest.skip("YF_ALLOW_REF_MISMATCH=1: " + "; ".join(problems))
+    assert not problems, (
+        "the reference checkouts are not the frozen ones (reference root "
+        f"{reference_root()}): "
+        + " | ".join(problems)
+        + " | run scripts/diagnose_env.sh for the whole picture"
+    )
+
+
 @pytest.mark.parametrize("row", _rows(), ids=lambda r: r[0])
 def test_origin_hash_matches_the_reference_checkout(row):
-    _, origin_repo, origin_path, _, origin_hash, _, _ = row
-    reference = reference_root() / origin_repo.strip() / origin_path
+    _, origin_repo, origin_path, commit, origin_hash, _, _ = row
+    repo = origin_repo.strip()
+    reference = reference_root() / repo / origin_path
     if not reference.is_file():
-        pytest.skip(f"{origin_repo.strip()}/{origin_path} is not checked out (set YFORUM_REF_ROOT)")
-    assert _sha(reference) == origin_hash
+        pytest.skip(f"{repo}/{origin_path} is not checked out (set YFORUM_REF_ROOT)")
+    states, module = _reference_state()
+    state = states.get(repo)
+    if state is not None and state["state"] in ("mismatch", "modified"):
+        pytest.skip(
+            "reference not at the frozen commit, see test_reference_checkouts_are_at_the_frozen_commits: "
+            + module.describe(state)
+        )
+    found = _sha(reference)
+    assert found == origin_hash, (
+        f"{repo}/{origin_path}: sha256 {found} but the table (commit {commit}) has {origin_hash}; "
+        f"reference checkout {reference_root() / repo} is at "
+        f"{state['found'] if state else 'an unknown commit'}"
+    )
 
 
 def test_every_file_with_a_provenance_header_is_in_the_table():

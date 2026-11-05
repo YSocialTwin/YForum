@@ -86,7 +86,17 @@ check() {
   summary="$(echo "$summary" | sed 's/^=* *//; s/ *=*$//')"
   echo "| $criterion | $status | \`$summary\` |" >> "$rows"
   echo "[$name] $status: $summary"
-  if [ "$status" = FAIL ]; then { echo "### $name"; echo '```'; tail -40 "$log"; echo '```'; } >> "$evidence"; fi
+  if [ "$status" = FAIL ]; then
+    {
+      echo "### $name"
+      # the failing tests by name and the assertion lines, so a failure is diagnosable from the report alone
+      local failing; failing="$(grep -E '^(FAILED|ERROR) ' "$log" | cut -c1-400 | head -30)"
+      if [ -n "$failing" ]; then echo "Failing tests:"; echo '```'; echo "$failing"; echo '```'; fi
+      local asserts; asserts="$(grep -E '^E  +' "$log" | cut -c1-300 | head -30)"
+      if [ -n "$asserts" ]; then echo "Assertion lines:"; echo '```'; echo "$asserts"; echo '```'; fi
+      echo "Last lines of the output:"; echo '```'; tail -40 "$log"; echo '```'
+    } >> "$evidence"
+  fi
 }
 
 ray_pids() { "$PY" -c "from tests.ray_helpers import ray_processes; print(' '.join(str(p) for p in sorted(ray_processes())))"; }
