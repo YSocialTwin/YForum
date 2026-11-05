@@ -64,7 +64,9 @@ def test_every_property_has_a_default_and_a_description(schema):
         for key, sub in node.get("properties", {}).items():
             where = f"{path}/{key}"
             assert "description" in sub, f"{where} has no description"
-            assert "default" in sub, f"{where} has no default"
+            # ``x-no-default``: the key is read as "absent means off" (a key under ``simulation`` wins over the same
+            # key at the top level, as in the reference), so a filled-in default would override the other one
+            assert "default" in sub or sub.get("x-no-default"), f"{where} has no default"
             walk(sub, where)
 
     walk(load_schema(schema), schema)

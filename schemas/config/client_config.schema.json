@@ -339,18 +339,22 @@
           "properties": {
             "enabled": {
               "type": "boolean",
-              "description": "Compute and persist stress and reward, apply the activity effect and the optional churn."
+              "description": "Compute and persist stress and reward, apply the activity effect and the optional churn.",
+              "x-no-default": true
             },
             "backward_rounds": {
               "type": "integer",
               "minimum": 0,
-              "description": "Rounds the agent looks back when it asks the server for its current stress and reward."
+              "description": "Rounds the agent looks back when it asks the server for its current stress and reward.",
+              "x-no-default": true
             },
             "system": {
               "type": "object",
-              "description": "Overrides of StressRewardSystem.DEFAULT_CONFIG (traits, coupling, churn, activity_impact, events), merged key by key."
+              "description": "Overrides of StressRewardSystem.DEFAULT_CONFIG (traits, coupling, churn, activity_impact, events), merged key by key.",
+              "x-no-default": true
             }
-          }
+          },
+          "x-no-default": true
         }
       }
     },
@@ -1096,18 +1100,22 @@
       "properties": {
         "enabled": {
           "type": "boolean",
-          "description": "Compute and persist stress and reward, apply the activity effect and the optional churn."
+          "description": "Compute and persist stress and reward, apply the activity effect and the optional churn.",
+          "x-no-default": true
         },
         "backward_rounds": {
           "type": "integer",
           "minimum": 0,
-          "description": "Rounds the agent looks back when it asks the server for its current stress and reward."
+          "description": "Rounds the agent looks back when it asks the server for its current stress and reward.",
+          "x-no-default": true
         },
         "system": {
           "type": "object",
-          "description": "Overrides of StressRewardSystem.DEFAULT_CONFIG (traits, coupling, churn, activity_impact, events), merged key by key."
+          "description": "Overrides of StressRewardSystem.DEFAULT_CONFIG (traits, coupling, churn, activity_impact, events), merged key by key.",
+          "x-no-default": true
         }
-      }
+      },
+      "x-no-default": true
     }
   }
 }
