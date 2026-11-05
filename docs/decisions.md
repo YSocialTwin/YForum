@@ -427,3 +427,7 @@ La specifica chiede un pool di attori con coda limitata. Il sentiment VADER è c
 - I test `test_toxicity_runtime`, `test_hashtag_normalization`, `test_one_topic_per_post`, `test_weighted_topic_selection`, `test_image_annotation_regressions` non esistono con quei nomi nel riferimento: sono scritti nuovi sulle stesse funzioni copiate (il test delle immagini ha un caso saltato fino a F10).
 - Le opzioni `sentiment_annotation`, `toxicity_annotation`, `emotion_annotation`, `annotation_workers`, `annotation_queue` sono nello schema di configurazione e nella traduzione; prima non arrivavano all'attore del server (corretto in `run_server.py`).
 - Esito: da approvare dalla persona con Q-38 e DV-8.
+
+## F8 avviata con G7 aperto (F8)
+
+F8 avviata su istruzione della persona (2026-11-05, "parti con G8") con G7 ancora aperto (toxicity_model non eseguito; DV-8 e Q-39 ancora in attesa di approvazione: NON considerarle approvate). G7 resta "aperto" in `docs/phases.md` e in `docs/gates/G7-report.md`; i criteri di G7 non sono toccati.
