@@ -11,7 +11,7 @@ la classe di stato (2xx/4xx/5xx) per input non validi; vedi Q-4 in `../decisions
 - `/follow`: "A segue B" è salvato come `Follow(user_id=A, follower_id=B)`, cioè invertito rispetto ai nomi delle rotte.
 - `/get_users_opinions`: restituisce anche le opinioni di utenti non più seguiti (filtra solo su `action="follow"`).
 - `common_user_interests` per un utente senza interessi restituisce `[1, 2, 1, 2]` (da verificare).
-- `/memory/get_context` con `other_user_id`: chiama `.all()` su un `select()` e risponde sempre 500; carta sociale ed eventi di coppia sono irraggiungibili.
+- `/memory/get_context` con `other_user_id`: chiama `.all()` su un `select()` e risponde sempre 500; carta sociale ed eventi di coppia sono irraggiungibili (YForum: corretto per impostazione predefinita, DV-13; il flag `memory_reference_get_context_500` lo riproduce).
 - `/reset` non svuota tutte le tabelle (per esempio `agent_custom_features`).
 - `/change_db` risponde 200 ma la sessione continua a leggere il vecchio database.
 - `/news`, `/get_article*`: lo schema pulito non ha le colonne `websites.fetch_images_from_url` e `fetch_images_timeout`, quindi le chiamate che arrivano alla ricerca del sito rispondono 500; `/get_article_by_title` legge `article.news_id`, inesistente su `Articles`.

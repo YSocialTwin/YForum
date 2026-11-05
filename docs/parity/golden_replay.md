@@ -56,3 +56,12 @@ Il replay serve anche le rotte con `phase == F4`: `/read`, `/search`, `/read_men
 * Il database finale confronta anche `mentions` (con `answered`) e `recommendations`: `post_ids` (separati da `|`) e `round` mappati
   agli interi (il numero del round è il suo `seq`), le righe di utenti inesistenti sono tolte dalla traccia e le altre rinumerate (DV-3).
 
+
+## F9: memoria e registro delle decisioni
+
+Le rotte `/memory/*` e `/log/agent_decision` sono riprodotte come le altre (`tests/support/route_client.py`). Differenze di mappatura:
+
+* i round di `/memory/*` sono gli interi dell'orologio (non id di round): `round_id` non è tradotto (`MEMORY_ID_FIELDS`);
+* gli id di utenti, post, elementi ed eventi sono tradotti come altrove, anche dentro le stringhe (testi degli eventi, colonne JSON): `to_reference_text`;
+* il replay imposta `memory_reference_get_context_500`: il riferimento risponde 500 a `get_context` con `other_user_id` (DV-13);
+* tre passi di `/memory/search` differiscono per costruzione (DV-12): con id UUID i testi degli eventi contano i token e la lunghezza in modo diverso.

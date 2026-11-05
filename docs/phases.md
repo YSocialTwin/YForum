@@ -15,7 +15,7 @@ i gate "persona" aspettano il go esplicito, quelli "automatico" proseguono se tu
 | F6 | Livello LLM, prompt, agenti LLM | G6 (persona) | fatta |
 | F7 | Annotazioni | G7 (automatico) | in corso |
 | F8 | Interessi, opinion dynamics, stress/reward, churn, voting | G8 (automatico) | in corso |
-| F9 | Memoria degli agenti e log delle decisioni | G9 (automatico) | da fare |
+| F9 | Memoria degli agenti e log delle decisioni | G9 (automatico) | in corso |
 | F10 | Notizie (RSS) e immagini | G10 (automatico) | da fare |
 | F11 | Federazione e partecipanti umani | G11 (persona) | da fare |
 | F12 | Integrazione con YWeb e distribuzione | G12 (persona) | da fare |

@@ -56,7 +56,22 @@ python -m venv ~/.venvs/yforum && . ~/.venvs/yforum/bin/activate   # Python >= 3
 pip install -r requirements-dev.txt -r requirements-reference.txt  # the second file: what the reference side needs
 PYTHON=$(which python) scripts/run_gate_tests.sh G6                # a preflight checks the environment first
 pip install -r requirements-annotation.txt                          # optional: detoxify/torch, needed for a passing G7
+pip install -r requirements-memory.txt ollama                       # optional: the memory engine and the embedding client (G9)
+ollama pull embeddinggemma                                          # the embedding model of the agent memory (G9)
 ```
+
+### Agent memory (F9)
+
+Language-model agents have, as in the reference, a run-scoped memory (events, social and thread cards, a community digest,
+reflections and summaries) served by the `/memory/*` routes of the server (`MemoryService`), a decision log
+(`/log/agent_decision`) and the proactive affect. All three are **on by default**, as in the reference agent; turn them off
+with `agents.memory_enabled`, `agents.decision_logging_enabled` and `agents.proactive_affect_enabled` (`false`). The memory
+engine of the prompts is the package `yclient-memory` (`requirements-memory.txt`), a declared dependency that is used and
+not copied; without it the agent falls back to the reference's legacy helpers. Embeddings come from Ollama
+(`embeddinggemma`, section `memory_embeddings` of the server configuration, background indexing with the states
+`pending`, `ready`, `failed`); without a reachable model retrieval is lexical. Memory writes are collected as actions of the
+batch (`MEMORY_WRITE`, `DECISION_LOG`), reads go through the server link (see `docs/parity/deviations.md`, DV-12 to DV-14).
+`scripts/memory_scenario.py` runs the scripted scenario of gate G9 (`--reference` compares it with the reference server).
 
 ## Documentation
 

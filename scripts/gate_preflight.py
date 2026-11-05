@@ -6,7 +6,8 @@
 Exit 0: ready. Exit 3: not ready, with ONE message that says what to do; nothing has run and no report was written.
 It checks the interpreter (>= 3.10), the modules the gate imports (base list for G1-G2, the full list from G3 on: the
 reference runs need Flask, vaderSentiment and the other packages of ``requirements-reference.txt``), prints the git state
-of the working tree, and, for G6 with ``YF_G6_LLM_URL``, that the endpoint lists the model ``YF_G6_LLM_MODEL``
+of the working tree, for G9 whether the optional memory engine (yclient_memory) and the embedding model of Ollama are there
+(their absence is reported, never fatal: the checks that need them are SKIPPED and G9 stays open), and, for G6 with ``YF_G6_LLM_URL``, that the endpoint lists the model ``YF_G6_LLM_MODEL``
 (``GET <url>/models``, the OpenAI-compatible listing that Ollama, vLLM and llama.cpp serve).
 """
 
@@ -50,7 +51,11 @@ OPTIONAL = {
     "G7": {
         "detoxify": "detoxify (pulls torch and transformers; the model weights are downloaded on first use)",
         "torch": "torch",
-    }
+    },
+    "G9": {
+        "yclient_memory": "yclient-memory (pip install -r requirements-memory.txt), the agent memory engine the reference declares",
+        "ollama": "ollama (pip install ollama), the client of the embedding model",
+    },
 }
 
 
@@ -94,6 +99,23 @@ def check_endpoint(url, model):
     return None
 
 
+def check_ollama_embeddings(url, model):
+    """None when Ollama at ``url`` answers and has ``model`` (``GET <url>/api/tags``); else the reason."""
+    host = url.rstrip("/")
+    if host.endswith("/v1"):
+        host = host[:-3]
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    try:
+        with opener.open(host + "/api/tags", timeout=10) as response:
+            data = json.loads(response.read().decode("utf-8"))
+    except Exception as exc:
+        return f"Ollama at {host} does not answer ({exc})"
+    names = [m.get("name", "") for m in data.get("models", []) if isinstance(m, dict)]
+    if not any(n == model or n.startswith(model + ":") for n in names):
+        return f"Ollama at {host} does not have the model {model!r} (it has: {', '.join(names) or 'nothing'}): ollama pull {model}"
+    return None
+
+
 def reference_checks():
     """The reference checkouts against the frozen commits: ``{"lines": [...], "problems": [...]}``."""
     spec = importlib.util.spec_from_file_location(
@@ -128,6 +150,20 @@ def main(argv=None) -> int:
             f"[preflight] optional for {gate}, required for a passing {gate}: {name} is missing: "
             f"{OPTIONAL[gate][name]}; without it that check is SKIPPED and the gate stays open"
         )
+    if gate == "G9":
+        embed_url = os.environ.get("YF_G9_LLM_URL", "http://127.0.0.1:11434")
+        embed_model = os.environ.get("YF_G9_EMBED_MODEL", "embeddinggemma")
+        reason = check_ollama_embeddings(embed_url, embed_model)
+        if reason:
+            print(
+                f"[preflight] optional for G9, required for a passing G9: {reason}; without it the recall "
+                "comparison of Italian against English with the real model is SKIPPED and the gate stays open. "
+                f"On a machine that has it: ollama pull {embed_model}; YF_G9_LLM_URL=<url> scripts/run_gate_tests.sh G9"
+            )
+        else:
+            print(
+                f"[preflight] G9: Ollama at {embed_url} has {embed_model}: the real recall comparison runs"
+            )
     refs = reference_checks()
     for line in refs["lines"]:
         print(f"[preflight] reference {line}")
