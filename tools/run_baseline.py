@@ -546,7 +546,8 @@ def run_one(a, scenario, seed, tag=""):
         if rc != 0:
             raise RuntimeError(f"client exited with {rc}; see {run_dir / 'client.out'}")
         try:
-            stub_stats = json.loads(http_get(f"http://127.0.0.1:{llm_port}/stats"))
+            # the stub counts its own calls only: with --llm-url the model is elsewhere and nothing counts them
+            stub_stats = None if getattr(a, "llm_url", None) else json.loads(http_get(f"http://127.0.0.1:{llm_port}/stats"))
         except Exception:
             stub_stats = None
     finally:
@@ -569,7 +570,8 @@ def run_one(a, scenario, seed, tag=""):
               "llm_calls_by_kind": stub_stats["by_kind"] if stub_stats else None})
     (run_dir / "metrics.json").write_text(json.dumps(m, indent=1, sort_keys=True))
     print(f"[{scenario} seed={seed}{tag}] wall={wall:.1f}s posts={m['posts']} comments={m['comments']} "
-          f"reactions={m['reactions_total']} follows={m['follows']} requests={n_req} llm_calls={m['llm_calls']} "
+          f"reactions={m['reactions_total']} follows={m['follows']} requests={n_req} "
+          f"llm_calls={m['llm_calls'] if m['llm_calls'] is not None else 'not counted (real endpoint)'} "
           f"fp={m['db_fingerprint'][:12]}", flush=True)
     return m
 

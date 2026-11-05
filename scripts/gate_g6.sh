@@ -96,7 +96,10 @@ else echo "| Nessun processo Ray orfano | FAIL | \`$orphans\` |" >> "$rows"; nog
 
 f6_open_ids="$(grep '^| DV-' docs/parity/deviations.md | grep 'awaiting person\|in attesa della persona' | grep 'F6' | grep -oE '^\| DV-[0-9]+' | sed 's/| //' | tr '\n' ' ')"
 auto=PASS; [ "$nogo" -eq 0 ] || auto=FAIL
-if [ "$auto" = PASS ]; then outcome="in attesa della persona"; else outcome="non superato"; fi
+decision=""; [ ! -f docs/gates/G6-decision.md ] || decision="$(cat docs/gates/G6-decision.md)"
+if [ "$auto" != PASS ]; then outcome="non superato"
+elif [ -n "$decision" ]; then outcome="go dato dalla persona"
+else outcome="in attesa della persona"; fi
 real_pilot="no"; [ -n "$llm_url" ] && [ -n "$llm_model" ] && real_pilot="sì"
 
 if [ "$report" -eq 1 ]; then
@@ -106,6 +109,7 @@ if [ "$report" -eq 1 ]; then
     echo
     echo "Esito di G6: **$outcome**. Controlli automatici: **$auto**. Fase F6: livello LLM e agenti a modello linguistico. Commit \`$commit\`$dirty, $(date -u +%Y-%m-%d) (UTC)."
     echo
+    if [ -n "$decision" ]; then echo "**Decisione della persona** (\`docs/gates/G6-decision.md\`): $decision"; echo; fi
     echo "Generato da \`scripts/run_gate_tests.sh G6\`; non si modifica a mano. G6 non è automatico: lo script valuta i criteri misurabili e non dice mai \"superato\"; la lettura alla cieca è della persona (protocollo in \`docs/pilot.md\`)."
     echo
     echo "## Controlli eseguiti"
@@ -121,11 +125,12 @@ if [ "$report" -eq 1 ]; then
     echo "| Gli hash dei prompt resi coincidono con il riferimento (200 contesti fissi) | $(grep 'Hash SHA-256' "$rows" | grep -q '| PASS |' && echo soddisfatto || echo "NON soddisfatto") | \`tests/test_prompt_equivalence.py\`; un prompt diverso anche di un carattere senza deviazione approvata è no-go |"
     echo "| I test portati passano | $(grep 'Test portati' "$rows" | grep -q '| PASS |' && echo soddisfatto || echo "NON soddisfatto") | elenco nel controllo \"Test portati\" |"
     echo "| Il pilota (100 agenti x 3 giorni) termina senza errori | $(grep 'Pilota YForum' "$rows" | grep -q '| PASS |' && echo soddisfatto || echo "NON soddisfatto") | tipo di pilota: $pilot_kind |"
-    echo "| La lettura alla cieca (20 + 20 thread) non distingue sistematicamente | **in attesa della persona** | materiale: \`blind/blind_threads.md\` e chiave \`blind/blind_key.json\` nella cartella delle esecuzioni (\`YF_G6_RUNS\`, di norma \`\$YF_G6_STATE/runs\`) (da aprire dopo la lettura); pilota con modello reale: $real_pilot |"
+    echo "| La lettura alla cieca (20 + 20 thread) non distingue sistematicamente | $([ -n "$decision" ] && echo "go dato dalla persona il 2026-11-05 (\"procedi\"); l'esito della lettura non è stato comunicato nel messaggio" || echo "**in attesa della persona**") | materiale: \`blind/blind_threads.md\` e chiave \`blind/blind_key.json\` nella cartella delle esecuzioni (\`YF_G6_RUNS\`, di norma \`\$YF_G6_STATE/runs\`) (da aprire dopo la lettura); pilota con modello reale: $real_pilot |"
     echo "| Nessuna deviazione approvata mancante | $([ -z "$f6_open_ids" ] && echo "nessuna in attesa" || echo "**in attesa della persona**") | ${f6_open_ids:-nessuna}: \`docs/parity/deviations.md\` |"
     echo
     echo "## Note"
     echo
+    echo "- Chiamate al modello: con un endpoint reale (\`YF_G6_LLM_URL\`) il numero di chiamate **non è contato** (solo lo stub conta le proprie: nelle esecuzioni con un modello reale il campo \`llm_calls\` del riferimento è \"non contato\", non 0)."
     echo "- Se il pilota è col stub, la lettura alla cieca non è significativa: va rifatta con un modello locale (\`YF_G6_LLM_URL\`, \`YF_G6_LLM_MODEL\`, vedi \`docs/pilot.md\`)."
     echo "- Limiti dichiarati di F6 (memoria, affetto proattivo, stress, opinioni, immagini, notizie, servizio Ray/bilanciatore non collegati): \`docs/parity/llm-calls.md\` e \`docs/parity/deviations.md\`."
     echo
