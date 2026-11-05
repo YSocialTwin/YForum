@@ -1,5 +1,5 @@
 # Provenance: adapted from YDating run_server.py (commit 7279981).
-# Changes: server configuration reduced to seed, simulation, logging, redis, reset_db, modules and perspective_api; federation and domain sections removed; F2: reset_db is applied by the server core, redis is passed on; names YDating -> YForum
+# Changes: server configuration reduced to seed, simulation, logging, redis, reset_db, modules and perspective_api; the federation (F11) and human sections are passed on; domain sections removed; F2: reset_db is applied by the server core, redis is passed on; names YDating -> YForum
 """Server entry point of YForum.
 
 Reads ``server_config.json`` from the experiment folder, validates it against its JSON Schema,
@@ -54,6 +54,8 @@ def build_server_simulation_config(config: dict) -> dict:
         "annotation_queue",
         "stress_reward",
         "stress_reward_enabled",
+        "federation",
+        "human",
     ):
         if key in config:
             result[key] = json.loads(json.dumps(config[key]))

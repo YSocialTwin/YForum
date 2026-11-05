@@ -284,6 +284,108 @@
           "description": "Serve and store stress and reward."
         }
       }
+    },
+    "federation": {
+      "type": "object",
+      "default": {
+        "enabled": false
+      },
+      "required": [
+        "enabled"
+      ],
+      "additionalProperties": true,
+      "description": "Opt-in federation of this forum with other platforms (shared synchronous clock, F11). enabled=false: the server is a single forum (INV-01). When true it also needs member (unique name of this instance, no ':') and federation_id, the files of the coordinator and of the token the SDK reads, and the optional package ysocial_federation (repository YFederation). Keys of the forum: accounts (global agent id -> user id), export_policy (marked|all), exposures, crosspost_mode (coordinator_rule|agent_action), topic_migration, bindings_file, crosspost_content.",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "Join a federation when true."
+        }
+      }
+    },
+    "human": {
+      "type": "object",
+      "additionalProperties": false,
+      "default": {},
+      "description": "Human participants (F11): people who play on the same forum as the agents through the gateway, with the same rules as the agents. Runs with people are not reproducible.",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "Accept human participants; with false the server refuses every human request."
+        },
+        "max_humans": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 200,
+          "description": "Maximum number of human accounts in one run."
+        },
+        "gateway": {
+          "type": "object",
+          "additionalProperties": false,
+          "default": {},
+          "description": "Local HTTP gateway between the web front end and the server (loopback only, per-run token).",
+          "properties": {
+            "host": {
+              "type": "string",
+              "enum": [
+                "127.0.0.1",
+                "::1",
+                "localhost"
+              ],
+              "default": "127.0.0.1",
+              "description": "Loopback address the gateway listens on; any other address is refused."
+            },
+            "port": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 65535,
+              "default": 0,
+              "description": "Port of the gateway; 0 lets the system choose a free one."
+            }
+          }
+        },
+        "limits": {
+          "type": "object",
+          "additionalProperties": false,
+          "default": {},
+          "description": "Limits applied to every human request (the gateway and the server both check them).",
+          "properties": {
+            "max_text_chars": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4000,
+              "default": 4000,
+              "description": "Longest text a person may send."
+            },
+            "max_actions_per_request": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20,
+              "default": 20,
+              "description": "Actions accepted in one request."
+            },
+            "requests_per_minute": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 120,
+              "description": "Sustained actions per minute for each person (token bucket)."
+            },
+            "burst": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 10,
+              "description": "Actions a person may send at once before the rate limit slows them down."
+            },
+            "max_body_bytes": {
+              "type": "integer",
+              "minimum": 1024,
+              "default": 65536,
+              "description": "Largest request body the gateway reads."
+            }
+          }
+        }
+      }
     }
   }
 }

@@ -22,16 +22,13 @@ def sdk_available() -> bool:
     return True
 
 
-def build_gate(server, config):
-    """Create the gate from config["federation"] for `server`, or None when the federation is off."""
-    section = (config or {}).get("federation") or {}
-    if not section.get("enabled"):
-        return None
-    from ysocial_federation.gate import FederationGate
+def build_adapter(server, section):
+    """The adapter of `server` for the `federation` section: it records the cross-posts, joins nothing.
 
+    The offline gateway (a person plays while the server is stopped) uses only this: the cross-post is written to
+    `federation_crosspost` and leaves at the first barrier after the server starts again."""
     from . import visibility
     from .adapter import YForumAdapter
-    from .gate import SafeGate
     from .tables import ensure_tables
 
     section = dict(section)
@@ -53,6 +50,29 @@ def build_gate(server, config):
     server.services.config.extra["federation_adapter"] = adapter
     server.federation_service = visibility.FederationService(adapter)
     visibility.install()
+    return section, adapter
+
+
+def build_gate(server, config):
+    """Create the gate from config["federation"] for `server`, or None when the federation is off.
+
+    With `config["offline"]` (the short-lived server of the offline gateway) only the adapter is built and no gate.
+    """
+    section = (config or {}).get("federation") or {}
+    if not section.get("enabled"):
+        return None
+    if (config or {}).get("offline"):
+        if (
+            not sdk_available()
+        ):  # no SDK: the cross-posts of a person stay local, as without a federation
+            return None
+        build_adapter(server, section)
+        return None
+    from ysocial_federation.gate import FederationGate
+
+    from .gate import SafeGate
+
+    section, adapter = build_adapter(server, section)
     gate = SafeGate(FederationGate(adapter, section))
     gate.start(adapter.local_round())
     return gate

@@ -1,4 +1,4 @@
-"""Entry points that need no cluster: argument and configuration handling, namespaces, the offline gateway stub."""
+"""Entry points that need no cluster: argument and configuration handling, namespaces, the offline gateway (its operations are tested in test_human_gateway_acceptance.py)."""
 
 import json
 import subprocess
@@ -76,11 +76,11 @@ def _gateway(folder, stdin):
     )
 
 
-def test_offline_gateway_stub_answers_501(tmp_path):
+def test_offline_gateway_answers_403_while_human_participation_is_off(tmp_path):
     (tmp_path / "server_config.json").write_text("{}")
     result = _gateway(tmp_path, json.dumps({"op": "register", "body": {}}))
     answer = json.loads(result.stdout)
-    assert result.returncode == 0 and answer["status"] == 501 and answer["ok"] is False
+    assert result.returncode == 0 and answer["status"] == 403 and answer["ok"] is False
 
 
 def test_offline_gateway_rejects_bad_input(tmp_path):

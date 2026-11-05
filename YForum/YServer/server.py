@@ -31,6 +31,7 @@ from YForum.YServer.coordination import (
 from YForum.YServer.database_adapter import DAY_ORIGIN_OFFSET
 from YForum.YServer.database_service import DatabaseManager
 from YForum.YServer.federation.visibility import HIDING_ROUTES, NoFederationService, hiding
+from YForum.YServer.human import HumanAccess
 from YForum.YServer.logging_utils import (
     JsonFormatter,
     RawFormatter,
@@ -125,6 +126,7 @@ class ForumServerCore:
             from YForum.YServer.federation import build_gate
 
             self._federation_gate = build_gate(self, self.simulation_config)
+        self.human = HumanAccess(self)
         self._shutdown_hook = self._actor_exit_hook()
         # clients that finished their planned days (not the stale ones): they still count for min_to_start (Q-11)
         self._finished_clients: set = set()
@@ -374,6 +376,24 @@ class ForumServerCore:
             except Exception as exc:  # an edge that cannot be applied does not stop the others
                 self.logger.warning(f"follow edge refused: {exc}")
         return done
+
+    # ------------------------------------------------ human participants (F11)
+
+    def human_lookup(self, username, email) -> Dict[str, Any]:
+        """The account named by ``username`` and ``email`` (gateway of the people)."""
+        return self.human.lookup(username, email)
+
+    def human_register(self, key, account) -> Dict[str, Any]:
+        """Create the account of a person; ``key`` is the id of the user of YWeb (federation identity ``human:<key>``)."""
+        return self.human.register(key, account)
+
+    def human_state(self, user_id) -> Dict[str, Any]:
+        """The account of a person and the round of the experiment."""
+        return self.human.state(user_id)
+
+    def human_apply(self, user_id, actions) -> Dict[str, Any]:
+        """Carry out the actions of a person with the processors of the agents (see ``YServer/human.py``)."""
+        return self.human.apply(user_id, actions)
 
     def get_post_community(self, post_id: str) -> Dict[str, Any]:
         """Topic ids and names (the community) of a post or comment."""

@@ -161,6 +161,16 @@ NEW: List[Tuple[str, str, str]] = [
         "share_enabled",
         "sharing of existing posts (F10): the reference reads share_enabled from app.config (or the federation); off by default",
     ),
+    (
+        "server",
+        "federation.*",
+        "opt-in federation with other platforms (F11): the reference reads the federation section of the experiment file in wsgi.py (init_federation); off by default (INV-01)",
+    ),
+    (
+        "server",
+        "human.*",
+        "human participants (F11): the reference has the gateway of H5b started by the web application with its own arguments; here the switch, the loopback gateway and the limits are in the server configuration; off by default",
+    ),
     ("server", "logging.*", "log files of the server"),
     ("client", "client_name", "name of the client process (prefix of its logs)"),
     (
