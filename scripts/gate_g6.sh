@@ -121,7 +121,7 @@ if [ "$report" -eq 1 ]; then
     echo "| Gli hash dei prompt resi coincidono con il riferimento (200 contesti fissi) | $(grep 'Hash SHA-256' "$rows" | grep -q '| PASS |' && echo soddisfatto || echo "NON soddisfatto") | \`tests/test_prompt_equivalence.py\`; un prompt diverso anche di un carattere senza deviazione approvata è no-go |"
     echo "| I test portati passano | $(grep 'Test portati' "$rows" | grep -q '| PASS |' && echo soddisfatto || echo "NON soddisfatto") | elenco nel controllo \"Test portati\" |"
     echo "| Il pilota (100 agenti x 3 giorni) termina senza errori | $(grep 'Pilota YForum' "$rows" | grep -q '| PASS |' && echo soddisfatto || echo "NON soddisfatto") | tipo di pilota: $pilot_kind |"
-    echo "| La lettura alla cieca (20 + 20 thread) non distingue sistematicamente | **in attesa della persona** | materiale: \`$runs/blind/blind_threads.md\` e chiave \`blind_key.json\` (da aprire dopo la lettura); pilota con modello reale: $real_pilot |"
+    echo "| La lettura alla cieca (20 + 20 thread) non distingue sistematicamente | **in attesa della persona** | materiale: \`blind/blind_threads.md\` e chiave \`blind/blind_key.json\` nella cartella delle esecuzioni (\`YF_G6_RUNS\`, di norma \`\$YF_G6_STATE/runs\`) (da aprire dopo la lettura); pilota con modello reale: $real_pilot |"
     echo "| Nessuna deviazione approvata mancante | $([ -z "$f6_open_ids" ] && echo "nessuna in attesa" || echo "**in attesa della persona**") | ${f6_open_ids:-nessuna}: \`docs/parity/deviations.md\` |"
     echo
     echo "## Note"
@@ -134,7 +134,7 @@ if [ "$report" -eq 1 ]; then
     echo '```'
     "$PY" scripts/parity_status.py 2>&1
     echo '```'
-    if [ -s "$evidence" ]; then echo; echo "## Dettaglio dei fallimenti"; echo; cat "$evidence"; fi
+    if [ -s "$evidence" ]; then echo; echo "## Dettaglio dei fallimenti"; echo; sed "s#$repo#<repo>#g; s#$HOME#~#g; s#$work#<work>#g" "$evidence"; fi
     echo
     echo "## Come rieseguirlo"
     echo
