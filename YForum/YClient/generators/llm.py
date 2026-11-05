@@ -190,6 +190,20 @@ class LLMFollowGenerator(LLMGenerator):
         return self.run(agent, call)
 
 
+class LLMCastGenerator(LLMGenerator):
+    """A voting intention on a post of the feed."""
+
+    action = "cast"
+
+    def generate(self, agent) -> GeneratorResult:
+        def call():
+            seed = self.pick_one(agent.read())
+            if seed is not None:
+                agent.cast(_pid(seed), tid=self.context.clock)
+
+        return self.run(agent, call)
+
+
 LLM_GENERATORS = {
     cls.action: cls
     for cls in (
@@ -200,5 +214,11 @@ LLM_GENERATORS = {
         LLMSearchGenerator,
         LLMReadGenerator,
         LLMFollowGenerator,
+        LLMCastGenerator,
+        # news, images and reposts: nothing to offer until F8/F10, as the reference without a feed or image
+        ShareLinkGenerator,
+        ShareImageGenerator,
+        ImageGenerator,
+        ShareGenerator,
     )
 }
