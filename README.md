@@ -96,7 +96,7 @@ and the "shared from" link (and opens `/share`). Client side: the `federation` s
 People take part through the human gateway (`server.human.enabled`, off by default): `run_gateway.py` (HTTP on loopback with a
 token) and `run_offline_gateway.py` (server stopped, same rules). A person acts with the same processors as an agent and can set
 only the fields listed in [`docs/human-gateway.md`](docs/human-gateway.md); the identity is `human:<YWeb user id>`. The security
-review is [`docs/gates/G11-security-review.md`](docs/gates/G11-security-review.md). See `docs/parity/deviations.md`, DV-18 to DV-20.
+review is [`docs/gates/G11-security-review.md`](docs/gates/G11-security-review.md). See `docs/parity/deviations.md`, DV-18 to DV-21. The gate of the phase, a gate for a person, is `scripts/run_gate_tests.sh G11` and its report [`docs/gates/G11-report.md`](docs/gates/G11-report.md); the two-platform World Simulation run is `scripts/federation_world_run.py`.
 
 ## Documentation
 
