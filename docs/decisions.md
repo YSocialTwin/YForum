@@ -472,3 +472,7 @@ F10 avviata su istruzione della persona (2026-11-05) con G7, G8 e G9 ancora aper
 ## Esito di F10 (F10)
 
 Le fixture dei feed in `tests/fixtures/feeds` sono costruite a mano sulle forme che il lettore del riferimento incontra (RSS con `media:content`, Atom, listing JSON di Reddit, pagina con metadati Open Graph): non sono registrate da siti reali (README della cartella). DV-15, DV-16 e DV-17 attendono la persona; la colonna `websites.fetch_images_*` dello schema pulito (allowlist A-6) è nell'allowlist approvata (A-6). F10 resta "in corso" in `docs/phases.md` finché G10 non è "superato".
+
+## F11 avviata con G7-G10 ancora aperti (F11)
+
+F11 avviata su istruzione della persona (2026-11-05, "passa a F11") con G7, G8, G9 e G10 ancora aperti. DV-9..DV-17 e Q-40 NON sono approvate e non vanno trattate come tali; i criteri dei gate precedenti non sono toccati. Il rapporto di G7 è stato rigenerato dal gate (`scripts/run_gate_tests.sh G7`): "aperto", controlli automatici PASS; la versione "non superato" con FAIL entrata in `[YF-F9.2]` era un rapporto fallito rigenerato per errore.
