@@ -155,6 +155,22 @@ class LLMSearchGenerator(LLMGenerator):
         return self.run(agent, call)
 
 
+class LLMReadGenerator(LLMGenerator):
+    """Read the feed, react to a post and decide whether to report it."""
+
+    action = "read"
+
+    def generate(self, agent) -> GeneratorResult:
+        def call():
+            seed = self.pick_one(agent.read())
+            if seed is not None:
+                tid = self.context.clock
+                agent.reaction(_pid(seed), tid=tid)
+                agent.report(_pid(seed), tid=tid)
+
+        return self.run(agent, call)
+
+
 LLM_GENERATORS = {
     cls.action: cls
     for cls in (
@@ -163,5 +179,6 @@ LLM_GENERATORS = {
         LLMPostGenerator,
         LLMCommentGenerator,
         LLMSearchGenerator,
+        LLMReadGenerator,
     )
 }
