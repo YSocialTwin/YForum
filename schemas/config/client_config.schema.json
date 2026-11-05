@@ -1411,6 +1411,24 @@
           "x-no-default": true
         }
       }
+    },
+    "federation": {
+      "type": "object",
+      "default": {
+        "enabled": false
+      },
+      "required": [
+        "enabled"
+      ],
+      "additionalProperties": true,
+      "description": "Opt-in federation of the agents of this client with other platforms (F11). enabled=false: the agents act as in a single forum and no federation call is made (INV-01). Keys: crosspost_propensity (probability that an agent cross-posts, 0 = never), seed (generator of the cross-post draws), crosspost_mode (coordinator_rule|agent_action; agent_action also opens the forum share), member and name (this platform in the federation), adopt (give an agent to the accounts the server created for agents of other platforms), crosspost_content (all|own_content|news|images), crosspost_decision (random|llm), crosspost_decision_triggers (publish|interaction), crosspost_decision_max_per_day.",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "Take part in a federation when true."
+        }
+      }
     }
   }
 }

@@ -4,6 +4,7 @@ import logging
 import random
 from typing import Any, Dict, List, Optional, Sequence
 
+from YForum.YClient import federation
 from YForum.YClient.agent import ClientAgent
 from YForum.YClient.classes.ray_models import ActionDTO
 from YForum.YClient.generators import ActionContext, ActionGeneratorFactory
@@ -176,6 +177,9 @@ class RoundExecutor:
         if multiplier <= 0.0:
             return
         steps = max(1, int(round(float(agent.round_actions) * multiplier)))
+        steps = federation.scale_actions(
+            steps, agent.user_id
+        )  # attention of the federation (F11); same steps without it
         for _ in range(steps):
             if heartbeat:
                 heartbeat()

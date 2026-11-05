@@ -301,13 +301,7 @@ class LLMClientAgent(ClientAgent, ReferenceMethods):
                 return []
         return [{"agent": self, "target": source.user_id, "action": action}]
 
-    # ---- hooks of parts that are not in the forum -------------------------------------------------------------
-
-    def _crosspost_adapt(self, dest, text):
-        return text
-
-    def _crosspost_decider(self):
-        return None
+    # ---- configuration ----------------------------------------------------------------------------------------
 
     @staticmethod
     def _with_memory_run_id(config: Dict[str, Any]) -> Dict[str, Any]:

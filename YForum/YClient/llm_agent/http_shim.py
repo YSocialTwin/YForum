@@ -120,6 +120,8 @@ def _write(route: str, body: Dict[str, Any]) -> Optional[Response]:
     """The write routes: the action is collected, the answer is the success the reference expects."""
     binding = current()
     if route == "post":
+        # federation (F11): where the agent chose to cross-post the post; the keys are absent without a federation
+        crosspost = {k: body[k] for k in ("crosspost", "crosspost_to") if k in body}
         binding.actions.append(
             _dto(
                 "POST",
@@ -128,6 +130,7 @@ def _write(route: str, body: Dict[str, Any]) -> Optional[Response]:
                 hashtags=body.get("hashtags"),
                 mentions=body.get("mentions"),
                 topics=body.get("topics"),
+                **crosspost,
             )
         )
         return Response({"status": 200})

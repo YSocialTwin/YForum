@@ -16,7 +16,7 @@ import numpy as np
 import YForum.YClient.opinion_dynamics as op_dynamics
 from YForum import prompt_store, protocol_tokens
 from YForum.hashtag_text import HASHTAG_PATTERN
-from YForum.YClient import content_store
+from YForum.YClient import content_store, federation
 from YForum.YClient.annotator import Annotator
 from YForum.YClient.content_store import ImagePosts
 from YForum.YClient.llm.direct import AssistantAgent
@@ -58,17 +58,6 @@ _MEMORY_LAST_DIGEST_UPDATE_ROUND = None
 
 def log_execution_time(func):
     return func
-
-
-class federation:
-    # the forum does not allow reposts and has no federation in F6 (the reference's module answers the same)
-    @staticmethod
-    def share_allowed():
-        return False
-
-    @staticmethod
-    def post_fields(*args, **kwargs):
-        return {}
 
 
 DEFAULT_MAX_THREAD_CONTEXT_CHARS = 3200
@@ -7230,6 +7219,84 @@ class Agent:
         api_url = f"{self.base_url}/share"
         post(f"{api_url}", headers=headers, data=st)
         self._record_writing_action()
+
+    def _crosspost_adapt(self, dest, text):
+        """The agent's own version of its post for the destination platform (cross-post as an agent action, F6.2).
+
+        None when it cannot be done (no usable model, no prompt for that platform, an error or an empty reply): the
+        caller then uses the rule text."""
+        key = federation.adapt_prompt_key(dest)
+        configs = (getattr(self, "llm_config", None) or {}).get("config_list") or []
+        model = str((configs[0] or {}).get("model") or "").strip().lower() if configs else ""
+        if key is None or model in ("", "none", "null"):
+            return None
+        try:
+            adapter = AssistantAgent(
+                name="CrosspostAdapter",
+                llm_config=self.llm_config,
+                system_message=(getattr(self, "prompts", {}) or {}).get(
+                    "handler_instructions_simple", ""
+                ),
+                max_consecutive_auto_reply=1,
+            )
+            reply = adapter._generate_reply(
+                prompt_store.prompt(key, source_platform=federation.source_platform(), text=text)
+            )
+        except Exception:  # noqa: BLE001 - a failing model must not stop the post
+            return None
+        return federation.parse_reply(dest, reply)
+
+    def _crosspost_decider(self):
+        """The function that asks this agent's model whether to cross-post (crosspost.decision = llm), or None for an
+        agent without a usable model (it keeps the Bernoulli draw)."""
+        return self._crosspost_decide if self._crosspost_has_model() else None
+
+    def _crosspost_decide(self, trigger, text, dest_lines, context=None):
+        """The raw reply of the agent's model to the prompt `crosspost_decide` (the answer is a JSON object that
+        `federation.parse_decision` reads). `trigger` is `publish` or `interaction`; for an interaction `context` is
+        {"action": "share"|"comment"|"reply"|"reaction", "content": text of the content of the other agent}.
+        One model call; errors propagate (the caller falls back to the draw)."""
+        me = prompt_store.localize(self)
+        facts = [
+            getattr(me, a, None)
+            for a in ("age", "gender", "nationality", "profession", "leaning", "education_level")
+        ]
+        interests = [str(i) for i in (getattr(me, "interests", None) or [])][:6]
+        profile = ", ".join(str(f) for f in facts if f not in (None, "")) + (
+            f"; {', '.join(interests)}" if interests else ""
+        )
+        context = context or {}
+        if trigger == "interaction":
+            action = prompt_store.get(
+                "crosspost_decide_action_" + str(context.get("action") or "share")
+            )
+            phrase = prompt_store.prompt("crosspost_decide_interaction", action=action)
+            text = context.get("content") or text
+        else:
+            phrase = prompt_store.get("crosspost_decide_publish")
+        decider = AssistantAgent(
+            name="CrosspostDecider",
+            llm_config=self.llm_config,
+            system_message=(getattr(self, "prompts", {}) or {}).get(
+                "handler_instructions_simple", ""
+            ),
+            max_consecutive_auto_reply=1,
+        )
+        return decider._generate_reply(
+            prompt_store.prompt(
+                "crosspost_decide",
+                name=self.name,
+                profile=profile,
+                trigger=phrase,
+                text=text,
+                destinations=dest_lines,
+            )
+        )
+
+    def _crosspost_has_model(self):
+        configs = (getattr(self, "llm_config", None) or {}).get("config_list") or []
+        model = str((configs[0] or {}).get("model") or "").strip().lower() if configs else ""
+        return model not in ("", "none", "null")
 
     def _init_memory_config(self, config: dict):
         agents_cfg = {}

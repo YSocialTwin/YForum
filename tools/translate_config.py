@@ -185,6 +185,11 @@ NEW: List[Tuple[str, str, str]] = [
     ),
     (
         "client",
+        "federation.*",
+        "federation on the client (F11): the reference reads the federation section of the client configuration in federation.install; off by default (INV-01)",
+    ),
+    (
+        "client",
         "llm.*",
         "language-model backend of the client (F6): compat or stub, prompts file and language, call recording; the reference reads the servers section and its own prompt files",
     ),

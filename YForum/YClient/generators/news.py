@@ -13,6 +13,7 @@ of the article, ``"shared image"``, ``"image comment"``). The writes are the ``N
 import json
 from typing import Any, List
 
+from YForum.YClient import federation
 from YForum.YClient.agent import ClientAgent
 from YForum.YClient.generators.base import BaseGenerator, GeneratorResult
 from YForum.YClient.llm_agent import http_shim
@@ -247,6 +248,7 @@ class ShareGenerator(NewsGenerator):
                     emotions=None,
                     hashtags=None,
                     mentions=None,
+                    **federation.share_fields(agent.user_id, "share"),
                 ),
                 self.dto(agent, "SET_INTERESTS", post_id=post_id),
             ]

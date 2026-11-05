@@ -14,7 +14,9 @@ import random
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional
 
+from YForum.YClient import federation
 from YForum.YClient.agent import ClientAgent
+from YForum.YClient.classes.ray_models import AgentProfile
 from YForum.YClient.executor import BatchProcessor, RoundExecutor
 from YForum.YClient.lifecycle import LifecycleManager
 from YForum.YClient.link import ServerLink
@@ -56,7 +58,14 @@ class Simulator:
         self.probability_of_daily_follow = float(
             agents_cfg.get("probability_of_daily_follow", 0) or 0
         )
-        self.share_enabled = bool(sim.get("share_enabled", False))
+        # federation (F11, opt-in): off, nothing below draws a number or calls the server (INV-01)
+        federation.install(config, link)
+        self.share_enabled = bool(sim.get("share_enabled", False)) or federation.share_allowed()
+        actions_likelihood = {
+            str(a).upper(): v for a, v in sim.get("actions_likelihood", {}).items()
+        }
+        if federation.enabled() and "SHARE" in actions_likelihood:
+            actions_likelihood["SHARE"] = federation.share_likelihood(actions_likelihood["SHARE"])
         if (sim.get("agent_archetypes") or {}).get("enabled", False):
             raise ValueError(
                 "simulation.agent_archetypes.enabled: the forum reference has no archetypes and the sampling is not ported"
@@ -75,7 +84,7 @@ class Simulator:
         if self.llm:
             self.recorder = self._init_llm()
         self.scheduler = AgentScheduler(
-            sim.get("hourly_activity", {}), sim.get("actions_likelihood", {}), self.share_enabled
+            sim.get("hourly_activity", {}), actions_likelihood, self.share_enabled
         )
         self.lifecycle = LifecycleManager(
             link, config, self.logger, owner=config.get("owner", "admin")
@@ -165,10 +174,70 @@ class Simulator:
             self.logger.info(
                 f"[{self.client_id}] resumed {len(self.roster)} agents from {self.agents_file.name}"
             )
+            # a restart: the accounts the server created for the federation are not in the file
+            self.used_names = {a.name for a in self.roster}
+            federation.adopt_provisioned(self, include_adopted=True)
         else:
             self.roster = self._initial_population(round_id)
             self.logger.info(f"[{self.client_id}] registered {len(self.roster)} agents")
         self.used_names = {a.name for a in self.roster}
+
+    def adopt_federated_account(self, account: Dict[str, Any]) -> Optional[ClientAgent]:
+        """Give an agent to an account the server created for the federation (INV-19).
+
+        The account is read from the server by its name (the email the server gave it), so nothing is registered twice
+        and its interests, stored by the server, stay as they are. ``None`` when it cannot be built: the account stays
+        unadopted and is offered again at the next slot.
+        """
+        user_id = str(account["user_id"])
+        for agent in self.roster:
+            if agent.user_id == user_id:
+                return agent
+        username = str(account["username"])
+        email = f"{username}@federation.local"
+        try:
+            stored = self.link.call("get_user", {"username": username, "email": email})
+            known = {
+                k: stored[k]
+                for k in (
+                    "leaning",
+                    "age",
+                    "language",
+                    "gender",
+                    "nationality",
+                    "toxicity",
+                    "profession",
+                    "education_level",
+                    "oe",
+                    "co",
+                    "ex",
+                    "ag",
+                    "ne",
+                )
+                if k in stored
+            }
+            profile = AgentProfile(
+                name=username,
+                email=email,
+                user_type=stored.get("user_type", ""),
+                owner=stored.get("owner", "federation"),
+                round_actions=int(stored.get("round_actions") or 3),
+                interests=list(account.get("interests") or []),
+                **known,
+            )
+            agents, refused = self.lifecycle.register(
+                [profile], self._round_id or self.current_round_id()
+            )
+        except Exception as exc:  # noqa: BLE001 - the account stays unadopted
+            self.logger.warning(f"federation: could not adopt {username}: {exc}")
+            return None
+        if refused or not agents:
+            return None
+        agent = agents[0]
+        agent.simulation_client = self
+        self.roster.append(agent)
+        self.used_names.add(agent.name)
+        return agent
 
     def _make_llm_agent(self, profile, recsys):
         """A news page for an account with ``is_page`` (when the experiment runs pages), else a regular agent."""
@@ -269,7 +338,13 @@ class Simulator:
         self._rng = self.rng_for(day, slot)
         hour = slot - 1
         ctx = self.executor.context(self._rng, self._round_id, day, slot)
-        active = self.scheduler.sample_active(self.roster, hour, self._rng)
+        federation.adopt_provisioned(
+            self
+        )  # agents for the accounts the federation created here (INV-19)
+        pool = federation.filter_pool(
+            self.roster
+        )  # the same list unless the federation hides accounts
+        active = self.scheduler.sample_active(pool, hour, self._rng)
         for agent in active:
             if agent.left_on is not None:
                 continue

@@ -14,6 +14,7 @@ import hashlib
 import re
 from typing import Any, Dict, List, Optional, Tuple
 
+from YForum.YClient import federation
 from YForum.YClient.agent import ClientAgent
 from YForum.YClient.classes.ray_models import ActionDTO
 from YForum.YClient.generators.base import BaseGenerator, GeneratorResult
@@ -171,6 +172,7 @@ class PostGenerator(RuleBasedGenerator):
                 hashtags=None,
                 mentions=None,
                 topics=ids,
+                **federation.post_fields(agent.user_id, POST_TEXT),
             )
         ]
         if names:

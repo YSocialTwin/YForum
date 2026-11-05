@@ -31,6 +31,7 @@ from YForum import prompt_store
 from YForum.YClient import content_store
 from YForum.YClient.content_store import ImagePosts
 from YForum.YClient.annotator import Annotator
+from YForum.YClient import federation
 from YForum.hashtag_text import HASHTAG_PATTERN
 from YForum import protocol_tokens
 from YForum.YClient.llm.direct import AssistantAgent
@@ -73,17 +74,6 @@ _MEMORY_LAST_DIGEST_UPDATE_ROUND = None
 
 def log_execution_time(func):
     return func
-
-
-class federation:
-    # the forum does not allow reposts and has no federation in F6 (the reference's module answers the same)
-    @staticmethod
-    def share_allowed():
-        return False
-
-    @staticmethod
-    def post_fields(*args, **kwargs):
-        return {}
 
 
 DEFAULT_MAX_THREAD_CONTEXT_CHARS = 3200
@@ -269,6 +259,12 @@ METHODS = [
     "share_image",
     "comment_image",
     "share",
+    # cross-post as an agent action (F11): the agent's own version of its post for another platform and its decision to
+    # cross-post; the federation module is the client's (``YForum.YClient.federation``)
+    "_crosspost_adapt",
+    "_crosspost_decider",
+    "_crosspost_decide",
+    "_crosspost_has_model",
 ]
 
 # module-level constants of the reference that the copied methods use
