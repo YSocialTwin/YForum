@@ -103,3 +103,10 @@ The enabled mode (aggregate/variation arithmetic, clamping, out-of-range filteri
   (other groups adding users change it).
 * Image routes are offline by construction: they only store the given URL and description. No fetch, no vision model.
 
+
+How F11 covers them (no golden trace): `tests/test_federation_differential.py` runs one scenario (membership changes, inactive users,
+destinations, provisioned with and without `all`, adoption, attention) on the reference server (`tools/ref_federation_worker.py`: the
+application of the reference federation tests, the adapter with accounts g1..g3, no gate) and on the `federation_*` methods of YForum
+and compares status and body with the ids as `u<n>`; `tests/test_federation_bus.py` and `tests/test_client_federation.py` are the ported
+tests that use the routes. Declared difference (DV-19): a missing `user_id` answers 422 on both sides; ids are UUIDs, so the case of a
+`user_id` that is not an integer is not sent.

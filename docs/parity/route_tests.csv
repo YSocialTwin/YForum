@@ -8,6 +8,11 @@ path,tests
 /complete_client,tests/test_sync_barrier.py;tests/test_server.py;tests/test_coordination.py
 /current_time,tests/test_sync_barrier.py;tests/test_server.py;tests/test_coordination.py
 /deregister_client,tests/test_sync_barrier.py;tests/test_server.py;tests/test_coordination.py
+/federation/attention,tests/test_federation_bus.py;tests/test_federation_differential.py;tests/test_client_federation.py
+/federation/destinations,tests/test_federation_bus.py;tests/test_federation_differential.py;tests/test_client_federation.py
+/federation/inactive_users,tests/test_federation_bus.py;tests/test_federation_differential.py;tests/test_client_federation.py
+/federation/provisioned,tests/test_federation_bus.py;tests/test_federation_differential.py;tests/test_client_federation.py
+/federation/provisioned/adopted,tests/test_federation_bus.py;tests/test_federation_differential.py;tests/test_client_federation.py
 /follow,tests/test_follow.py;tests/test_golden_replay.py
 /follow_suggestions,tests/test_recsys_follow.py;tests/test_recsys_differential.py;tests/test_golden_replay.py
 /followers,tests/test_follow.py;tests/test_golden_replay.py

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Runs the checks of a phase gate and writes docs/gates/<gate>-report.md.
 #
-#   scripts/run_gate_tests.sh G1|G2|G3|G4|G5|G6|G7|G8|G9|G10 [--no-report]
+#   scripts/run_gate_tests.sh G1|G2|G3|G4|G5|G6|G7|G8|G9|G10|G11 [--no-report]
 #
 # Gates defined so far:
 #   G1  (automatic) empty cycle with 1 and 3 clients on a local Ray cluster, the checks the CI runs (lint, tests
@@ -34,6 +34,11 @@
 #   G10 (automatic) news (RSS) and images: ported tests, the feed reader on recorded feeds (no network) against the reference
 #       reader, the seven news/image routes against the reference server and golden replay, dedupe of links in a round.
 #       Writes docs/gates/G10-report.md (YF_G10_STATE=<folder> to resume).
+#   G11 (the person's gate) federation and human participants: the ported federation tests (they need the optional SDK
+#       ysocial_federation and are SKIPPED without it), the /federation/* routes against the reference, the human gateway
+#       (acceptance, human and agent give the same effect, security matrix), a World Simulation of two platforms (YForum +
+#       YSimulator, 100 agents, 3 days, stub). Says "in attesa della persona" when the automatic criteria pass, never "superato".
+#       Writes docs/gates/G11-report.md (YF_G11_STATE=<folder> to resume).
 #   G7  (automatic) annotations: ported tests, differential of /get_sentiment and of the annotation rows, annotation_parity on a
 #       fixed corpus of EN/IT texts, the stub pilot with the constraints of the annotation tables compared with the reference.
 #       "superato" only if annotation_parity was EXECUTED with detoxify and torch installed and reports 0 differences; with
@@ -44,7 +49,7 @@
 #
 # Environment: PYTHON (default python3); YFORUM_REF_ROOT (folder with the YSimulator/ and YDating/ checkouts: when it
 # is set the provenance tests also compare the origin hashes with the real files, otherwise those cases are skipped).
-# Resumable gates (G4-G10, YF_G<n>_STATE=<folder>) resume only the steps that passed; failed steps run again unless
+# Resumable gates (G4-G11, YF_G<n>_STATE=<folder>) resume only the steps that passed; failed steps run again unless
 # YF_GATE_KEEP_FAILED=1, and only for the same commit.
 # Preflight (scripts/gate_preflight.py) runs first: Python >= 3.10 and the modules of requirements-dev.txt and
 # requirements-reference.txt; exit 3 with one message when the environment is not ready (nothing runs, no report is written).
@@ -56,7 +61,7 @@ cd "$repo"
 PY="${PYTHON:-python3}"
 export RAY_AUTH_MODE="${RAY_AUTH_MODE:-disabled}"
 
-usage() { sed -n 2,44p "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; }
+usage() { sed -n 2,49p "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; }
 
 gate="" report=1
 for arg in "$@"; do
@@ -68,7 +73,7 @@ for arg in "$@"; do
   esac
 done
 [ -n "$gate" ] || { usage >&2; exit 2; }
-case "$gate" in G1|G2|G3|G4|G5|G6|G7|G8|G9|G10) ;; *) echo "gate $gate is not defined yet (defined: G1, G2, G3, G4, G5, G6, G7, G8, G9, G10)" >&2; exit 2 ;; esac
+case "$gate" in G1|G2|G3|G4|G5|G6|G7|G8|G9|G10|G11) ;; *) echo "gate $gate is not defined yet (defined: G1, G2, G3, G4, G5, G6, G7, G8, G9, G10, G11)" >&2; exit 2 ;; esac
 
 # preflight: the interpreter, the modules, the endpoint of a real model: one clear message and exit before anything runs
 # (no report is written, so a committed report is never overwritten by an environment failure)
@@ -120,6 +125,7 @@ if [ "$gate" = "G7" ]; then . "$repo/scripts/gate_g7.sh"; exit $?; fi
 if [ "$gate" = "G8" ]; then . "$repo/scripts/gate_g8.sh"; exit $?; fi
 if [ "$gate" = "G9" ]; then . "$repo/scripts/gate_g9.sh"; exit $?; fi
 if [ "$gate" = "G10" ]; then . "$repo/scripts/gate_g10.sh"; exit $?; fi
+if [ "$gate" = "G11" ]; then . "$repo/scripts/gate_g11.sh"; exit $?; fi
 
 check lint "Lint as in the CI (flake8, black, isort)" bash -c "
   $PY -m flake8 YForum run_server.py run_client.py run_offline_gateway.py --count --select=E9,F63,F7,F82 &&

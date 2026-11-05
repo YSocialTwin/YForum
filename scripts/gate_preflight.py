@@ -127,6 +127,31 @@ def reference_checks():
     return {"lines": [module.describe(r) for r in rows], "problems": module.problems(rows)}
 
 
+def sdk_message() -> str:
+    """The optional federation SDK (ysocial_federation) and the checkout of YSimulator, for G11: never fatal."""
+    root = Path(os.environ.get("YFORUM_REF_ROOT") or REPO.parent)
+    found = (
+        importlib.util.find_spec("ysocial_federation") is not None
+        or (root / "YFederation" / "ysocial_federation").is_dir()
+    )
+    if not found:
+        return (
+            "[preflight] optional for G11, required for a passing G11: ysocial_federation is missing (installed, or in "
+            "YFORUM_REF_ROOT/YFederation); without it the federation tests and the World Simulation run are SKIPPED and "
+            "the gate says so"
+        )
+    parts = ["[preflight] G11: the federation SDK is there"]
+    if not (root / "YSimulator" / "run_server.py").exists():
+        parts.append("but the checkout of YSimulator is not (the World Simulation run is SKIPPED)")
+    elif importlib.util.find_spec("redis") is None:
+        parts.append(
+            "YSimulator needs the module redis for the World Simulation run (pip install redis)"
+        )
+    else:
+        parts.append("and so are YSimulator and redis: the World Simulation run executes")
+    return ", ".join(parts)
+
+
 def main(argv=None) -> int:
     gate = (argv or sys.argv[1:] or ["G6"])[0]
     problems = []
@@ -164,6 +189,8 @@ def main(argv=None) -> int:
             print(
                 f"[preflight] G9: Ollama at {embed_url} has {embed_model}: the real recall comparison runs"
             )
+    if gate == "G11":
+        print(sdk_message())
     refs = reference_checks()
     for line in refs["lines"]:
         print(f"[preflight] reference {line}")
