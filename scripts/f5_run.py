@@ -16,6 +16,7 @@ The scenario is the baseline of the reference (``docs/parity/baseline-scenarios.
 import argparse
 import json
 import os
+import shutil
 import signal
 import subprocess
 import sys
@@ -82,6 +83,35 @@ def prepare(out: Path, args) -> dict:
     }
     (out / "f5_state.json").write_text(json.dumps(state, indent=2))
     return state
+
+
+KEEP = ("snapshot", "logs", "f5_state.json")
+
+
+def snapshot(out: Path) -> None:
+    """Copy of the run folder before a segment: a segment killed half way is undone from it (the database is not rewound)."""
+    target = out / "snapshot"
+    shutil.rmtree(target, ignore_errors=True)
+    target.mkdir()
+    for item in out.iterdir():
+        if item.name in KEEP:
+            continue
+        if item.is_dir():
+            shutil.copytree(item, target / item.name)
+        else:
+            shutil.copy2(item, target / item.name)
+
+
+def restore(out: Path) -> None:
+    for item in list(out.iterdir()):
+        if item.name in KEEP:
+            continue
+        shutil.rmtree(item) if item.is_dir() else item.unlink()
+    for item in (out / "snapshot").iterdir():
+        if item.is_dir():
+            shutil.copytree(item, out / item.name)
+        else:
+            shutil.copy2(item, out / item.name)
 
 
 def wait_ready(out: Path, process, timeout: float = 120.0) -> None:
@@ -217,8 +247,17 @@ def main(argv=None) -> int:
     if state["days_done"] >= state["days"]:
         print(json.dumps({"done": True, "result": str(out / "result.json")}))
         return 0
+    if state.get(
+        "in_progress"
+    ):  # the previous call was killed in the middle of a segment: back to its start
+        restore(out)
+        print("an interrupted segment was undone", file=sys.stderr)
+    snapshot(out)
+    state["in_progress"] = True
+    state_file.write_text(json.dumps(state, indent=2))
     days = min(args.segment_days, state["days"] - state["days_done"])
     segment = run_segment(out, state, days, args.timeout)
+    state["in_progress"] = False
     state["segments"].append(segment)
     state["days_done"] += days
     state_file.write_text(json.dumps(state, indent=2))

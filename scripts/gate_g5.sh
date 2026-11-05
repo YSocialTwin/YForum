@@ -56,7 +56,9 @@ else
 fi
 rcheck ci_a "Test della CI, parte A (marker unit e integration)" bash -c "$PY -m pytest -q -p no:cacheprovider -m 'unit or integration' -rs \$(ls tests/test_[a-c]*.py)"
 rcheck ci_b "Test della CI, parte B" bash -c "$PY -m pytest -q -p no:cacheprovider -m 'unit or integration' -rs \$(ls tests/test_[d-q]*.py | grep -v test_recsys_differential)"
-rcheck ci_b2 "Test della CI, parte B2 (differenziale dei recommender)" bash -c "$PY -m pytest -q -p no:cacheprovider -m 'unit or integration' -rs tests/test_recsys_differential.py"
+rcheck ci_b2 "Test della CI, parte B2 (differenziale dei recommender a 100 utenti e variante Redis)" bash -c "$PY -m pytest -q -p no:cacheprovider -m 'unit or integration' -rs tests/test_recsys_differential.py -k '100_users or redis'"
+rcheck ci_b3 "Test della CI, parte B3 (differenziale a 1.000 utenti)" bash -c "$PY -m pytest -q -p no:cacheprovider -m 'unit or integration' -rs tests/test_recsys_differential.py -k '1000_users'"
+rcheck ci_b4 "Test della CI, parte B4 (differenziale sul dataset reale ridotto)" bash -c "$PY -m pytest -q -p no:cacheprovider -m 'unit or integration' -rs tests/test_recsys_differential.py -k 'reduced_real'"
 rcheck ci_c "Test della CI, parte C" bash -c "$PY -m pytest -q -p no:cacheprovider -m 'unit or integration' -rs \$(ls tests/test_[r-z]*.py | grep -v test_recsys_differential)"
 rcheck ported "Test portati dal riferimento (test_agent_follow_defaults, test_content_recsys, test_content_store, test_follow_back_pipeline)" $PY -m pytest -q -p no:cacheprovider tests/test_agent_follow_defaults.py tests/test_content_recsys.py tests/test_content_store.py tests/test_follow_back_pipeline.py -rs
 rcheck client_tests "Test del client: popolazione, generatori, scheduler, simulatore (riavvio e riproducibilità in-process), client" $PY -m pytest -q -p no:cacheprovider tests/test_client.py tests/test_client_generators.py tests/test_client_population.py tests/test_client_scheduler.py tests/test_client_simulator.py -rs
@@ -92,7 +94,7 @@ done
 if [ -z "$orphans" ]; then echo "| Nessun processo Ray orfano | PASS | \`0 nuovi processi\` |" >> "$rows"
 else echo "| Nessun processo Ray orfano | FAIL | \`$orphans\` |" >> "$rows"; nogo=1; fi
 
-ci_line="A: $(last_line "$work/ci_a.log"); B: $(last_line "$work/ci_b.log"); B2: $(last_line "$work/ci_b2.log"); C: $(last_line "$work/ci_c.log")"; ray_line="$(last_line "$work/ray.log")"
+ci_line="A: $(last_line "$work/ci_a.log"); B: $(last_line "$work/ci_b.log"); B2-B4: $(last_line "$work/ci_b2.log") / $(last_line "$work/ci_b3.log") / $(last_line "$work/ci_b4.log"); C: $(last_line "$work/ci_c.log")"; ray_line="$(last_line "$work/ray.log")"
 parity="$($PY scripts/parity_status.py 2>&1)"
 summary_json="$($PY scripts/g5_summary.py --runs "$runs" --campaign "$runs/campaign" --json 2>/dev/null || echo '{}')"
 f5_open="$(grep '^| DV-' docs/parity/deviations.md | grep 'awaiting person\|in attesa della persona' | grep -c 'F5')"
