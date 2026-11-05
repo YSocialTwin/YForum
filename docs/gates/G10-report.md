@@ -1,6 +1,6 @@
 # Rapporto del gate G10 (automatico)
 
-Esito di G10: **non superato**. Controlli automatici: **FAIL**. Fase F10: notizie (RSS) e immagini. Commit `ab7a731`, 2026-11-05 (UTC).
+Esito di G10: **aperto**. Controlli automatici: **PASS**. Fase F10: notizie (RSS) e immagini. Commit `2956f8b`, 2026-11-05 (UTC).
 
 Generato da `scripts/run_gate_tests.sh G10`; non si modifica a mano. Regola: G10 è "superato" solo se ogni criterio è stato eseguito e soddisfatto e nessuna deviazione di F10 attende la persona; se la deduplica produce post doppi o ne perde l'esito è "non superato"; con deviazioni in attesa l'esito resta "aperto".
 
@@ -11,23 +11,19 @@ F10 è stata avviata su istruzione della persona (2026-11-05) con G7, G8 e G9 an
 | Controllo | Esito | Evidenza |
 |---|---|---|
 | Lint come nella CI (flake8, black, isort) | PASS | `lint passed` |
-| Lint come nella CI (flake8, black, isort) | PASS | `lint passed` |
-| Test portati dal riferimento (test_feed_reader_json, test_image_annotation_regressions) | PASS | `8 passed in 0.71s` |
-| Lettore dei feed su dati registrati (nessuna rete): numero e contenuto di siti e articoli, deduplica dei link, notizie solo-Reddit saltate, immagini; uguale al lettore del riferimento | PASS | `5 passed in 7.26s` |
-| Servizi di notizie e immagini, azioni NEWS/IMAGE_POST/COMMENT_IMAGE/SHARE, deduplica nello stesso round (nessun post doppio, nessuno perso), generatori | PASS | `39 passed in 1.83s` |
-| Differenziale contro il server del riferimento: /news, /get_article, /get_article_by_title, /share, /image_post, /get_image_post, /comment_image (risposte e righe scritte) | PASS | `14 passed in 1.92s` |
-| Replay delle tracce d'oro delle rotte di F3, F4, F5, F8, F9 e F10 (notizie e immagini comprese) | PASS | `12 passed in 3.16s` |
-| G6 ancora vero: hash dei prompt resi uguali a quelli del riferimento (tests/golden/prompt_hashes.json) | PASS | `214 passed, 39 skipped in 0.72s` |
-| Test della CI, parte A (marker unit e integration) | PASS | `175 passed in 53.44s` |
-| Test della CI, parte B | PASS | `775 passed, 41 skipped, 4 deselected in 58.73s` |
-| Test della CI, parte B2 (differenziale dei recommender a 100 utenti e variante Redis) | PASS | `17 passed, 46 deselected in 103.55s (0:01:43)` |
-| Test della CI, parte C | FAIL | `1 failed, 235 passed, 10 skipped, 6 deselected in 15.14s` |
-| Provenienza (hash dei file copiati, tabella) e indipendenza | PASS | `178 passed in 11.23s` |
-| G6 ancora vero: hash dei prompt resi uguali a quelli del riferimento (tests/golden/prompt_hashes.json) | PASS | `214 passed, 39 skipped in 0.72s` |
-| Provenienza (hash dei file copiati, tabella) e indipendenza | PASS | `178 passed in 11.23s` |
+| Test portati dal riferimento (test_feed_reader_json, test_image_annotation_regressions) | PASS | `8 passed in 0.72s` |
+| Lettore dei feed su dati registrati (nessuna rete): numero e contenuto di siti e articoli, deduplica dei link, notizie solo-Reddit saltate, immagini; uguale al lettore del riferimento | PASS | `5 passed in 7.27s` |
+| Servizi di notizie e immagini, azioni NEWS/IMAGE_POST/COMMENT_IMAGE/SHARE, deduplica nello stesso round (nessun post doppio, nessuno perso), generatori | PASS | `39 passed in 1.85s` |
+| Differenziale contro il server del riferimento: /news, /get_article, /get_article_by_title, /share, /image_post, /get_image_post, /comment_image (risposte e righe scritte) | PASS | `14 passed in 1.95s` |
+| Replay delle tracce d'oro delle rotte di F3, F4, F5, F8, F9 e F10 (notizie e immagini comprese) | PASS | `12 passed in 3.22s` |
+| G6 ancora vero: hash dei prompt resi uguali a quelli del riferimento (tests/golden/prompt_hashes.json) | PASS | `214 passed, 39 skipped in 0.71s` |
+| Test della CI, parte A (marker unit e integration) | PASS | `175 passed in 54.28s` |
+| Test della CI, parte B | PASS | `775 passed, 41 skipped, 4 deselected in 59.10s` |
+| Test della CI, parte B2 (differenziale dei recommender a 100 utenti e variante Redis) | PASS | `17 passed, 46 deselected in 104.06s (0:01:44)` |
+| Test della CI, parte C | PASS | `236 passed, 10 skipped, 6 deselected in 15.23s` |
+| Provenienza (hash dei file copiati, tabella) e indipendenza | PASS | `178 passed in 11.33s` |
 | parity_status: nessuna rotta di una fase chiusa e rossa | PASS | `42 routes verde, 5 non ancora` |
-| Test su Ray (marker ray, un cluster alla volta): G1-G10 | PASS | `9 passed, 1301 deselected in 96.64s (0:01:36)` |
-| Nessun processo Ray orfano | PASS | `0 nuovi processi` |
+| Test su Ray (marker ray, un cluster alla volta): G1-G10 | PASS | `9 passed, 1301 deselected in 96.24s (0:01:36)` |
 | Nessun processo Ray orfano | PASS | `0 nuovi processi` |
 
 ## Criteri di G10, uno per uno
@@ -146,61 +142,6 @@ Route                             Phase Status      Tests
 /federation/provisioned           F11   non ancora  -
 /federation/provisioned/adopted   F11   non ancora  -
 /cast_preference                  F5    verde       test_interest_service.py, test_interest_differential.py, test_golden_replay.py
-```
-
-## Dettaglio dei fallimenti
-
-### ci_c
-Assertion lines:
-```
-E           AssertionError: /share
-E           assert {'edge', 'normal'} <= {'edge'}
-E             
-E             Extra items in the left set:
-E             'normal'
-```
-Last lines of the output:
-```
-..................s..................................................... [ 87%]
-.................ss.....ssssss                                           [100%]
-=================================== FAILURES ===================================
-__________ test_every_f3_route_has_a_normal_and_an_edge_step_replayed __________
-
-    def test_every_f3_route_has_a_normal_and_an_edge_step_replayed():
-        seen = {}
-        for group in GROUPS:
-            with tempfile.TemporaryDirectory(prefix=group) as folder:
-                c = RouteClient(folder)
-                try:
-                    for o in replay_group(group, c):
-                        if o.outcome != "skipped" and not o.seed:
-                            seen.setdefault(o.path, set()).add(o.kind)
-                finally:
-                    c.close()
-        for path in f3_paths():
->           assert {"normal", "edge"} <= seen.get(path, set()), path
-E           AssertionError: /share
-E           assert {'edge', 'normal'} <= {'edge'}
-E             
-E             Extra items in the left set:
-E             'normal'
-
-tests/test_route_client.py:115: AssertionError
------------------------------- Captured log call -------------------------------
-INFO     YForum.Server.replay:server.py:127 Orchestrator server initialized
-INFO     YForum.Server.replay:server.py:127 Orchestrator server initialized
-INFO     YForum.Server.replay:post_service.py:277 comment_deduped
-INFO     YForum.Server.replay:post_service.py:277 comment_deduped
-INFO     YForum.Server.replay:server.py:127 Orchestrator server initialized
-INFO     YForum.Server.replay:server.py:127 Orchestrator server initialized
-INFO     YForum.Server.replay:database_service.py:117 Experiment reset
-INFO     YForum.Server.replay:database_service.py:117 Experiment reset
-=========================== short test summary info ============================
-SKIPPED [1] tests/test_recsys_cache.py:41: no Redis answers at YF_REDIS_URL
-SKIPPED [1] tests/test_server_database.py:176: PostgreSQL not tested: the psycopg2 package is not installed
-SKIPPED [2] tests/test_yweb_compat.py:110: PostgreSQL not tested: the psycopg2 package is not installed
-SKIPPED [6] tests/test_yweb_compat.py:41: YWeb is not checked out (set YFORUM_REF_ROOT)
-1 failed, 235 passed, 10 skipped, 6 deselected in 15.14s
 ```
 
 ## Come rieseguirlo
