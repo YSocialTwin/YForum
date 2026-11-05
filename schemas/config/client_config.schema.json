@@ -329,7 +329,8 @@
         },
         "subreddit_vibe": {
           "type": "string",
-          "default": ""
+          "default": "",
+          "description": "Language-model agents: free text on the tone of the community, inserted in the prompts that use it (reference: simulation.subreddit_vibe)."
         }
       }
     },
@@ -778,63 +779,78 @@
         },
         "thread_browse_max_nodes": {
           "type": "integer",
-          "default": 400
+          "default": 400,
+          "description": "Language-model agents: most comments of a thread the browse reads (reference value)."
         },
         "thread_browse_chunk_size": {
           "type": "integer",
-          "default": 20
+          "default": 20,
+          "description": "Language-model agents: comments shown to the model in one browse step."
         },
         "thread_browse_top_k": {
           "type": "integer",
-          "default": 6
+          "default": 6,
+          "description": "Language-model agents: candidate targets offered to the model after the browse."
         },
         "thread_browse_max_llm_steps": {
           "type": "integer",
-          "default": 3
+          "default": 3,
+          "description": "Language-model agents: most model steps of one thread browse (1 to 3 as the reference clamps)."
         },
         "thread_browse_snippet_chars": {
           "type": "integer",
-          "default": 220
+          "default": 220,
+          "description": "Language-model agents: characters of a comment shown in the browse options."
         },
         "thread_browse_context_window": {
           "type": "integer",
-          "default": 30
+          "default": 30,
+          "description": "Language-model agents: comments of context around the chosen target."
         },
         "max_thread_context_chars": {
           "type": "integer",
-          "default": 3200
+          "default": 3200,
+          "description": "Language-model agents: characters of thread context put in a prompt."
         },
         "max_replies_per_round": {
           "type": "integer",
-          "default": 2
+          "default": 2,
+          "description": "Language-model agents: replies to mentions an agent writes in one round."
         },
         "reply_cooldown_rounds": {
           "type": "integer",
-          "default": 2
+          "default": 2,
+          "description": "Language-model agents: rounds before an agent replies again in the same thread."
         },
         "max_reply_chain_depth": {
           "type": "integer",
-          "default": 5
+          "default": 5,
+          "description": "Language-model agents: deepest reply chain an agent continues."
         },
         "max_absolute_reply_depth": {
           "type": "integer",
-          "default": 5
+          "default": 5,
+          "description": "Language-model agents: absolute depth of a comment above which an agent does not reply."
         },
         "max_comments_per_thread": {
           "type": "integer",
-          "default": 0
+          "default": 0,
+          "description": "Language-model agents: comments of one agent in a thread (0: no limit)."
         },
         "thread_browse_mode": {
           "type": "string",
-          "default": "llm"
+          "default": "llm",
+          "description": "Language-model agents: how the target comment is chosen, by the model (llm) or by rule."
         },
         "thread_browse_order": {
           "type": "string",
-          "default": "tree_dfs"
+          "default": "tree_dfs",
+          "description": "Language-model agents: order in which the browse walks the thread (reference: tree_dfs)."
         },
         "mention_decision_mode": {
           "type": "string",
-          "default": "llm"
+          "default": "llm",
+          "description": "Language-model agents: how a mention is handled, by the model (llm) or by rule."
         }
       }
     },
@@ -1021,29 +1037,34 @@
             "compat",
             "stub"
           ],
-          "default": "compat"
+          "default": "compat",
+          "description": "compat: OpenAI-compatible or Ollama endpoint of servers.llm; stub: deterministic stub model (tests and pilots without a model)."
         },
         "stub_replies": {
           "type": [
             "string",
             "null"
           ],
-          "default": null
+          "default": null,
+          "description": "Stub backend: a JSON file of fixed replies by prompt kind (null: the built-in rules)."
         },
         "prompts_file": {
           "type": [
             "string",
             "null"
           ],
-          "default": null
+          "default": null,
+          "description": "A prompts.json to use instead of the packaged one (null: the packaged file of the language)."
         },
         "language": {
           "type": "string",
-          "default": "en"
+          "default": "en",
+          "description": "Language of the prompts: en, or it for the Italian pack."
         },
         "record_calls": {
           "type": "boolean",
-          "default": false
+          "default": false,
+          "description": "Record every prompt and reply of the run (the stub backend keeps them for the tests)."
         }
       },
       "additionalProperties": false
