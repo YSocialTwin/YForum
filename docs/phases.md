@@ -16,7 +16,7 @@ i gate "persona" aspettano il go esplicito, quelli "automatico" proseguono se tu
 | F7 | Annotazioni | G7 (automatico) | in corso |
 | F8 | Interessi, opinion dynamics, stress/reward, churn, voting | G8 (automatico) | in corso |
 | F9 | Memoria degli agenti e log delle decisioni | G9 (automatico) | in corso |
-| F10 | Notizie (RSS) e immagini | G10 (automatico) | da fare |
+| F10 | Notizie (RSS) e immagini | G10 (automatico) | in corso |
 | F11 | Federazione e partecipanti umani | G11 (persona) | da fare |
 | F12 | Integrazione con YWeb e distribuzione | G12 (persona) | da fare |
 | F13 | Campagna di equivalenza, prestazioni, documentazione, release candidate | G13 (persona) | da fare |

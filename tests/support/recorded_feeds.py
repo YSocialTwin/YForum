@@ -79,13 +79,17 @@ class Network:
         return Response(404)
 
 
-def install(monkeypatch, routes: Optional[Dict[str, dict]] = None) -> Network:
+def install(monkeypatch, routes: Optional[Dict[str, dict]] = None, modules=None) -> Network:
+    """Patch the feed modules (those of YForum, or ``modules``: the ones of the reference in ``tools/ref_feed_worker.py``)."""
     network = Network(routes)
     import feedparser
 
-    from YForum.YClient.news_feeds import feed_reader, image_feed_reader, url_reader
+    if modules is None:
+        from YForum.YClient.news_feeds import feed_reader, image_feed_reader, url_reader
 
-    for module in (feed_reader, image_feed_reader, url_reader):
+        modules = (feed_reader, image_feed_reader, url_reader)
+    feed_reader = modules[0]
+    for module in modules:
         monkeypatch.setattr(module.requests, "get", network.get)
         monkeypatch.setattr(module.requests, "head", network.head)
     real_parse = feedparser.parse

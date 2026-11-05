@@ -73,6 +73,18 @@ not copied; without it the agent falls back to the reference's legacy helpers. E
 batch (`MEMORY_WRITE`, `DECISION_LOG`), reads go through the server link (see `docs/parity/deviations.md`, DV-12 to DV-14).
 `scripts/memory_scenario.py` runs the scripted scenario of gate G9 (`--reference` compares it with the reference server).
 
+### News and images (F10)
+
+The forum reads external content as the reference does. The client loads RSS/Atom/Reddit feeds (`rss_feeds.json`, or a URL
+list) and the image feeds into its own content store (`YForum/YClient/news_feeds`, same files `rss_feeds.json` and
+`feed_small.json`); the agents choose news and links (`select_news`, `select_link`) and images (`select_image`, annotated by
+the vision model `llm_v` with a check that the caption does not copy the description). The writes (`NEWS`, `IMAGE_POST`,
+`COMMENT_IMAGE`, `SHARE`) are actions of the batch; the routes `/news`, `/get_article`, `/get_article_by_title`, `/share`,
+`/image_post`, `/get_image_post` and `/comment_image` are served by `NewsService` and `ImageService`. Configuration: the
+`news` section of the client (`feeds_file`, `urls_file`, `max_urls`, `image_feeds`, `pages`) and `share_enabled` on the server
+(`/share` stays off without federation). Rollback per service: the server modules `news`, `image`, `image_post`. CI uses
+recorded feeds (`tests/fixtures/feeds`), never the network. See `docs/parity/deviations.md`, DV-15 to DV-17.
+
 ## Documentation
 
 - [`docs/phases.md`](docs/phases.md): implementation phases F0-F13 and their gates

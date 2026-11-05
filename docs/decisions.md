@@ -464,3 +464,11 @@ G9 è "aperto" (controlli automatici tutti PASS, `docs/gates/G9-report.md`): il 
 ## F10 avviata con G7, G8 e G9 ancora aperti (F10)
 
 F10 avviata su istruzione della persona (2026-11-05, "prosegui con la fase successiva") con G7, G8 e G9 ancora aperti. Nessuna deviazione in attesa è da considerare approvata.
+
+## F10 avviata con G7, G8 e G9 ancora aperti (F10)
+
+F10 avviata su istruzione della persona (2026-11-05) con G7, G8 e G9 ancora aperti. I loro criteri non sono toccati; DV-9..DV-14, Q-40, `toxicity_model` di G7 e la prova con gli embedding reali di G9 restano in attesa della persona e NON sono da considerare approvati.
+
+## Esito di F10 (F10)
+
+Le fixture dei feed in `tests/fixtures/feeds` sono costruite a mano sulle forme che il lettore del riferimento incontra (RSS con `media:content`, Atom, listing JSON di Reddit, pagina con metadati Open Graph): non sono registrate da siti reali (README della cartella). DV-15, DV-16 e DV-17 attendono la persona; la colonna `websites.fetch_images_*` dello schema pulito (allowlist A-6) è nell'allowlist approvata (A-6). F10 resta "in corso" in `docs/phases.md` finché G10 non è "superato".
