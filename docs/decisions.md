@@ -363,6 +363,11 @@ registra solo `content_store.py` e i dati copiati). Il rollback "per generatore"
 - Con più client la crescita e il churn si calcolano per client (percentuali sui suoi agenti attivi): a 1.000 agenti x 7 giorni gli utenti registrati sono 1.223, 1.163 e 1.095 a 1, 2 e 4 client.
 Esito: proposta, da rivedere insieme a G5.
 
+Verifica per precedente YSimulator, per istruzione della persona 2026-11-05 («sciogli i punti sollevati usando YSimulator come reference implementation»):
+- Forma del framework: **risolta per precedente YSimulator** (ref: `YSimulator/YSimulator/YClient/action_generators/factory.py:16-79`: fabbrica con registro azione -> classe, `register_generator`, nomi dell'azione in minuscolo; `base_generator.py`). YForum ha già la stessa forma (`generators/factory.py`: `register_generator`, `get_generator`, `has_generator`, `list_actions`). Nessuna modifica.
+- Archetipi: **risolta per precedente YSimulator** (ref: `YSimulator/YSimulator/YClient/client.py:241-244`: `simulation.agent_archetypes.{enabled (default False), distribution, agent_downcast}`). Aggiunta la stessa chiave allo schema del client (`simulation.agent_archetypes`, spenta per default); con `enabled: true` il simulatore rifiuta la configurazione (il riferimento del forum non ha archetipi e il campionamento non è portato). Test in `tests/test_client_simulator.py`.
+- Azioni inerti (`share_link`, `share_image`, `image`, `share`): **precedente NON chiaro**. In YSimulator quei generatori esistono e producono azioni reali (`factory.py:50-66`), ma in YForum il server non ha ancora i processori `SHARE_LINK` e `SHARE_IMAGE` (F8/F10). Resta la scelta provvisoria (generatori inerti che non consumano numeri casuali), da confermare dalla persona.
+
 ## Q-31 — La riga `Admin` del database pulito del riferimento (F5)
 
 Il database pulito del riferimento contiene già un utente `Admin` (id 1). Il suo strumento di metriche (`tools/run_baseline.py`, F0) filtra
@@ -373,4 +378,11 @@ perché è ciò che la baseline voleva misurare; con la riga contata `users_regi
 un utente fissa, non statistica, nei 20 seed). Non cambia le dinamiche (Admin non agisce).
 Domanda per la persona: il database pulito di YForum deve contenere la riga `Admin` come quello del riferimento (utile se YWeb la presuppone, F12)?
 Finché non si decide, non è registrata come deviazione: non altera il comportamento della simulazione.
-Esito: aperta.
+Verifica per precedente YSimulator (2026-11-05): **risolta per precedente YSimulator** (ref: `grep -rn -i admin YSimulator/YSimulator/YServer` non trova nulla: il server di YSimulator non crea nessun utente `Admin` nel database pulito né nei caricatori). YForum, che non crea la riga, segue il precedente: non si aggiunge la riga né una nota di schema, e il confronto della mini-campagna continua a leggere il riferimento senza la sua riga `Admin` (è ciò che il filtro `'admin'` della baseline voleva misurare). Resta da dire alla persona che YWeb (F12) potrebbe presupporre la riga: se così fosse, la si aggiunge allora.
+Esito: chiusa per precedente.
+
+## Q-32 — Lettura del criterio della mini-campagna: 3 o 20 seed (F5)
+
+`thresholds.md` definisce σ_rif sui 20 seed e rimanda a F13 la ripetizione della baseline a 20 seed; il piano di F5 parla di una "mini-campagna" a 3 seed. G5 è stato valutato a 20 seed per stack (riferimento rieseguito, seed 1-3 identici alla baseline) e il confronto letterale a 3 seed è riportato come informativo (8 metriche su 47 oltre 1 sigma, rumore di σ_rif da 3 valori).
+Verifica per precedente YSimulator/YDating: **precedente NON chiaro**. YSimulator non ha un criterio di equivalenza con σ del riferimento; YDating usa «3 seed per configurazione, media e intervallo» (`YDating/docs/validation-targets.md:5`) per le proprie regolarità, non per un confronto con un riferimento. Resta la lettura a 20 seed; **da confermare dalla persona**. Se la persona vuole la lettura letterale a 3 seed, G5 non risulta superato (criterio (a) non soddisfatto).
+Esito: provvisoria.

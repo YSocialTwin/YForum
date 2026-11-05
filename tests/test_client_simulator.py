@@ -232,3 +232,13 @@ def test_the_follow_edges_and_users_are_visible_to_a_plain_sqlite_reader(tmp_pat
         assert (
             con.execute("select count(*) from user_mgmt where user_type = ''").fetchone()[0] == 40
         )
+
+
+def test_archetype_sampling_is_off_by_default_and_refused_when_enabled(tmp_path):
+    from YForum.YClient.simulator import Simulator  # noqa: F401
+
+    cfg = client_config()
+    assert cfg["simulation"].get("agent_archetypes", {}).get("enabled", False) is False
+    cfg = client_config(simulation={"agent_archetypes": {"enabled": True}})
+    with pytest.raises(ValueError, match="archetypes"):
+        LocalRun(tmp_path, cfg).start()

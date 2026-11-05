@@ -56,6 +56,10 @@ class Simulator:
             agents_cfg.get("probability_of_daily_follow", 0) or 0
         )
         self.share_enabled = bool(sim.get("share_enabled", False))
+        if (sim.get("agent_archetypes") or {}).get("enabled", False):
+            raise ValueError(
+                "simulation.agent_archetypes.enabled: the forum reference has no archetypes and the sampling is not ported"
+            )
         if not is_rule_based(config):
             raise ValueError(
                 "this phase runs rule-based agents only: set agents.llm_agents to [null] (language-model agents arrive in F6)"

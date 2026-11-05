@@ -132,7 +132,7 @@ if [ "$report" -eq 1 ]; then
     echo "| Seed fisso e un client: due run, stesso contenuto del database | $([ "$(sj "d['reproducible']")" = True ] && echo soddisfatto || echo "NON soddisfatto") | impronta del database (senza orari) uguale fra \`rep_a\` e \`rep_b\`, e test \`test_rule_based_cycle.py\` |"
     echo "| Mini-campagna di equivalenza: metriche entro le soglie di G0 | $(grep -q '| FAIL |' <<< "$(grep 'Equivalenza statistica' "$rows")" && echo "NON soddisfatto" || echo soddisfatto) | $K seed per stack (soglie definite a $K seed in \`thresholds.md\`): $(head -2 "$runs/campaign20.md" 2>/dev/null | tr '\n' ' '). Il confronto letterale a 3 seed: $(head -2 "$runs/campaign3.log" | tr '\n' ' ') |"
     echo "| Prestazioni (D-7): a 1 client non peggio del riferimento (2,1 round/s, margine 10 %), crescita monotona con 1, 2, 4 client | $([ "$(sj "d['throughput_ok'] and d['scaling_monotone']")" = True ] && echo soddisfatto || echo "NON soddisfatto") | 100x3 a 1 client: $(sj "round(d['throughput_100x3_1client'],1)") round/s; scalabilità 1000x7: monotona = $(sj "d['scaling_monotone']") |"
-    echo "| Nessuna deviazione di F5 aperta | $([ "${f5_open:-0}" -eq 0 ] && echo soddisfatto || echo "**APERTO, tocca alla persona**") | in attesa: ${f5_open_ids:-nessuna}; decisioni Q-29..Q-31 in \`docs/decisions.md\` |"
+    echo "| Nessuna deviazione di F5 aperta | $([ "${f5_open:-0}" -eq 0 ] && echo soddisfatto || echo "**APERTO, tocca alla persona**") | in attesa: ${f5_open_ids:-nessuna}; decisioni Q-29..Q-32 in \`docs/decisions.md\` |"
     echo
     echo "## Mini-campagna ($K seed per stack)"
     echo

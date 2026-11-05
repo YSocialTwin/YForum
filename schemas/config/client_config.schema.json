@@ -298,6 +298,17 @@
           "type": "boolean",
           "default": false,
           "description": "Allow the action SHARE (off in the forum unless the experiment opens it, as in the reference)."
+        },
+        "agent_archetypes": {
+          "type": "object",
+          "default": {},
+          "additionalProperties": false,
+          "description": "Archetype-based sampling of the active agents, as in YSimulator (simulation.agent_archetypes). Off by default; the forum reference has no archetypes, so enabling it is refused until the sampling is ported.",
+          "properties": {
+            "enabled": {"type": "boolean", "default": false, "description": "Enable archetype sampling (refused for now)."},
+            "distribution": {"type": "object", "default": {}, "description": "Share of each archetype."},
+            "agent_downcast": {"type": "boolean", "default": false, "description": "As in YSimulator."}
+          }
         }
       }
     },
