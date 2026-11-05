@@ -426,7 +426,7 @@ La specifica chiede un pool di attori con coda limitata. Il sentiment VADER è c
 - La scelta del tema è divisa come nel riferimento: `topic_sampling.py` (numpy, copia identica) per l'agente LLM, `topic_sampling_random.py` per quello a regole; il seme numpy globale è fissato a ogni passo.
 - I test `test_toxicity_runtime`, `test_hashtag_normalization`, `test_one_topic_per_post`, `test_weighted_topic_selection`, `test_image_annotation_regressions` non esistono con quei nomi nel riferimento: sono scritti nuovi sulle stesse funzioni copiate (il test delle immagini ha un caso saltato fino a F10).
 - Le opzioni `sentiment_annotation`, `toxicity_annotation`, `emotion_annotation`, `annotation_workers`, `annotation_queue` sono nello schema di configurazione e nella traduzione; prima non arrivavano all'attore del server (corretto in `run_server.py`).
-- Esito: da approvare dalla persona con Q-38 e DV-8.
+- Esito: approvata dalla persona il 2026-11-05 ("approvati", insieme a DV-8). Q-38 non è nominata in quell'approvazione: resta come registrata.
 
 ## F8 avviata con G7 aperto (F8)
 
@@ -448,3 +448,7 @@ F8 avviata su istruzione della persona (2026-11-05, "parti con G8") con G7 ancor
 ## Riferimenti congelati: controllo esplicito (F8)
 
 Un controllo di provenienza fallito sul Mac della persona (G7, "Provenienza ... e indipendenza") non era diagnosticabile dal rapporto. Cause candidate, in ordine: (1) i checkout di riferimento della persona (in particolare YServerReddit, da cui vengono `hashtag_text.py`, `textual_data.py` e due righe di `content_management.py`, file che cambiano spesso) non sono ai commit congelati D-2 e l'hash di origine differisce; (2) file di riferimento con modifiche non committate; (3) un file copiato di YForum modificato dopo la riga di provenienza; (4) file `.py` non tracciati nell'albero (scansionati da provenienza e indipendenza); (5) un pacchetto `y_client`/`y_web` installato o in `PYTHONPATH` nell'ambiente. Non riproducibile qui (esito pulito a d06bd58, a HEAD e con albero sporco). Cambiato: i commit congelati sono in `docs/parity/frozen_references.json`; `scripts/frozen_refs.py`, il preflight dei gate (fallisce se un riferimento presente non è al commit congelato o è modificato; `YF_ALLOW_REF_MISMATCH=1` lo riduce ad avviso) e `tests/test_provenance.py::test_reference_checkouts_are_at_the_frozen_commits` (un solo errore chiaro con atteso/trovato; i confronti di hash di quel repository sono saltati con la ragione); il dettaglio dei fallimenti dei rapporti elenca i test falliti per nome e le righe di asserzione; `scripts/diagnose_env.sh` stampa tutto in un colpo.
+
+## Approvazione di DV-8 e Q-39 (F8)
+
+Il 2026-11-05 la persona ha approvato DV-8 e Q-39 ("approvati"). G7 resta "aperto" finché `toxicity_model` non è eseguito (detoxify e torch assenti sul portatile): il rapporto committato `docs/gates/G7-report.md` non cambia da qui; sarà rigenerato dall'esecuzione sul Mac della persona (con detoxify, torch, nltk, vaderSentiment). `scripts/gate_g7.sh` legge lo stato dalle righe di `docs/parity/deviations.md`: con DV-8 approvata non ci sono più deviazioni di F7 in attesa, quindi G7 può risultare "superato" se `annotation_parity` esegue `toxicity_model` con 0 differenze e i test portati passano. DV-9, DV-10, DV-11 e Q-40 (F8) restano in attesa della persona.
