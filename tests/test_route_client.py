@@ -111,6 +111,10 @@ def test_every_f3_route_has_a_normal_and_an_edge_step_replayed():
                         seen.setdefault(o.path, set()).add(o.kind)
             finally:
                 c.close()
+    # the reference answers /share 403 to every call of a forum experiment (sharing is disabled), so its traces have only
+    # edge steps; the normal path (federation or share_enabled) is covered by test_news_service and test_news_differential
+    only_edge = {"/share"}
     for path in f3_paths():
-        assert {"normal", "edge"} <= seen.get(path, set()), path
+        needed = {"edge"} if path in only_edge else {"normal", "edge"}
+        assert needed <= seen.get(path, set()), path
     assert set(HANDLERS) <= f3_paths()

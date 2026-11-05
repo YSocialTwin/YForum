@@ -45,14 +45,6 @@ if "$PY" -m black --version >/dev/null 2>&1 && "$PY" -m isort --version >/dev/nu
 else
   echo "| Lint come nella CI (flake8, black, isort) | SALTATO | \`strumenti di lint non installati in questo ambiente\` |" >> "$rows"
 fi
-if "$PY" -m black --version >/dev/null 2>&1 && "$PY" -m isort --version >/dev/null 2>&1 && "$PY" -m flake8 --version >/dev/null 2>&1; then
-  rcheck lint "Lint come nella CI (flake8, black, isort)" bash -c "
-    $PY -m flake8 YForum run_server.py run_client.py run_offline_gateway.py --count --select=E9,F63,F7,F82 &&
-    $PY -m black --check -q YForum tests scripts tools run_server.py run_client.py run_offline_gateway.py &&
-    $PY -m isort --check-only -q YForum tests scripts tools run_server.py run_client.py run_offline_gateway.py && echo 'lint passed'"
-else
-  echo "| Lint come nella CI (flake8, black, isort) | SALTATO | \`strumenti di lint non installati in questo ambiente\` |" >> "$rows"
-fi
 rcheck ported "Test portati dal riferimento (test_feed_reader_json, test_image_annotation_regressions)" $PY -m pytest -q -p no:cacheprovider -rs tests/test_feed_reader_json.py tests/test_image_annotation_regressions.py
 rcheck recorded "Lettore dei feed su dati registrati (nessuna rete): numero e contenuto di siti e articoli, deduplica dei link, notizie solo-Reddit saltate, immagini; uguale al lettore del riferimento" $PY -m pytest -q -p no:cacheprovider -rs tests/test_news_feeds.py tests/test_news_feeds_differential.py
 rcheck service "Servizi di notizie e immagini, azioni NEWS/IMAGE_POST/COMMENT_IMAGE/SHARE, deduplica nello stesso round (nessun post doppio, nessuno perso), generatori" $PY -m pytest -q -p no:cacheprovider -rs tests/test_news_service.py tests/test_news_actions.py tests/test_client_generators.py
@@ -64,20 +56,8 @@ rcheck ci_b "Test della CI, parte B" bash -c "$PY -m pytest -q -p no:cacheprovid
 rcheck ci_b2 "Test della CI, parte B2 (differenziale dei recommender a 100 utenti e variante Redis)" bash -c "$PY -m pytest -q -p no:cacheprovider -m 'unit or integration' -rs tests/test_recsys_differential.py -k '100_users or redis'"
 rcheck ci_c "Test della CI, parte C" bash -c "$PY -m pytest -q -p no:cacheprovider -m 'unit or integration' -rs \$(ls tests/test_[r-z]*.py | grep -v test_recsys_differential)"
 rcheck provenance "Provenienza (hash dei file copiati, tabella) e indipendenza" $PY -m pytest -q -p no:cacheprovider tests/test_provenance.py tests/test_independence.py -rs
-rcheck hashes "G6 ancora vero: hash dei prompt resi uguali a quelli del riferimento (tests/golden/prompt_hashes.json)" $PY -m pytest -q -p no:cacheprovider tests/test_prompt_equivalence.py tests/test_prompt_render_equivalence.py -rs
-rcheck provenance "Provenienza (hash dei file copiati, tabella) e indipendenza" $PY -m pytest -q -p no:cacheprovider tests/test_provenance.py tests/test_independence.py -rs
 rcheck parity "parity_status: nessuna rotta di una fase chiusa e rossa" bash -c "$PY scripts/parity_status.py > '$work/parity_table.txt'; rc=\$?; echo \"\$(grep -c ' verde ' '$work/parity_table.txt') routes verde, \$(grep -c 'non ancora' '$work/parity_table.txt') non ancora\"; exit \$rc"
 rcheck ray "Test su Ray (marker ray, un cluster alla volta): G1-G10" $PY -m pytest -q -p no:cacheprovider -m ray
-
-echo "[orphans] checking..."
-for _ in $(seq 1 60); do
-  after="$(ray_pids)"; orphans=""
-  for pid in $after; do case " $before " in *" $pid "*) ;; *) orphans="$orphans $pid" ;; esac; done
-  [ -z "$orphans" ] && break
-  sleep 1
-done
-if [ -z "$orphans" ]; then echo "| Nessun processo Ray orfano | PASS | \`0 nuovi processi\` |" >> "$rows"
-else echo "| Nessun processo Ray orfano | FAIL | \`$orphans\` |" >> "$rows"; nogo=1; fi
 
 echo "[orphans] checking..."
 for _ in $(seq 1 60); do
