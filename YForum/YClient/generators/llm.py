@@ -141,6 +141,20 @@ class LLMCommentGenerator(LLMGenerator):
         return self.run(agent, call)
 
 
+class LLMSearchGenerator(LLMGenerator):
+    """Search by the interests, then as ``comment``."""
+
+    action = "search"
+
+    def generate(self, agent) -> GeneratorResult:
+        def call():
+            seed = self.pick_one(agent.search())
+            if seed is not None:
+                self.comment_on(agent, _pid(seed))
+
+        return self.run(agent, call)
+
+
 LLM_GENERATORS = {
     cls.action: cls
     for cls in (
@@ -148,5 +162,6 @@ LLM_GENERATORS = {
         LLMReplyGenerator,
         LLMPostGenerator,
         LLMCommentGenerator,
+        LLMSearchGenerator,
     )
 }
