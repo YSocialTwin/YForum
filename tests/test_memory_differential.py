@@ -345,7 +345,7 @@ class Normalizer:
     def text(self, value):
         if not self.side:
             return value
-        return UUID.sub(lambda m: self.reverse.get(m.group(0), m.group(0)), value)
+        return UUID.sub(lambda m: self.reverse.get(m.group(0), m.group(0)).split(":")[-1], value)
 
     def dataset_id(self, table, value):
         if value is None:
@@ -355,6 +355,10 @@ class Normalizer:
         return f"{table}:{value}"
 
     def walk(self, node, key=None):
+        if key == "user_map":
+            return {
+                self.dataset_id("user_mgmt", k if self.side else int(k)): v for k, v in node.items()
+            }
         if isinstance(node, dict):
             return {k: self.walk(v, k) for k, v in node.items()}
         if isinstance(node, list):
@@ -375,6 +379,19 @@ class Normalizer:
         if isinstance(node, str):
             return self.text(node)
         return node
+
+
+def first_difference(a, b, path=""):
+    """The first place two normalised answers differ, as a readable line."""
+    if isinstance(a, dict) and isinstance(b, dict):
+        for key in sorted(set(a) | set(b)):
+            if a.get(key) != b.get(key):
+                return first_difference(a.get(key), b.get(key), f"{path}.{key}")
+    if isinstance(a, list) and isinstance(b, list) and len(a) == len(b):
+        for index, (x, y) in enumerate(zip(a, b)):
+            if x != y:
+                return first_difference(x, y, f"{path}[{index}]")
+    return f"{path}: reference {json.dumps(a)[:200]} vs YForum {json.dumps(b)[:200]}"
 
 
 def to_yforum(yforum, request):
@@ -441,10 +458,10 @@ def test_every_route_answers_as_the_reference(world):
         if request["path"] == "/memory/events_recent" and ref_body and ref_body.get("events"):
             informative["events"] += 1
         a, b = ref_norm.walk(ref_body), yf_norm.walk(body)
-        if request["path"] == "/memory/search" and ("items" not in a or "items" not in b):
+        if request["path"] == "/memory/search" and ref["status"] == 200 and "items" not in a:
             problems.append(f"{tag}: shape {sorted(a)} vs {sorted(b)}")
             continue
-        if request["path"] == "/memory/search":
+        if request["path"] == "/memory/search" and ref["status"] == 200:
             for payload in (
                 a,
                 b,
@@ -462,9 +479,7 @@ def test_every_route_answers_as_the_reference(world):
             a["retrieval_meta"].pop("lexical_top_candidates", None)
             b["retrieval_meta"].pop("lexical_top_candidates", None)
         if a != b:
-            problems.append(
-                f"{tag}:\n  reference {json.dumps(a, sort_keys=True)[:500]}\n  YForum    {json.dumps(b, sort_keys=True)[:500]}"
-            )
+            problems.append(f"{tag}:\n  {first_difference(a, b)}")
     assert compared > 100
     assert min(informative.values()) >= 3, informative
     assert not problems, "\n".join(problems[:6])

@@ -55,11 +55,24 @@ def cosine_similarity(vec_a, vec_b) -> float:
     return float(dot / (math.sqrt(norm_a) * math.sqrt(norm_b)))
 
 
+_UUID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
+
+
+def collapse_uuids(value: str) -> str:
+    return _UUID.sub(lambda m: "u" + m.group(0)[:8], value)
+
+
+def lexical_tokens(value) -> set:
+    """Word tokens; a UUID counts as one token (the reference ids are integers, one token each: DV-12 note)."""
+    lowered = collapse_uuids(str(value or "").lower())
+    return set(re.findall(r"[a-z0-9]+", lowered))
+
+
 def lexical_relevance(query_text: str, memory_text: str) -> float:
     if not isinstance(query_text, str) or not isinstance(memory_text, str):
         return 0.0
-    q_tokens = set(re.findall(r"[a-z0-9]+", query_text.lower()))
-    m_tokens = set(re.findall(r"[a-z0-9]+", memory_text.lower()))
+    q_tokens = lexical_tokens(query_text)
+    m_tokens = lexical_tokens(memory_text)
     if not q_tokens or not m_tokens:
         return 0.0
     overlap = len(q_tokens & m_tokens)

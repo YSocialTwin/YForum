@@ -7,6 +7,8 @@ import math
 import re
 from typing import Any, Dict, Iterable, List, Optional
 
+from YForum.YServer.memory_embedding import collapse_uuids, lexical_tokens
+
 MEMORY_QUERY_ALIAS_MAP = {
     "dnd": ["d and d", "d&d", "dungeons and dragons"],
     "d&d": ["dnd", "d and d", "dungeons and dragons"],
@@ -53,7 +55,7 @@ def normalize_memory_query_text(value):
         return ""
     if not s:
         return ""
-    s = s.replace("&", " and ")
+    s = collapse_uuids(s).replace("&", " and ")
     s = re.sub(r"[^a-z0-9\s]", " ", s)
     s = re.sub(r"\s+", " ", s).strip()
     return s
@@ -86,8 +88,8 @@ def build_memory_query_variants(query_text) -> List[str]:
 
 
 def lexical_match_details(query_text, memory_text) -> Dict[str, Any]:
-    q_tokens = set(re.findall(r"[a-z0-9]+", str(query_text or "").lower()))
-    m_tokens = set(re.findall(r"[a-z0-9]+", str(memory_text or "").lower()))
+    q_tokens = lexical_tokens(query_text)
+    m_tokens = lexical_tokens(memory_text)
     if not q_tokens or not m_tokens:
         return {"score": 0.0, "matched_terms": []}
     inter = sorted(q_tokens & m_tokens)
