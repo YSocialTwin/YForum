@@ -293,6 +293,11 @@
               }
             }
           }
+        },
+        "share_enabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "Allow the action SHARE (off in the forum unless the experiment opens it, as in the reference)."
         }
       }
     },
@@ -398,9 +403,12 @@
           "default": [
             "llama3.2"
           ],
-          "description": "Text models the agents use.",
+          "description": "Text models the agents use; [null] selects rule-based agents (no model).",
           "items": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "llm_v_agent": {
@@ -721,6 +729,20 @@
           "default": 6,
           "description": "Recent comments compared by the anti-repetition check.",
           "minimum": 0
+        },
+        "probability_of_secondary_follow": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Probability of a follow or unfollow after a comment or reaction.",
+          "default": 0.0
+        },
+        "probability_of_follow_back": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Probability that a followed agent follows back.",
+          "default": 0.0
         }
       }
     },
@@ -793,6 +815,105 @@
           "type": "boolean",
           "default": true,
           "description": "Mirror the log on the console."
+        }
+      }
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "empty",
+        "rule_based"
+      ],
+      "default": "empty",
+      "description": "What the client runs: 'empty' (no agents, F1), 'rule_based' (rule-based agents, F5). Language-model agents arrive with F6."
+    },
+    "owner": {
+      "type": "string",
+      "default": "admin",
+      "description": "Owner recorded on the agents the client creates."
+    },
+    "population": {
+      "type": "object",
+      "additionalProperties": false,
+      "default": {},
+      "description": "Where the agents come from. Without 'file' the client generates simulation.starting_agents agents.",
+      "properties": {
+        "file": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null,
+          "description": "Population file (YWeb or standalone format), relative to the experiment folder; null generates the agents."
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "yweb",
+            "standalone"
+          ],
+          "default": "auto",
+          "description": "Format of the population file."
+        },
+        "network_file": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null,
+          "description": "network.csv (follower,followed user names) applied when the population is created; null for none."
+        },
+        "agents_file": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null,
+          "description": "File where the agents are saved at the end of each day (default agents_<client_name>.json); a client starts from it when it exists (restart)."
+        }
+      }
+    },
+    "recsys": {
+      "type": "object",
+      "additionalProperties": false,
+      "default": {},
+      "description": "Recommenders of the agents without their own (reference: y_client.py defaults).",
+      "properties": {
+        "content": {
+          "type": "string",
+          "default": "ReverseChronoFollowersPopularity",
+          "description": "Content recommender."
+        },
+        "follow": {
+          "type": "string",
+          "default": "PreferentialAttachment",
+          "description": "Follow recommender."
+        },
+        "n_posts": {
+          "type": "integer",
+          "default": 10,
+          "minimum": 1,
+          "description": "Posts per read."
+        },
+        "followers_ratio": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "default": null,
+          "description": "Share of the read from followed users; null takes agents.reading_from_follower_ratio."
+        },
+        "n_neighbors": {
+          "type": "integer",
+          "default": 10,
+          "minimum": 1,
+          "description": "Suggestions per follow request."
+        },
+        "leaning_bias": {
+          "type": "number",
+          "default": 1.5,
+          "description": "Leaning bias of the follow recommender."
         }
       }
     }

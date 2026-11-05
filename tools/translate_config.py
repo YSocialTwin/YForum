@@ -149,6 +149,18 @@ NEW: List[Tuple[str, str, str]] = [
     ("client", "namespace", "Ray namespace of the server to join"),
     ("client", "ray_address", "Ray address of the cluster to join"),
     ("client", "logging.*", "log files of the client"),
+    ("client", "mode", "what the client runs: empty cycle (F1) or rule-based agents (F5)"),
+    ("client", "owner", "owner recorded on the agents (the reference takes it from the command line)"),
+    (
+        "client",
+        "population.*",
+        "population, network and roster files (the reference takes them from the command line or the experiment folder)",
+    ),
+    (
+        "client",
+        "recsys.*",
+        "recommenders of the agents without their own (the reference takes them from y_client.py arguments)",
+    ),
 ]
 
 

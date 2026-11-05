@@ -147,6 +147,14 @@ def test_reference_client_config_translates_to_the_schema_defaults(tmp_path):
     assert client["num_days"] == cfg["simulation"]["days"] == 30
     assert client["num_slots_per_day"] == server["simulation"]["num_slots_per_day"] == 24
     assert "servers.api" in {p for _, p, s, *_ in result["report"] if s == "dropped"}
+    # F5 adds two follow probabilities that the reference configuration file does not have; their default is 0.0, the
+    # value the reference agent has as a class attribute
+    f5_defaults = ("probability_of_secondary_follow", "probability_of_follow_back")
+    client["agents"] = {
+        k: v
+        for k, v in client["agents"].items()
+        if not (k in f5_defaults and k not in cfg["agents"] and v == 0.0)
+    }
     for section in ("agents", "posts"):
         assert client[section] == cfg[section], section
     assert client["servers"] == {k: v for k, v in cfg["servers"].items() if k != "api"}

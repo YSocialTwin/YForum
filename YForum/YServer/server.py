@@ -1,5 +1,5 @@
 # Provenance: adapted from YDating YDating/YServer/server.py (commit 7279981); coordination protocol of YSimulator YSimulator/YServer/server.py (commit 2fc1721).
-# Changes: clients, clock, barrier, heartbeats and request log; F3 adds the domain services (users, posts and threads, reactions, follows, reports, system messages), the action router and the route-named service methods; no humans, memory or federation yet; the database is opened by DatabaseManager (migrations, optional Redis) and the server exposes reset_experiment and change_database (Q-13); clients that finished count for min_to_start (Q-11); stale clients are dropped before every barrier check (Q-10); F5: interest, vote and churn routes and the batch methods register_users and add_follows (Q-29); names YDating -> YForum
+# Changes: clients, clock, barrier, heartbeats and request log; F3 adds the domain services (users, posts and threads, reactions, follows, reports, system messages), the action router and the route-named service methods; no humans, memory or federation yet; the database is opened by DatabaseManager (migrations, optional Redis) and the server exposes reset_experiment and change_database (Q-13); clients that finished count for min_to_start (Q-11); stale clients are dropped before every barrier check (Q-10); F5: interest, vote and churn routes and the batch methods register_users and add_follows (Q-29), and apply_actions (writes inside a slot); names YDating -> YForum
 """Orchestrator server of YForum: the Ray actor that owns the database and the clock.
 
 The server registers clients, hands out instructions (WAIT or PROCEED with the current day and slot), collects
@@ -310,11 +310,44 @@ class ForumServerCore:
             )
         return results
 
+    def apply_actions(self, client_id: str, actions: list) -> List[ActionResult]:
+        """Carry out actions now, without ending the slot for the client (F5).
+
+        The reference client writes through HTTP as each agent acts, so the next agent already sees the write. A
+        client that wants the same reads in the slot sends its actions with this method as they are decided and ends
+        the slot with ``submit_actions`` (usually with an empty list).
+        """
+        context = ActionContext(
+            current_round_id=self.current_round_id, day=self.day, slot=self.slot
+        )
+        return [self.action_router.route(action, context) for action in actions]
+
     # ------------------------------------------------ services (route-named)
 
     def register_users(self, batch: list) -> list:
-        """Register many users in one call (answers of ``/register``, in order): population start-up (F5)."""
-        return [self.services.user_service.register(item) for item in batch]
+        """Register many users in one call (answers of ``/register``, in order): population start-up (F5).
+
+        An item may also carry ``interests`` (names) and ``round`` (the round they are set in) and the recommenders
+        ``recsys_type`` and ``frecsys_type``: the calls ``/set_user_interests`` and ``/update_user`` that the reference
+        client makes right after ``/register``. They are applied only to a user that did not exist yet, so loading
+        an existing roster again changes nothing.
+        """
+        users = self.services.user_service
+        answers = []
+        for item in batch:
+            known = users.repo.find_user(username=item.get("name"), email=item.get("email"))
+            answer = users.register(item)
+            user_id = answer.get("id") if isinstance(answer, dict) else None
+            if user_id and known is None:
+                if item.get("interests") and item.get("round"):
+                    self.services.interest_service.set_user_interests(
+                        {"user_id": user_id, "interests": item["interests"], "round": item["round"]}
+                    )
+                values = {k: item[k] for k in ("recsys_type", "frecsys_type") if k in item}
+                if values:
+                    users.update_user({"username": item["name"], "email": item["email"], **values})
+            answers.append(answer)
+        return answers
 
     def add_follows(self, batch: list) -> int:
         """Apply many follow edges (payloads of ``/follow``) in one call; the number that were accepted (F5)."""

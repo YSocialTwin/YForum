@@ -1,5 +1,5 @@
 # Provenance: adapted from YDating run_client.py (commit 7279981).
-# Changes: no prompt overrides, population or agents (they arrive with F5 and F6); names YDating -> YForum; the summary file is named after the client name (no ":" in file names)
+# Changes: F5: the client gets the experiment folder (population, network and roster files); no prompt overrides or language-model agents (F6); names YDating -> YForum; the summary file is named after the client name (no ":" in file names)
 """Client entry point of YForum.
 
 Reads ``client_config.json`` from the experiment folder, validates it, connects to the Ray cluster
@@ -101,7 +101,7 @@ def main(argv=None) -> int:
     )
     server = ray.get_actor("Orchestrator", namespace=namespace)
 
-    client = SimulationClient(config, server, client_id, logger)
+    client = SimulationClient(config, server, client_id, logger, base_path=config_dir)
     summary = client.run()
     logger.info("Client shutdown complete", extra={"extra_data": summary})
     (config_dir / f"client_summary_{client_name}.json").write_text(
