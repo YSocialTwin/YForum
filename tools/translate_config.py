@@ -156,6 +156,11 @@ NEW: List[Tuple[str, str, str]] = [
         "stress_reward.*",
         "stress/reward switch of the server (F8): the reference reads stress_reward.enabled from the experiment file (or app.config); off by default",
     ),
+    (
+        "server",
+        "share_enabled",
+        "sharing of existing posts (F10): the reference reads share_enabled from app.config (or the federation); off by default",
+    ),
     ("server", "logging.*", "log files of the server"),
     ("client", "client_name", "name of the client process (prefix of its logs)"),
     (
@@ -172,6 +177,11 @@ NEW: List[Tuple[str, str, str]] = [
         "client",
         "llm.*",
         "language-model backend of the client (F6): compat or stub, prompts file and language, call recording; the reference reads the servers section and its own prompt files",
+    ),
+    (
+        "client",
+        "news.*",
+        "news and images (F10): the feeds file, the URL list and the image feeds that fill the content store; the reference takes them from command-line arguments and from the experiment folder",
     ),
     ("client", "heartbeat_interval", "seconds between heartbeats (Ray coordination)"),
     ("client", "poll_interval", "seconds between polls when the server answers WAIT"),

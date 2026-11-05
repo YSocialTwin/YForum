@@ -1,0 +1,9 @@
+{
+  "data": {
+    "children": [
+      {"data": {"title": "Policy article", "url_overridden_by_dest": "https://example.org/policy", "selftext": "context"}},
+      {"data": {"title": "Thread-only post", "permalink": "/r/politics/comments/abc123/thread_only/"}},
+      {"data": {"title": "Another external article", "url_overridden_by_dest": "https://example.org/another", "selftext": "more context"}}
+    ]
+  }
+}

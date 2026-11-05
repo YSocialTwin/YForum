@@ -44,6 +44,7 @@ def build_server_simulation_config(config: dict) -> dict:
         "redis",
         "reset_db",
         "modules",
+        "share_enabled",
         "perspective_api",
         "experiment_name",
         "sentiment_annotation",

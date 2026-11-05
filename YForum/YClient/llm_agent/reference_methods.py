@@ -16,6 +16,9 @@ import numpy as np
 import YForum.YClient.opinion_dynamics as op_dynamics
 from YForum import prompt_store, protocol_tokens
 from YForum.hashtag_text import HASHTAG_PATTERN
+from YForum.YClient import content_store
+from YForum.YClient.annotator import Annotator
+from YForum.YClient.content_store import ImagePosts
 from YForum.YClient.llm.direct import AssistantAgent
 from YForum.YClient.llm_agent import http_shim
 from YForum.YClient.memory_runtime import build_agent_memory_engine
@@ -6011,6 +6014,1222 @@ class Agent:
         u2.reset()
 
         return "YES" in set(re.findall(r"[A-Z]+", text.upper()))
+
+    def select_news(self):
+        """
+        Select a news article from the service by directly querying the database.
+
+        :return: a tuple containing (News object, Website object)
+        """
+        from YForum.YClient.news_feeds.feed_reader import News
+
+        article, website, image = content_store.get_random_news_article_for_leaning(self.leaning)
+        if article is None or website is None:
+            return "", ""
+
+        # Create a News object from the article data
+        news_obj = News(
+            title=article.title,
+            summary=article.summary,
+            link=article.link,
+            published=article.fetched_on,
+        )
+
+        # Check if the article has an image and add it
+        if image:
+            news_obj.image_url = image.url
+
+        return news_obj, website
+
+    def select_link(self, tid: int = None):
+        """
+        Select a link (article) that matches agent's interests by directly querying the database.
+        No filtering by political leaning is applied.
+
+        :param tid: optional round id used for decision logging
+        :return: The selected article and website objects, or empty strings if none found
+        """
+        from sqlalchemy import or_
+
+        from YForum.YClient.news_feeds.feed_reader import News
+
+        try:
+            tid_for_log = _pid(tid) if tid is not None else None
+        except Exception:
+            tid_for_log = None
+
+        def _article_to_log(article_obj, source: str):
+            if article_obj is None:
+                return None
+            return {
+                "article_id": (
+                    int(getattr(article_obj, "id", -1))
+                    if getattr(article_obj, "id", None) is not None
+                    else None
+                ),
+                "website_id": (
+                    int(getattr(article_obj, "website_id", -1))
+                    if getattr(article_obj, "website_id", None) is not None
+                    else None
+                ),
+                "title": self._decision_compact_text(getattr(article_obj, "title", ""), 140),
+                "summary_snippet": self._decision_compact_text(
+                    getattr(article_obj, "summary", ""), 240
+                ),
+                "link": self._decision_compact_text(getattr(article_obj, "link", ""), 220),
+                "source": source,
+            }
+
+        def _log_link_decision(
+            selection_mode: str,
+            fallback_reason: str = "",
+            selected_article=None,
+            selected_website=None,
+        ):
+            selected_for_log = (
+                _article_to_log(selected_article, selection_mode) if selected_article else None
+            )
+            if selected_for_log is not None:
+                selected_for_log["website_name"] = self._decision_compact_text(
+                    getattr(selected_website, "name", ""), 80
+                )
+            try:
+                self._decision_log(
+                    {
+                        "decision_type": "link_share_candidate_decision",
+                        "run_id": getattr(self, "memory_run_id", None),
+                        "agent_user_id": _pid(getattr(self, "user_id", -1) or -1),
+                        "agent_name": getattr(self, "name", None),
+                        "tid": tid_for_log,
+                        "selection_mode": selection_mode,
+                        "fallback_reason": fallback_reason,
+                        "interests": interests_for_log,
+                        "persona": self._decision_persona_snapshot(),
+                        "candidates": candidates_for_log[:6],
+                        "selected": selected_for_log,
+                    }
+                )
+            except Exception:
+                pass
+
+        candidates_for_log = []
+        interests_for_log = []
+
+        if content_store.get_bindings()[0] is None:
+            logging.error("Database session is None in select_link! Cannot query articles.")
+            _log_link_decision("error", "db_session_none")
+            return "", ""
+
+        # Get agent's interests
+        interests, _ = self.__get_interests(-1)
+        interests_for_log = [
+            self._decision_compact_text(interest, 48)
+            for interest in (interests or [])[:10]
+            if interest
+        ]
+
+        if not interests:
+            # Fallback to select_news if no interests available
+            article, website = self.select_news()
+            if article and not isinstance(article, str):
+                selected = type(
+                    "LogArticle",
+                    (),
+                    {
+                        "id": None,
+                        "website_id": getattr(website, "id", None),
+                        "title": getattr(article, "title", ""),
+                        "summary": getattr(article, "summary", ""),
+                        "link": getattr(article, "link", ""),
+                    },
+                )()
+                _log_link_decision(
+                    selection_mode="fallback_select_news",
+                    fallback_reason="no_interests",
+                    selected_article=selected,
+                    selected_website=website,
+                )
+            else:
+                _log_link_decision("fallback_select_news", "no_interests_no_article")
+            return article, website
+
+        fallback_articles = content_store.get_random_articles(limit=6)
+        if len(fallback_articles) == 0:
+            _log_link_decision("none_available", "no_websites")
+            return "", ""
+        matching_articles = content_store.find_articles_matching_interests(interests, limit=6)
+        if matching_articles:
+            candidates_for_log = [
+                _article_to_log(article, "interest_match") for article in matching_articles
+            ]
+
+        # If no matching articles found, fall back to random selection
+        if not matching_articles:
+            candidates_for_log = [
+                _article_to_log(article, "random_fallback") for article in fallback_articles
+            ]
+
+            if not fallback_articles:
+                _log_link_decision("none_available", "no_articles")
+                return "", ""
+
+            random_article = random.choice(fallback_articles)
+
+            website = content_store.get_website(website_id=random_article.website_id)
+
+            if not website:
+                _log_link_decision(
+                    "random_fallback",
+                    "website_not_found",
+                    selected_article=random_article,
+                )
+                return "", ""
+
+            news_obj = News(
+                title=random_article.title,
+                summary=random_article.summary,
+                link=random_article.link,
+                published=random_article.fetched_on,
+            )
+
+            # Get image if available (handle schema differences between YClientReddit and Y_Web)
+            try:
+                image = content_store.get_image_by_article_id(random_article.id)
+                if image:
+                    news_obj.image_url = image.url
+            except Exception as e:
+                # Handle schema mismatch - Y_Web database doesn't have remote_article_id column
+                logging.warning(f"Could not query images due to schema mismatch: {e}")
+                # Continue without image
+
+            _log_link_decision(
+                selection_mode="random_fallback",
+                fallback_reason="no_interest_match",
+                selected_article=random_article,
+                selected_website=website,
+            )
+            return news_obj, website
+
+        # If we found matching articles, choose one randomly
+        selected_article = random.choice(matching_articles)
+        website = content_store.get_website(website_id=selected_article.website_id)
+
+        if not website:
+            _log_link_decision(
+                "interest_match_random",
+                "website_not_found",
+                selected_article=selected_article,
+            )
+            return "", ""
+
+        news_obj = News(
+            title=selected_article.title,
+            summary=selected_article.summary,
+            link=selected_article.link,
+            published=selected_article.fetched_on,
+        )
+
+        # Get image if available (handle schema differences between YClientReddit and Y_Web)
+        try:
+            image = content_store.get_image_by_article_id(selected_article.id)
+            if image:
+                news_obj.image_url = image.url
+        except Exception as e:
+            # Handle schema mismatch - Y_Web database doesn't have remote_article_id column
+            logging.warning(f"Could not query images due to schema mismatch: {e}")
+            # Continue without image
+
+        _log_link_decision(
+            selection_mode="interest_match_random",
+            selected_article=selected_article,
+            selected_website=website,
+        )
+        return news_obj, website
+
+    def select_standalone_image(self, tid: int = None):
+        """
+        Select an unused standalone image from ImagePosts, matching agent interests.
+        Excludes images this agent has already posted (per-user duplicate prevention).
+        Will annotate images on-demand if they don't have descriptions.
+
+        :param tid: optional round id used for decision logging
+        :return: ImagePosts record or None
+        """
+        try:
+            tid_for_log = _pid(tid) if tid is not None else None
+        except Exception:
+            tid_for_log = None
+
+        def _image_to_log(image_obj, source_stage: str):
+            if image_obj is None:
+                return None
+            return {
+                "image_post_id": (
+                    int(getattr(image_obj, "id", -1))
+                    if getattr(image_obj, "id", None) is not None
+                    else None
+                ),
+                "subreddit": self._decision_compact_text(getattr(image_obj, "subreddit", ""), 64),
+                "title": self._decision_compact_text(getattr(image_obj, "title", ""), 120),
+                "description_snippet": self._decision_compact_text(
+                    getattr(image_obj, "description", ""), 220
+                ),
+                "image_url": self._decision_compact_text(getattr(image_obj, "url", ""), 220),
+                "source": source_stage,
+            }
+
+        def _log_and_return(selected_image, selection_mode: str, fallback_reason: str = ""):
+            selected_for_log = (
+                _image_to_log(selected_image, selection_mode) if selected_image else None
+            )
+            try:
+                self._decision_log(
+                    {
+                        "decision_type": "image_share_candidate_decision",
+                        "run_id": getattr(self, "memory_run_id", None),
+                        "agent_user_id": _pid(getattr(self, "user_id", -1) or -1),
+                        "agent_name": getattr(self, "name", None),
+                        "tid": tid_for_log,
+                        "selection_mode": selection_mode,
+                        "fallback_reason": fallback_reason,
+                        "interests": interests_for_log,
+                        "matching_subreddits": matching_subreddits_for_log,
+                        "persona": self._decision_persona_snapshot(),
+                        "candidates": candidates_for_log[:6],
+                        "selected": selected_for_log,
+                    }
+                )
+            except Exception:
+                pass
+            return selected_image
+
+        def _reserve_image(selected_image, selection_mode: str, fallback_reason: str = ""):
+            if selected_image is None:
+                return _log_and_return(None, selection_mode, fallback_reason)
+            try:
+                selected_image = content_store.mark_image_post_used(selected_image.id)
+            except Exception as exc:
+                logging.warning(
+                    "[%s] Could not reserve image %s: %s",
+                    self.name,
+                    getattr(selected_image, "id", None),
+                    exc,
+                )
+                return _log_and_return(None, "error", "image_reservation_failed")
+            return _log_and_return(selected_image, selection_mode, fallback_reason)
+
+        interests_for_log = []
+        matching_subreddits_for_log = []
+        candidates_for_log = []
+
+        if content_store.get_bindings()[0] is None:
+            logging.warning("Database session is None in select_standalone_image")
+            return _log_and_return(None, "error", "db_session_none")
+
+        my_image_post_ids = set(getattr(self, "posted_image_post_ids", []) or [])
+
+        # Get agent's interests
+        interests = self.interests if isinstance(self.interests, list) else []
+        interests_for_log = [self._decision_compact_text(v, 48) for v in interests[:10]]
+
+        # Try to load interest_map from config if available
+        # This maps interests to subreddits
+        interest_map = getattr(self, "image_interest_map", {})
+
+        # Find matching subreddits based on interests
+        matching_subreddits = set()
+        for interest in interests:
+            interest_lower = (
+                interest.lower() if isinstance(interest, str) else str(interest).lower()
+            )
+            for key, subreddits in interest_map.items():
+                if interest_lower in key.lower() or key.lower() in interest_lower:
+                    matching_subreddits.update(subreddits)
+        matching_subreddits_for_log = sorted(list(matching_subreddits))[:10]
+
+        # Try to get unused image from matching subreddits (not already posted by this agent)
+        if matching_subreddits:
+            # First try: prefer images that already have descriptions
+            candidates = content_store.get_candidate_image_posts(
+                subreddits=list(matching_subreddits),
+                require_description=True,
+                exclude_ids=my_image_post_ids,
+                limit=6,
+            )
+            candidates_for_log.extend(
+                [_image_to_log(img, "interest_match_with_description") for img in candidates]
+            )
+            if candidates:
+                image = random.choice(candidates)
+                return _reserve_image(image, "interest_match_with_description")
+
+            # Second try: images without descriptions (will annotate on-demand)
+            candidates = content_store.get_candidate_image_posts(
+                subreddits=list(matching_subreddits),
+                require_description=None,
+                exclude_ids=my_image_post_ids,
+                limit=6,
+            )
+            candidates_for_log.extend(
+                [_image_to_log(img, "interest_match_needs_annotation") for img in candidates]
+            )
+            for image in candidates:
+                annotated = self._annotate_image_if_needed(image)
+                if annotated:
+                    return _reserve_image(annotated, "interest_match_needs_annotation")
+            # Annotation failed for shortlist, continue to fallback
+
+        # Fallback: any unused image with description (not already posted by this agent)
+        candidates = content_store.get_candidate_image_posts(
+            require_description=True,
+            exclude_ids=my_image_post_ids,
+            limit=6,
+        )
+        candidates_for_log.extend(
+            [_image_to_log(img, "fallback_with_description") for img in candidates]
+        )
+        if candidates:
+            image = random.choice(candidates)
+            return _reserve_image(image, "fallback_with_description")
+
+        # Final fallback: any unused image without description (will annotate on-demand)
+        candidates = content_store.get_candidate_image_posts(
+            require_description=None,
+            exclude_ids=my_image_post_ids,
+            limit=6,
+        )
+        candidates_for_log.extend(
+            [_image_to_log(img, "fallback_needs_annotation") for img in candidates]
+        )
+        for image in candidates:
+            annotated = self._annotate_image_if_needed(image)
+            if annotated:
+                return _reserve_image(annotated, "fallback_needs_annotation")
+
+        # No unused images with descriptions available
+        return _log_and_return(None, "none_available", "no_candidate_image")
+
+    def select_image(self, tid):
+        """
+        Select an image
+
+        :return: the response from the service
+        """
+        image = content_store.get_random_image()
+
+        # @Todo: add the case of no news sharing enabled
+        if "NEWS" not in self.actions_likelihood or self.actions_likelihood["NEWS"] == 0:
+            if image is None:
+                # where to get the image from??
+                return None, None
+            else:
+                if image.description is not None:
+                    return image, None
+
+                else:
+                    # annotate the image with a description
+                    an = Annotator(config=self.llm_v_config)
+                    description = an.annotate(image.url)
+                    image = content_store.save_image_description(image.id, description)
+
+                    return image, None
+
+        # the news module is active: images will be selected among RSS shared articles
+        else:
+            # no image available, select a news article and extract image from it
+            if image is None:
+                news, website = self.select_news()
+
+                if news == "":
+                    return None, None
+
+                res = self.news(tid=tid, article=news, website=website)
+                article_id = _pid(
+                    json.loads(res.__dict__["_content"].decode("utf-8"))["article_id"]
+                )
+
+                # get image given article id and set the remote id
+                image = content_store.get_image_by_article_id(article_id)
+
+                if image is None:
+                    return None, None
+                else:
+                    image = content_store.save_image_remote_article(image.id, article_id)
+
+                    # annotate the image with a description
+                    an = Annotator(self.llm_v_config)
+                    description = an.annotate(image.url)
+                    image = content_store.save_image_description(image.id, description)
+
+                    return image, article_id
+
+            # images available, check if they have a description
+            else:
+                # check if the image has a remote article id
+                if image.remote_article_id is None:
+                    # get local article linked to the image
+                    _img, article, website = content_store.get_image_with_article_and_website(
+                        image.id
+                    )
+
+                    # save the website and article on the server
+                    st = json.dumps(
+                        {
+                            "user_id": self.user_id,
+                            "tweet": "",
+                            "emotions": [],
+                            "hashtags": [],
+                            "mentions": [],
+                            "tid": tid,
+                            "title": article.title,
+                            "summary": article.summary,
+                            "link": article.link,
+                            "publisher": website.name,
+                            "rss": website.rss,
+                            "leaning": website.leaning,
+                            "country": website.country,
+                            "language": website.language,
+                            "category": website.category,
+                            "fetched_on": website.last_fetched,
+                        }
+                    )
+
+                    headers = {"Content-Type": "application/x-www-form-urlencoded"}
+
+                    api_url = f"{self.base_url}/news"
+                    res = post(f"{api_url}", headers=headers, data=st)
+                    remote_article_id = _pid(
+                        json.loads(res.__dict__["_content"].decode("utf-8"))["article_id"]
+                    )
+                    image = content_store.save_image_remote_article(image.id, remote_article_id)
+
+                if image.description is not None:
+                    return image, image.remote_article_id
+
+                else:
+                    # annotate the image with a description
+                    an = Annotator(config=self.llm_v_config)
+                    description = an.annotate(image.url)
+                    image = content_store.save_image_description(image.id, description)
+
+                    return image, image.remote_article_id
+
+    def _annotate_image_if_needed(self, image, current_session=None):
+        """
+        Annotate image with description if missing, using vision LLM.
+
+        :param image: ImagePosts record to annotate
+        :param current_session: Database session
+        :return: The image record if it has a description, None otherwise
+        """
+        if image.description is not None:
+            return image
+
+        try:
+            an = Annotator(config=self.llm_v_config)
+            description = an.annotate(image.url)
+            if description:
+                image.description = description
+                content_store.update_image_post_description(image.id, description)
+                logging.info(f"[{self.name}] Annotated image {image.id}: {description[:50]}...")
+                return image
+        except Exception as e:
+            logging.warning(f"[{self.name}] Failed to annotate image {image.id}: {e}")
+
+        # No description - don't share this image
+        return None
+
+    def _caption_leaks_description(self, caption: str, description: str) -> bool:
+        """
+        Detect if the caption contains VLM description fragments.
+
+        This prevents the LLM from simply paraphrasing the VLM description
+        instead of generating a creative, emotional reaction.
+
+        :param caption: Generated caption text
+        :param description: VLM image description
+        :return: True if leak detected
+        """
+        desc_lower = description.lower()
+        caption_lower = caption.lower()
+
+        # Check for 3-word phrase matches (significant overlap)
+        words = desc_lower.split()
+        for i in range(len(words) - 2):
+            phrase = " ".join(words[i : i + 3])
+            # Only check substantial phrases (>10 chars)
+            if len(phrase) > 10 and phrase in caption_lower:
+                return True
+
+        # Check for obvious descriptive indicators
+        leak_indicators = [
+            "the image shows",
+            "the image depicts",
+            "in this image",
+            "the picture shows",
+            "this is an image of",
+            "we can see",
+            "there is a",
+            "appears to be",
+            "seems to show",
+            "the photo shows",
+            "the photo depicts",
+            "this photo shows",
+            "you can see",
+            "depicting a",
+            "shows a",
+            "features a",
+        ]
+        return any(ind in caption_lower for ind in leak_indicators)
+
+    def _strip_reproduced_article_content(self, post_text: str, article_summary: str) -> str:
+        """
+        Strip reproduced article content from LLM-generated post text.
+
+        Uses Jaccard similarity to detect when the LLM has copied the article
+        summary into its response, and removes the duplicated content.
+
+        :param post_text: The LLM-generated post text
+        :param article_summary: The original article summary
+        :return: Post text with reproduced content removed
+        """
+        if not post_text or not article_summary:
+            return post_text
+
+        # Calculate Jaccard similarity
+        def get_words(text):
+            return set(re.findall(r"\b\w+\b", text.lower()))
+
+        post_words = get_words(post_text)
+        summary_words = get_words(article_summary)
+
+        if not post_words or not summary_words:
+            return post_text
+
+        # Always filter sentences to remove reproduced content
+        # Split into sentences and filter out those too similar to article
+        sentences = re.split(r"(?<=[.!?])\s+", post_text)
+        filtered_sentences = []
+
+        for sentence in sentences:
+            sentence_words = get_words(sentence)
+            if sentence_words:
+                # Check overlap ratio with article
+                overlap_ratio = len(sentence_words & summary_words) / len(sentence_words)
+                sentence_similarity = (
+                    len(sentence_words & summary_words) / len(sentence_words | summary_words)
+                    if (sentence_words | summary_words)
+                    else 0
+                )
+
+                # Keep sentences that are sufficiently different (lowered thresholds)
+                # sentence_similarity < 0.20 (was 0.36)
+                # overlap_ratio < 0.45 (was 0.7)
+                if sentence_similarity < 0.20 and overlap_ratio < 0.45:
+                    filtered_sentences.append(sentence)
+
+        if filtered_sentences:
+            return " ".join(filtered_sentences)
+        else:
+            # If all sentences were filtered, return a minimal response
+            return ""
+
+    def __get_article(self, post_id: int):
+        """
+        Get the article.
+
+        :param post_id: The article id to get the article.
+        :return: the article
+        """
+        api_url = f"{self.base_url}/get_article"
+
+        headers = {"Content-Type": "application/x-www-form-urlencoded"}
+        params = {"post_id": _pid(post_id)}
+        st = json.dumps(params)
+        response = post(f"{api_url}", headers=headers, data=st)
+        if response.status_code == 404:
+            return None
+        res = json.loads(response.__dict__["_content"].decode("utf-8"))
+        return res
+
+    def _select_share_style(self, article_title: str, article_summary: str, interests: list) -> str:
+        """
+        Select share style using LLM based on persona and article.
+
+        :param article_title: the article title
+        :param article_summary: the article summary
+        :param interests: agent's interests
+        :return: selected style name (e.g., 'CRITICAL_ESSAY', 'MINIMAL')
+        """
+        # Define all available share styles
+        all_styles = [
+            (
+                "CRITICAL_ESSAY",
+                "2-4 sentence critical breakdown (claims, framing, contradictions).",
+            ),
+            ("ENTHUSIASTIC", "Short supportive share with strong positive stance."),
+            ("QUESTIONING", "Provocative question that invites debate."),
+            ("MINIMAL", "One-line take."),
+            ("SKEPTICAL", "Snarky skeptical share or callout."),
+            ("CONTEXT_ADD", "Add corrective context or fact-check angle."),
+        ]
+
+        # Check if style selection prompt exists
+        if "style_select_share" not in self.prompts:
+            return random.choice(all_styles)[0]  # random fallback
+
+        # Article summary snippet (200 chars max)
+        article_summary_snippet = (
+            article_summary[:200] if len(article_summary) > 200 else article_summary
+        )
+
+        # Format interests as comma-separated string
+        interests_str = ", ".join(interests) if interests else "general topics"
+
+        # Shuffle to avoid primacy bias
+        shuffled_styles = all_styles.copy()
+        random.shuffle(shuffled_styles)
+
+        # Build numbered styles list for prompt (1-6 instead of names)
+        share_styles_list = "\n".join(
+            [f"{i+1}. {desc}" for i, (name, desc) in enumerate(shuffled_styles)]
+        )
+
+        style_config = self.llm_config.copy()
+        style_config["temperature"] = 0.7
+
+        u1 = AssistantAgent(
+            name=f"{self.name}",
+            llm_config=style_config,
+            system_message=self.__effify(self.prompts["agent_roleplay_simple"]),
+            max_consecutive_auto_reply=1,
+        )
+
+        u2 = AssistantAgent(
+            name="StyleSelector",
+            llm_config=style_config,
+            system_message=prompt_store.get("base_agent__select_share_style__1"),
+            max_consecutive_auto_reply=0,
+        )
+
+        u2.initiate_chat(
+            u1,
+            message=self.__effify(
+                self.prompts["style_select_share"],
+                article_title=article_title,
+                article_summary_snippet=article_summary_snippet,
+                interests_str=interests_str,
+                share_styles_list=share_styles_list,
+            ),
+            silent=True,
+            max_turns=1,
+        )
+
+        response = u1.chat_messages[u2][-1]["content"].strip()
+
+        choice = self._parse_choice_number(
+            response,
+            min_choice=1,
+            max_choice=len(shuffled_styles),
+        )
+        if choice is not None:
+            return shuffled_styles[choice - 1][0]
+
+        # Random fallback if no valid number found
+        return random.choice(all_styles)[0]
+
+    def share_link(self, tid, article, website):
+        """
+        Share a link (article) with commentary.
+
+        :param tid: the round id
+        :param article: the article
+        :param website: the website
+        :return: the response from the service
+        """
+        fresh_config = self._get_llm_config_for_write_action()
+
+        # Use the same handler_news prompt for link sharing
+        u1 = AssistantAgent(
+            name=f"{self.name}",
+            llm_config=fresh_config,
+            system_message=self.__effify(self.prompts["agent_roleplay_comments_share"]),
+            max_consecutive_auto_reply=1,
+        )
+
+        u2 = AssistantAgent(
+            name=f"Handler",
+            llm_config=fresh_config,
+            system_message=self.__effify(self.prompts["handler_instructions"]),
+            max_consecutive_auto_reply=self._handler_auto_reply_turns(),
+        )
+
+        link_prompt = self.__effify(self.prompts["handler_news"], website=website, article=article)
+        link_prompt = self._append_stress_level_to_prompt(base_prompt=link_prompt, tid=_pid(tid))
+        u2.initiate_chat(
+            u1,
+            message=link_prompt,
+            silent=True,
+            max_turns=1,
+        )
+
+        post_text = self._extract_generated_chat_content(
+            u2, u1, prompt_hint=link_prompt, skip_emotion_like=True
+        )
+        post_text = self.__clean_text(post_text)
+        if not self._is_generated_text_usable(post_text):
+            return None
+
+        # Strip reproduced article content from LLM output
+        post_text = self._strip_reproduced_article_content(post_text, article.summary)
+        if not self._is_generated_text_usable(post_text):
+            return None
+        # Avoid markdown emphasis causing bold rendering in the UI.
+        post_text = post_text.replace("*", "")
+
+        emotion_eval = self._extract_optional_emotion_eval(u2, u1)
+
+        post_text, length_meta = self._enforce_text_limits(
+            text=post_text,
+            mode="post",
+            context_text=link_prompt,
+            interests=None,
+        )
+        try:
+            self._decision_log(
+                {
+                    "decision_type": "length_enforcement",
+                    "run_id": getattr(self, "memory_run_id", None),
+                    "agent_user_id": _pid(getattr(self, "user_id", -1) or -1),
+                    "agent_name": getattr(self, "name", None),
+                    "tid": _pid(tid),
+                    "subtype": "share_link",
+                    **length_meta,
+                }
+            )
+        except Exception:
+            pass
+
+        # Extract hashtags and mentions
+        hashtags = self.__extract_components(post_text, c_type="hashtags")
+        mentions = self.__extract_components(post_text, c_type="mentions")
+        article_fetched_on = getattr(article, "published", None)
+        if article_fetched_on is None:
+            article_fetched_on = getattr(website, "last_fetched", None)
+        try:
+            article_fetched_on = int(article_fetched_on)
+        except (TypeError, ValueError):
+            article_fetched_on = getattr(website, "last_fetched", None)
+
+        # Create payload for the server
+        st = json.dumps(
+            {
+                "user_id": self.user_id,
+                "tweet": post_text.replace('"', ""),
+                "emotions": emotion_eval,
+                "hashtags": hashtags,
+                "mentions": mentions,
+                "tid": tid,
+                "title": article.title,
+                "summary": article.summary,
+                "link": article.link,
+                "publisher": website.name,
+                "rss": website.rss,
+                "leaning": website.leaning,
+                "country": website.country,
+                "language": website.language,
+                "category": website.category,
+                "fetched_on": article_fetched_on,
+                "image_url": getattr(article, "image_url", None),
+            }
+        )
+
+        u1.reset()
+        u2.reset()
+
+        headers = {"Content-Type": "application/x-www-form-urlencoded"}
+
+        # Use the same /news endpoint for sharing links
+        api_url = f"{self.base_url}/news"
+        res = post(f"{api_url}", headers=headers, data=st)
+        self._record_writing_action()
+        return res
+
+    def share_image(self, tid: int, image_post: ImagePosts):
+        """
+        Share a standalone image with commentary.
+
+        :param tid: the round id
+        :param image_post: the ImagePosts record
+        :return: the response from the service
+        """
+        fresh_config = self._get_llm_config_for_write_action()
+        released = False
+
+        def _release_image():
+            nonlocal released
+            if released or image_post is None:
+                return
+            try:
+                content_store.set_image_post_used(image_post.id, False)
+            except Exception:
+                pass
+            released = True
+
+        try:
+            description = image_post.description or "An image"
+
+            u1 = AssistantAgent(
+                name=f"{self.name}",
+                llm_config=fresh_config,
+                system_message=self.__effify(self.prompts["agent_roleplay_comments_share"]),
+                max_consecutive_auto_reply=1,
+            )
+
+            u2 = AssistantAgent(
+                name=f"Handler",
+                llm_config=fresh_config,
+                system_message=self.__effify(self.prompts["handler_instructions"]),
+                max_consecutive_auto_reply=self._handler_auto_reply_turns(),
+            )
+
+            image_prompt = self.__effify(
+                self.prompts["handler_image_post"], description=description
+            )
+            u2.initiate_chat(
+                u1,
+                message=image_prompt,
+                silent=True,
+                max_turns=1,
+            )
+
+            post_text = self._extract_generated_chat_content(
+                u2, u1, prompt_hint=image_prompt, skip_emotion_like=True
+            )
+            post_text = self.__clean_text(post_text)
+            if len(post_text) < 3:
+                _release_image()
+                return None
+
+            emotion_eval = self._extract_optional_emotion_eval(u2, u1)
+
+            if self._is_recent_duplicate(post_text):
+                logging.info(f"[{self.name}] Skipping duplicate image post: '{post_text[:50]}...'")
+                _release_image()
+                return None
+
+            if self._caption_leaks_description(post_text, description):
+                logging.info(f"[{self.name}] Caption leak detected, regenerating...")
+                u1.reset()
+                u2.reset()
+
+                retry_prompt = prompt_store.prompt(
+                    "base_agent__share_image__1",
+                    post_text=post_text,
+                )
+
+                u2.initiate_chat(
+                    u1,
+                    message=retry_prompt,
+                    silent=True,
+                    max_turns=1,
+                )
+
+                post_text = self._extract_generated_chat_content(
+                    u2, u1, prompt_hint=retry_prompt, skip_emotion_like=True
+                )
+                post_text = self.__clean_text(post_text)
+                if len(post_text) < 3 or self._caption_leaks_description(post_text, description):
+                    _release_image()
+                    return None
+                if self._is_recent_duplicate(post_text):
+                    logging.info(
+                        f"[{self.name}] Skipping duplicate image post after retry: '{post_text[:50]}...'"
+                    )
+                    _release_image()
+                    return None
+
+            hashtags = self.__extract_components(post_text, c_type="hashtags")
+            mentions = self.__extract_components(post_text, c_type="mentions")
+
+            st = json.dumps(
+                {
+                    "user_id": self.user_id,
+                    "tweet": post_text.replace('"', ""),
+                    "image_url": image_post.url,
+                    "image_description": description,
+                    "emotions": emotion_eval,
+                    "hashtags": hashtags,
+                    "mentions": mentions,
+                    "tid": tid,
+                }
+            )
+
+            u1.reset()
+            u2.reset()
+
+            headers = {"Content-Type": "application/x-www-form-urlencoded"}
+            api_url = f"{self.base_url}/image_post"
+            response = post(f"{api_url}", headers=headers, data=st)
+
+            success = response.status_code == 200
+            if success:
+                try:
+                    payload = json.loads(response.__dict__["_content"].decode("utf-8"))
+                    success = payload.get("status") == 200
+                except Exception:
+                    success = True
+            if not success:
+                _release_image()
+                return response
+
+            self._record_writing_action()
+            self.__record_post(post_text)
+            posted_ids = set(getattr(self, "posted_image_post_ids", []) or [])
+            posted_ids.add(int(image_post.id))
+            self.posted_image_post_ids = sorted(posted_ids)
+            return response
+        except Exception:
+            _release_image()
+            logging.exception("Standalone image share failed for %s", self.name)
+            return None
+
+    @log_execution_time
+    def comment_image(self, image: object, tid: int, article_id: int = None):
+        """
+        Comment on an image
+
+        :param image:
+        :param tid:
+        :param article_id:
+        :return:
+        """
+        # obtain the most recent (and frequent) interests of the agent
+        interests, _ = self.__get_interests(tid)
+
+        self.topics_opinions = ""
+
+        fresh_config = self._get_llm_config_for_write_action()
+
+        u1 = AssistantAgent(
+            name=f"{self.name}",
+            llm_config=fresh_config,
+            system_message=self.__effify(
+                self.prompts["agent_roleplay_comments_share"], interests=interests
+            ),
+            max_consecutive_auto_reply=1,
+        )
+
+        u2 = AssistantAgent(
+            name=f"Handler",
+            llm_config=fresh_config,
+            system_message=self.__effify(self.prompts["handler_instructions"]),
+            max_consecutive_auto_reply=self._handler_auto_reply_turns(),
+        )
+
+        comment_image_prompt = self.__effify(
+            self.prompts["handler_comment_image"], descr=image.description
+        )
+        comment_image_prompt = self._append_stress_level_to_prompt(
+            base_prompt=comment_image_prompt,
+            tid=_pid(tid),
+        )
+        u2.initiate_chat(
+            u1,
+            message=comment_image_prompt,
+            silent=True,
+            max_turns=1,
+        )
+
+        post_text = self._extract_generated_chat_content(
+            u2, u1, prompt_hint=comment_image_prompt, skip_emotion_like=True
+        )
+
+        # cleaning the post text of some unwanted characters
+        post_text = self.__clean_text(post_text)
+        if not self._is_generated_text_usable(post_text):
+            return
+
+        # avoid posting empty messages
+        if len(post_text) < 3:
+            return
+
+        emotion_eval = self._extract_optional_emotion_eval(u2, u1)
+
+        hashtags = self.__extract_components(post_text, c_type="hashtags")
+
+        st = json.dumps(
+            {
+                "user_id": self.user_id,
+                "text": post_text.replace('"', "")
+                .replace(f"{self.name}", "")
+                .replace(":", "")
+                .replace("*", ""),
+                "emotions": emotion_eval,
+                "hashtags": hashtags,
+                "tid": tid,
+                "image_url": image.url,
+                "image_description": image.description,
+                "article_id": article_id,
+            }
+        )
+
+        headers = {"Content-Type": "application/x-www-form-urlencoded"}
+        api_url = f"{self.base_url}/comment_image"
+        post(f"{api_url}", headers=headers, data=st)
+        self._record_writing_action()
+
+    @log_execution_time
+    def share(self, post_id: int, tid):
+        """
+        Share a post containing a news article.
+
+        :param post_id: the post id
+        :param tid: the round id
+        :return: the response from the service
+        """
+        if not federation.share_allowed():
+            logging.info(
+                "Agent %s: SHARE action skipped (disabled for forum experiments).",
+                self.name,
+            )
+            return
+
+        article = self.__get_article(post_id)
+        if "status" in article:
+            return
+
+        post_text = self.__get_post(post_id)
+
+        # obtain the most recent (and frequent) interests of the agent
+        # interests, _ = self.__get_interests(tid)
+
+        # get the post_id topics
+        api_url = f"{self.base_url}/get_post_topics_name"
+        response = get(
+            f"{api_url}",
+            headers={"Content-Type": "application/x-www-form-urlencoded"},
+            data=json.dumps({"post_id": post_id}),
+        )
+        interests = json.loads(response.__dict__["_content"].decode("utf-8"))
+
+        # get the opinion on the topics (if present)
+        self.topics_opinions = ""
+        if len(interests) > 0:
+            # get recent sentiment on the selected interests
+            api_url = f"{self.base_url}/get_sentiment"
+            data = {"user_id": self.user_id, "interests": interests}
+            response = post(
+                f"{api_url}",
+                headers={"Content-Type": "application/x-www-form-urlencoded"},
+                data=json.dumps(data),
+            )
+            sentiment = json.loads(response.__dict__["_content"].decode("utf-8"))
+
+            self.topics_opinions = prompt_store.get("base_agent__share__1")
+            for s in sentiment:
+                self.topics_opinions += f"{s['topic']}: {s['sentiment']} "
+            if len(sentiment) == 0:
+                self.topics_opinions = ""
+        else:
+            interests, _ = self.__get_interests(tid)
+
+        # Step 1: Select share style using LLM
+        article_title = article.get("title", "") if isinstance(article, dict) else str(article)
+        article_summary = article.get("summary", "") if isinstance(article, dict) else ""
+        share_style = self._select_share_style(article_title, article_summary, interests)
+
+        # Step 2: Get style-specific prompt (fallback to handler_share if not found)
+        style_prompt_key = f"handler_share_{share_style}"
+        if style_prompt_key not in self.prompts:
+            style_prompt_key = "handler_share"
+
+        fresh_config = self._get_llm_config_for_write_action()
+
+        u1 = AssistantAgent(
+            name=f"{self.name}",
+            llm_config=fresh_config,
+            system_message=self.__effify(
+                self.prompts["agent_roleplay_comments_share"], interests=interests
+            ),
+            max_consecutive_auto_reply=1,
+        )
+
+        u2 = AssistantAgent(
+            name=f"Handler",
+            llm_config=fresh_config,
+            system_message=self.__effify(self.prompts["handler_instructions"]),
+            max_consecutive_auto_reply=self._handler_auto_reply_turns(),
+        )
+
+        share_prompt = self.__effify(
+            self.prompts[style_prompt_key],
+            article=article,
+            article_title=article_title,
+            article_summary=article_summary,
+            post_text=post_text,
+        )
+        u2.initiate_chat(
+            u1,
+            message=share_prompt,
+            silent=True,
+            max_turns=1,
+        )
+
+        post_text = self._extract_generated_chat_content(
+            u2, u1, prompt_hint=share_prompt, skip_emotion_like=True
+        )
+
+        post_text = (
+            post_text.split(":")[-1]
+            .split("-")[-1]
+            .replace("@ ", "")
+            .replace("  ", " ")
+            .replace(". ", ".")
+            .replace(" ,", ",")
+            .replace("[", "")
+            .replace("]", "")
+            .replace("@,", "")
+        )
+        post_text = post_text.replace(f"@{self.name}", "")
+        if not self._is_generated_text_usable(post_text):
+            return None
+
+        emotion_eval = self._extract_optional_emotion_eval(u2, u1)
+
+        # Strip reproduced article content from LLM output
+        post_text = self._strip_reproduced_article_content(post_text, article_summary)
+        # Avoid markdown emphasis causing bold rendering in the UI.
+        post_text = post_text.replace("*", "")
+
+        hashtags = self.__extract_components(post_text, c_type="hashtags")
+        mentions = self.__extract_components(post_text, c_type="mentions")
+
+        st = json.dumps(
+            {
+                "user_id": self.user_id,
+                "post_id": post_id,
+                "text": post_text.replace('"', ""),
+                "emotions": emotion_eval,
+                "hashtags": hashtags,
+                "mentions": mentions,
+                "tid": tid,
+                **federation.share_fields(
+                    self.user_id,
+                    post_text,
+                    self._crosspost_adapt,
+                    self._crosspost_decider(),
+                    tid,
+                    {"action": "share", "content": f"{article_title}\n{article_summary}".strip()},
+                ),
+            }
+        )
+
+        headers = {"Content-Type": "application/x-www-form-urlencoded"}
+
+        api_url = f"{self.base_url}/share"
+        post(f"{api_url}", headers=headers, data=st)
+        self._record_writing_action()
 
     def _init_memory_config(self, config: dict):
         agents_cfg = {}

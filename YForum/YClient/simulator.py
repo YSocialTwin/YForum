@@ -93,9 +93,7 @@ class Simulator:
             num_slots=self.num_slots,
         )
         if self.llm:
-            self.lifecycle.agent_factory = lambda profile, recsys: LLMClientAgent(
-                profile, recsys, self.config, self.prompts
-            )
+            self.lifecycle.agent_factory = self._make_llm_agent
         self.roster: List[ClientAgent] = []
         self.used_names: set = set()
         self.daily_active: Dict[str, None] = {}
@@ -157,6 +155,7 @@ class Simulator:
     def setup(self, resume: Optional[bool] = None) -> None:
         """Register the topics and build the population: from the roster file when resuming, else from the config."""
         round_id = self.current_round_id()
+        self.setup_content()
         topics = self.config.get("agents", {}).get("interests") or []
         if topics:
             self.link.call("set_interests", list(topics))
@@ -171,6 +170,20 @@ class Simulator:
             self.logger.info(f"[{self.client_id}] registered {len(self.roster)} agents")
         self.used_names = {a.name for a in self.roster}
 
+    def _make_llm_agent(self, profile, recsys):
+        """A news page for an account with ``is_page`` (when the experiment runs pages), else a regular agent."""
+        if getattr(profile, "is_page", 0):
+            from YForum.YClient.llm_agent.page_agent import PageClientAgent
+
+            return PageClientAgent(profile, recsys, self.config, self.prompts)
+        return LLMClientAgent(profile, recsys, self.config, self.prompts)
+
+    def setup_content(self) -> bool:
+        """The content store and its feeds (F10), when the action mix has news or images."""
+        from YForum.YClient.news_feeds.feed_service import setup_content
+
+        return setup_content(self.config, self.base_path, self.logger)
+
     def _initial_population(self, round_id: str) -> List[ClientAgent]:
         population = self.config.get("population", {})
         rng = self.rng_for(0, 0, "population")
@@ -181,7 +194,12 @@ class Simulator:
         file = population.get("file")
         if file:
             path = Path(file) if Path(file).is_absolute() else self.base_path / file
-            profiles, generation = load_population(path, population.get("format", "auto"), owner)
+            profiles, generation = load_population(
+                path,
+                population.get("format", "auto"),
+                owner,
+                include_pages=bool((self.config.get("news", {}) or {}).get("pages", False)),
+            )
             used = {p.name for p in profiles}
             profiles += generate_from_config(generation, self.config, rng, used, owner)
         else:

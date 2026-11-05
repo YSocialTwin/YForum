@@ -97,15 +97,18 @@ class NewsService:
 
         article = self.news.article_by_link(link, website_id)
         if article is None:
-            article_id = self.news.create_article(
-                dict(
-                    title=title,
-                    summary=summary,
-                    link=link,
-                    website_id=website_id,
-                    fetched_on=fetched_on,
-                )
+            values = dict(
+                title=title,
+                summary=summary,
+                link=link,
+                website_id=website_id,
+                fetched_on=fetched_on,
             )
+            hint = data.get("article_id")
+            if is_id(hint) and self.news.get_article(hint) is None:
+                # the batched client answers the article id before the server has written it: it names the id (DV-17)
+                values["id"] = hint
+            article_id = self.news.create_article(values)
         else:
             article_id = article["id"]
 

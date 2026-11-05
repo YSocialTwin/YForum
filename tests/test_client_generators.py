@@ -163,12 +163,19 @@ def test_secondary_follow_adds_follow_actions_when_the_probability_is_set():
 
 
 @pytest.mark.parametrize("action", ["share_link", "share_image", "image", "share"])
-def test_news_image_and_share_are_inert_and_draw_no_random_number(action):
+def test_news_image_and_share_produce_nothing_without_content_and_draw_no_random_number(
+    action, monkeypatch
+):
+    """With no content store (and SHARE off) the F10 generators skip; they never draw from the step's random stream."""
+    from YForum.YClient import content_store
+
+    monkeypatch.setattr(content_store, "session", None)
+    monkeypatch.setattr(content_store, "engine", None)
     link = StubLink()
     ctx = make_context(link)
     state = ctx.rng.getstate()
     result = ActionGeneratorFactory(ctx).get_generator(action).generate(make_agent())
-    assert result.actions == [] and "inert" in result.skipped or "disabled" in result.skipped
+    assert result.actions == [] and result.skipped
     assert link.calls == [] and ctx.rng.getstate() == state
 
 

@@ -28,6 +28,9 @@ import uuid
 import numpy as np
 
 from YForum import prompt_store
+from YForum.YClient import content_store
+from YForum.YClient.content_store import ImagePosts
+from YForum.YClient.annotator import Annotator
 from YForum.hashtag_text import HASHTAG_PATTERN
 from YForum import protocol_tokens
 from YForum.YClient.llm.direct import AssistantAgent
@@ -251,6 +254,21 @@ METHODS = [
     "_memory_reply_references_recalled_item_legacy",
     "_summarize_agent_for_follow_back",
     "_should_reciprocate_follow_event",
+    # news, images and shared posts (F10): the content store and the feeds are the client's (news_feeds), the writes go
+    # through the shim (``/news``, ``/image_post``, ``/comment_image`` and ``/share`` are actions of the batch)
+    "select_news",
+    "select_link",
+    "select_standalone_image",
+    "select_image",
+    "_annotate_image_if_needed",
+    "_caption_leaks_description",
+    "_strip_reproduced_article_content",
+    "_AGENT__get_article",
+    "_select_share_style",
+    "share_link",
+    "share_image",
+    "comment_image",
+    "share",
 ]
 
 # module-level constants of the reference that the copied methods use
@@ -308,6 +326,21 @@ ID_PATTERNS = [
 
 # a comparison that only makes sense for integer ids: "a real parent" is anything but the root sentinels
 LITERAL_PATCHES = [
+    # F10: ``select_link`` imports ``logging`` inside two ``except`` blocks, which makes the name local to the whole method:
+    # its first use (the missing content store) raises UnboundLocalError in the reference. The module imports logging.
+    (
+        "                # Handle schema mismatch - Y_Web database doesn't have remote_article_id column\n                import logging\n",
+        "                # Handle schema mismatch - Y_Web database doesn't have remote_article_id column\n",
+    ),
+    (
+        "            # Handle schema mismatch - Y_Web database doesn't have remote_article_id column\n            import logging\n",
+        "            # Handle schema mismatch - Y_Web database doesn't have remote_article_id column\n",
+    ),
+    # F10: the feed reader is the client's (YForum.YClient.news_feeds)
+    (
+        "from y_client.news_feeds.feed_reader import News",
+        "from YForum.YClient.news_feeds.feed_reader import News",
+    ),
     (
         "int(ct) if ct is not None and int(ct) > 0 else None",
         'ct if ct is not None and ct not in ("-1", -1, 0, "0", "") else None',
@@ -336,13 +369,87 @@ LITERAL_PATCHES = [
 ]
 
 
+# the id of an article that the server answers (a UUID string in YForum, D-1), read as an integer by the reference
+ARTICLE_ID_ANSWER = re.compile(
+    r'\bint\(\s*(json\.loads\(res\.__dict__\["_content"\]\.decode\("utf-8"\)\)\s*\[\s*"article_id"\s*\])\s*\)'
+)
+
+
 def use_ids(source: str) -> str:
     """``int(<an id>)`` becomes ``_pid(<an id>)``: ids are UUID strings in YForum (D-1)."""
     for old, new in LITERAL_PATCHES:
         source = source.replace(old, new)
+    source = ARTICLE_ID_ANSWER.sub(r"_pid(\1)", source)
     for pattern in ID_PATTERNS:
         source = re.sub(r"\bint\((" + pattern + r")\)", r"_pid(\1)", source)
     return source
+
+
+PAGE_IMPORTS = """import copy
+import json
+import re
+
+import numpy as np
+
+from YForum import prompt_store
+from YForum.hashtag_text import HASHTAG_PATTERN
+from YForum.YClient import content_store
+from YForum.YClient.llm.direct import AssistantAgent
+from YForum.YClient.llm_agent.http_shim import post
+from YForum.YClient.news_feeds.feed_reader import NewsFeed
+
+
+def log_execution_time(func):
+    return func
+"""
+
+# the methods of the news page of the reference (``PageAgent``): a page only posts news, it neither comments nor replies
+PAGE_METHODS = [
+    "__get_fresh_llm_config",
+    "select_action",
+    "select_news",
+    "comment",
+    "reply",
+    "news",
+    "__effify",
+    "__extract_components",
+    "__strip_reproduced_content",
+]
+
+
+def write_page_methods(reference_client: Path, out: Path) -> None:
+    """Writes ``page_methods.py``: the methods of ``PageAgent`` copied verbatim (F10)."""
+    source_path = reference_client / "y_client" / "classes" / "page_agent.py"
+    text = source_path.read_text(encoding="utf-8")
+    lines = text.splitlines()
+    tree = ast.parse(text)
+    cls = next(n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == "PageAgent")
+    found = {}
+    for node in cls.body:
+        if isinstance(node, ast.FunctionDef):
+            start = min([node.lineno] + [d.lineno for d in node.decorator_list]) - 1
+            found[node.name] = "\n".join(lines[start : node.end_lineno])
+    missing = [m for m in PAGE_METHODS if m not in found]
+    if missing:
+        raise SystemExit(f"not found in the reference page agent: {missing}")
+    digest = hashlib.sha256(source_path.read_bytes()).hexdigest()
+    header = (
+        "# Provenance: copied from YClientReddit y_client/classes/page_agent.py (commit 7339e56).\n"
+        "# Changes: only the methods listed in tools/extract_llm_agent.py (PAGE_METHODS), verbatim, inside a mixin named PageAgent so that private names mangle as in the reference; the imports are YForum's (the model classes are the direct ones, F6; the server calls go through the shim); formatted with isort and black;\n"
+        "# written by tools/extract_llm_agent.py, do not edit by hand.\n"
+        f'"""News page methods of the reference (source sha256 {digest}). See tools/extract_llm_agent.py."""\n\n'
+    )
+    body = "\n\n".join(found[m] for m in PAGE_METHODS)
+    cls_head = (
+        "class PageAgent:\n"
+        '    """Name kept so that private names (``__effify``) mangle as in the reference (``_PageAgent__effify``)."""\n\n'
+    )
+    out.write_text(
+        header + PAGE_IMPORTS + "\n\n" + cls_head + body + "\n", encoding="utf-8"
+    )
+    subprocess.run([sys.executable, "-m", "isort", "-q", str(out)], check=True)
+    subprocess.run([sys.executable, "-m", "black", "-q", "-l", "100", str(out)], check=True)
+    print(f"{len(PAGE_METHODS)} page methods written to {out}")
 
 
 def main(argv=None) -> int:
@@ -429,6 +536,7 @@ def main(argv=None) -> int:
     subprocess.run([sys.executable, "-m", "isort", "-q", args.out], check=True)
     subprocess.run([sys.executable, "-m", "black", "-q", "-l", "100", args.out], check=True)
     print(f"{len(sources)} methods written to {args.out}")
+    write_page_methods(Path(args.reference_client), Path(args.out).parent / "page_methods.py")
     return 0
 
 

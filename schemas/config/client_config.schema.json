@@ -1371,6 +1371,46 @@
         }
       },
       "x-no-default": true
+    },
+    "news": {
+      "type": "object",
+      "additionalProperties": false,
+      "x-no-default": true,
+      "description": "News and images (F10): where the client reads the feeds that fill its content store. No default is filled in: an absent key means the files of the experiment folder (rss_feeds.json, image_feeds.json) are read when the action mix has news or images.",
+      "properties": {
+        "feeds_file": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON file of RSS feeds (null: rss_feeds.json of the experiment folder, if present).",
+          "x-no-default": true
+        },
+        "urls_file": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Text file with one article URL per line, read instead of the feeds (reference: --news_source urls).",
+          "x-no-default": true
+        },
+        "max_urls": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "URLs drawn at random from urls_file (reference: --max_urls).",
+          "x-no-default": true
+        },
+        "image_feeds": {
+          "type": "boolean",
+          "description": "Fill the image posts from image_feeds.json of the experiment folder when the table is empty.",
+          "x-no-default": true
+        },
+        "pages": {
+          "type": "boolean",
+          "description": "Run the accounts of the population file with is_page 1 as news pages that post the articles of their feed (the forum client of the reference skips them).",
+          "x-no-default": true
+        }
+      }
     }
   }
 }

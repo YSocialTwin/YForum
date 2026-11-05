@@ -6,8 +6,8 @@ count in the attention window. Where the reference makes an HTTP call whose answ
 (the thread, the post text, the sentiment) the generator makes no call. The interest updates the reference client
 sends after a post, a comment and a reaction (``/set_user_interests``) become a ``SET_INTERESTS`` action.
 
-News, images and shared posts need parts of the server that arrive in F8 and F10. Their generators exist, answer
-that they are inert and produce nothing, which is what the reference does when it has no feed or image to offer.
+News, images and shared posts (``share_link``, ``share_image``, ``image``, ``share``) are in ``generators/news.py``
+(F10); they were inert here until the server had news and image posts.
 """
 
 import hashlib
@@ -17,6 +17,12 @@ from typing import Any, Dict, List, Optional, Tuple
 from YForum.YClient.agent import ClientAgent
 from YForum.YClient.classes.ray_models import ActionDTO
 from YForum.YClient.generators.base import BaseGenerator, GeneratorResult
+from YForum.YClient.generators.news import (
+    ImageGenerator,
+    ShareGenerator,
+    ShareImageGenerator,
+    ShareLinkGenerator,
+)
 from YForum.YClient.topic_sampling_random import pick_topic_index
 
 POST_TEXT = "sample post"
@@ -279,37 +285,6 @@ class ReplyGenerator(RuleBasedGenerator):
         if not post_id:
             return GeneratorResult(skipped="no mention")
         return GeneratorResult(self.comment_actions(agent, post_id))
-
-
-class InertGenerator(BaseGenerator):
-    """A generator whose action needs a part of the server that is not there yet (F8 and F10)."""
-
-    reason = ""
-
-    def generate(self, agent: ClientAgent) -> GeneratorResult:
-        return GeneratorResult(skipped=self.reason)
-
-
-class ShareLinkGenerator(InertGenerator):
-    action = "share_link"
-    reason = "inert until F8: the server has no news (articles and websites)"
-
-
-class ShareImageGenerator(InertGenerator):
-    action = "share_image"
-    reason = "inert until F10: the server has no image posts"
-
-
-class ImageGenerator(InertGenerator):
-    action = "image"
-    reason = "inert until F10: the server has no images"
-
-
-class ShareGenerator(InertGenerator):
-    """SHARE is off unless the experiment opens it (federation); the server has no processor for it yet."""
-
-    action = "share"
-    reason = "disabled: reposting is off in the forum (the reference filters it unless federation allows it)"
 
 
 DEFAULT_GENERATORS: Dict[str, type] = {

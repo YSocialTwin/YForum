@@ -16,12 +16,6 @@ from typing import Any, Callable, List, Optional
 
 from YForum.YClient.agent import ClientAgent
 from YForum.YClient.generators.base import BaseGenerator, GeneratorResult
-from YForum.YClient.generators.rule_based import (
-    ImageGenerator,
-    ShareGenerator,
-    ShareImageGenerator,
-    ShareLinkGenerator,
-)
 from YForum.YClient.llm_agent import http_shim
 from YForum.YClient.llm_agent.reference_methods import _pid
 
@@ -225,6 +219,74 @@ class LLMCastGenerator(LLMGenerator):
         return self.run(agent, call)
 
 
+class LLMShareLinkGenerator(LLMGenerator):
+    """``SHARE_LINK`` (and ``NEWS``): an article that matches the interests of the agent, shared with a comment."""
+
+    action = "share_link"
+
+    def generate(self, agent) -> GeneratorResult:
+        tid = self.context.clock
+
+        def call():
+            article, website = agent.select_link(tid=tid)
+            if article and website and not isinstance(article, str):
+                agent.share_link(tid=tid, article=article, website=website)
+
+        return self.run(agent, call)
+
+
+class LLMShareImageGenerator(LLMGenerator):
+    """``SHARE_IMAGE``: an unused standalone image, shared with a caption that does not copy its description."""
+
+    action = "share_image"
+
+    def generate(self, agent) -> GeneratorResult:
+        tid = self.context.clock
+
+        def call():
+            image_post = agent.select_standalone_image(tid=tid)
+            if image_post:
+                agent.share_image(tid=tid, image_post=image_post)
+
+        return self.run(agent, call)
+
+
+class LLMImageGenerator(LLMGenerator):
+    """``IMAGE``: a comment on an image of the store."""
+
+    action = "image"
+
+    def generate(self, agent) -> GeneratorResult:
+        tid = self.context.clock
+
+        def call():
+            image, article_id = agent.select_image(tid=tid)
+            if image is not None:
+                agent.comment_image(image, tid=tid, article_id=article_id)
+
+        return self.run(agent, call)
+
+
+class LLMShareGenerator(LLMGenerator):
+    """``SHARE``: off unless the experiment opens it (the reference asks the federation)."""
+
+    action = "share"
+
+    def generate(self, agent) -> GeneratorResult:
+        ctx = self.context
+        if not ctx.share_enabled:
+            return GeneratorResult(skipped="disabled: reposting is off in the forum")
+        tid = ctx.clock
+
+        def call():
+            candidates = json.loads(agent.read(article=True))
+            if len(candidates) > 0:
+                selected = self.pick_one(json.dumps(candidates))
+                agent.share(_pid(selected), tid=tid)
+
+        return self.run(agent, call)
+
+
 LLM_GENERATORS = {
     cls.action: cls
     for cls in (
@@ -236,10 +298,9 @@ LLM_GENERATORS = {
         LLMReadGenerator,
         LLMFollowGenerator,
         LLMCastGenerator,
-        # news, images and reposts: nothing to offer until F8/F10, as the reference without a feed or image
-        ShareLinkGenerator,
-        ShareImageGenerator,
-        ImageGenerator,
-        ShareGenerator,
+        LLMShareLinkGenerator,
+        LLMShareImageGenerator,
+        LLMImageGenerator,
+        LLMShareGenerator,
     )
 }

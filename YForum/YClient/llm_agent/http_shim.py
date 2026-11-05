@@ -9,14 +9,17 @@ call has to exist with the same shape. Here:
 * a **write** route (``/post``, ``/comment``, ``/reaction``, ``/follow``, ``/report``, ``/set_user_interests``,
   ``/cast_preference``) does not reach the server: it appends an ``ActionDTO`` to the list the generator returns, and the
   round executor sends the batch (the same path as the rule-based agent, so ``apply_actions`` stays the only writer);
-* a route the server does not have yet (news: F8) answers 404 with an empty list, which the
-  reference code treats as "nothing there".
+* a route the server does not have answers 404 with an empty list, which the reference code treats as "nothing
+  there";
+* ``/news`` answers the id of the article before the server has written it: the id is derived from the feed and the
+  link (``article_id_for``) and travels in the action, so the server names the article with it (F10, DV-17).
 
 One generator call at a time is bound (``bind``): the client is single-threaded inside an actor.
 """
 
 import json
 import random
+import uuid
 from contextlib import contextmanager
 from typing import Any, Dict, List, Optional
 
@@ -101,6 +104,14 @@ MEMORY_WRITE_ROUTES = (
 )
 
 
+ARTICLE_NAMESPACE = uuid.UUID("0b2f6a0e-3d1b-5a51-9a36-6f0e2f4c7a10")
+
+
+def article_id_for(rss: Any, link: Any) -> str:
+    """The id an article gets on the server: derived from its feed and link, so the batched client can name it."""
+    return str(uuid.uuid5(ARTICLE_NAMESPACE, f"{rss}|{link}"))
+
+
 def _dto(action_type: str, **payload: Any) -> ActionDTO:
     return ActionDTO(agent_id=current().agent.user_id, action_type=action_type, payload=payload)
 
@@ -179,6 +190,19 @@ def _write(route: str, body: Dict[str, Any]) -> Optional[Response]:
     if route == "churn":
         binding.actions.append(_dto("CHURN"))
         return Response({"status": 200})
+    if route == "news":
+        article_id = article_id_for(body.get("rss"), body.get("link"))
+        binding.actions.append(_dto("NEWS", **{**body, "article_id": article_id}))
+        return Response({"status": 200, "article_id": article_id})
+    if route == "image_post":
+        binding.actions.append(_dto("IMAGE_POST", **body))
+        return Response({"status": 200})
+    if route == "comment_image":
+        binding.actions.append(_dto("COMMENT_IMAGE", **body))
+        return Response({"status": 200})
+    if route == "share":
+        binding.actions.append(_dto("SHARE", **body))
+        return Response({"status": 200})
     if route == "cast_preference":
         binding.actions.append(
             _dto(
@@ -204,6 +228,10 @@ WRITE_ROUTES = (
     "set_stress_reward_variations",
     "churn",
     "log/agent_decision",
+    "news",
+    "image_post",
+    "comment_image",
+    "share",
 ) + MEMORY_WRITE_ROUTES
 
 

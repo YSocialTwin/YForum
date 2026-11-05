@@ -81,6 +81,11 @@
       },
       "uniqueItems": true
     },
+    "share_enabled": {
+      "type": "boolean",
+      "description": "Sharing of existing posts (the route /share, reference: app.config share_enabled or the federation): off in the forum unless the experiment opens it. No default is filled in: an absent key means off.",
+      "x-no-default": true
+    },
     "perspective_api": {
       "type": [
         "string",

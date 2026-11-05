@@ -263,17 +263,20 @@ def detect_format(data: Any) -> str:
 
 
 def load_population(
-    path: Path, fmt: str = "auto", owner: str = "admin"
+    path: Path, fmt: str = "auto", owner: str = "admin", include_pages: bool = False
 ) -> Tuple[List[AgentProfile], Dict[str, Any]]:
     """The agents of a population file and its ``generation_config`` (empty when it has none).
 
-    Pages (``is_page`` 1) are skipped: in the forum the regular agents share links (as the reference client does).
+    Pages (``is_page`` 1) are skipped unless ``include_pages`` (``news.pages``): in the forum the regular agents share
+    links (as the reference client does), and a page only posts the news of its feed (F10).
     """
     data = json.loads(Path(path).read_text(encoding="utf-8"))
     fmt = detect_format(data) if fmt == "auto" else fmt
     entries = data.get("agents", []) if isinstance(data, dict) else list(data)
     build = _profile_from_standalone if fmt == "standalone" else _profile_from_yweb
-    profiles = [build(a, owner) for a in entries if int(a.get("is_page", 0) or 0) != 1]
+    profiles = [
+        build(a, owner) for a in entries if include_pages or int(a.get("is_page", 0) or 0) != 1
+    ]
     generation = data.get("generation_config", {}) if isinstance(data, dict) else {}
     return profiles, generation
 

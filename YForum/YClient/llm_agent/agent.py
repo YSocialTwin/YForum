@@ -322,29 +322,6 @@ class LLMClientAgent(ClientAgent, ReferenceMethods):
             agents_cfg["memory_run_id"] = f"yforum-{name}-{config.get('seed', 0)}"
         return {**config, "agents": agents_cfg}
 
-    # ---- news, images and reposts: no feed and no image to offer until F8/F10 (the reference answers the same) --
-
-    def select_link(self, tid):
-        return None, None
-
-    def select_standalone_image(self, tid):
-        return None
-
-    def select_image(self, tid):
-        return None, None
-
-    def share_link(self, tid, article, website):
-        return None
-
-    def share_image(self, tid, image_post):
-        return None
-
-    def comment_image(self, image, tid, article_id=None):
-        return None
-
-    def share(self, post_id, tid):
-        return None
-
     # ---- the generator calls ----------------------------------------------------------------------------------
 
     @staticmethod

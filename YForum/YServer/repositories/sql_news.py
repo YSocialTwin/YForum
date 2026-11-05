@@ -42,7 +42,7 @@ class SQLNewsRepository(SQLRepository):
             return row_dict(row) if row is not None else None
 
     def create_article(self, values: Dict[str, Any]) -> str:
-        article_id = new_id_for("articles")
+        article_id = values.pop("id", None) or new_id_for("articles")
         with self.session() as session:
             session.add(Articles(id=article_id, **values))
         return article_id
