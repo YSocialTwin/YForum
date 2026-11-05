@@ -7,7 +7,8 @@
 # an OpenAI-compatible endpoint (e.g. a local Ollama or vLLM): then both stacks run against that model. A pilot with the
 # stub proves that the run completes without errors; it is NOT material for the blind reading (the reference stub does not
 # answer the thread-browse prompt, so its threads are poorer by construction): only a run with a real model is.
-# YF_G6_STATE=<folder> makes the steps resumable (as G5); YF_G6_RUNS keeps the runs; YF_G6_TIMEOUT is the seconds a
+# YF_G6_STATE=<folder> makes the steps resumable (as G5): only PASS rows are resumed, failed steps run again
+# (YF_GATE_KEEP_FAILED=1 keeps them, for debugging); YF_G6_RUNS keeps the runs; YF_G6_TIMEOUT is the seconds a
 # day of the pilot may take (default 150; raise it with a real model).
 state="${YF_G6_STATE:-}"; [ -z "$state" ] || mkdir -p "$state"
 runs="${YF_G6_RUNS:-${state:+$state/runs}}"; runs="${runs:-$work/runs}"; mkdir -p "$runs"
@@ -21,6 +22,14 @@ else
 fi
 rcheck() {
   local name="$1"
+  # only PASS rows are resumed: a failed step runs again (YF_GATE_KEEP_FAILED=1 keeps it, for debugging)
+  if [ -n "$state" ] && [ -f "$state/$name.fail" ] && [ "${YF_GATE_KEEP_FAILED:-0}" != 1 ]; then
+    rm -f "$state/$name.row" "$state/$name.log" "$state/$name.fail" "$state/$name.ev"
+  fi
+  # a passed row is resumed only for the same commit (a row of an older commit is stale and runs again)
+  if [ -n "$state" ] && [ -f "$state/$name.row" ] && [ "$(cat "$state/$name.commit" 2>/dev/null)" != "$commit$dirty" ]; then
+    rm -f "$state/$name.row" "$state/$name.log" "$state/$name.fail" "$state/$name.ev"
+  fi
   if [ -n "$state" ] && [ -f "$state/$name.row" ]; then
     cat "$state/$name.row" >> "$rows"; cp "$state/$name.log" "$work/$name.log" 2>/dev/null || true
     if [ -f "$state/$name.fail" ]; then nogo=1; cat "$state/$name.ev" >> "$evidence"; fi
@@ -29,6 +38,7 @@ rcheck() {
   local rows_before evidence_before; rows_before="$(wc -l < "$rows")"; evidence_before="$(wc -c < "$evidence")"
   check "$@"
   if [ -n "$state" ]; then
+    echo "$commit$dirty" > "$state/$name.commit"
     tail -n +"$((rows_before + 1))" "$rows" > "$state/$name.row"; cp "$work/$name.log" "$state/$name.log" 2>/dev/null || true
     if tail -1 "$state/$name.row" | grep -q '| FAIL |'; then
       : > "$state/$name.fail"; tail -c +"$((evidence_before + 1))" "$evidence" > "$state/$name.ev"
