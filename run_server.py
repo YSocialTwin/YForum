@@ -40,7 +40,18 @@ def build_server_simulation_config(config: dict) -> dict:
         "logging": dict(config.get("logging", {})),
     }
     # forum keys (F2) are passed on when the configuration has them (a validated one always does)
-    for key in ("redis", "reset_db", "modules", "perspective_api", "experiment_name"):
+    for key in (
+        "redis",
+        "reset_db",
+        "modules",
+        "perspective_api",
+        "experiment_name",
+        "sentiment_annotation",
+        "emotion_annotation",
+        "toxicity_annotation",
+        "annotation_workers",
+        "annotation_queue",
+    ):
         if key in config:
             result[key] = json.loads(json.dumps(config[key]))
     return result

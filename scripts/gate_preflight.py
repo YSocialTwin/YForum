@@ -44,6 +44,15 @@ FULL = {
 }
 
 
+# packages a gate can run without, but whose absence keeps it open (the check that needs them is SKIPPED)
+OPTIONAL = {
+    "G7": {
+        "detoxify": "detoxify (pulls torch and transformers; the model weights are downloaded on first use)",
+        "torch": "torch",
+    }
+}
+
+
 def missing_modules(modules):
     missing = []
     for module, package in modules.items():
@@ -100,6 +109,13 @@ def main(argv=None) -> int:
             reason = check_endpoint(url, model)
             if reason:
                 problems.append(reason)
+    optional = missing_modules({m: m for m in OPTIONAL.get(gate, {})})
+    for item in optional:
+        name = item.split(" ")[0]
+        print(
+            f"[preflight] optional for {gate}, required for a passing {gate}: {name} is missing: "
+            f"{OPTIONAL[gate][name]}; without it that check is SKIPPED and the gate stays open"
+        )
     commit, changed = git_state()
     print(
         f"[preflight] {gate}: python {sys.version.split()[0]} at {sys.executable}; commit {commit}; "

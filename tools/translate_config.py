@@ -141,6 +141,16 @@ NEW: List[Tuple[str, str, str]] = [
         "database backend (SQLite or PostgreSQL); the reference takes it from environment/paths",
     ),
     ("server", "redis.*", "optional Redis, as in YSimulator"),
+    (
+        "server",
+        "*_annotation",
+        "annotation switches (F7): the reference reads them from the experiment file in wsgi.py (app.config) although its shipped exp_config.json does not list them; all false by default",
+    ),
+    (
+        "server",
+        "annotation_*",
+        "annotation pool (F7): worker threads and bounded queue of the toxicity scoring; the reference scores inside the request",
+    ),
     ("server", "logging.*", "log files of the server"),
     ("client", "client_name", "name of the client process (prefix of its logs)"),
     (

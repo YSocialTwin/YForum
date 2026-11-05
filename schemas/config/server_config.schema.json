@@ -239,6 +239,33 @@
           "description": "Write _server.log, one JSON line per server request."
         }
       }
+    },
+    "sentiment_annotation": {
+      "type": "boolean",
+      "default": false,
+      "description": "Write VADER sentiment rows (post_sentiment) for posts and comments (reference: sentiment_annotation read by wsgi.py)."
+    },
+    "emotion_annotation": {
+      "type": "boolean",
+      "default": false,
+      "description": "Write the emotion labels sent by the client (post_emotions) (reference: emotion_annotation)."
+    },
+    "toxicity_annotation": {
+      "type": "boolean",
+      "default": false,
+      "description": "Score the toxicity of posts and comments with Detoxify or the Perspective API (post_toxicity); without the package a text simply has no row (reference: toxicity_annotation)."
+    },
+    "annotation_workers": {
+      "type": "integer",
+      "default": 2,
+      "minimum": 0,
+      "description": "Worker threads of the toxicity pool; 0 scores inside the request, as the reference does. The model is loaded once per process."
+    },
+    "annotation_queue": {
+      "type": "integer",
+      "default": 64,
+      "minimum": 1,
+      "description": "Texts in flight in the toxicity pool before submit writes the oldest results (back-pressure)."
     }
   }
 }

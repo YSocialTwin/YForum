@@ -49,6 +49,11 @@ def prepare(out: Path, args) -> dict:
         "simulation": {"num_slots_per_day": 24},
         "logging": {"enable_console_log": False},
     }
+    if getattr(
+        args, "annotations", False
+    ):  # F7: the annotation flags of the reference server (wsgi.py), sentiment and emotions
+        server.update(sentiment_annotation=True, emotion_annotation=True)
+        server["toxicity_annotation"] = bool(getattr(args, "toxicity", False))
     (out / "server_config.json").write_text(json.dumps(server, indent=2))
     per_client = [
         args.agents // args.clients + (1 if i < args.agents % args.clients else 0)
@@ -70,7 +75,9 @@ def prepare(out: Path, args) -> dict:
         }
         if args.llm_model:  # pilot of F6: language-model agents (docs/pilot.md)
             client["agents"]["llm_agents"] = [args.llm_model]
-            client["simulation"]["emotion_annotation"] = False
+            client["simulation"]["emotion_annotation"] = bool(
+                getattr(args, "client_emotions", False)
+            )
             client["llm"] = {"backend": args.llm_backend}
             if args.llm_url:
                 client["servers"] = {"llm": args.llm_url}
@@ -250,6 +257,19 @@ def main(argv=None) -> int:
     )
     parser.add_argument(
         "--llm-model", help="language-model agents of this model (omit: rule-based agents)"
+    )
+    parser.add_argument(
+        "--annotations",
+        action="store_true",
+        help="server: sentiment and emotion annotation on (F7)",
+    )
+    parser.add_argument(
+        "--toxicity", action="store_true", help="with --annotations: toxicity too (needs detoxify)"
+    )
+    parser.add_argument(
+        "--client-emotions",
+        action="store_true",
+        help="LLM agents annotate the emotions of their texts (a second model call per text)",
     )
     parser.add_argument("--llm-backend", choices=["compat", "stub"], default="compat")
     parser.add_argument(
