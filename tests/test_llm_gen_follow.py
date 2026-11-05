@@ -17,13 +17,23 @@ def _restore_backend():
 
 @pytest.fixture(scope="module")
 def run(tmp_path_factory):
-    return world(tmp_path_factory.mktemp("follow"), agents=60)
+    return world(tmp_path_factory.mktemp("follow"), agents=90, days=2)
+
+
+def with_suggestions(run):
+    """The first agent of the roster that the follow recommender has candidates for (depends on what the run wrote)."""
+    for agent in run.simulator.roster:
+        suggestions = run.link.call(
+            "follow_suggestions", agent.follow_rec_sys.request(agent.user_id)
+        )
+        if suggestions and "status" not in suggestions:
+            return agent, suggestions
+    raise AssertionError("no agent has follow suggestions in this world")
 
 
 def test_the_agent_follows_a_suggested_user_without_calling_the_model(run):
     recorder = stub()
-    agent = run.simulator.roster[2]
-    suggestions = run.link.call("follow_suggestions", agent.follow_rec_sys.request(agent.user_id))
+    agent, suggestions = with_suggestions(run)
     assert suggestions and "status" not in suggestions
     result = LLMFollowGenerator(step_context(run)).generate(agent)
     assert [a.action_type for a in result.actions][:1] == ["FOLLOW"]
@@ -34,8 +44,7 @@ def test_the_agent_follows_a_suggested_user_without_calling_the_model(run):
 
 def test_the_draw_follows_the_suggestion_weights(run):
     stub()
-    agent = run.simulator.roster[2]
-    suggestions = run.link.call("follow_suggestions", agent.follow_rec_sys.request(agent.user_id))
+    agent, suggestions = with_suggestions(run)
     counts = {}
     for seed in range(300):
         result = LLMFollowGenerator(step_context(run, seed=seed)).generate(agent)

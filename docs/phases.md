@@ -13,7 +13,7 @@ i gate "persona" aspettano il go esplicito, quelli "automatico" proseguono se tu
 | F4 | Recommender di contenuti e di follow | G4 (automatico) | fatta |
 | F5 | Client, popolazione, scheduler, agenti rule-based | G5 (automatico) | fatta |
 | F6 | Livello LLM, prompt, agenti LLM | G6 (persona) | fatta |
-| F7 | Annotazioni | G7 (automatico) | da fare |
+| F7 | Annotazioni | G7 (automatico) | in corso |
 | F8 | Interessi, opinion dynamics, stress/reward, churn, voting | G8 (automatico) | da fare |
 | F9 | Memoria degli agenti e log delle decisioni | G9 (automatico) | da fare |
 | F10 | Notizie (RSS) e immagini | G10 (automatico) | da fare |

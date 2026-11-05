@@ -14,6 +14,7 @@ path,tests
 /get_post,tests/test_post_service.py;tests/test_forum_content_contracts.py;tests/test_thread_properties.py;tests/test_concurrent_writers.py;tests/test_golden_replay.py
 /get_post_topics,tests/test_interest_service.py
 /get_post_topics_name,tests/test_interest_service.py
+/get_sentiment,tests/test_annotation_differential.py
 /get_thread_root,tests/test_post_service.py;tests/test_forum_content_contracts.py;tests/test_thread_properties.py;tests/test_concurrent_writers.py;tests/test_golden_replay.py
 /get_thread_tree,tests/test_post_service.py;tests/test_forum_content_contracts.py;tests/test_thread_properties.py;tests/test_concurrent_writers.py;tests/test_golden_replay.py
 /get_topics,tests/test_interest_service.py

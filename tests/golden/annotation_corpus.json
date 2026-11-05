@@ -1,0 +1,2403 @@
+{
+ "version": 1,
+ "emotions": [
+  "admiration",
+  "amusement",
+  "anger",
+  "annoyance",
+  "approval",
+  "caring",
+  "confusion",
+  "curiosity",
+  "desire",
+  "disappointment",
+  "disapproval",
+  "disgust",
+  "embarrassment",
+  "excitement",
+  "fear",
+  "gratitude",
+  "grief",
+  "joy",
+  "love",
+  "nervousness",
+  "optimism",
+  "pride",
+  "realization",
+  "relief",
+  "remorse",
+  "sadness",
+  "surprise",
+  "trust"
+ ],
+ "texts": [
+  {
+   "id": "en000",
+   "lang": "en",
+   "text": "@mario THANKS A LOT, THIS WAS VERY HELPFUL :) cc @chiara.rossi,"
+  },
+  {
+   "id": "en001",
+   "lang": "en",
+   "text": "@bob Why would anyone vote for that? Disgusting. #climate #AI #Sport_2 🙁"
+  },
+  {
+   "id": "en002",
+   "lang": "en",
+   "text": "Not sure about it, maybe it is fine. #musica #climate #a-b"
+  },
+  {
+   "id": "en003",
+   "lang": "en",
+   "text": "@luisa_88 The weather is nice, the prices are high #musica #climate #Sport_2 😂"
+  },
+  {
+   "id": "en004",
+   "lang": "en",
+   "text": "We must protect our children from this nonsense 😂"
+  },
+  {
+   "id": "en005",
+   "lang": "en",
+   "text": "@chiara.rossi What a wonderful day for the whole community #élections #città #Sport_2"
+  },
+  {
+   "id": "en006",
+   "lang": "en",
+   "text": "Never again. I'm done with this. (really)"
+  },
+  {
+   "id": "en007",
+   "lang": "en",
+   "text": "@luisa_88 LOVE IT!!! BEST THING EVER #ab #c’èdavvero #c'e 🙁"
+  },
+  {
+   "id": "en008",
+   "lang": "en",
+   "text": "Not sure about it, maybe it is fine. #c'e #AI #ab ❤️"
+  },
+  {
+   "id": "en009",
+   "lang": "en",
+   "text": "@bob Never again. I'm done with this. cc @Anna, 😂"
+  },
+  {
+   "id": "en010",
+   "lang": "en",
+   "text": "@chiara.rossi This idiot has no clue what he is talking about #climate #città (really)"
+  },
+  {
+   "id": "en011",
+   "lang": "en",
+   "text": "thanks a lot, this was very helpful :) #élections"
+  },
+  {
+   "id": "en012",
+   "lang": "en",
+   "text": "Not sure about it, maybe it is fine. #ab cc @x, ❤️"
+  },
+  {
+   "id": "en013",
+   "lang": "en",
+   "text": "@x The weather is nice, the prices are high #c'e #tech2024\n\nsecond line"
+  },
+  {
+   "id": "en014",
+   "lang": "en",
+   "text": "WHY WOULD ANYONE VOTE FOR THAT? DISGUSTING. 🙁"
+  },
+  {
+   "id": "en015",
+   "lang": "en",
+   "text": "so-so, nothing special\n\nsecond line"
+  },
+  {
+   "id": "en016",
+   "lang": "en",
+   "text": "Not sure about it, maybe it is fine. 😂"
+  },
+  {
+   "id": "en017",
+   "lang": "en",
+   "text": "He's not bad, he isn't great either #c'e #tech2024 #musica ?!"
+  },
+  {
+   "id": "en018",
+   "lang": "en",
+   "text": "@luisa_88 I can't stand it, absolutely awful!!! 🙁"
+  },
+  {
+   "id": "en019",
+   "lang": "en",
+   "text": "@Anna I really love this, it is great work! #a-b #élections cc @bob,   "
+  },
+  {
+   "id": "en020",
+   "lang": "en",
+   "text": "Why would anyone vote for that? Disgusting. #élections #c’èdavvero #politica"
+  },
+  {
+   "id": "en021",
+   "lang": "en",
+   "text": "@bob LOVE IT!!! BEST THING EVER #musica #musica #musica"
+  },
+  {
+   "id": "en022",
+   "lang": "en",
+   "text": "that is not good at all."
+  },
+  {
+   "id": "en023",
+   "lang": "en",
+   "text": "Thanks a lot, this was very helpful :) #climate #Climate #climate (really)"
+  },
+  {
+   "id": "en024",
+   "lang": "en",
+   "text": "@luisa_88 Never again. I'm done with this. 😂"
+  },
+  {
+   "id": "en025",
+   "lang": "en",
+   "text": "@mario Kind of bad, but I guess it could be worse #élections cc @bob,\n\nsecond line"
+  },
+  {
+   "id": "en026",
+   "lang": "en",
+   "text": "@x This idiot has no clue what he is talking about #c'e #Climate ❤️"
+  },
+  {
+   "id": "en027",
+   "lang": "en",
+   "text": "This idiot has no clue what he is talking about   "
+  },
+  {
+   "id": "en028",
+   "lang": "en",
+   "text": "WHY WOULD ANYONE VOTE FOR THAT? DISGUSTING.   "
+  },
+  {
+   "id": "en029",
+   "lang": "en",
+   "text": "so-so, nothing special (really)"
+  },
+  {
+   "id": "en030",
+   "lang": "en",
+   "text": "@chiara.rossi The meeting is scheduled for Tuesday at noon #caffè (really)"
+  },
+  {
+   "id": "en031",
+   "lang": "en",
+   "text": "I can't stand it, absolutely awful!!! #caffè #caffè #caffè ?!"
+  },
+  {
+   "id": "en032",
+   "lang": "en",
+   "text": "I can't stand it, absolutely awful!!!"
+  },
+  {
+   "id": "en033",
+   "lang": "en",
+   "text": "@x i really love this, it is great work! #ab (really)"
+  },
+  {
+   "id": "en034",
+   "lang": "en",
+   "text": "@mario LOVE IT!!! Best thing ever #c’èdavvero 🙁"
+  },
+  {
+   "id": "en035",
+   "lang": "en",
+   "text": "THANKS A LOT, THIS WAS VERY HELPFUL :)"
+  },
+  {
+   "id": "en036",
+   "lang": "en",
+   "text": "This idiot has no clue what he is talking about #caffè"
+  },
+  {
+   "id": "en037",
+   "lang": "en",
+   "text": "Great, another delay. Just what we needed. cc @x, (really)"
+  },
+  {
+   "id": "en038",
+   "lang": "en",
+   "text": "Not sure about it, maybe it is fine. #ab #musica cc @luisa_88, 😂"
+  },
+  {
+   "id": "en039",
+   "lang": "en",
+   "text": "@bob Honestly the worst take I have seen this week... 😂"
+  },
+  {
+   "id": "en040",
+   "lang": "en",
+   "text": "@chiara.rossi Never again. I'm done with this. #ab #città #c’èdavvero cc @mario,"
+  },
+  {
+   "id": "en041",
+   "lang": "en",
+   "text": "I'm so happy for you, congratulations! 🙁"
+  },
+  {
+   "id": "en042",
+   "lang": "en",
+   "text": "@luisa_88 I REALLY LOVE THIS, IT IS GREAT WORK! #Sport_2 (really)"
+  },
+  {
+   "id": "en043",
+   "lang": "en",
+   "text": "@x Kind of bad, but I guess it could be worse #musica #a-b #politica\n\nsecond line"
+  },
+  {
+   "id": "en044",
+   "lang": "en",
+   "text": "@luisa_88 the weather is nice, the prices are high #musica #a-b #AI"
+  },
+  {
+   "id": "en045",
+   "lang": "en",
+   "text": "LOVE IT!!! Best thing ever 😂"
+  },
+  {
+   "id": "en046",
+   "lang": "en",
+   "text": "The meeting is scheduled for Tuesday at noon   "
+  },
+  {
+   "id": "en047",
+   "lang": "en",
+   "text": "This is terrible. I hate how it was handled. #città"
+  },
+  {
+   "id": "en048",
+   "lang": "en",
+   "text": "@Anna We must protect our children from this nonsense cc @mario,   "
+  },
+  {
+   "id": "en049",
+   "lang": "en",
+   "text": "LOVE IT!!! BEST THING EVER #climate #caffè #Climate   "
+  },
+  {
+   "id": "en050",
+   "lang": "en",
+   "text": "Never again. I'm done with this. #Sport_2 #tech2024 #c'e\n\nsecond line"
+  },
+  {
+   "id": "en051",
+   "lang": "en",
+   "text": "I'm so happy for you, congratulations! ❤️"
+  },
+  {
+   "id": "en052",
+   "lang": "en",
+   "text": "We must protect our children from this nonsense cc @mario, ?!"
+  },
+  {
+   "id": "en053",
+   "lang": "en",
+   "text": "LOVE IT!!! Best thing ever #Climate 🙁"
+  },
+  {
+   "id": "en054",
+   "lang": "en",
+   "text": "so-so, nothing special cc @x, (really)"
+  },
+  {
+   "id": "en055",
+   "lang": "en",
+   "text": "honestly the worst take i have seen this week... #politica"
+  },
+  {
+   "id": "en056",
+   "lang": "en",
+   "text": "GREAT, ANOTHER DELAY. JUST WHAT WE NEEDED. #politica #città cc @bob,   "
+  },
+  {
+   "id": "en057",
+   "lang": "en",
+   "text": "@Anna Great, another delay. Just what we needed. #musica cc @Anna,"
+  },
+  {
+   "id": "en058",
+   "lang": "en",
+   "text": "@Anna Thanks a lot, this was very helpful :) #ab #ab #tech2024 ❤️"
+  },
+  {
+   "id": "en059",
+   "lang": "en",
+   "text": "@luisa_88 I'm so happy for you, congratulations!"
+  },
+  {
+   "id": "en060",
+   "lang": "en",
+   "text": "@luisa_88 Not sure about it, maybe it is fine. #c'e 😂"
+  },
+  {
+   "id": "en061",
+   "lang": "en",
+   "text": "@chiara.rossi He's not bad, he isn't great either #musica (really)"
+  },
+  {
+   "id": "en062",
+   "lang": "en",
+   "text": "Not sure about it, maybe it is fine. #climate cc @mario, ❤️"
+  },
+  {
+   "id": "en063",
+   "lang": "en",
+   "text": "I REALLY LOVE THIS, IT IS GREAT WORK! cc @luisa_88,"
+  },
+  {
+   "id": "en064",
+   "lang": "en",
+   "text": "Kind of bad, but I guess it could be worse   "
+  },
+  {
+   "id": "en065",
+   "lang": "en",
+   "text": "@chiara.rossi He's not bad, he isn't great either #élections"
+  },
+  {
+   "id": "en066",
+   "lang": "en",
+   "text": "@Anna the meeting is scheduled for tuesday at noon #climate   "
+  },
+  {
+   "id": "en067",
+   "lang": "en",
+   "text": "That is NOT good at all. #ab cc @Anna,"
+  },
+  {
+   "id": "en068",
+   "lang": "en",
+   "text": "@x Kind of bad, but I guess it could be worse 🙁"
+  },
+  {
+   "id": "en069",
+   "lang": "en",
+   "text": "@x I'm so happy for you, congratulations! #Sport_2 #ab\n\nsecond line"
+  },
+  {
+   "id": "en070",
+   "lang": "en",
+   "text": "WE MUST PROTECT OUR CHILDREN FROM THIS NONSENSE #AI #c'e (really)"
+  },
+  {
+   "id": "en071",
+   "lang": "en",
+   "text": "That is NOT good at all."
+  },
+  {
+   "id": "en072",
+   "lang": "en",
+   "text": "@x Honestly the worst take I have seen this week... ?!"
+  },
+  {
+   "id": "en073",
+   "lang": "en",
+   "text": "@bob The meeting is scheduled for Tuesday at noon ❤️"
+  },
+  {
+   "id": "en074",
+   "lang": "en",
+   "text": "Never again. I'm done with this. cc @luisa_88, 😂"
+  },
+  {
+   "id": "en075",
+   "lang": "en",
+   "text": "@Anna Kind of bad, but I guess it could be worse #climate #c'e   "
+  },
+  {
+   "id": "en076",
+   "lang": "en",
+   "text": "@Anna Thanks a lot, this was very helpful :) 😂"
+  },
+  {
+   "id": "en077",
+   "lang": "en",
+   "text": "@Anna I REALLY LOVE THIS, IT IS GREAT WORK! #musica 🙁"
+  },
+  {
+   "id": "en078",
+   "lang": "en",
+   "text": "@mario I can't stand it, absolutely awful!!! #caffè #climate #Climate cc @chiara.rossi,"
+  },
+  {
+   "id": "en079",
+   "lang": "en",
+   "text": "@x Great, another delay. Just what we needed.   "
+  },
+  {
+   "id": "en080",
+   "lang": "en",
+   "text": "Honestly the worst take I have seen this week... #musica #caffè #c’èdavvero ❤️"
+  },
+  {
+   "id": "en081",
+   "lang": "en",
+   "text": "@x Never again. I'm done with this. ?!"
+  },
+  {
+   "id": "en082",
+   "lang": "en",
+   "text": "I'm so happy for you, congratulations!"
+  },
+  {
+   "id": "en083",
+   "lang": "en",
+   "text": "@mario The weather is nice, the prices are high cc @Anna,"
+  },
+  {
+   "id": "en084",
+   "lang": "en",
+   "text": "GREAT, ANOTHER DELAY. JUST WHAT WE NEEDED. #AI #climate 🙁"
+  },
+  {
+   "id": "en085",
+   "lang": "en",
+   "text": "This idiot has no clue what he is talking about #climate cc @chiara.rossi,   "
+  },
+  {
+   "id": "en086",
+   "lang": "en",
+   "text": "Not sure about it, maybe it is fine. #Climate #tech2024 #tech2024 ❤️"
+  },
+  {
+   "id": "en087",
+   "lang": "en",
+   "text": "@x I can't stand it, absolutely awful!!!\n\nsecond line"
+  },
+  {
+   "id": "en088",
+   "lang": "en",
+   "text": "great, another delay. just what we needed."
+  },
+  {
+   "id": "en089",
+   "lang": "en",
+   "text": "@luisa_88 Never again. I'm done with this. ❤️"
+  },
+  {
+   "id": "en090",
+   "lang": "en",
+   "text": "@Anna Never again. I'm done with this. #politica #climate #ab"
+  },
+  {
+   "id": "en091",
+   "lang": "en",
+   "text": "THAT IS NOT GOOD AT ALL. #c'e #tech2024\n\nsecond line"
+  },
+  {
+   "id": "en092",
+   "lang": "en",
+   "text": "What a wonderful day for the whole community #Sport_2 #c'e #Climate cc @bob,"
+  },
+  {
+   "id": "en093",
+   "lang": "en",
+   "text": "@luisa_88 I'm so happy for you, congratulations! #c'e #musica cc @mario, 😂"
+  },
+  {
+   "id": "en094",
+   "lang": "en",
+   "text": "@x I'm so happy for you, congratulations! #c’èdavvero"
+  },
+  {
+   "id": "en095",
+   "lang": "en",
+   "text": "Why would anyone vote for that? Disgusting. ?!"
+  },
+  {
+   "id": "en096",
+   "lang": "en",
+   "text": "@bob I really love this, it is great work! ?!"
+  },
+  {
+   "id": "en097",
+   "lang": "en",
+   "text": "so-so, nothing special"
+  },
+  {
+   "id": "en098",
+   "lang": "en",
+   "text": "@Anna THANKS A LOT, THIS WAS VERY HELPFUL :)"
+  },
+  {
+   "id": "en099",
+   "lang": "en",
+   "text": "that is not good at all. (really)"
+  },
+  {
+   "id": "en100",
+   "lang": "en",
+   "text": "Not sure about it, maybe it is fine. #musica #a-b ?!"
+  },
+  {
+   "id": "en101",
+   "lang": "en",
+   "text": "@mario Kind of bad, but I guess it could be worse ❤️"
+  },
+  {
+   "id": "en102",
+   "lang": "en",
+   "text": "Honestly the worst take I have seen this week... (really)"
+  },
+  {
+   "id": "en103",
+   "lang": "en",
+   "text": "That is NOT good at all. #caffè ?!"
+  },
+  {
+   "id": "en104",
+   "lang": "en",
+   "text": "@x We must protect our children from this nonsense #Sport_2 #tech2024 #Climate 😂"
+  },
+  {
+   "id": "en105",
+   "lang": "en",
+   "text": "@bob SO-SO, NOTHING SPECIAL #climate #AI ❤️"
+  },
+  {
+   "id": "en106",
+   "lang": "en",
+   "text": "so-so, nothing special #tech2024 ?!"
+  },
+  {
+   "id": "en107",
+   "lang": "en",
+   "text": "I can't stand it, absolutely awful!!! #ab 😂"
+  },
+  {
+   "id": "en108",
+   "lang": "en",
+   "text": "@bob The meeting is scheduled for Tuesday at noon\n\nsecond line"
+  },
+  {
+   "id": "en109",
+   "lang": "en",
+   "text": "Thanks a lot, this was very helpful :) #musica #politica 😂"
+  },
+  {
+   "id": "en110",
+   "lang": "en",
+   "text": "@chiara.rossi thanks a lot, this was very helpful :) #Climate #c’èdavvero #Sport_2"
+  },
+  {
+   "id": "en111",
+   "lang": "en",
+   "text": "He's not bad, he isn't great either #musica #tech2024 (really)"
+  },
+  {
+   "id": "en112",
+   "lang": "en",
+   "text": "THIS IS TERRIBLE. I HATE HOW IT WAS HANDLED. #c'e #élections cc @chiara.rossi,   "
+  },
+  {
+   "id": "en113",
+   "lang": "en",
+   "text": "@luisa_88 That is NOT good at all.\n\nsecond line"
+  },
+  {
+   "id": "en114",
+   "lang": "en",
+   "text": "He's not bad, he isn't great either #a-b 😂"
+  },
+  {
+   "id": "en115",
+   "lang": "en",
+   "text": "This is terrible. I hate how it was handled. #tech2024 #caffè\n\nsecond line"
+  },
+  {
+   "id": "en116",
+   "lang": "en",
+   "text": "@chiara.rossi I really love this, it is great work!\n\nsecond line"
+  },
+  {
+   "id": "en117",
+   "lang": "en",
+   "text": "@luisa_88 I can't stand it, absolutely awful!!!"
+  },
+  {
+   "id": "en118",
+   "lang": "en",
+   "text": "LOVE IT!!! Best thing ever cc @luisa_88, 🙁"
+  },
+  {
+   "id": "en119",
+   "lang": "en",
+   "text": "THE WEATHER IS NICE, THE PRICES ARE HIGH 😂"
+  },
+  {
+   "id": "it000",
+   "lang": "it",
+   "text": "UN PO' MALE, MA POTEVA ANDARE PEGGIO #città #musica #tech2024 cc @Anna,   "
+  },
+  {
+   "id": "it001",
+   "lang": "it",
+   "text": "@luisa_88 Mai più. Ne ho abbastanza."
+  },
+  {
+   "id": "it002",
+   "lang": "it",
+   "text": "Mi piace molto questa idea, ottimo lavoro! #c'e #ab #c'e 🙁"
+  },
+  {
+   "id": "it003",
+   "lang": "it",
+   "text": "@bob Che gioia vederti, sei un amico fantastico #Sport_2 #AI #Sport_2 ❤️"
+  },
+  {
+   "id": "it004",
+   "lang": "it",
+   "text": "@x Questa cosa è terribile, non mi piace per niente"
+  },
+  {
+   "id": "it005",
+   "lang": "it",
+   "text": "Un po' male, ma poteva andare peggio 🙁"
+  },
+  {
+   "id": "it006",
+   "lang": "it",
+   "text": "Che gioia vederti, sei un amico fantastico (really)"
+  },
+  {
+   "id": "it007",
+   "lang": "it",
+   "text": "@Anna HO PAURA DI QUELLO CHE SUCCEDERÀ, C'È TROPPA INCERTEZZA   "
+  },
+  {
+   "id": "it008",
+   "lang": "it",
+   "text": "Non sono sicuro, forse va bene così 🙁"
+  },
+  {
+   "id": "it009",
+   "lang": "it",
+   "text": "Che schifo, non lo sopporto proprio!!! #Sport_2 #c'e\n\nsecond line"
+  },
+  {
+   "id": "it010",
+   "lang": "it",
+   "text": "Evviva, finalmente una buona notizia per tutti"
+  },
+  {
+   "id": "it011",
+   "lang": "it",
+   "text": "evviva, finalmente una buona notizia per tutti cc @mario, 😂"
+  },
+  {
+   "id": "it012",
+   "lang": "it",
+   "text": "L'Italia è bellissima, la gente è fantastica cc @bob, (really)"
+  },
+  {
+   "id": "it013",
+   "lang": "it",
+   "text": "Che bella notizia, sono felicissimo oggi 😂"
+  },
+  {
+   "id": "it014",
+   "lang": "it",
+   "text": "DOBBIAMO PROTEGGERE I NOSTRI FIGLI DA QUESTA FOLLIA #climate #c'e (really)"
+  },
+  {
+   "id": "it015",
+   "lang": "it",
+   "text": "@Anna Perché votare per questi? Vergognoso. #politica #Climate cc @bob,"
+  },
+  {
+   "id": "it016",
+   "lang": "it",
+   "text": "@Anna Il tempo è bello ma i prezzi sono alti ?!"
+  },
+  {
+   "id": "it017",
+   "lang": "it",
+   "text": "Non sono sicuro, forse va bene così cc @chiara.rossi,\n\nsecond line"
+  },
+  {
+   "id": "it018",
+   "lang": "it",
+   "text": "Non è affatto una buona idea. #c’èdavvero ?!"
+  },
+  {
+   "id": "it019",
+   "lang": "it",
+   "text": "@mario Che schifo, non lo sopporto proprio!!! #climate #musica"
+  },
+  {
+   "id": "it020",
+   "lang": "it",
+   "text": "Un po' male, ma poteva andare peggio (really)"
+  },
+  {
+   "id": "it021",
+   "lang": "it",
+   "text": "BENE, UN ALTRO RITARDO. PROPRIO QUELLO CHE CI VOLEVA. #c’èdavvero ❤️"
+  },
+  {
+   "id": "it022",
+   "lang": "it",
+   "text": "@chiara.rossi perché votare per questi? vergognoso. #c'e"
+  },
+  {
+   "id": "it023",
+   "lang": "it",
+   "text": "@x Mi piace molto questa idea, ottimo lavoro! ?!"
+  },
+  {
+   "id": "it024",
+   "lang": "it",
+   "text": "@bob Un po' male, ma poteva andare peggio #a-b #ab cc @x, ❤️"
+  },
+  {
+   "id": "it025",
+   "lang": "it",
+   "text": "@Anna Sinceramente la peggiore scelta di sempre... #Sport_2 #c’èdavvero #a-b"
+  },
+  {
+   "id": "it026",
+   "lang": "it",
+   "text": "@luisa_88 Dobbiamo proteggere i nostri figli da questa follia"
+  },
+  {
+   "id": "it027",
+   "lang": "it",
+   "text": "@bob Questa cosa è terribile, non mi piace per niente #AI #AI"
+  },
+  {
+   "id": "it028",
+   "lang": "it",
+   "text": "UN PO' MALE, MA POTEVA ANDARE PEGGIO #Climate #Sport_2 #Climate\n\nsecond line"
+  },
+  {
+   "id": "it029",
+   "lang": "it",
+   "text": "@bob La riunione è fissata per martedì a mezzogiorno 🙁"
+  },
+  {
+   "id": "it030",
+   "lang": "it",
+   "text": "Il tempo è bello ma i prezzi sono alti ❤️"
+  },
+  {
+   "id": "it031",
+   "lang": "it",
+   "text": "@Anna Mai più. Ne ho abbastanza. #c’èdavvero cc @luisa_88, 😂"
+  },
+  {
+   "id": "it032",
+   "lang": "it",
+   "text": "@chiara.rossi Che schifo, non lo sopporto proprio!!! cc @mario, ?!"
+  },
+  {
+   "id": "it033",
+   "lang": "it",
+   "text": "un po' male, ma poteva andare peggio"
+  },
+  {
+   "id": "it034",
+   "lang": "it",
+   "text": "@bob Questo è un disastro totale, un'umiliazione 🙁"
+  },
+  {
+   "id": "it035",
+   "lang": "it",
+   "text": "QUESTO È UN DISASTRO TOTALE, UN'UMILIAZIONE #climate"
+  },
+  {
+   "id": "it036",
+   "lang": "it",
+   "text": "Non è affatto una buona idea. #a-b #élections #Sport_2 😂"
+  },
+  {
+   "id": "it037",
+   "lang": "it",
+   "text": "Questo è un disastro totale, un'umiliazione #c'e #caffè #caffè cc @x, (really)"
+  },
+  {
+   "id": "it038",
+   "lang": "it",
+   "text": "@luisa_88 Non è affatto una buona idea. cc @Anna,"
+  },
+  {
+   "id": "it039",
+   "lang": "it",
+   "text": "Evviva, finalmente una buona notizia per tutti ?!"
+  },
+  {
+   "id": "it040",
+   "lang": "it",
+   "text": "Bene, un altro ritardo. Proprio quello che ci voleva. cc @mario,\n\nsecond line"
+  },
+  {
+   "id": "it041",
+   "lang": "it",
+   "text": "@bob Il tempo è bello ma i prezzi sono alti #Climate #musica 😂"
+  },
+  {
+   "id": "it042",
+   "lang": "it",
+   "text": "IL TEMPO È BELLO MA I PREZZI SONO ALTI ❤️"
+  },
+  {
+   "id": "it043",
+   "lang": "it",
+   "text": "@mario L'Italia è bellissima, la gente è fantastica #città (really)"
+  },
+  {
+   "id": "it044",
+   "lang": "it",
+   "text": "l'italia è bellissima, la gente è fantastica #climate #a-b 🙁"
+  },
+  {
+   "id": "it045",
+   "lang": "it",
+   "text": "Ho paura di quello che succederà, c'è troppa incertezza #Sport_2 #climate cc @mario,"
+  },
+  {
+   "id": "it046",
+   "lang": "it",
+   "text": "@mario Ho paura di quello che succederà, c'è troppa incertezza #c’èdavvero #ab #caffè cc @luisa_88, ?!"
+  },
+  {
+   "id": "it047",
+   "lang": "it",
+   "text": "Non sono sicuro, forse va bene così #élections #c’èdavvero #tech2024 cc @Anna, 😂"
+  },
+  {
+   "id": "it048",
+   "lang": "it",
+   "text": "Dobbiamo proteggere i nostri figli da questa follia cc @bob, 🙁"
+  },
+  {
+   "id": "it049",
+   "lang": "it",
+   "text": "GRAZIE MILLE, DAVVERO UTILE :) cc @bob, (really)"
+  },
+  {
+   "id": "it050",
+   "lang": "it",
+   "text": "Questa cosa è terribile, non mi piace per niente #città #musica #Climate 😂"
+  },
+  {
+   "id": "it051",
+   "lang": "it",
+   "text": "@bob Che schifo, non lo sopporto proprio!!! #musica #élections #a-b cc @luisa_88,"
+  },
+  {
+   "id": "it052",
+   "lang": "it",
+   "text": "@luisa_88 Ho paura di quello che succederà, c'è troppa incertezza #politica #musica #c’èdavvero 🙁"
+  },
+  {
+   "id": "it053",
+   "lang": "it",
+   "text": "@Anna Questa cosa è terribile, non mi piace per niente #a-b #caffè #città cc @chiara.rossi,\n\nsecond line"
+  },
+  {
+   "id": "it054",
+   "lang": "it",
+   "text": "Il tempo è bello ma i prezzi sono alti #città ?!"
+  },
+  {
+   "id": "it055",
+   "lang": "it",
+   "text": "ho paura di quello che succederà, c'è troppa incertezza #ab cc @mario,\n\nsecond line"
+  },
+  {
+   "id": "it056",
+   "lang": "it",
+   "text": "QUESTO È UN DISASTRO TOTALE, UN'UMILIAZIONE\n\nsecond line"
+  },
+  {
+   "id": "it057",
+   "lang": "it",
+   "text": "@Anna La riunione è fissata per martedì a mezzogiorno #musica #Climate"
+  },
+  {
+   "id": "it058",
+   "lang": "it",
+   "text": "@luisa_88 Questo è un disastro totale, un'umiliazione #AI #città #climate cc @x, (really)"
+  },
+  {
+   "id": "it059",
+   "lang": "it",
+   "text": "@chiara.rossi Dobbiamo proteggere i nostri figli da questa follia 😂"
+  },
+  {
+   "id": "it060",
+   "lang": "it",
+   "text": "Mi piace molto questa idea, ottimo lavoro!"
+  },
+  {
+   "id": "it061",
+   "lang": "it",
+   "text": "Non è affatto una buona idea. 😂"
+  },
+  {
+   "id": "it062",
+   "lang": "it",
+   "text": "Che schifo, non lo sopporto proprio!!! ❤️"
+  },
+  {
+   "id": "it063",
+   "lang": "it",
+   "text": "@bob LA RIUNIONE È FISSATA PER MARTEDÌ A MEZZOGIORNO #élections cc @chiara.rossi,\n\nsecond line"
+  },
+  {
+   "id": "it064",
+   "lang": "it",
+   "text": "@Anna Non è affatto una buona idea. #c'e #élections #AI cc @luisa_88, ?!"
+  },
+  {
+   "id": "it065",
+   "lang": "it",
+   "text": "@bob La riunione è fissata per martedì a mezzogiorno #città cc @Anna,"
+  },
+  {
+   "id": "it066",
+   "lang": "it",
+   "text": "dobbiamo proteggere i nostri figli da questa follia\n\nsecond line"
+  },
+  {
+   "id": "it067",
+   "lang": "it",
+   "text": "@chiara.rossi Il tempo è bello ma i prezzi sono alti #élections #tech2024 #Climate ?!"
+  },
+  {
+   "id": "it068",
+   "lang": "it",
+   "text": "Bene, un altro ritardo. Proprio quello che ci voleva. #musica (really)"
+  },
+  {
+   "id": "it069",
+   "lang": "it",
+   "text": "Perché votare per questi? Vergognoso. cc @x,"
+  },
+  {
+   "id": "it070",
+   "lang": "it",
+   "text": "GRAZIE MILLE, DAVVERO UTILE :) #c'e #c'e #città (really)"
+  },
+  {
+   "id": "it071",
+   "lang": "it",
+   "text": "@Anna Mi piace molto questa idea, ottimo lavoro! ?!"
+  },
+  {
+   "id": "it072",
+   "lang": "it",
+   "text": "L'Italia è bellissima, la gente è fantastica #c’èdavvero #climate #politica"
+  },
+  {
+   "id": "it073",
+   "lang": "it",
+   "text": "@Anna Mi piace molto questa idea, ottimo lavoro!   "
+  },
+  {
+   "id": "it074",
+   "lang": "it",
+   "text": "@luisa_88 Bene, un altro ritardo. Proprio quello che ci voleva. #Sport_2 #musica #élections\n\nsecond line"
+  },
+  {
+   "id": "it075",
+   "lang": "it",
+   "text": "@luisa_88 La riunione è fissata per martedì a mezzogiorno\n\nsecond line"
+  },
+  {
+   "id": "it076",
+   "lang": "it",
+   "text": "Che bella notizia, sono felicissimo oggi ❤️"
+  },
+  {
+   "id": "it077",
+   "lang": "it",
+   "text": "@chiara.rossi HO PAURA DI QUELLO CHE SUCCEDERÀ, C'È TROPPA INCERTEZZA #climate\n\nsecond line"
+  },
+  {
+   "id": "it078",
+   "lang": "it",
+   "text": "@mario Evviva, finalmente una buona notizia per tutti #tech2024 #ab #Sport_2 cc @chiara.rossi,"
+  },
+  {
+   "id": "it079",
+   "lang": "it",
+   "text": "@mario Ho paura di quello che succederà, c'è troppa incertezza"
+  },
+  {
+   "id": "it080",
+   "lang": "it",
+   "text": "@luisa_88 Mi piace molto questa idea, ottimo lavoro! #AI #città #Sport_2   "
+  },
+  {
+   "id": "it081",
+   "lang": "it",
+   "text": "@x L'Italia è bellissima, la gente è fantastica #politica #AI #c'e cc @x,\n\nsecond line"
+  },
+  {
+   "id": "it082",
+   "lang": "it",
+   "text": "@bob Il tempo è bello ma i prezzi sono alti\n\nsecond line"
+  },
+  {
+   "id": "it083",
+   "lang": "it",
+   "text": "Non sono sicuro, forse va bene così #politica #Sport_2"
+  },
+  {
+   "id": "it084",
+   "lang": "it",
+   "text": "CHE BELLA NOTIZIA, SONO FELICISSIMO OGGI #tech2024 ❤️"
+  },
+  {
+   "id": "it085",
+   "lang": "it",
+   "text": "Questa cosa è terribile, non mi piace per niente #città   "
+  },
+  {
+   "id": "it086",
+   "lang": "it",
+   "text": "Un po' male, ma poteva andare peggio #città"
+  },
+  {
+   "id": "it087",
+   "lang": "it",
+   "text": "@luisa_88 Dobbiamo proteggere i nostri figli da questa follia 🙁"
+  },
+  {
+   "id": "it088",
+   "lang": "it",
+   "text": "la riunione è fissata per martedì a mezzogiorno #Sport_2 🙁"
+  },
+  {
+   "id": "it089",
+   "lang": "it",
+   "text": "Ho paura di quello che succederà, c'è troppa incertezza #ab #ab #a-b cc @mario, ?!"
+  },
+  {
+   "id": "it090",
+   "lang": "it",
+   "text": "@chiara.rossi Che schifo, non lo sopporto proprio!!! #c'e #caffè #Sport_2 cc @luisa_88, 😂"
+  },
+  {
+   "id": "it091",
+   "lang": "it",
+   "text": "@chiara.rossi QUESTA COSA È TERRIBILE, NON MI PIACE PER NIENTE (really)"
+  },
+  {
+   "id": "it092",
+   "lang": "it",
+   "text": "@luisa_88 Sinceramente la peggiore scelta di sempre..."
+  },
+  {
+   "id": "it093",
+   "lang": "it",
+   "text": "@chiara.rossi Non sono sicuro, forse va bene così 🙁"
+  },
+  {
+   "id": "it094",
+   "lang": "it",
+   "text": "Il tempo è bello ma i prezzi sono alti ?!"
+  },
+  {
+   "id": "it095",
+   "lang": "it",
+   "text": "@mario Che bella notizia, sono felicissimo oggi cc @x,"
+  },
+  {
+   "id": "it096",
+   "lang": "it",
+   "text": "@x Grazie mille, davvero utile :) #Climate #politica (really)"
+  },
+  {
+   "id": "it097",
+   "lang": "it",
+   "text": "@Anna Perché votare per questi? Vergognoso. #c'e #climate cc @Anna, (really)"
+  },
+  {
+   "id": "it098",
+   "lang": "it",
+   "text": "EVVIVA, FINALMENTE UNA BUONA NOTIZIA PER TUTTI #ab #a-b #c'e cc @bob,"
+  },
+  {
+   "id": "it099",
+   "lang": "it",
+   "text": "l'italia è bellissima, la gente è fantastica #caffè #Climate #c’èdavvero cc @chiara.rossi, 🙁"
+  },
+  {
+   "id": "it100",
+   "lang": "it",
+   "text": "Non sono sicuro, forse va bene così #a-b #c'e #politica ❤️"
+  },
+  {
+   "id": "it101",
+   "lang": "it",
+   "text": "@mario Questa cosa è terribile, non mi piace per niente 😂"
+  },
+  {
+   "id": "it102",
+   "lang": "it",
+   "text": "@luisa_88 Che gioia vederti, sei un amico fantastico #c’èdavvero #a-b #AI 🙁"
+  },
+  {
+   "id": "it103",
+   "lang": "it",
+   "text": "Che schifo, non lo sopporto proprio!!! #politica #Climate\n\nsecond line"
+  },
+  {
+   "id": "it104",
+   "lang": "it",
+   "text": "Il tempo è bello ma i prezzi sono alti ?!"
+  },
+  {
+   "id": "it105",
+   "lang": "it",
+   "text": "HO PAURA DI QUELLO CHE SUCCEDERÀ, C'È TROPPA INCERTEZZA (really)"
+  },
+  {
+   "id": "it106",
+   "lang": "it",
+   "text": "Non è affatto una buona idea. #c'e 😂"
+  },
+  {
+   "id": "it107",
+   "lang": "it",
+   "text": "Ho paura di quello che succederà, c'è troppa incertezza cc @chiara.rossi,"
+  },
+  {
+   "id": "it108",
+   "lang": "it",
+   "text": "Bene, un altro ritardo. Proprio quello che ci voleva. #c’èdavvero #AI #politica   "
+  },
+  {
+   "id": "it109",
+   "lang": "it",
+   "text": "Perché votare per questi? Vergognoso. ❤️"
+  },
+  {
+   "id": "it110",
+   "lang": "it",
+   "text": "@bob mai più. ne ho abbastanza. 🙁"
+  },
+  {
+   "id": "it111",
+   "lang": "it",
+   "text": "@x Dobbiamo proteggere i nostri figli da questa follia 😂"
+  },
+  {
+   "id": "it112",
+   "lang": "it",
+   "text": "SINCERAMENTE LA PEGGIORE SCELTA DI SEMPRE... (really)"
+  },
+  {
+   "id": "it113",
+   "lang": "it",
+   "text": "@luisa_88 La riunione è fissata per martedì a mezzogiorno"
+  },
+  {
+   "id": "it114",
+   "lang": "it",
+   "text": "@luisa_88 La riunione è fissata per martedì a mezzogiorno ❤️"
+  },
+  {
+   "id": "it115",
+   "lang": "it",
+   "text": "@mario Grazie mille, davvero utile :) #c'e #Sport_2 ?!"
+  },
+  {
+   "id": "it116",
+   "lang": "it",
+   "text": "@bob Questo è un disastro totale, un'umiliazione   "
+  },
+  {
+   "id": "it117",
+   "lang": "it",
+   "text": "@x Grazie mille, davvero utile :) #climate #politica 🙁"
+  },
+  {
+   "id": "it118",
+   "lang": "it",
+   "text": "L'Italia è bellissima, la gente è fantastica #élections #tech2024 #città 🙁"
+  },
+  {
+   "id": "it119",
+   "lang": "it",
+   "text": "LA RIUNIONE È FISSATA PER MARTEDÌ A MEZZOGIORNO"
+  },
+  {
+   "id": "edge00",
+   "lang": "en",
+   "text": ""
+  },
+  {
+   "id": "edge01",
+   "lang": "en",
+   "text": " "
+  },
+  {
+   "id": "edge02",
+   "lang": "en",
+   "text": "#"
+  },
+  {
+   "id": "edge03",
+   "lang": "en",
+   "text": "@"
+  },
+  {
+   "id": "edge04",
+   "lang": "en",
+   "text": "##double #tag"
+  },
+  {
+   "id": "edge05",
+   "lang": "en",
+   "text": "email me at a@b.com"
+  },
+  {
+   "id": "edge06",
+   "lang": "en",
+   "text": "#c'è #c’è #c'"
+  },
+  {
+   "id": "edge07",
+   "lang": "en",
+   "text": "#'quoted' and #a-b and #a b"
+  },
+  {
+   "id": "edge08",
+   "lang": "en",
+   "text": "@user's post and @user."
+  },
+  {
+   "id": "edge09",
+   "lang": "en",
+   "text": "tab\tseparated #tag\tx"
+  },
+  {
+   "id": "edge10",
+   "lang": "en",
+   "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "id": "edge11",
+   "lang": "en",
+   "text": "Ottimo!Ottimo!Ottimo!Ottimo!Ottimo!Ottimo!Ottimo!Ottimo!Ottimo!Ottimo!Ottimo!Ottimo!Ottimo!Ottimo!Ottimo!Ottimo!Ottimo!Ottimo!Ottimo!Ottimo!Ottimo!Ottimo!Ottimo!Ottimo!Ottimo!Ottimo!Ottimo!Ottimo!Ottimo!Ottimo!Ottimo!Ottimo!Ottimo!Ottimo!Ottimo!Ottimo!Ottimo!Ottimo!Ottimo!Ottimo!"
+  },
+  {
+   "id": "edge12",
+   "lang": "en",
+   "text": "😂😂😂"
+  },
+  {
+   "id": "edge13",
+   "lang": "en",
+   "text": "#étude"
+  },
+  {
+   "id": "edge14",
+   "lang": "en",
+   "text": "100% sure!!! #100"
+  }
+ ],
+ "emotion_replies": [
+  "Here are the emotions: \"curiosity\", sadness, embarrassment, realization, plus desperation and outrage",
+  "Emotions: desire, trust",
+  "Emotions: fear, admiration, nervousness, trust",
+  "optimism, disapproval",
+  "[surprise, gratitude, annoyance, amusement]",
+  "'caring', 'realization'",
+  "Emotions: annoyance, trust, love",
+  "**realization**, **gratitude**",
+  "[optimism]",
+  "'excitement', 'relief', 'fear'",
+  "embarrassment, grief",
+  "[optimism, amusement, desire]",
+  "Emotions: embarrassment, amusement, admiration, anger",
+  "**optimism**, **realization**, **pride**, **disgust**",
+  "Here are the emotions: \"annoyance\", curiosity, disappointment, plus desperation and outrage",
+  "Emotions: grief, curiosity, sadness, embarrassment",
+  "caring, approval",
+  "**gratitude**, **optimism**",
+  "[surprise, approval]",
+  "Here are the emotions: \"fear\", disappointment, remorse, joy, plus desperation and outrage",
+  "Emotions: remorse, surprise",
+  "[sadness, trust, curiosity]",
+  "Emotions: pride, desire, excitement, caring",
+  "Here are the emotions: \"sadness\", , plus desperation and outrage",
+  "[disgust, curiosity, optimism]",
+  "Here are the emotions: \"gratitude\", excitement, nervousness, plus desperation and outrage",
+  "[pride]",
+  "Emotions: disappointment, trust",
+  "**anger**",
+  "[sadness, approval, grief]",
+  "pride",
+  "[anger, optimism]",
+  "'nervousness', 'annoyance', 'love'",
+  "Emotions: caring, remorse",
+  "Emotions: sadness, approval, confusion",
+  "**nervousness**, **realization**",
+  "**pride**",
+  "'confusion', 'gratitude', 'realization'",
+  "Emotions: relief",
+  "joy",
+  "'excitement', 'curiosity', 'surprise'",
+  "'gratitude', 'joy', 'amusement', 'fear'",
+  "**curiosity**, **gratitude**, **caring**, **joy**",
+  "[caring]",
+  "[realization, love, gratitude, pride]",
+  "'disgust', 'excitement', 'pride', 'anger'",
+  "optimism, admiration, nervousness",
+  "Emotions: sadness, annoyance, grief",
+  "Here are the emotions: \"remorse\", approval, amusement, confusion, plus desperation and outrage",
+  "Here are the emotions: \"optimism\", approval, disapproval, annoyance, plus desperation and outrage",
+  "**disapproval**, **gratitude**, **remorse**",
+  "[disappointment, excitement]",
+  "[desire, joy, amusement, surprise]",
+  "Emotions: disgust, surprise, gratitude",
+  "**grief**, **desire**, **trust**",
+  "confusion, optimism, gratitude",
+  "[confusion, disapproval, realization]",
+  "love, optimism",
+  "Here are the emotions: \"embarrassment\", , plus desperation and outrage",
+  "[joy, love, amusement, embarrassment]",
+  "No emotions were found in this annotated sentence.",
+  "I cannot annotate emotions with this text.",
+  "anger, disgust",
+  "(desperation, fear)\n(amusement, concern)",
+  "Admiration, disappointment, disgust, grief, irritation, outrage, sadness, sorrow",
+  "",
+  "joy",
+  "JOY, Sadness",
+  "found this gem at a congressional hearing yesterday, (fear, anger",
+  "a normal comment about the budget and the schools",
+  "neutral",
+  "gioia, tristezza",
+  "fear anger joy",
+  "love;trust",
+  "joy,sadness,anger,love,trust,fear",
+  "'joy' \"anger\" *fear* [love]",
+  "ho scritto un commento normale sul bilancio",
+  "optimism and pride and relief, then remorse",
+  "surprise.",
+  "trust\nlove\nanger"
+ ],
+ "topic_cases": [
+  {
+   "data": [],
+   "seed": 6512
+  },
+  {
+   "data": [],
+   "seed": 199167
+  },
+  {
+   "data": [
+    {
+     "topic": "t0",
+     "count": 2
+    },
+    {
+     "topic": "t1",
+     "count": 3
+    },
+    {
+     "topic": "t2",
+     "count": 8
+    },
+    {
+     "topic": "t3",
+     "count": 5
+    },
+    {
+     "topic": "t4",
+     "count": 0
+    },
+    {
+     "topic": "t5",
+     "count": 8
+    }
+   ],
+   "seed": 525171
+  },
+  {
+   "data": [
+    {
+     "topic": "t0",
+     "count": 3
+    },
+    {
+     "topic": "t1",
+     "count": 2
+    },
+    {
+     "topic": "t2",
+     "count": 3
+    },
+    {
+     "topic": "t3",
+     "count": 1
+    }
+   ],
+   "seed": 657262
+  },
+  {
+   "data": [
+    {
+     "topic": "t0"
+    },
+    {
+     "topic": "t1"
+    },
+    {
+     "topic": "t2"
+    },
+    {
+     "topic": "t3"
+    },
+    {
+     "topic": "t4"
+    }
+   ],
+   "seed": 222823
+  },
+  {
+   "data": [],
+   "seed": 699402
+  },
+  {
+   "data": [
+    {
+     "topic": "t0",
+     "count": null
+    },
+    {
+     "topic": "t1",
+     "count": 5
+    },
+    {
+     "topic": "t2",
+     "count": 8
+    },
+    {
+     "topic": "t3",
+     "count": 1
+    },
+    {
+     "topic": "t4",
+     "count": 0
+    }
+   ],
+   "seed": 695855
+  },
+  {
+   "data": [
+    {
+     "topic": "t0",
+     "count": 8
+    }
+   ],
+   "seed": 38773
+  },
+  {
+   "data": [
+    {
+     "topic": "t0",
+     "count": 8
+    },
+    {
+     "topic": "t1",
+     "count": 0
+    },
+    {
+     "topic": "t2",
+     "count": 5
+    }
+   ],
+   "seed": 14078
+  },
+  {
+   "data": [
+    {
+     "topic": "t0",
+     "count": 8
+    },
+    {
+     "topic": "t1",
+     "count": 8
+    }
+   ],
+   "seed": 145433
+  },
+  {
+   "data": [
+    {
+     "topic": "t0",
+     "count": 1
+    },
+    {
+     "topic": "t1",
+     "count": 3
+    },
+    {
+     "topic": "t2",
+     "count": 5
+    },
+    {
+     "topic": "t3",
+     "count": 1
+    },
+    {
+     "topic": "t4",
+     "count": 8
+    },
+    {
+     "topic": "t5",
+     "count": 1
+    }
+   ],
+   "seed": 193752
+  },
+  {
+   "data": [
+    {
+     "topic": "t0",
+     "count": 0
+    },
+    {
+     "topic": "t1",
+     "count": 1
+    },
+    {
+     "topic": "t2",
+     "count": 0
+    }
+   ],
+   "seed": 451595
+  },
+  {
+   "data": [
+    {
+     "topic": "t0",
+     "count": 5
+    },
+    {
+     "topic": "t1",
+     "count": 3
+    },
+    {
+     "topic": "t2",
+     "count": 0
+    },
+    {
+     "topic": "t3",
+     "count": 2
+    }
+   ],
+   "seed": 595074
+  },
+  {
+   "data": [
+    {
+     "topic": "t0"
+    },
+    {
+     "topic": "t1"
+    },
+    {
+     "topic": "t2"
+    },
+    {
+     "topic": "t3"
+    }
+   ],
+   "seed": 849694
+  },
+  {
+   "data": [
+    {
+     "topic": "t0",
+     "count": 3
+    },
+    {
+     "topic": "t1",
+     "count": 5
+    },
+    {
+     "topic": "t2",
+     "count": 2
+    }
+   ],
+   "seed": 468159
+  },
+  {
+   "data": [],
+   "seed": 14816
+  },
+  {
+   "data": [
+    {
+     "topic": "t0",
+     "count": 2
+    },
+    {
+     "topic": "t1",
+     "count": 3
+    },
+    {
+     "topic": "t2",
+     "count": 3
+    },
+    {
+     "topic": "t3",
+     "count": 5
+    },
+    {
+     "topic": "t4",
+     "count": 1
+    }
+   ],
+   "seed": 498543
+  },
+  {
+   "data": [
+    {
+     "topic": "t0",
+     "count": 2
+    },
+    {
+     "topic": "t1",
+     "count": 3
+    },
+    {
+     "topic": "t2",
+     "count": 0
+    },
+    {
+     "topic": "t3",
+     "count": 0
+    },
+    {
+     "topic": "t4",
+     "count": 5
+    },
+    {
+     "topic": "t5",
+     "count": 2
+    }
+   ],
+   "seed": 222588
+  },
+  {
+   "data": [
+    {
+     "topic": "t0",
+     "count": 5
+    }
+   ],
+   "seed": 16284
+  },
+  {
+   "data": [
+    {
+     "topic": "t0",
+     "count": null
+    },
+    {
+     "topic": "t1",
+     "count": 0
+    },
+    {
+     "topic": "t2",
+     "count": 5
+    }
+   ],
+   "seed": 701881
+  },
+  {
+   "data": [],
+   "seed": 900167
+  },
+  {
+   "data": [],
+   "seed": 228846
+  },
+  {
+   "data": [
+    {
+     "topic": "t0"
+    },
+    {
+     "topic": "t1"
+    },
+    {
+     "topic": "t2"
+    },
+    {
+     "topic": "t3"
+    },
+    {
+     "topic": "t4"
+    },
+    {
+     "topic": "t5"
+    }
+   ],
+   "seed": 596628
+  },
+  {
+   "data": [
+    {
+     "topic": "t0",
+     "count": 2
+    }
+   ],
+   "seed": 769190
+  },
+  {
+   "data": [
+    {
+     "topic": "t0",
+     "count": 1
+    },
+    {
+     "topic": "t1",
+     "count": 0
+    },
+    {
+     "topic": "t2",
+     "count": 1
+    },
+    {
+     "topic": "t3",
+     "count": 8
+    },
+    {
+     "topic": "t4",
+     "count": 5
+    }
+   ],
+   "seed": 748213
+  },
+  {
+   "data": [
+    {
+     "topic": "t0",
+     "count": 8
+    },
+    {
+     "topic": "t1",
+     "count": 1
+    },
+    {
+     "topic": "t2",
+     "count": 5
+    },
+    {
+     "topic": "t3",
+     "count": 8
+    },
+    {
+     "topic": "t4",
+     "count": 0
+    }
+   ],
+   "seed": 307383
+  },
+  {
+   "data": [
+    {
+     "topic": "t0",
+     "count": 3
+    },
+    {
+     "topic": "t1",
+     "count": 5
+    },
+    {
+     "topic": "t2",
+     "count": 2
+    },
+    {
+     "topic": "t3",
+     "count": 2
+    },
+    {
+     "topic": "t4",
+     "count": 5
+    }
+   ],
+   "seed": 977636
+  },
+  {
+   "data": [
+    {
+     "topic": "t0",
+     "count": 0
+    },
+    {
+     "topic": "t1",
+     "count": 5
+    }
+   ],
+   "seed": 33521
+  },
+  {
+   "data": [],
+   "seed": 63492
+  },
+  {
+   "data": [],
+   "seed": 926240
+  },
+  {
+   "data": [
+    {
+     "topic": "t0",
+     "count": 5
+    },
+    {
+     "topic": "t1",
+     "count": 8
+    },
+    {
+     "topic": "t2",
+     "count": 3
+    },
+    {
+     "topic": "t3",
+     "count": 0
+    },
+    {
+     "topic": "t4",
+     "count": 2
+    }
+   ],
+   "seed": 326172
+  },
+  {
+   "data": [
+    {
+     "topic": "t0"
+    },
+    {
+     "topic": "t1"
+    }
+   ],
+   "seed": 174060
+  },
+  {
+   "data": [
+    {
+     "topic": "t0",
+     "count": null
+    },
+    {
+     "topic": "t1",
+     "count": 2
+    },
+    {
+     "topic": "t2",
+     "count": 3
+    },
+    {
+     "topic": "t3",
+     "count": 0
+    },
+    {
+     "topic": "t4",
+     "count": 1
+    },
+    {
+     "topic": "t5",
+     "count": 1
+    }
+   ],
+   "seed": 994846
+  },
+  {
+   "data": [
+    {
+     "topic": "t0",
+     "count": 5
+    },
+    {
+     "topic": "t1",
+     "count": 2
+    },
+    {
+     "topic": "t2",
+     "count": 2
+    },
+    {
+     "topic": "t3",
+     "count": 5
+    }
+   ],
+   "seed": 174556
+  },
+  {
+   "data": [
+    {
+     "topic": "t0",
+     "count": 8
+    }
+   ],
+   "seed": 122374
+  },
+  {
+   "data": [
+    {
+     "topic": "t0",
+     "count": 5
+    },
+    {
+     "topic": "t1",
+     "count": 1
+    }
+   ],
+   "seed": 660295
+  },
+  {
+   "data": [
+    {
+     "topic": "t0",
+     "count": 2
+    },
+    {
+     "topic": "t1",
+     "count": 2
+    },
+    {
+     "topic": "t2",
+     "count": 2
+    },
+    {
+     "topic": "t3",
+     "count": 8
+    },
+    {
+     "topic": "t4",
+     "count": 8
+    },
+    {
+     "topic": "t5",
+     "count": 2
+    }
+   ],
+   "seed": 990822
+  },
+  {
+   "data": [
+    {
+     "topic": "t0",
+     "count": 8
+    },
+    {
+     "topic": "t1",
+     "count": 8
+    }
+   ],
+   "seed": 594350
+  },
+  {
+   "data": [
+    {
+     "topic": "t0",
+     "count": 1
+    },
+    {
+     "topic": "t1",
+     "count": 1
+    }
+   ],
+   "seed": 63583
+  },
+  {
+   "data": [
+    {
+     "topic": "t0",
+     "count": 5
+    },
+    {
+     "topic": "t1",
+     "count": 5
+    },
+    {
+     "topic": "t2",
+     "count": 8
+    },
+    {
+     "topic": "t3",
+     "count": 8
+    }
+   ],
+   "seed": 629043
+  },
+  {
+   "data": [
+    {
+     "topic": "t0"
+    },
+    {
+     "topic": "t1"
+    }
+   ],
+   "seed": 760961
+  },
+  {
+   "data": [],
+   "seed": 871669
+  },
+  {
+   "data": [
+    {
+     "topic": "t0",
+     "count": 3
+    }
+   ],
+   "seed": 873070
+  },
+  {
+   "data": [
+    {
+     "topic": "t0",
+     "count": 3
+    },
+    {
+     "topic": "t1",
+     "count": 2
+    }
+   ],
+   "seed": 931265
+  },
+  {
+   "data": [
+    {
+     "topic": "t0",
+     "count": 2
+    }
+   ],
+   "seed": 406172
+  },
+  {
+   "data": [
+    {
+     "topic": "t0",
+     "count": null
+    },
+    {
+     "topic": "t1",
+     "count": 3
+    },
+    {
+     "topic": "t2",
+     "count": 8
+    },
+    {
+     "topic": "t3",
+     "count": 1
+    },
+    {
+     "topic": "t4",
+     "count": 8
+    }
+   ],
+   "seed": 473190
+  },
+  {
+   "data": [
+    {
+     "topic": "t0",
+     "count": 5
+    },
+    {
+     "topic": "t1",
+     "count": 0
+    }
+   ],
+   "seed": 337144
+  },
+  {
+   "data": [
+    {
+     "topic": "t0",
+     "count": 1
+    },
+    {
+     "topic": "t1",
+     "count": 2
+    }
+   ],
+   "seed": 164920
+  },
+  {
+   "data": [
+    {
+     "topic": "t0",
+     "count": 8
+    },
+    {
+     "topic": "t1",
+     "count": 8
+    },
+    {
+     "topic": "t2",
+     "count": 8
+    },
+    {
+     "topic": "t3",
+     "count": 0
+    }
+   ],
+   "seed": 302536
+  },
+  {
+   "data": [
+    {
+     "topic": "t0"
+    },
+    {
+     "topic": "t1"
+    },
+    {
+     "topic": "t2"
+    },
+    {
+     "topic": "t3"
+    },
+    {
+     "topic": "t4"
+    },
+    {
+     "topic": "t5"
+    }
+   ],
+   "seed": 892529
+  },
+  {
+   "data": [
+    {
+     "topic": "t0",
+     "count": 8
+    },
+    {
+     "topic": "t1",
+     "count": 3
+    },
+    {
+     "topic": "t2",
+     "count": 5
+    },
+    {
+     "topic": "t3",
+     "count": 8
+    },
+    {
+     "topic": "t4",
+     "count": 2
+    },
+    {
+     "topic": "t5",
+     "count": 1
+    }
+   ],
+   "seed": 560524
+  },
+  {
+   "data": [],
+   "seed": 566211
+  },
+  {
+   "data": [
+    {
+     "topic": "t0",
+     "count": 2
+    },
+    {
+     "topic": "t1",
+     "count": 8
+    },
+    {
+     "topic": "t2",
+     "count": 2
+    },
+    {
+     "topic": "t3",
+     "count": 1
+    }
+   ],
+   "seed": 825953
+  },
+  {
+   "data": [
+    {
+     "topic": "t0",
+     "count": 5
+    },
+    {
+     "topic": "t1",
+     "count": 1
+    },
+    {
+     "topic": "t2",
+     "count": 1
+    },
+    {
+     "topic": "t3",
+     "count": 3
+    },
+    {
+     "topic": "t4",
+     "count": 0
+    },
+    {
+     "topic": "t5",
+     "count": 5
+    }
+   ],
+   "seed": 414707
+  },
+  {
+   "data": [
+    {
+     "topic": "t0",
+     "count": 5
+    },
+    {
+     "topic": "t1",
+     "count": 1
+    },
+    {
+     "topic": "t2",
+     "count": 1
+    }
+   ],
+   "seed": 614872
+  },
+  {
+   "data": [
+    {
+     "topic": "t0",
+     "count": 0
+    },
+    {
+     "topic": "t1",
+     "count": 8
+    },
+    {
+     "topic": "t2",
+     "count": 2
+    },
+    {
+     "topic": "t3",
+     "count": 2
+    },
+    {
+     "topic": "t4",
+     "count": 3
+    },
+    {
+     "topic": "t5",
+     "count": 0
+    }
+   ],
+   "seed": 562196
+  },
+  {
+   "data": [
+    {
+     "topic": "t0",
+     "count": 1
+    },
+    {
+     "topic": "t1",
+     "count": 8
+    },
+    {
+     "topic": "t2",
+     "count": 0
+    },
+    {
+     "topic": "t3",
+     "count": 1
+    },
+    {
+     "topic": "t4",
+     "count": 2
+    },
+    {
+     "topic": "t5",
+     "count": 3
+    }
+   ],
+   "seed": 546349
+  },
+  {
+   "data": [
+    {
+     "topic": "t0",
+     "count": 8
+    },
+    {
+     "topic": "t1",
+     "count": 3
+    }
+   ],
+   "seed": 336585
+  },
+  {
+   "data": [
+    {
+     "topic": "t0",
+     "count": null
+    },
+    {
+     "topic": "t1"
+    },
+    {
+     "topic": "t2"
+    }
+   ],
+   "seed": 198339
+  },
+  {
+   "data": [
+    {
+     "topic": "t0",
+     "count": 1
+    }
+   ],
+   "seed": 96666
+  },
+  {
+   "data": [],
+   "seed": 1
+  },
+  {
+   "data": [
+    {
+     "topic": "a",
+     "count": 0
+    }
+   ],
+   "seed": 2
+  },
+  {
+   "data": [
+    {
+     "topic": "a",
+     "count": 4
+    }
+   ],
+   "seed": 3
+  }
+ ]
+}
