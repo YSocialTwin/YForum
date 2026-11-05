@@ -22,8 +22,10 @@ FORBIDDEN_ROOTS = {
     "y_client",
     "YSocial",
     "y_memory_subsystem",
-    "yclient_memory",
 }
+# a declared dependency, like the reference's ``yclient-memory`` (requirements-memory.txt): used, not copied. It must stay
+# optional at import time (the reference falls back to legacy helpers without it), see the test below.
+DECLARED_OPTIONAL = {"yclient_memory"}
 # tools/ is the F0 tooling that drives the frozen reference stack (record_golden.py, run_baseline.py): it imports
 # the reference on purpose and is not part of the run time. Everything else is scanned.
 SKIP_DIRS = {".git", "__pycache__", ".venv", "build", "dist", "golden", "tools"}
@@ -92,3 +94,31 @@ def test_importing_every_module_pulls_in_no_forbidden_package():
         text=True,
     )
     assert result.returncode == 0, result.stdout + result.stderr
+
+
+def _guarded_imports(path):
+    """Imports of the declared optional packages that are not inside ``try`` or a function (they would break the import)."""
+    tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+    unguarded = []
+
+    def visit(node, guarded):
+        for child in ast.iter_child_nodes(node):
+            inside = guarded or isinstance(child, (ast.Try, ast.FunctionDef, ast.AsyncFunctionDef))
+            if isinstance(child, (ast.Import, ast.ImportFrom)) and not guarded:
+                roots = set(imported_roots(ast.unparse(child)))
+                if roots & DECLARED_OPTIONAL:
+                    unguarded.append(f"{path.relative_to(REPO_ROOT)}:{child.lineno}")
+            visit(child, inside)
+
+    visit(tree, False)
+    return unguarded
+
+
+def test_the_declared_memory_package_is_imported_only_where_its_absence_is_handled():
+    offenders = [line for path in _python_files() for line in _guarded_imports(path)]
+    assert offenders == []
+
+
+def test_the_declared_memory_package_is_in_a_requirements_file():
+    text = (REPO_ROOT / "requirements-memory.txt").read_text(encoding="utf-8")
+    assert any(line.strip().startswith("yclient-memory") for line in text.splitlines())

@@ -81,7 +81,24 @@ def current_rng() -> random.Random:
 
 
 def route_of(url: str) -> str:
-    return str(url).rstrip("/").rsplit("/", 1)[-1]
+    """The route a URL names: its last segment, or the whole path of ``/memory/...`` and ``/log/...`` (F9)."""
+    text = str(url).rstrip("/")
+    for prefix in ("/memory/", "/log/"):
+        position = text.find(prefix)
+        if position >= 0:
+            return text[position + 1 :]
+    return text.rsplit("/", 1)[-1]
+
+
+# F9: the memory writes and the decision log are collected as actions like the other writes
+MEMORY_WRITE_ROUTES = (
+    "memory/reset",
+    "memory/event",
+    "memory/social/upsert",
+    "memory/thread/upsert",
+    "memory/community/update",
+    "memory/item/upsert",
+)
 
 
 def _dto(action_type: str, **payload: Any) -> ActionDTO:
@@ -151,6 +168,14 @@ def _write(route: str, body: Dict[str, Any]) -> Optional[Response]:
             )
         )
         return Response({"status": 200, "written": len(body.get("variations") or [])})
+    if route in MEMORY_WRITE_ROUTES:
+        # the answer is the success the reference reads; the counters it would carry (``interaction_event_count`` ...)
+        # are absent, and the agent then counts its own events (docs/parity/deviations.md, DV-14)
+        binding.actions.append(_dto("MEMORY_WRITE", route=route, body=dict(body)))
+        return Response({"status": 200})
+    if route == "log/agent_decision":
+        binding.actions.append(_dto("DECISION_LOG", body=body))
+        return Response({"status": 200})
     if route == "churn":
         binding.actions.append(_dto("CHURN"))
         return Response({"status": 200})
@@ -178,7 +203,8 @@ WRITE_ROUTES = (
     "set_user_opinions",
     "set_stress_reward_variations",
     "churn",
-)
+    "log/agent_decision",
+) + MEMORY_WRITE_ROUTES
 
 
 def post(url: str, headers: Any = None, data: Any = None, **kwargs: Any) -> Response:
@@ -187,12 +213,14 @@ def post(url: str, headers: Any = None, data: Any = None, **kwargs: Any) -> Resp
     if route in WRITE_ROUTES:
         return _write(route, body)  # type: ignore[return-value]
     binding = current()
-    if isinstance(body, dict):
+    if isinstance(body, dict) and not route.startswith(
+        "memory/"
+    ):  # the memory counts rounds as integers
         for key in ("round_id", "tid", "round"):
             if key in body and str(body[key]) == str(binding.clock) and binding.round_id:
                 body = dict(body, **{key: binding.round_id})
     try:
-        answer = binding.link.call(route, body)
+        answer = binding.link.call(route.replace("/", "_"), body)
     except AttributeError:
         # a route the server does not serve yet: the reference code reads an empty answer as "nothing"
         binding.unavailable[route] = binding.unavailable.get(route, 0) + 1

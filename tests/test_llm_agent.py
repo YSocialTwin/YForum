@@ -73,12 +73,33 @@ def test_profile_values_are_the_attributes_the_prompts_read():
         agent.not_an_attribute  # noqa: B018
 
 
-def test_parts_the_phase_does_not_have_are_refused_not_ignored():
+def test_memory_affect_and_decision_log_are_on_by_default_as_in_the_reference():
+    """F9 lifts the refusal of F6 (DV-6): the reference agent starts with all three on, and each can be turned off."""
+    config = llm_client_config()
     for key in ("memory_enabled", "proactive_affect_enabled", "decision_logging_enabled"):
-        config = llm_client_config()
-        config["agents"][key] = True
-        with pytest.raises(ValueError, match=key):
-            make_llm_agent(config=config)
+        config["agents"].pop(key)
+    agent = make_llm_agent(config=config)
+    assert (
+        agent.memory_enabled and agent.proactive_affect_enabled and agent.decision_logging_enabled
+    )
+    assert (
+        agent.memory_run_id and agent.memory_prompt_mode == "subtle_forum"
+    )  # the default of the reference
+    config = llm_client_config()
+    config["agents"].update(
+        memory_enabled=False, proactive_affect_enabled=False, decision_logging_enabled=False
+    )
+    off = make_llm_agent(config=config)
+    assert not (off.memory_enabled or off.proactive_affect_enabled or off.decision_logging_enabled)
+    assert off.memory_run_id is None
+
+
+def test_every_client_process_derives_the_same_memory_run_id():
+    on = llm_client_config(agents={"memory_enabled": True})
+    first, second = make_llm_agent(config=on), make_llm_agent(config=on)
+    assert first.memory_run_id == second.memory_run_id
+    on["agents"]["memory_run_id"] = "my-run"
+    assert make_llm_agent(config=on).memory_run_id == "my-run"
 
 
 def test_rendering_localises_the_profile_and_appends_the_dash_rule():

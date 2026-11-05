@@ -875,6 +875,261 @@
           "type": "string",
           "default": "llm",
           "description": "Language-model agents: how a mention is handled, by the model (llm) or by rule."
+        },
+        "decision_logging_enabled": {
+          "type": "boolean",
+          "description": "Agent memory, decision log or proactive affect (F9). Absent means the code default of the reference agent: true.",
+          "x-no-default": true
+        },
+        "decision_logging_endpoint": {
+          "type": "string",
+          "description": "Agent memory, decision log or proactive affect (F9). Absent means the code default of the reference agent: \"/log/agent_decision\".",
+          "x-no-default": true
+        },
+        "decision_logging_max_chars": {
+          "type": "integer",
+          "description": "Agent memory, decision log or proactive affect (F9). Absent means the code default of the reference agent: 900.",
+          "x-no-default": true
+        },
+        "memory_alignment_gate_threshold": {
+          "type": "number",
+          "description": "Agent memory, decision log or proactive affect (F9). Absent means the code default of the reference agent: 0.0.",
+          "x-no-default": true
+        },
+        "memory_backend": {
+          "type": "string",
+          "description": "Agent memory, decision log or proactive affect (F9). Absent means the code default of the reference agent: \"hybrid_semantic\".",
+          "x-no-default": true
+        },
+        "memory_cold_start_window": {
+          "type": "integer",
+          "description": "Agent memory, decision log or proactive affect (F9). Absent means the code default of the reference agent: 5.",
+          "x-no-default": true
+        },
+        "memory_digest_events_limit": {
+          "type": "integer",
+          "description": "Agent memory, decision log or proactive affect (F9). Absent means the code default of the reference agent: 80.",
+          "x-no-default": true
+        },
+        "memory_digest_update_cadence_rounds": {
+          "type": "integer",
+          "description": "Agent memory, decision log or proactive affect (F9). Absent means the code default of the reference agent: 3.",
+          "x-no-default": true
+        },
+        "memory_embedding_async": {
+          "type": "boolean",
+          "description": "Agent memory, decision log or proactive affect (F9). Absent means the code default of the reference agent: true.",
+          "x-no-default": true
+        },
+        "memory_embedding_model": {
+          "type": "string",
+          "description": "Agent memory, decision log or proactive affect (F9). Absent means the code default of the reference agent: \"BAAI/bge-m3\".",
+          "x-no-default": true
+        },
+        "memory_enabled": {
+          "type": "boolean",
+          "description": "Agent memory, decision log or proactive affect (F9). Absent means the code default of the reference agent: true.",
+          "x-no-default": true
+        },
+        "memory_evidence_tail_max": {
+          "type": "integer",
+          "description": "Agent memory, decision log or proactive affect (F9). Absent means the code default of the reference agent: 8.",
+          "x-no-default": true
+        },
+        "memory_importance_mode": {
+          "type": "string",
+          "description": "Agent memory, decision log or proactive affect (F9). Absent means the code default of the reference agent: \"heuristic_then_batch_llm\".",
+          "x-no-default": true
+        },
+        "memory_nuance_callback_probability": {
+          "type": "number",
+          "description": "Agent memory, decision log or proactive affect (F9). Absent means the code default of the reference agent: 0.55.",
+          "x-no-default": true
+        },
+        "memory_nuance_cues_max_chars": {
+          "type": "integer",
+          "description": "Agent memory, decision log or proactive affect (F9). Absent means the code default of the reference agent: 900.",
+          "x-no-default": true
+        },
+        "memory_nuance_enabled": {
+          "type": "boolean",
+          "description": "Agent memory, decision log or proactive affect (F9). Absent means the code default of the reference agent: true.",
+          "x-no-default": true
+        },
+        "memory_nuance_min_score": {
+          "type": "number",
+          "description": "Agent memory, decision log or proactive affect (F9). Absent means the code default of the reference agent: 0.35.",
+          "x-no-default": true
+        },
+        "memory_nuance_planner_max_tokens": {
+          "type": "integer",
+          "description": "Agent memory, decision log or proactive affect (F9). Absent means the code default of the reference agent: 120.",
+          "x-no-default": true
+        },
+        "memory_nuance_planner_temperature": {
+          "type": "number",
+          "description": "Agent memory, decision log or proactive affect (F9). Absent means the code default of the reference agent: 0.25.",
+          "x-no-default": true
+        },
+        "memory_option_shuffle_temperature": {
+          "type": "number",
+          "description": "Agent memory, decision log or proactive affect (F9). Absent means the code default of the reference agent: 0.35.",
+          "x-no-default": true
+        },
+        "memory_pair_limit": {
+          "type": "integer",
+          "description": "Agent memory, decision log or proactive affect (F9). Absent means the code default of the reference agent: 5.",
+          "x-no-default": true
+        },
+        "memory_prompt_max_chars": {
+          "type": "integer",
+          "description": "Agent memory, decision log or proactive affect (F9). Absent means the code default of the reference agent: 1600.",
+          "x-no-default": true
+        },
+        "memory_reflection_cadence_rounds": {
+          "type": "integer",
+          "description": "Agent memory, decision log or proactive affect (F9). Absent means the code default of the reference agent: 3.",
+          "x-no-default": true
+        },
+        "memory_reflection_max_items_per_run": {
+          "type": "integer",
+          "description": "Agent memory, decision log or proactive affect (F9). Absent means the code default of the reference agent: 60.",
+          "x-no-default": true
+        },
+        "memory_reflection_min_events": {
+          "type": "integer",
+          "description": "Agent memory, decision log or proactive affect (F9). Absent means the code default of the reference agent: 12.",
+          "x-no-default": true
+        },
+        "memory_reflection_trigger_importance_sum": {
+          "type": "number",
+          "description": "Agent memory, decision log or proactive affect (F9). Absent means the code default of the reference agent: 3.5.",
+          "x-no-default": true
+        },
+        "memory_relationship_priority_enabled": {
+          "type": "boolean",
+          "description": "Agent memory, decision log or proactive affect (F9). Absent means the code default of the reference agent: true.",
+          "x-no-default": true
+        },
+        "memory_relationship_priority_max_targets": {
+          "type": "integer",
+          "description": "Agent memory, decision log or proactive affect (F9). Absent means the code default of the reference agent: 3.",
+          "x-no-default": true
+        },
+        "memory_relationship_priority_mode": {
+          "type": "string",
+          "description": "Agent memory, decision log or proactive affect (F9). Absent means the code default of the reference agent: \"soft_bias\".",
+          "x-no-default": true
+        },
+        "memory_relationship_priority_window_rounds": {
+          "type": "integer",
+          "description": "Agent memory, decision log or proactive affect (F9). Absent means the code default of the reference agent: 120.",
+          "x-no-default": true
+        },
+        "memory_run_id": {
+          "type": "string",
+          "description": "Run id of the agent memory (default: derived from the experiment name and seed so every client process shares it).",
+          "x-no-default": true
+        },
+        "memory_search_k": {
+          "type": "integer",
+          "description": "Agent memory, decision log or proactive affect (F9). Absent means the code default of the reference agent: 8.",
+          "x-no-default": true
+        },
+        "memory_search_max_chars": {
+          "type": "integer",
+          "description": "Agent memory, decision log or proactive affect (F9). Absent means the code default of the reference agent: 900.",
+          "x-no-default": true
+        },
+        "memory_search_time_window_rounds": {
+          "type": "integer",
+          "description": "Agent memory, decision log or proactive affect (F9). Absent means the code default of the reference agent: 40.",
+          "x-no-default": true
+        },
+        "memory_semantic_enabled": {
+          "type": "boolean",
+          "description": "Agent memory, decision log or proactive affect (F9). Absent means the code default of the reference agent: true.",
+          "x-no-default": true
+        },
+        "memory_social_corruption_rate": {
+          "type": "number",
+          "description": "Agent memory, decision log or proactive affect (F9). Absent means the code default of the reference agent: 0.02.",
+          "x-no-default": true
+        },
+        "memory_social_decay_lambda": {
+          "type": "number",
+          "description": "Agent memory, decision log or proactive affect (F9). Absent means the code default of the reference agent: 0.05.",
+          "x-no-default": true
+        },
+        "memory_social_resummarize_every_events": {
+          "type": "integer",
+          "description": "Agent memory, decision log or proactive affect (F9). Absent means the code default of the reference agent: 4.",
+          "x-no-default": true
+        },
+        "memory_thread_corruption_rate": {
+          "type": "number",
+          "description": "Agent memory, decision log or proactive affect (F9). Absent means the code default of the reference agent: 0.01.",
+          "x-no-default": true
+        },
+        "memory_thread_decay_lambda": {
+          "type": "number",
+          "description": "Agent memory, decision log or proactive affect (F9). Absent means the code default of the reference agent: 0.03.",
+          "x-no-default": true
+        },
+        "memory_thread_resummarize_every_events": {
+          "type": "integer",
+          "description": "Agent memory, decision log or proactive affect (F9). Absent means the code default of the reference agent: 4.",
+          "x-no-default": true
+        },
+        "memory_tier_a_max_chars": {
+          "type": "integer",
+          "description": "Agent memory, decision log or proactive affect (F9). Absent means the code default of the reference agent: 350.",
+          "x-no-default": true
+        },
+        "memory_tier_b_max_chars": {
+          "type": "integer",
+          "description": "Agent memory, decision log or proactive affect (F9). Absent means the code default of the reference agent: 900.",
+          "x-no-default": true
+        },
+        "memory_tier_c_max_chars": {
+          "type": "integer",
+          "description": "Agent memory, decision log or proactive affect (F9). Absent means the code default of the reference agent: 900.",
+          "x-no-default": true
+        },
+        "memory_tier_c_uncertainty_threshold": {
+          "type": "number",
+          "description": "Agent memory, decision log or proactive affect (F9). Absent means the code default of the reference agent: 0.45.",
+          "x-no-default": true
+        },
+        "memory_total_max_chars": {
+          "type": "integer",
+          "description": "Agent memory, decision log or proactive affect (F9). Absent means the code default of the reference agent: 2200.",
+          "x-no-default": true
+        },
+        "memory_trust_gate_threshold": {
+          "type": "number",
+          "description": "Agent memory, decision log or proactive affect (F9). Absent means the code default of the reference agent: 0.15.",
+          "x-no-default": true
+        },
+        "proactive_affect_cap_per_round": {
+          "type": "integer",
+          "description": "Agent memory, decision log or proactive affect (F9). Absent means the code default of the reference agent: 2.",
+          "x-no-default": true
+        },
+        "proactive_affect_contrarian_threshold": {
+          "type": "number",
+          "description": "Agent memory, decision log or proactive affect (F9). Absent means the code default of the reference agent: 0.75.",
+          "x-no-default": true
+        },
+        "proactive_affect_enabled": {
+          "type": "boolean",
+          "description": "Agent memory, decision log or proactive affect (F9). Absent means the code default of the reference agent: true.",
+          "x-no-default": true
+        },
+        "proactive_affect_probability_scale": {
+          "type": "number",
+          "description": "Agent memory, decision log or proactive affect (F9). Absent means the code default of the reference agent: 0.7.",
+          "x-no-default": true
         }
       }
     },

@@ -23,7 +23,14 @@ def llm_client_config(**overrides: Any) -> Dict[str, Any]:
     """A validated configuration of language-model agents answered by the stub (emotion annotation off, as the baselines)."""
     base: Dict[str, Any] = {
         "mode": "llm",
-        "agents": {"llm_agents": ["stubmodel"]},
+        # F9: the generator tests look at the domain actions; agent memory, the proactive affect and the decision log
+        # (on by default, as in the reference) are off here and have their own tests (test_llm_memory*.py)
+        "agents": {
+            "llm_agents": ["stubmodel"],
+            "memory_enabled": False,
+            "proactive_affect_enabled": False,
+            "decision_logging_enabled": False,
+        },
         "simulation": {"starting_agents": 30, "emotion_annotation": False},
         "llm": {"backend": "stub", "record_calls": True},
     }

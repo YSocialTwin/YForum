@@ -1,0 +1,6 @@
+# The agent memory engine (F9): the package the reference client declares in requirements_client.txt (`yclient-memory`;
+# YWeb ships it as the "Agent Memory" plugin, external/y_memory_subsystem). YForum uses it as a declared dependency and
+# does not copy it. Without it YForum runs (the memory prompts fall back to the reference's legacy helpers, as the
+# reference does) but gate G9 cannot pass: the comparisons that need the engine are SKIPPED and G9 stays "aperto".
+#     pip install -r requirements-memory.txt
+yclient-memory>=0.2.0

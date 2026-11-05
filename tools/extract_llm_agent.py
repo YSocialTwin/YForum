@@ -21,9 +21,10 @@ from pathlib import Path
 IMPORTS = """import hashlib
 import json
 import logging
+import math
 import random
 import re
-
+import uuid
 import numpy as np
 
 from YForum import prompt_store
@@ -31,12 +32,40 @@ from YForum.hashtag_text import HASHTAG_PATTERN
 from YForum import protocol_tokens
 from YForum.YClient.llm.direct import AssistantAgent
 from YForum.YClient.llm_agent import http_shim
+from YForum.YClient.memory_runtime import build_agent_memory_engine
 from YForum.YClient.stress_reward.update_system import StressRewardSystem, deep_update
 from YForum.YClient.topic_sampling import pick_topic_index
 import YForum.YClient.opinion_dynamics as op_dynamics
 
+try:  # the memory engine is a declared dependency (yclient-memory), optional at import time (F9)
+    from yclient_memory.contracts import (
+        BrowseMemoryRequest,
+        CommentMemoryEvent,
+        PostMemoryEvent,
+        PostStyleRequest,
+        ReplyMemoryRequest,
+        VoteMemoryEvent,
+    )
+except ImportError:  # the reference falls back to a plain attribute holder
+
+    class _MemoryContractFallback:
+        def __init__(self, **kwargs):
+            for key, value in kwargs.items():
+                setattr(self, key, value)
+
+    BrowseMemoryRequest = _MemoryContractFallback
+    CommentMemoryEvent = _MemoryContractFallback
+    PostMemoryEvent = _MemoryContractFallback
+    PostStyleRequest = _MemoryContractFallback
+    ReplyMemoryRequest = _MemoryContractFallback
+    VoteMemoryEvent = _MemoryContractFallback
+
 get = http_shim.get
 post = http_shim.post
+
+_MEMORY_RUN_ID = None
+_MEMORY_RESET_DONE = False
+_MEMORY_LAST_DIGEST_UPDATE_ROUND = None
 
 
 def log_execution_time(func):
@@ -226,9 +255,17 @@ METHODS = [
 
 # module-level constants of the reference that the copied methods use
 CONSTANTS = ["_MEMORY_CALLBACK_STOPWORDS", "_HIGH_AFFECT_CALLBACK_MARKERS"]
+# plain integer constants of the reference (limits of the prompt budgets), copied by name
+INT_CONSTANTS = r"^(DEFAULT|MAX)_(MEMORY|OLLAMA)_[A-Z_]+$|^MAX_MAX_THREAD_CONTEXT_CHARS$"
+# every method of the reference Agent whose name has one of these words is copied (the memory, the affect signals and
+# the decision log of F9), besides the explicit list above
+AUTO_WORDS = ("memory", "affect", "decision")
 # module-level functions of the reference that the copied methods use
 FUNCTIONS = ["_stress_reward_settings_from_config"]
 
+
+# methods of the reference that stay out although their name matches (none yet)
+AUTO_SKIP = set()
 
 ID_PATTERNS = [
     r'node\.get\("post_id"\)',
@@ -257,6 +294,12 @@ ID_PATTERNS = [
     r"seed_id",
     r"candidate_id",
     r"other_user_id",
+    r"[a-z_]*(?:user_id|post_id|root_id|_uid)",
+    r"self\.agent\.user_id",
+    r"item_id",
+    r"sid",
+    r"pid",
+    r'getattr\(self, "user_id", -1\) or -1',
     r"ct",
     r'[a-z_]+\.get\("(?:post_id|user_id)"\)',
     r'target\.get\("post_id", seed_post_id\)',
@@ -328,7 +371,13 @@ def main(argv=None) -> int:
             found[node.name] = "\n".join(lines[start : node.end_lineno])
     missing = []
     sources = []
-    for m in METHODS:
+    listed = {m.replace("_AGENT__", "__") for m in METHODS}
+    auto = [
+        n
+        for n in found
+        if n not in listed and any(w in n for w in AUTO_WORDS) and n not in AUTO_SKIP
+    ]
+    for m in list(METHODS) + auto:
         name = m.replace("_AGENT__", "__")
         if name not in found:
             missing.append(name)
@@ -344,6 +393,11 @@ def main(argv=None) -> int:
     for node in tree.body:
         if isinstance(node, ast.Assign) and any(
             isinstance(t, ast.Name) and t.id in CONSTANTS for t in node.targets
+        ):
+            constants.append(ast.get_source_segment(text, node))
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and any(
+            isinstance(t, ast.Name) and re.match(INT_CONSTANTS, t.id) for t in node.targets
         ):
             constants.append(ast.get_source_segment(text, node))
     digest = hashlib.sha256(source_path.read_bytes()).hexdigest()

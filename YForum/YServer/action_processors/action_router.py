@@ -1,5 +1,5 @@
 # Provenance: adapted from YSimulator YSimulator/YServer/action_processors/action_router.py (commit 2fc1721).
-# Changes: F8: SET_OPINIONS, STRESS_VARIATION and CHURN; F5: SET_INTERESTS and CAST; processors of the forum (POST, COMMENT, reactions, FOLLOW, UNFOLLOW, REPORT); an action type without a processor is rejected instead of being treated as a reaction; a plain dict is accepted as an action; names YSimulator -> YForum
+# Changes: F9: MEMORY_WRITE and DECISION_LOG; F8: SET_OPINIONS, STRESS_VARIATION and CHURN; F5: SET_INTERESTS and CAST; processors of the forum (POST, COMMENT, reactions, FOLLOW, UNFOLLOW, REPORT); an action type without a processor is rejected instead of being treated as a reaction; a plain dict is accepted as an action; names YSimulator -> YForum
 """Action router: dispatches each action to the processor of its type (Strategy pattern)."""
 
 import logging
@@ -8,6 +8,8 @@ from typing import Any, Dict, Optional
 from YForum.YClient.classes.ray_models import ActionDTO
 from YForum.YServer.action_processors.affect_processor import (
     ChurnProcessor,
+    DecisionLogProcessor,
+    MemoryWriteProcessor,
     SetOpinionsProcessor,
     StressVariationProcessor,
 )
@@ -57,6 +59,8 @@ class ActionRouter:
             "CAST": CastProcessor(services, logger),
             "SET_OPINIONS": SetOpinionsProcessor(services, logger),
             "STRESS_VARIATION": StressVariationProcessor(services, logger),
+            "MEMORY_WRITE": MemoryWriteProcessor(services, logger),
+            "DECISION_LOG": DecisionLogProcessor(services, logger),
             "CHURN": ChurnProcessor(services, logger),
             "REPORT": ReportProcessor(services, logger),
             "REPORT_TOXIC": ReportProcessor(services, logger),

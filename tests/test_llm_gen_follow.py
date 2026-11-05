@@ -16,7 +16,9 @@ def _restore_backend():
 
 
 @pytest.fixture(scope="module")
-def run(tmp_path_factory):
+def run(
+    tmp_path_factory,
+):
     return world(tmp_path_factory.mktemp("follow"), agents=90, days=2)
 
 

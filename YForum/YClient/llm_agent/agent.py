@@ -10,8 +10,9 @@ from elsewhere:
 * ``read``/``search``/``read_mentions``/``search_follow`` ask the recommenders of the agent through the server link;
 * the calls to the server go through ``http_shim`` (reads answered by the link, writes collected as actions);
 * opinion dynamics and stress/reward (F8) are the reference methods, copied; both are off unless the configuration turns
-  them on. The memory engine, the proactive affect, the decision log and federation are **not** part of this phase: their
-  switches are off and the hooks the copied methods call are no-ops (listed in ``docs/parity/llm-calls.md``).
+  them on. Agent memory, the proactive affect and the decision log (F9) are the reference methods too, on by default as in
+  the reference; memory and decision-log writes are collected as actions like the other writes, memory reads go to the
+  server link. Federation is not part of the forum (hooks are no-ops).
 """
 
 import copy
@@ -44,12 +45,6 @@ THREAD_BROWSE = {
     "thread_browse_snippet_chars": (220, 800),
     "thread_browse_context_window": (30, 200),
 }
-# parts of the reference that need services YForum does not have in this phase; asking for them is an error
-UNSUPPORTED_ON = (
-    "memory_enabled",
-    "proactive_affect_enabled",
-    "decision_logging_enabled",
-)
 
 
 def _to_int(value, default):
@@ -107,14 +102,6 @@ class LLMClientAgent(ClientAgent, ReferenceMethods):
 
     is_llm = True
     base_url = "yforum://server"  # the reference formats ``f"{base_url}/<route>"``; ``http_shim`` keeps the route
-    # switches of the parts the reference has and this phase does not
-    memory_enabled = False
-    memory_high_affect_enabled = False
-    memory_nuance_enabled = False
-    memory_relationship_priority_enabled = (
-        False  # the relationship signals come from the memory engine
-    )
-    proactive_affect_enabled = False
     stress_reward_enabled = False
     opinions_enabled = False
     topics_opinions = ""
@@ -132,11 +119,6 @@ class LLMClientAgent(ClientAgent, ReferenceMethods):
         sim_cfg = config.get("simulation", {}) or {}
         servers = config.get("servers", {}) or {}
         self.configure(agents_cfg)
-        for key in UNSUPPORTED_ON:
-            if _to_bool(agents_cfg.get(key, sim_cfg.get(key)), False):
-                raise ValueError(
-                    f"{key}: this part of the reference agent is not in YForum yet (see docs/parity/llm-calls.md)"
-                )
         self.emotions = list((config.get("posts", {}) or {}).get("emotions") or [])
         self.actions_likelihood = sim_cfg.get("actions_likelihood", {})
         self.emotion_annotation_enabled = bool(sim_cfg.get("emotion_annotation", True))
@@ -157,6 +139,10 @@ class LLMClientAgent(ClientAgent, ReferenceMethods):
         self.opinions_enabled = bool(self.opinion_dynamics.get("enabled", False))
         self._opinions_seeded = not self.opinions_enabled or bool(profile.is_page)
         self._init_stress_reward_config(config)
+        # memory, proactive affect and decision log (F9): configured by the reference's own methods, with its defaults
+        # (all on). The run id is the same in every client process of an experiment (the reference has one process)
+        self._init_memory_config(self._with_memory_run_id(config))
+        self._init_decision_logging_config(config)
         # model and sampling parameters
         seed_source = random.Random(f"{config.get('seed', 0)}|{profile.name}|llm_seed")
         self.llm_config = {
@@ -209,9 +195,6 @@ class LLMClientAgent(ClientAgent, ReferenceMethods):
             value = _to_int(agents_cfg.get(name), default)
             setattr(self, name, default if value <= 0 else min(value, maximum))
         # text rules
-        self.memory_prompt_mode = _to_str(agents_cfg.get("memory_prompt_mode"), "legacy").lower()
-        if self.memory_prompt_mode not in {"legacy", "subtle_forum"}:
-            self.memory_prompt_mode = "legacy"
         self.forum_post_structure_strict = _to_bool(
             agents_cfg.get("forum_post_structure_strict"), False
         )
@@ -318,13 +301,7 @@ class LLMClientAgent(ClientAgent, ReferenceMethods):
                 return []
         return [{"agent": self, "target": source.user_id, "action": action}]
 
-    # ---- hooks of parts that are not in this phase (no-ops) ---------------------------------------------------
-
-    def _decision_log(self, payload):
-        return None
-
-    def _memory_get_external_engine(self):
-        return None
+    # ---- hooks of parts that are not in the forum -------------------------------------------------------------
 
     def _crosspost_adapt(self, dest, text):
         return text
@@ -332,14 +309,18 @@ class LLMClientAgent(ClientAgent, ReferenceMethods):
     def _crosspost_decider(self):
         return None
 
-    def _memory_after_post(self, **kwargs):
-        return None
+    @staticmethod
+    def _with_memory_run_id(config: Dict[str, Any]) -> Dict[str, Any]:
+        """The configuration with a memory run id that every client process derives alike.
 
-    def _memory_after_comment(self, **kwargs):
-        return None
-
-    def _memory_after_vote(self, **kwargs):
-        return None
+        The reference draws a random id once per process; YForum clients are several Ray actors that must share the
+        run (the community digest is run-scoped), so the default is derived from the experiment name and the seed.
+        """
+        agents_cfg = dict(config.get("agents", {}) or {})
+        if not agents_cfg.get("memory_run_id"):
+            name = (config.get("simulation", {}) or {}).get("name") or "forum"
+            agents_cfg["memory_run_id"] = f"yforum-{name}-{config.get('seed', 0)}"
+        return {**config, "agents": agents_cfg}
 
     # ---- news, images and reposts: no feed and no image to offer until F8/F10 (the reference answers the same) --
 
