@@ -87,8 +87,18 @@ Each module is off or optional by default and can be switched in the configurati
 ## Documentation
 
 - [`docs/installation.md`](docs/installation.md): installation from YSocial and standalone, what the bundle contains
+- [`docs/architecture.md`](docs/architecture.md): server, clients, clock and barrier, identifiers
+- [`docs/configuration.md`](docs/configuration.md): every key of `server_config.json` and `client_config.json`
+- [`docs/data-dictionary.md`](docs/data-dictionary.md): every table of the experiment database
+- [`docs/migration.md`](docs/migration.md): moving from YServerReddit and YClientReddit
+- [`docs/reproducibility.md`](docs/reproducibility.md): seeds, what is reproducible and what is not
+- [`docs/prompts.md`](docs/prompts.md): models, prompts, languages, thread browsing
+- [`docs/annotations.md`](docs/annotations.md): sentiment, emotions, toxicity, topics
+- [`docs/memory.md`](docs/memory.md): agent memory and decision log
+- [`docs/federation.md`](docs/federation.md): federation with other platforms
 - [`docs/human-gateway.md`](docs/human-gateway.md): human gateway, actions, allowed fields and limits
-- [`schemas/config`](schemas/config): the JSON Schemas of the configuration files, with every key
+- [`docs/performance.md`](docs/performance.md): measurements and how to speed a run up
+- [`docs/testing.md`](docs/testing.md): tests, markers, comparison with the reference
 
 ## Testing
 

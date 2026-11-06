@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://ysocial.org/schemas/yforum/client_config.schema.json",
   "title": "YForum client configuration",
-  "description": "client_config.json: what one YForum client (a process that runs a group of agents) needs to join an experiment. 'servers', 'simulation', 'agents' and 'posts' hold the keys of config.json of YClientReddit with the same names and defaults (see tools/translate_config.py); they are read from F5 on.",
+  "description": "client_config.json: what one YForum client (a process that runs a group of agents) needs to join an experiment. 'servers', 'simulation', 'agents' and 'posts' hold the keys of config.json of YClientReddit with the same names and defaults (see tools/translate_config.py).",
   "type": "object",
   "additionalProperties": false,
   "properties": {
