@@ -159,8 +159,50 @@ def create_missing_indexes(engine) -> List[str]:
     return created
 
 
+class ForeignDatabaseError(RuntimeError):
+    """The database holds the schema of another platform (the YSocial standard one) together with data."""
+
+
+def _is_foreign_schema(engine) -> bool:
+    """True for a database with a ``user_mgmt`` table that is not YForum's (no ``seq``: the YSocial standard schema)."""
+    inspector = inspect(engine)
+    return inspector.has_table("user_mgmt") and "seq" not in _columns(engine, "user_mgmt")
+
+
+def replace_foreign_empty_database(engine) -> bool:
+    """Drop the tables of an empty database that has the YSocial standard schema, so YForum creates its own.
+
+    A clean YSocial database (copied by a reset or by an older version of the experiment page) has no users and no
+    posts; the first server start would otherwise fail with ``no such column: user_mgmt.seq`` at the first
+    registration. Raises :class:`ForeignDatabaseError` when it holds users or posts: nothing is deleted then.
+    Returns True when the tables were dropped.
+    """
+    if not _is_foreign_schema(engine):
+        return False
+    with engine.connect() as conn:
+        users = conn.execute(text("SELECT COUNT(*) FROM user_mgmt")).scalar() or 0
+        posts = (
+            conn.execute(text("SELECT COUNT(*) FROM post")).scalar()
+            if inspect(engine).has_table("post")
+            else 0
+        ) or 0
+    if users or posts:
+        raise ForeignDatabaseError(
+            "the database has the schema of the YSocial standard platform and holds data "
+            f"({users} users, {posts} posts): it cannot be used by YForum; use a new experiment or remove the file"
+        )
+    names = inspect(engine).get_table_names()
+    with engine.begin() as conn:
+        if engine.dialect.name == "sqlite":
+            conn.execute(text("PRAGMA foreign_keys=OFF"))
+        for name in names:
+            conn.execute(text(f'DROP TABLE IF EXISTS "{name}"'))
+    return True
+
+
 def apply_migrations(engine) -> int:
     """Bring the database to the current schema (idempotent); return the schema version."""
+    replace_foreign_empty_database(engine)
     inspector = inspect(engine)
     legacy_rounds = inspector.has_table("rounds") and "seq" not in _columns(engine, "rounds")
     done = current_version(engine)

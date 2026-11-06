@@ -117,3 +117,42 @@ def test_the_additive_columns_and_indexes_come_back_and_keep_the_data(engine):
     assert {"idx_post_comment_action_id_uniq", "idx_post_comment_dedupe_uniq"} <= names
     memory = {ix["name"] for ix in inspect(engine).get_indexes("memory_interaction_events")}
     assert "ix_memory_interaction_events_last_accessed_round" in memory
+
+
+def _legacy_ysocial_database(path, with_user=False):
+    """A database as the YSocial standard platform creates it: ``user_mgmt`` without ``seq``, ``schema_migrations`` there."""
+    con = sqlite3.connect(path)
+    con.executescript(
+        """
+        CREATE TABLE user_mgmt (id INTEGER PRIMARY KEY, username TEXT, email TEXT);
+        CREATE TABLE post (id INTEGER PRIMARY KEY, tweet TEXT);
+        CREATE TABLE schema_migrations (version INTEGER PRIMARY KEY, name TEXT, applied_at TEXT);
+        INSERT INTO schema_migrations VALUES (1, 'old', 'x');
+        """
+    )
+    if with_user:
+        con.execute("INSERT INTO user_mgmt (username, email) VALUES ('a', 'a@x')")
+    con.commit()
+    con.close()
+
+
+def test_an_empty_ysocial_database_is_rebuilt_in_yforums_schema(tmp_path):
+    path = tmp_path / "legacy.db"
+    _legacy_ysocial_database(path)
+    engine = create_database_engine({"type": "sqlite", "sqlite": {"filename": str(path)}})
+    apply_migrations(engine)
+    assert "seq" in {c["name"] for c in inspect(engine).get_columns("user_mgmt")}
+    assert current_version(engine) == max(MIGRATIONS)
+    apply_migrations(engine)  # idempotent
+
+
+def test_a_ysocial_database_with_data_is_refused_untouched(tmp_path):
+    from YForum.YServer.classes.schema_migrations import ForeignDatabaseError
+
+    path = tmp_path / "legacy.db"
+    _legacy_ysocial_database(path, with_user=True)
+    engine = create_database_engine({"type": "sqlite", "sqlite": {"filename": str(path)}})
+    with pytest.raises(ForeignDatabaseError, match="1 users"):
+        apply_migrations(engine)
+    with engine.connect() as conn:
+        assert conn.execute(text("SELECT COUNT(*) FROM user_mgmt")).scalar() == 1
