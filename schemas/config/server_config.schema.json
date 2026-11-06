@@ -386,6 +386,78 @@
           }
         }
       }
+    },
+    "platform_type": {
+      "type": "string",
+      "description": "Host metadata written by YSocial (YWeb) and read by its experiment pages; the runtime ignores it. No default is filled in. Always 'forum'.",
+      "x-no-default": true
+    },
+    "database_uri": {
+      "type": "string",
+      "description": "Host metadata written by YSocial (YWeb) and read by its experiment pages; the runtime ignores it. No default is filled in.",
+      "x-no-default": true
+    },
+    "data_path": {
+      "type": "string",
+      "description": "Host metadata written by YSocial (YWeb) and read by its experiment pages; the runtime ignores it. No default is filled in.",
+      "x-no-default": true
+    },
+    "is_remote": {
+      "type": "boolean",
+      "description": "Host metadata written by YSocial (YWeb) and read by its experiment pages; the runtime ignores it. No default is filled in.",
+      "x-no-default": true
+    },
+    "experiment_configuration_confirmed": {
+      "type": "boolean",
+      "description": "Host metadata written by YSocial (YWeb) and read by its experiment pages; the runtime ignores it. No default is filled in. False until the researcher confirms the configuration in the experiment page.",
+      "x-no-default": true
+    },
+    "opinion_dynamics_enabled": {
+      "type": "boolean",
+      "description": "Host metadata written by YSocial (YWeb) and read by its experiment pages; the runtime ignores it. No default is filled in. Mirror of the switch in the experiment page; the runtime reads simulation.opinion_dynamics.enabled of the client configuration.",
+      "x-no-default": true
+    },
+    "stress_reward_enabled": {
+      "type": "boolean",
+      "description": "Host metadata written by YSocial (YWeb) and read by its experiment pages; the runtime ignores it. No default is filled in. Mirror of stress_reward.enabled, which is the key the runtime reads.",
+      "x-no-default": true
+    },
+    "memory": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Host metadata written by YSocial (YWeb) and read by its experiment pages; the runtime ignores it. No default is filled in. Mirror of the memory switch of the experiment page; the runtime reads agents.memory_enabled of the client configuration.",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "description": "Memory switched on in the experiment page.",
+          "default": false
+        }
+      },
+      "x-no-default": true
+    },
+    "memory_embeddings": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Embedding provider of the memory service (service, host, model), read by the server and edited in the experiment page. No default is filled in.",
+      "x-no-default": true
+    },
+    "topics": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Host metadata written by YSocial (YWeb) and read by its experiment pages; the runtime ignores it. No default is filled in. Discussion topics chosen at creation.",
+      "x-no-default": true
+    },
+    "avatar_mode": {
+      "type": "string",
+      "description": "Host metadata written by YSocial (YWeb) and read by its experiment pages; the runtime ignores it. No default is filled in. Avatar mode of the forum pages.",
+      "x-no-default": true
+    },
+    "force_placeholder_avatars": {
+      "type": "boolean",
+      "description": "Host metadata written by YSocial (YWeb) and read by its experiment pages; the runtime ignores it. No default is filled in.",
+      "x-no-default": true
     }
   }
 }
