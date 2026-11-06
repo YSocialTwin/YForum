@@ -304,3 +304,14 @@ def test_legacy_id_refuses_out_of_range_ids():
         legacy_id("post", -2)
     with pytest.raises(ValueError):
         legacy_id("post", MAX_LEGACY_ID + 1)
+
+
+def test_next_number_follows_rows_written_by_another_process(engine):
+    """A front end (the humans of YWeb) takes seq numbers of its own: the server must continue after them."""
+    alloc = allocator_for(engine)
+    assert alloc.next("interests") == 1
+    with Session(engine) as s:
+        s.add(m.Interests(interest="written elsewhere", seq=50))
+        s.commit()
+    assert alloc.next("interests") == 51
+    assert alloc.next_block("interests", 2) == [52, 53]

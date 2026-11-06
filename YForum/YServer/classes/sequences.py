@@ -4,8 +4,8 @@ The reference orders by the autoincrement integer id (newest post first, latest 
 agent, ...). With UUID ids (D-1) that order is gone, so the tables listed in ``models.SEQ_TABLES`` carry ``seq``: a
 unique, monotonic integer that the *server* assigns, never the client and never the UUID.
 
-``SequenceAllocator`` keeps one counter per table, started from ``MAX(seq)`` of the database the first time the
-table is used, and is shared by every engine that points at the same database URL (the server and its tests may
+``SequenceAllocator`` keeps one counter per table, never below ``MAX(seq)`` of the database (read at every allocation,
+because a front end may write the same file), and is shared by every engine that points at the same database URL (the server and its tests may
 open the file twice). Assignment is thread safe. A rolled back insert leaves a gap: ``seq`` is monotonic, not
 dense, and it is never reused.
 
@@ -55,8 +55,10 @@ class SequenceAllocator:
         if count < 1:
             return []
         with self._lock:
-            if table not in self._last:
-                self._last[table] = self._load(table, connection)
+            # the counter never goes below what the database holds: a front end that writes the same file (the human
+            # participants of YWeb) takes numbers of its own, and the next number of the server must follow them
+            stored = self._load(table, connection)
+            self._last[table] = max(self._last.get(table, 0), stored)
             first = self._last[table] + 1
             self._last[table] += count
         return list(range(first, first + count))
