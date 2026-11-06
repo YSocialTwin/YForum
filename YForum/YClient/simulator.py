@@ -11,6 +11,7 @@ so a run (and a run resumed from a day boundary) draws the same numbers.
 
 import logging
 import random
+import time
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional
 
@@ -31,6 +32,10 @@ from YForum.YClient.population import (
     sample_extra_interests,
 )
 from YForum.YClient.scheduler import AgentScheduler
+
+
+# a turn at least this long is logged (a model that answers in seconds produces no extra lines)
+SLOW_TURN_SECONDS = 5.0
 
 
 class Simulator:
@@ -347,12 +352,24 @@ class Simulator:
             self.roster
         )  # the same list unless the federation hides accounts
         active = self.scheduler.sample_active(pool, hour, self._rng)
-        for agent in active:
+        # liveness for the host: a slot with a real model takes minutes, and the progress record comes only at its end
+        self.logger.info(
+            f"[{self.client_id}] day {day} slot {slot}: {len(active)} active agents",
+            extra={"extra_data": {"summary_type": "slot_start", "day": day, "slot": slot, "active": len(active)}},
+        )
+        for done, agent in enumerate(active, start=1):
             if agent.left_on is not None:
                 continue
             self.heartbeat()
             self.daily_active[agent.name] = None
+            started = time.monotonic()
             self.executor.agent_turn(agent, ctx, self.heartbeat)
+            elapsed = time.monotonic() - started
+            if elapsed >= SLOW_TURN_SECONDS:
+                self.logger.info(
+                    f"[{self.client_id}] day {day} slot {slot}: agent {done}/{len(active)} took {elapsed:.0f} s",
+                    extra={"extra_data": {"summary_type": "slow_turn", "day": day, "slot": slot, "seconds": round(elapsed, 1)}},
+                )
         # agents that left on their own (stress/reward churn) are out of the roster
         self.roster = [a for a in self.roster if a.left_on is None]
         if slot == self.num_slots:
