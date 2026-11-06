@@ -21,8 +21,8 @@ detoxify/torch), `requirements-memory.txt` (agent memory engine), `requirements-
 ```bash
 git clone https://github.com/YSocialTwin/YForum.git && cd YForum
 pip install -r requirements.txt
-python run_server.py --config example/empty_cycle
-python run_client.py --config example/empty_cycle
+python run_server.py --config example/rule_based
+python run_client.py --config example/rule_based
 ```
 
 ## Notes for experiments created from YSocial

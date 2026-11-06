@@ -1,12 +1,11 @@
 # Human participants: the forum gateway
 
-A person plays on the forum only through the gateway (F11; the same rules as the Flask forum, see
+A person plays on the forum only through the gateway (the same rules as the Flask forum, see
 `YServerReddit/docs/human-gateway.md`). Every action is applied by the processors of the server itself (`POST`, `COMMENT`,
 `LIKE`, `DISLIKE`, `FOLLOW`, `UNFOLLOW`, `REPORT`), so a person goes through the same code as an agent and an agent that does
 the same thing leaves the same rows. The gateway checks who asks, drops the fields a person must not set (topics, emotions,
 hashtags, mentions, the round, the user id, every field reserved to the agents), limits text (4000 characters), actions per
-request (20) and rate, and the server checks all of it again. The security review of this surface, with the test matrix, is
-`docs/gates/G11-security-review.md`.
+request (20) and rate, and the server checks all of it again.
 
 The forum has no SHARE action for a person; a person has none either. Ids are UUID strings.
 
