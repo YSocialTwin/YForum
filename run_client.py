@@ -9,8 +9,10 @@ the server wrote in ``ray_config.temp`` and runs the client until its planned da
 import argparse
 import json
 import logging
+import re
 import sys
 import time
+import traceback
 from pathlib import Path
 
 import ray
@@ -55,6 +57,26 @@ def wait_for_server_ready(config_dir: Path, timeout_seconds: int = 180) -> None:
     )
 
 
+def _run(config, config_dir, client_name, client_id, logger) -> None:
+    """Connect to the server and run the client until its planned days are done."""
+    wait_for_server_ready(config_dir)
+    ray_address = config["ray_address"] or (config_dir / "ray_config.temp").read_text().strip()
+    namespace = config["namespace"] or (config_dir / "ray_namespace.temp").read_text().strip()
+    ray.init(
+        address=ray_address, namespace=namespace, ignore_reinit_error=True, include_dashboard=False
+    )
+    server = ray.get_actor("Orchestrator", namespace=namespace)
+
+    client = SimulationClient(config, server, client_id, logger, base_path=config_dir)
+    summary = client.run()
+    logger.info("Client shutdown complete", extra={"extra_data": summary})
+    (config_dir / f"client_summary_{client_name}.json").write_text(
+        json.dumps(summary, indent=2), encoding="utf-8"
+    )
+    print(f"--- {client_id} done: {summary['slots_run']} slots ---")
+    ray.shutdown()
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="YForum client: runs a group of agents")
     parser.add_argument(
@@ -93,22 +115,33 @@ def main(argv=None) -> int:
     client_id = f"{config_dir.name}:{client_name}"
     logger = setup_logging(config_dir, client_name, config["logging"])
 
-    wait_for_server_ready(config_dir)
-    ray_address = config["ray_address"] or (config_dir / "ray_config.temp").read_text().strip()
-    namespace = config["namespace"] or (config_dir / "ray_namespace.temp").read_text().strip()
-    ray.init(
-        address=ray_address, namespace=namespace, ignore_reinit_error=True, include_dashboard=False
-    )
-    server = ray.get_actor("Orchestrator", namespace=namespace)
-
-    client = SimulationClient(config, server, client_id, logger, base_path=config_dir)
-    summary = client.run()
-    logger.info("Client shutdown complete", extra={"extra_data": summary})
-    (config_dir / f"client_summary_{client_name}.json").write_text(
-        json.dumps(summary, indent=2), encoding="utf-8"
-    )
-    print(f"--- {client_id} done: {summary['slots_run']} slots ---")
-    ray.shutdown()
+    try:
+        _run(config, config_dir, client_name, client_id, logger)
+    except KeyboardInterrupt:
+        logger.info("Client interrupted")
+        return 130
+    except Exception as exc:  # noqa: BLE001 - whatever stops the client is recorded for the host application
+        # The record YWeb reads to tell why a client stopped (level ERROR with error_type, error_message, exit_code,
+        # as the instant messaging client writes it); the traceback still goes to the console.
+        lines = [line for line in str(exc).strip().splitlines() if line.strip()]
+        # the first "SomeError: what happened" line of a remote traceback is the original cause
+        cause = next((l for l in lines if re.match(r"^[\w.]*(Error|Exception)\b[\w.]*: ", l.strip())), None)
+        logger.error(
+            f"Client stopped by an error: {type(exc).__name__}",
+            extra={
+                "extra_data": {
+                    "error_type": type(exc).__name__,
+                    "error_message": (cause or (lines[-1] if lines else "")).strip()[:500],
+                    "exit_code": 1,
+                }
+            },
+        )
+        traceback.print_exc()
+        try:
+            ray.shutdown()
+        except Exception:  # noqa: BLE001
+            pass
+        return 1
     return 0
 
 
