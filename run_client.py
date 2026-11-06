@@ -120,12 +120,16 @@ def main(argv=None) -> int:
     except KeyboardInterrupt:
         logger.info("Client interrupted")
         return 130
-    except Exception as exc:  # noqa: BLE001 - whatever stops the client is recorded for the host application
+    except (
+        Exception
+    ) as exc:  # noqa: BLE001 - whatever stops the client is recorded for the host application
         # The record YWeb reads to tell why a client stopped (level ERROR with error_type, error_message, exit_code,
         # as the instant messaging client writes it); the traceback still goes to the console.
         lines = [line for line in str(exc).strip().splitlines() if line.strip()]
         # the first "SomeError: what happened" line of a remote traceback is the original cause
-        cause = next((l for l in lines if re.match(r"^[\w.]*(Error|Exception)\b[\w.]*: ", l.strip())), None)
+        cause = next(
+            (l for l in lines if re.match(r"^[\w.]*(Error|Exception)\b[\w.]*: ", l.strip())), None
+        )
         logger.error(
             f"Client stopped by an error: {type(exc).__name__}",
             extra={

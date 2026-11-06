@@ -25,7 +25,11 @@ HOST = {
     "opinion_dynamics_enabled": False,
     "stress_reward_enabled": False,
     "memory": {"enabled": False},
-    "memory_embeddings": {"service": "ollama", "host": "http://127.0.0.1:11434", "model": "embeddinggemma"},
+    "memory_embeddings": {
+        "service": "ollama",
+        "host": "http://127.0.0.1:11434",
+        "model": "embeddinggemma",
+    },
     "topics": ["politics"],
     "avatar_mode": "placeholder",
     "force_placeholder_avatars": True,

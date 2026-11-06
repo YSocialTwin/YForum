@@ -122,14 +122,12 @@ def test_the_additive_columns_and_indexes_come_back_and_keep_the_data(engine):
 def _legacy_ysocial_database(path, with_user=False):
     """A database as the YSocial standard platform creates it: ``user_mgmt`` without ``seq``, ``schema_migrations`` there."""
     con = sqlite3.connect(path)
-    con.executescript(
-        """
+    con.executescript("""
         CREATE TABLE user_mgmt (id INTEGER PRIMARY KEY, username TEXT, email TEXT);
         CREATE TABLE post (id INTEGER PRIMARY KEY, tweet TEXT);
         CREATE TABLE schema_migrations (version INTEGER PRIMARY KEY, name TEXT, applied_at TEXT);
         INSERT INTO schema_migrations VALUES (1, 'old', 'x');
-        """
-    )
+        """)
     if with_user:
         con.execute("INSERT INTO user_mgmt (username, email) VALUES ('a', 'a@x')")
     con.commit()
