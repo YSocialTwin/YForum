@@ -164,3 +164,21 @@ def test_change_continues_the_identifiers_after_the_rounds_already_stored(tmp_pa
     manager.configure_ids()
     assert ids.new_id() == expected
     manager.close()
+
+
+def test_a_restart_after_a_client_that_wrote_but_closed_no_round_gets_a_new_epoch(tmp_path):
+    from YForum.YServer.classes import models as m
+    from YForum.YServer.database_service import stored_epoch
+
+    manager = DatabaseManager(DB, tmp_path, seed=3)
+    manager.configure_ids()
+    first = [ids.new_id() for _ in range(3)]  # ids of the run that wrote the interests
+    from sqlalchemy.orm import Session
+
+    with Session(manager.engine) as session, session.begin():
+        for name, iid in zip("abc", first):
+            session.add(m.Interests(iid=iid, interest=name))
+    assert stored_epoch(manager.engine) == 3  # no round, three rows
+    manager.configure_ids()  # the server starts again on the same database
+    assert not set(first) & {ids.new_id() for _ in range(3)}
+    manager.close()

@@ -72,6 +72,24 @@ def _round_count(engine: Engine) -> int:
         return int(conn.execute(select(func.count()).select_from(m.Round)).scalar() or 0)
 
 
+def stored_epoch(engine: Engine) -> int:
+    """The epoch of the identifier stream of a server that starts on this database.
+
+    The number of rounds stored plus the rows of the tables a client fills before it has closed a round (interests,
+    users, posts). The rounds alone are not enough: a client that stops after registering its agents leaves rows but
+    no new round, and the next server start would then derive the same ids and fail with a unique-constraint error.
+    Any write raises the number, so two server runs never share an epoch; a database with rounds only gives the round
+    count, as before, and an empty one gives 0.
+    """
+    total = 0
+    with engine.connect() as conn:
+        present = set(inspect(conn).get_table_names())
+        for model in (m.Round, m.Interests, m.User_mgmt, m.Post):
+            if model.__tablename__ in present:
+                total += int(conn.execute(select(func.count()).select_from(model)).scalar() or 0)
+    return total
+
+
 class DatabaseManager:
     """The engine and the adapter of an experiment, and the operations that replace them."""
 
@@ -108,8 +126,8 @@ class DatabaseManager:
         return self.engine.url.render_as_string(hide_password=True)
 
     def configure_ids(self) -> None:
-        """Start the identifier stream: the epoch is the number of rounds already stored (a resumed run)."""
-        ids.configure(self.seed, _round_count(self.engine))
+        """Start the identifier stream: the epoch counts what is already stored (a resumed or restarted run)."""
+        ids.configure(self.seed, stored_epoch(self.engine))
 
     def reset(self) -> Dict[str, int]:
         """``/reset``: clear the experiment (all tables) and start the identifiers again."""
