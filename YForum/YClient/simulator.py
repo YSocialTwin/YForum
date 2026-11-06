@@ -23,11 +23,11 @@ from YForum.YClient.lifecycle import LifecycleManager
 from YForum.YClient.link import ServerLink
 from YForum.YClient.llm_agent.agent import LLMClientAgent
 from YForum.YClient.population import (
+    assign_models,
     generate_from_config,
     generate_profile,
     is_rule_based,
     load_network,
-    assign_models,
     load_population,
     sample_extra_interests,
 )
