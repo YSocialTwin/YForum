@@ -215,3 +215,29 @@ def test_the_opinions_and_stubborn_topics_of_the_population_reach_the_profile(tm
         assert first.opinions == {"politics": 0.8, "sport": 1.0}  # clamped; unusable values dropped
         assert first.stubborn_topics == ["politics"]
         assert second.opinions is None and second.stubborn_topics == []
+
+
+def test_agents_without_a_configured_model_get_one_from_the_client():
+    from YForum.YClient.population import assign_models, load_population
+
+    config = {"seed": 5, "agents": {"llm_agents": ["m1", "m2"]}}
+    profiles = [
+        _profile_named("a", "agent"),  # the placeholder of the YSocial populations
+        _profile_named("b", "m2"),  # already a configured model: kept
+        _profile_named("c", ""),
+    ]
+    assign_models(profiles, config)
+    assert profiles[1].user_type == "m2"
+    assert {p.user_type for p in profiles} <= {"m1", "m2"}
+    again = [_profile_named("a", "agent"), _profile_named("c", "")]
+    assign_models(again, config)
+    assert [p.user_type for p in again] == [profiles[0].user_type, profiles[2].user_type]
+    rule_based = [_profile_named("x", "agent")]
+    assign_models(rule_based, {"agents": {"llm_agents": [None]}})
+    assert rule_based[0].user_type == "agent"  # nothing to assign
+
+
+def _profile_named(name, user_type):
+    from YForum.YClient.classes.ray_models import AgentProfile
+
+    return AgentProfile(name=name, email=f"{name}@x", password="p", user_type=user_type)

@@ -97,6 +97,14 @@ class _ReciprocalBridge:
             )
 
 
+def _model_of_profile(profile, config) -> str:
+    """The model of the agent: its own when ``agents.llm_agents`` lists it, else the one the client assigns."""
+    from YForum.YClient.population import assign_models
+
+    assign_models([profile], config)
+    return f"{profile.user_type}"
+
+
 class LLMClientAgent(ClientAgent, ReferenceMethods):
     """A simulated user whose decisions and texts come from a language model."""
 
@@ -149,7 +157,7 @@ class LLMClientAgent(ClientAgent, ReferenceMethods):
             "cache_seed": None,
             "config_list": [
                 {
-                    "model": f"{profile.user_type}",
+                    "model": _model_of_profile(profile, config),
                     "base_url": servers.get("llm", "http://127.0.0.1:11434/v1"),
                     "timeout": 10000,
                     "api_type": "open_ai",

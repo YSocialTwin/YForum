@@ -41,6 +41,28 @@ def is_rule_based(config: Dict[str, Any]) -> bool:
     return isinstance(llm_agents, list) and len(llm_agents) == 1 and llm_agents[0] is None
 
 
+def configured_models(config: Dict[str, Any]) -> List[str]:
+    """The language models of ``agents.llm_agents`` (empty for rule-based agents)."""
+    models = (config.get("agents", {}) or {}).get("llm_agents") or []
+    return [str(m) for m in models if m]
+
+
+def assign_models(profiles: Iterable[AgentProfile], config: Dict[str, Any]) -> None:
+    """Give each agent a model of ``agents.llm_agents`` when its ``user_type`` is not one of them.
+
+    A population does not carry a model: its agents have a placeholder (``agent`` in the YSocial populations) and the
+    client chooses the model, as the standard clients do. Agents that already name a configured model keep it; the
+    others get one by a seeded draw per agent name (the same agent gets the same model in every run).
+    """
+    models = configured_models(config)
+    if not models:
+        return
+    seed = config.get("seed", 0)
+    for profile in profiles:
+        if profile.user_type not in models:
+            profile.user_type = random.Random(f"{seed}|{profile.name}|llm_model").choice(models)
+
+
 def _sanitize_forum_username(raw: str) -> str:
     if not raw:
         return ""

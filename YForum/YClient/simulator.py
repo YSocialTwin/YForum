@@ -26,6 +26,7 @@ from YForum.YClient.population import (
     generate_profile,
     is_rule_based,
     load_network,
+    assign_models,
     load_population,
     sample_extra_interests,
 )
@@ -271,6 +272,7 @@ class Simulator:
             )
             used = {p.name for p in profiles}
             profiles += generate_from_config(generation, self.config, rng, used, owner)
+            assign_models(profiles, self.config)
         else:
             count = int(self.config.get("simulation", {}).get("starting_agents", 0))
             profiles = [generate_profile(self.config, rng, owner, used) for _ in range(count)]
