@@ -32,3 +32,5 @@ la classe di stato (2xx/4xx/5xx) per input non validi; vedi Q-4 in `../decisions
 - `/shutdown` risponde sempre 500 con il client di test (manca `werkzeug.server.shutdown`).
 
 - `tests/test_length_enforcement.py` del riferimento (commit `7339e56`): 3 test su 6 falliscono (`test_enforce_text_limits_comment_trims_when_over_limit`, `test_enforce_text_limits_post_uses_post_caps`, `test_clean_text_preserves_period_spacing_and_hyphen`): l'agente "nudo" non ha `emotions`, che `_strip_trailing_emotion_fragment` legge. L'agente vero lo ha sempre dalla configurazione; il porting (`tests/test_length_enforcement.py`) lo imposta e i 6 test passano.
+
+- `agents.thread_browse_mode` assente dalla configurazione: l'agente di riferimento calcola `str(None).strip()`, cioè la stringa `"None"`, che il suo stesso codice legge come "spento" (`mode in ["off", "disabled", "none"]`). Con la chiave assente la navigazione dei thread non parte mai (0 chiamate al modello su 1.387 nella baseline `stub_model`, commento sul post di partenza); con la chiave presente (`llm`, `hybrid_llm`) parte. Il default dichiarato nel codice (`"llm"`) non è quello effettivo.

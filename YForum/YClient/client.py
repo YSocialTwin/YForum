@@ -126,6 +126,14 @@ class SimulationClient:
                 "actions_by_type": self.simulator.batch.by_type,
                 "generators_skipped": self.simulator.executor.skipped,
             }
+            calls = getattr(getattr(self.simulator, "backend", None), "calls", None)
+            if calls is not None:
+                # the deterministic stub keeps its calls: how many of each kind (as the reference's baseline counts them)
+                by_kind = {}
+                for call in calls:
+                    by_kind[call["kind"]] = by_kind.get(call["kind"], 0) + 1
+                stats["llm_calls"] = len(calls)
+                stats["llm_calls_by_kind"] = dict(sorted(by_kind.items()))
         return {
             **stats,
             "client_id": self.client_id,

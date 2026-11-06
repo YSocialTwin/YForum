@@ -37,6 +37,36 @@ BASELINE_LIKELIHOOD = {
 }
 
 
+def translated_client(client: dict, ref_dir: Path, agents: int, args) -> dict:
+    """The client configuration of a run of the reference, translated by ``tools/translate_config.py`` (F2).
+
+    ``ref_dir`` is a run folder of ``tools/run_baseline.py`` (``client/config.json`` and ``server_config.json``): the
+    scenario of the equivalence campaign is then the reference's own, key by key. Only what belongs to this run is set
+    on top: the client name, the seed, the days of the segment, the share of the agents and the stub backend.
+    """
+    import translate_config
+
+    ref_client = json.loads((ref_dir / "client" / "config.json").read_text())
+    ref_server = json.loads((ref_dir / "server_config.json").read_text())
+    translated = translate_config.translate(ref_server, ref_client)["client"]
+    translated.pop("servers", None)  # the stub backend answers in process
+    translated.setdefault("simulation", {})["starting_agents"] = agents
+    translated["client_name"] = client["client_name"]
+    translated["mode"] = client["mode"]
+    translated["num_days"] = 1
+    translated["seed"] = client["seed"]
+    translated["logging"] = client["logging"]
+    translated["llm"] = client.get("llm", {"backend": args.llm_backend})
+    translated.setdefault("agents", {})["llm_agents"] = client["agents"]["llm_agents"]
+    if "thread_browse_mode" not in (ref_client.get("agents") or {}):
+        # reference anomaly: without the key the reference computes str(None) = "None", which its own code reads as "off";
+        # YForum's default is "llm". The scenario of the reference is the one that actually ran: no thread browsing.
+        translated["agents"]["thread_browse_mode"] = "off"
+    # a diagnostic hook: JSON merged into the agents section (e.g. YF_AGENT_OVERRIDES='{"thread_browse_mode": "off"}')
+    translated["agents"].update(json.loads(os.environ.get("YF_AGENT_OVERRIDES", "{}")))
+    return translated
+
+
 def prepare(out: Path, args) -> dict:
     out.mkdir(parents=True, exist_ok=True)
     server = {
@@ -95,6 +125,8 @@ def prepare(out: Path, args) -> dict:
             client["agents"].update(
                 probability_of_secondary_follow=1.0, probability_of_follow_back=1.0
             )
+        if getattr(args, "translate_reference", None):
+            client = translated_client(client, Path(args.translate_reference), per_client[i], args)
         (out / f"client_{i + 1}.json").write_text(json.dumps(client, indent=2))
     state = {
         "days_done": 0,
@@ -292,6 +324,10 @@ def main(argv=None) -> int:
         help="LLM agents annotate the emotions of their texts (a second model call per text)",
     )
     parser.add_argument("--llm-backend", choices=["compat", "stub"], default="compat")
+    parser.add_argument(
+        "--translate-reference",
+        help="a run folder of tools/run_baseline.py: the client configuration is the reference's, translated (equivalence campaign)",
+    )
     parser.add_argument(
         "--llm-url", help="OpenAI-compatible endpoint of the model (backend compat)"
     )

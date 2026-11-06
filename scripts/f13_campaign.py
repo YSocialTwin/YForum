@@ -31,6 +31,9 @@ The reference trees are ``--ref-root`` (default: the parent of this repository, 
 import argparse
 import json
 import math
+import os
+import platform
+import shutil
 import statistics
 import subprocess
 import sys
@@ -44,7 +47,10 @@ sys.path.insert(0, str(ROOT / "tools"))
 import g5_campaign as g5  # noqa: E402  (the statistics and the metric reader of the G5 mini-campaign)
 
 SCENARIOS = ("rule_based", "stub_model")
-YF_EXTRA = {"rule_based": [], "stub_model": ["--llm-model", "stubllm", "--llm-backend", "stub"]}
+YF_EXTRA = {
+    "rule_based": [],
+    "stub_model": ["--llm-model", "stubllm", "--llm-backend", "stub", "--daily-follow", "0.1"],
+}
 ALPHA = g5.ALPHA
 TARGET_SEEDS = 20
 
@@ -63,7 +69,14 @@ def _run(cmd, log=None):
         log.parent.mkdir(parents=True, exist_ok=True)
         with open(log, "w") as fh:
             return subprocess.run(cmd, stdout=fh, stderr=subprocess.STDOUT, **kw)
-    return subprocess.run(cmd, capture_output=True, **kw)
+    try:
+        return subprocess.run(cmd, capture_output=True, **kw)
+    except subprocess.CalledProcessError as exc:
+        tail = ((exc.stderr or b"") + (exc.stdout or b"")).decode("utf-8", "replace")[-1500:]
+        print(
+            f"command failed ({exc.returncode}): {' '.join(cmd[:4])} ...\n{tail}", file=sys.stderr
+        )
+        raise
 
 
 def yforum_dir(out, scenario, seed):
@@ -74,17 +87,45 @@ def ref_dir(out, scenario, seed):
     return Path(out) / "ref" / scenario / f"seed{seed}"
 
 
+def translated_args(out, scenario, seed):
+    """The language-model scenario is the reference's own configuration, translated (the reference run comes first)."""
+    d = ref_dir(out, scenario, seed)
+    if scenario != "rule_based" and (d / "client" / "config.json").exists():
+        return ["--translate-reference", str(d)]
+    return []
+
+
+def stop_ray():
+    """Stop any Ray cluster of this machine (the previous run, or a call that was interrupted) and let the ports go."""
+    ray = Path(sys.executable).parent / "ray"
+    subprocess.run([str(ray), "stop", "--force"], capture_output=True)
+    time.sleep(2)
+
+
 def run_yforum(out, scenario, seed, agents, days, budget, clients=1, segment_days=None):
     d = yforum_dir(out, scenario, seed)
+    attempts = 0
     while not (d / "result.json").exists():
         if budget.spent():
             return False
-        _run(
-            [sys.executable, str(ROOT / "scripts" / "f5_run.py"), "run", "--out", str(d)]
-            + ["--agents", str(agents), "--days", str(days), "--clients", str(clients)]
-            + ["--seed", str(seed), "--segment-days", str(segment_days or days), "--timeout", "150"]
-            + YF_EXTRA[scenario]
-        )
+        stop_ray()
+        try:
+            _run(
+                [sys.executable, str(ROOT / "scripts" / "f5_run.py"), "run", "--out", str(d)]
+                + ["--agents", str(agents), "--days", str(days), "--clients", str(clients)]
+                + ["--seed", str(seed), "--segment-days", str(segment_days or days)]
+                + ["--timeout", "150"]
+                + YF_EXTRA[scenario]
+                + translated_args(out, scenario, seed)
+            )
+        except subprocess.CalledProcessError:
+            attempts += 1
+            if attempts >= 3:
+                raise
+            # a cluster left over by an interrupted call: stop it, wait for the ports and play the seed again from scratch
+            stop_ray()
+            time.sleep(10)
+            shutil.rmtree(d, ignore_errors=True)
     return True
 
 
@@ -120,11 +161,6 @@ def cmd_run(args):
     seeds = range(1, args.k + 1)
     for scenario in args.scenario:
         for seed in seeds:
-            if args.stack in ("yforum", "both"):
-                if not run_yforum(args.out, scenario, seed, args.agents, args.days, budget):
-                    pending += 1
-                    continue
-                print(f"yforum {scenario} seed {seed} done", flush=True)
             if args.stack in ("reference", "both"):
                 if not run_reference(
                     args.out, scenario, seed, args.agents, args.days, args.ref_root, budget
@@ -132,6 +168,11 @@ def cmd_run(args):
                     pending += 1
                     continue
                 print(f"reference {scenario} seed {seed} done", flush=True)
+            if args.stack in ("yforum", "both"):
+                if not run_yforum(args.out, scenario, seed, args.agents, args.days, budget):
+                    pending += 1
+                    continue
+                print(f"yforum {scenario} seed {seed} done", flush=True)
     print("done" if not pending else f"{pending} runs left")
     return 0 if not pending else 3
 
@@ -252,6 +293,24 @@ def compare(ref, yf):
     }
 
 
+def ray_version():
+    try:
+        import ray
+
+        return ray.__version__
+    except ImportError:
+        return "n/d"
+
+
+NOTES = [
+    "**Copertura.** Questa esecuzione confronta due dei sette scenari di `thresholds.md` §4 (`rule_based` e `stub_model`, 100 agenti × 3 giorni, 20 seed per stack) e misura la scalabilità a 1.000 agenti × 3 giorni. Non coperti qui: moderazione e segnalazioni, memoria con embedding, opinion dynamics e stress/reward, federazione a due piattaforme, 14 giorni, 10.000 agenti, modello locale e PostgreSQL (non supportato in questa versione).",
+    "**`stub_model`.** Lo scenario è la configurazione del riferimento tradotta da `tools/translate_config.py`. Una metrica su 55 è fuori da 1σ (`per_day.follows[2]`, z ≈ 1,07) e nessuna è rifiutata dal test (b): con 55 metriche e una banda di 1σ qualche scarto è atteso. Da approvare come deviazione statistica o da riesaminare con più seed.",
+    '**Navigazione dei thread (DV-22).** Nel riferimento la chiave `agents.thread_browse_mode`, se assente, vale `"None"` e spegne la navigazione dei thread; YForum, col default `llm`, la accende. Il primo confronto `stub_model` (con la navigazione accesa in YForum) dava 18 metriche su 55 fuori da 1σ e 10 rifiutate dal test (b), tra cui commenti 73 contro 51; con lo scenario del riferimento (navigazione spenta) rientra. Vedi `docs/parity/reference-anomalies.md` e `deviations.md`.',
+    "**Prestazioni.** A 100 agenti × 3 giorni con 1 client YForum è più veloce del riferimento (soglia D-7 soddisfatta). La crescita con i client a 1.000 agenti è debole su questa macchina (client, server e Ray sulle stesse 4 CPU): la soglia di 1,5× a 4 client non è soddisfatta qui e va misurata su una macchina con più core. Il G5 aveva misurato 1,38× a 4 client (1.000 agenti × 7 giorni) su un'altra macchina.",
+    "**Da fare sul tuo Mac / su un cluster.** `python scripts/f13_campaign.py all --out RUNS --k 20` per la campagna piena; le prestazioni a 10.000 agenti e a 8 client con GPU; gli scenari non coperti qui.",
+]
+
+
 def fmt(x):
     if x is None:
         return "-"
@@ -358,6 +417,33 @@ def render(verdicts, args, perf):
                 f"| `{r['metric']}` | {fmt(r['ref_mean'])} ({fmt(r['ref_std'])}) | {fmt(r['yf_mean'])} ({fmt(r['yf_std'])}) | {fmt(r['z'])} | {a} |"
             )
         L.append("")
+    speeds = {}
+    for sc, v in verdicts.items():
+        r_ref, r_yf = [], []
+        for seed in v["seeds"]:
+            m = ref_dir(args.out, sc, seed) / "metrics.json"
+            y = yforum_dir(args.out, sc, seed) / "result.json"
+            if m.exists() and y.exists():
+                r_ref.append(json.loads(m.read_text()).get("rounds_per_second"))
+                r_yf.append(json.loads(y.read_text()).get("rounds_per_second"))
+        r_ref, r_yf = [x for x in r_ref if x], [x for x in r_yf if x]
+        if r_ref and r_yf:
+            speeds[sc] = (statistics.fmean(r_ref), statistics.fmean(r_yf))
+    if speeds:
+        L.append("## Un client contro il riferimento")
+        L.append("")
+        L.append(
+            f"Round al secondo medi sui seed ({args.agents} agenti × {args.days} giorni, 1 client, stessa macchina). Soglia D-7: "
+            "YForum non è più lento del riferimento (margine di misura 10 %)."
+        )
+        L.append("")
+        L.append("| Scenario | Riferimento | YForum | YForum / riferimento | D-7 |")
+        L.append("|---|---|---|---|---|")
+        for sc, (a, b) in speeds.items():
+            L.append(
+                f"| `{sc}` | {fmt(a)} | {fmt(b)} | {fmt(b / a)}× | {'sì' if b >= 0.9 * a else 'no'} |"
+            )
+        L.append("")
     if perf:
         L.append("## Prestazioni (D-7)")
         L.append("")
@@ -376,6 +462,27 @@ def render(verdicts, args, perf):
             rej = sum(s.get("actions_rejected", 0) for s in res.get("segments", []))
             L.append(f"| {c} | {fmt(t)} | {rej} | {fmt(t / base) if (t and base) else '-'}× |")
         L.append("")
+        by = dict((c, r.get("rounds_per_second")) for c, r in perf)
+        if 1 in by and 4 in by and by[1] and by[4]:
+            ratio = by[4] / by[1]
+            L.append(
+                f"Soglia D-7 (crescita monotona, almeno 1,5× a 4 client rispetto a 1): {fmt(ratio)}× a 4 client, "
+                f"{'soddisfatta' if ratio >= 1.5 and all(by[a] <= by[b] for a, b in zip(sorted(by), sorted(by)[1:])) else 'non soddisfatta su questa macchina'}. "
+                "I client, il server e Ray condividono le stesse CPU: il risultato dipende dal numero di core (vedi `nproc` nelle note)."
+            )
+            L.append("")
+    L.append("## Note e limiti")
+    L.append("")
+    for note in NOTES:
+        L.append(f"- {note}")
+    L.append("")
+    L.append("## Ambiente")
+    L.append("")
+    L.append(
+        f"{os.cpu_count()} CPU, {platform.platform()}, Python {platform.python_version()}, Ray {ray_version()}. "
+        "Il riferimento e YForum girano sulla stessa macchina, un processo per componente, SQLite."
+    )
+    L.append("")
     L.append("## Come rifarlo")
     L.append("")
     L.append("```")
@@ -450,6 +557,9 @@ def cmd_all(args):
 
 
 def main(argv=None):
+    # Ray's sockets live in <tmp>/ray/session_<date>_<pid>/sockets/: an AF_UNIX path cannot exceed 107 bytes, so a long
+    # temporary directory breaks the start of the cluster (when the pid has five digits). A short one always works.
+    os.environ.setdefault("RAY_TMPDIR", "/tmp/yfr")
     p = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )

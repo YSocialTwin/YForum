@@ -144,6 +144,7 @@ class Simulator:
             backend = CompatBackend()
         else:
             raise ValueError(f"llm.backend: {kind!r} is not one of compat, stub")
+        self.backend = backend
         recorder = direct.Recorder() if section.get("record_calls", False) else None
         direct.set_backend(backend, recorder)
         prompt_store.set_language(section.get("language", "en"))
