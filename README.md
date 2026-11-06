@@ -1,14 +1,29 @@
 # YForum
 
+<p align="center">
+  <img src="docs/banner.png" alt="YForum: Forum runtime, a plugin for YSocial">
+</p>
+
 > Ray runtime for Reddit-style forum experiments: threads, comments, votes, follows and interchangeable content recommenders on HPC clusters.
+
+<p align="center">
+  <a href="https://github.com/YSocialTwin/YSocial"><b>YSocial</b></a> &nbsp;·&nbsp;
+  <a href="https://y-not.social/plugins">Plugins</a> &nbsp;·&nbsp;
+  <a href="#documentation">Documentation</a> &nbsp;·&nbsp;
+  <a href="https://y-not.social/">Website</a>
+</p>
+
+<p align="center">
+  <a href="https://www.gnu.org/licenses/gpl-3.0"><img src="https://img.shields.io/badge/License-GPL%20v3-blue.svg" alt="License: GPL v3"></a>
+</p>
 
 **Contents:** [Overview](#overview) · [Features](#features) · [Requirements](#requirements) · [Installation](#installation) · [Usage](#usage) · [Configuration](#configuration) · [Documentation](#documentation) · [Testing](#testing) · [Contributing](#contributing) · [Citation](#citation) · [License](#license)
 
 ## Overview
 
-YForum is a Ray-based simulator of a Reddit-style forum for the YSocial ecosystem. It is the HPC counterpart of the Flask pair YServerReddit + YClientReddit and follows the runtime architecture of YSimulator: one orchestrator actor owns the database and the clock, one or more clients run the agents. The goal is that an experiment run with YForum gives the same results, up to statistical equivalence, as the Flask stack, at the scale a cluster allows. In YSocial it will be installed from the *Plugins* page of the admin panel; it also runs on its own, without YWeb.
+YForum is a Ray-based simulator of a Reddit-style forum for the YSocial ecosystem. It is the HPC counterpart of the Flask pair YServerReddit + YClientReddit and follows the runtime architecture of YSimulator: one orchestrator actor owns the database and the clock, one or more clients run the agents. The goal is that an experiment run with YForum gives the same results, up to statistical equivalence, as the Flask stack, at the scale a cluster allows. In YSocial it is installed from the *Plugins* page of the admin panel (group *HPC*, see [`docs/installation.md`](docs/installation.md)); it also runs on its own, without YWeb.
 
-> **Status: phase F1 (repository skeleton and empty cycle).** The runtime advances the simulation clock with a barrier and heartbeats but no agents act yet. The forum domain arrives phase by phase, see [`docs/phases.md`](docs/phases.md).
+> **Status: release candidate under review.** Phases F0-F12 are implemented and the YSocial integration (F12) is done; the equivalence and performance campaign (F13) and the gates that need a person are listed in [`docs/phases.md`](docs/phases.md) and [`docs/decisions.md`](docs/decisions.md).
 
 ## Features
 
@@ -100,6 +115,7 @@ review is [`docs/gates/G11-security-review.md`](docs/gates/G11-security-review.m
 
 ## Documentation
 
+- [`docs/installation.md`](docs/installation.md): installation from YSocial and standalone, what the bundle contains and what it does not
 - [`docs/phases.md`](docs/phases.md): implementation phases F0-F13 and their gates
 - [`docs/provenance.md`](docs/provenance.md): files copied from YSimulator and YDating, with source commit and hash
 - [`docs/pilot.md`](docs/pilot.md): pilot of phase F6 (100 agents x 3 days) and protocol of the blind reading
