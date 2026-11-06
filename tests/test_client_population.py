@@ -189,3 +189,29 @@ def test_rule_based_means_llm_agents_is_a_single_null():
     assert not is_rule_based({"agents": {"llm_agents": ["llama3.2"]}})
     assert not is_rule_based({"agents": {"llm_agents": []}})
     assert not is_rule_based({})
+
+
+def test_the_opinions_and_stubborn_topics_of_the_population_reach_the_profile(tmp_path):
+    """YWeb's opinion page writes ``opinions`` ({topic: value}) and ``stubborn_topics`` per agent: both are kept."""
+    agents = [
+        {
+            "username": "u1",
+            "email": "u1@x",
+            "interests": [["politics", "sport"], 2],
+            "opinions": {"politics": 0.8, "sport": 1.7, "bad": "x"},
+            "stubborn_topics": {"politics": True, "sport": False},
+        },
+        {"username": "u2", "email": "u2@x", "interests": [["sport"], 1], "opinions": None},
+    ]
+    for key, fmt in (("username", "standalone"), ("name", "yweb")):
+        entries = [{**a, key: a["username"]} for a in agents]
+        if key == "name":
+            for e in entries:
+                e.pop("username")
+        path = tmp_path / f"{fmt}.json"
+        path.write_text(json.dumps({"agents": entries}))
+        profiles, _generation = load_population(path, fmt, "admin")
+        first, second = profiles
+        assert first.opinions == {"politics": 0.8, "sport": 1.0}  # clamped; unusable values dropped
+        assert first.stubborn_topics == ["politics"]
+        assert second.opinions is None and second.stubborn_topics == []

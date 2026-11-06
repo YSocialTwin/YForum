@@ -187,6 +187,28 @@ def _interest_names(value: Any) -> List[str]:
     return []
 
 
+def _opinion_map(value: Any) -> Optional[Dict[str, float]]:
+    """The initial opinions of an agent (``{topic: value}`` in [0, 1]) as YWeb's opinion page writes them, or None."""
+    if not isinstance(value, dict) or not value:
+        return None
+    out: Dict[str, float] = {}
+    for topic, raw in value.items():
+        try:
+            out[str(topic)] = max(0.0, min(1.0, float(raw)))
+        except (TypeError, ValueError):
+            continue
+    return out or None
+
+
+def _stubborn_list(value: Any) -> List[str]:
+    """The topics whose opinion never changes: a list of names or a ``{topic: bool}`` map."""
+    if isinstance(value, dict):
+        return [str(t) for t, flag in value.items() if flag]
+    if isinstance(value, (list, tuple, set)):
+        return [str(t) for t in value]
+    return []
+
+
 def _profile_from_yweb(a: Dict[str, Any], owner: str) -> AgentProfile:
     return AgentProfile(
         name=a["name"],
@@ -212,6 +234,8 @@ def _profile_from_yweb(a: Dict[str, Any], owner: str) -> AgentProfile:
         profession=a.get("profession", ""),
         activity_profile=a.get("activity_profile", "Always On"),
         interests=_interest_names(a.get("interests")),
+        opinions=_opinion_map(a.get("opinions")),
+        stubborn_topics=_stubborn_list(a.get("stubborn_topics")),
         rec_sys=a.get("rec_sys"),
         frec_sys=a.get("frec_sys"),
     )
@@ -242,6 +266,8 @@ def _profile_from_standalone(a: Dict[str, Any], owner: str) -> AgentProfile:
         profession=a.get("profession", ""),
         activity_profile=a.get("activity_profile", "Always On"),
         interests=_interest_names(a.get("interests")),
+        opinions=_opinion_map(a.get("opinions")),
+        stubborn_topics=_stubborn_list(a.get("stubborn_topics")),
         rec_sys=a.get("recsys_type") if a.get("recsys_type") not in (None, "random") else None,
         frec_sys=a.get("frecsys_type") if a.get("frecsys_type") not in (None, "default") else None,
     )
