@@ -360,6 +360,7 @@ def resolve_reference(requests, post_base, article_base):
 
 @pytest.fixture(scope="module")
 def world(tmp_path_factory):
+    pytest.importorskip("nltk", reason="nltk is not installed (requirements-reference.txt)")
     lexicon = textual_data._ensure_vader_lexicon()
     if not textual_data.vader_available():
         pytest.skip("nltk or its VADER lexicon is not available")

@@ -32,6 +32,6 @@ jobs:
           black --check YForum tests scripts run_server.py run_client.py run_offline_gateway.py
           isort --check-only YForum tests scripts run_server.py run_client.py run_offline_gateway.py
 
-      # Tests that start a Ray cluster (marker "ray") are not run here: run them locally with `pytest -m ray`.
+      # Tests that start a Ray cluster (marker "ray") are not run here: run them locally.
       - name: Unit and integration tests (no cluster)
         run: python -m pytest -q -m "unit or integration"
