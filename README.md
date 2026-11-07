@@ -100,6 +100,13 @@ Each module is off or optional by default and can be switched in the configurati
 - [`docs/performance.md`](docs/performance.md): measurements and how to speed a run up
 - [`docs/testing.md`](docs/testing.md): tests, markers, comparison with the reference
 
+Records of how the project was built, in Italian:
+
+- [`docs/decisions.md`](docs/decisions.md): the decisions taken while building it, with their reasons
+- [`docs/phases.md`](docs/phases.md): the phases of the plan and their status
+- [`docs/provenance.md`](docs/provenance.md): the files copied from other YSocial repositories, with origin and changes
+- [`docs/pilot.md`](docs/pilot.md): the pilot with language-model agents and the blind reading of its threads
+
 ## Testing
 
 ```bash
