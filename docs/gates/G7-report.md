@@ -1,6 +1,6 @@
 # Rapporto del gate G7 (automatico)
 
-Esito di G7: **aperto**. Controlli automatici: **PASS**. Confronto delle annotazioni (`annotation_parity`, codice 2): **NON soddisfatto: controlli SALTATI (toxicity_model)**; 0 differenze negli altri. Fase F7: annotazioni. Commit `9112ced`, 2026-11-05 (UTC).
+Esito di G7: **superato**. Controlli automatici: **PASS**. Confronto delle annotazioni (`annotation_parity`, codice 0): soddisfatto: eseguito con i pacchetti opzionali, 0 differenze. Fase F7: annotazioni. Commit `7f4883b`, 2026-11-07 (UTC).
 
 Generato da `scripts/run_gate_tests.sh G7`; non si modifica a mano. Regola: G7 è "superato" solo se `annotation_parity` è stato ESEGUITO con detoxify e torch installati, con 0 differenze, e i test portati passano. Se un pacchetto opzionale manca, la parte tossicità è SALTATA e l'esito resta "aperto"; se il confronto non è stato eseguito l'esito è "non superato".
 
@@ -9,19 +9,19 @@ Generato da `scripts/run_gate_tests.sh G7`; non si modifica a mano. Regola: G7 �
 | Controllo | Esito | Evidenza |
 |---|---|---|
 | Lint come nella CI (flake8, black, isort) | PASS | `lint passed` |
-| Test portati dal riferimento (test_toxicity_runtime, test_hashtag_normalization, test_one_topic_per_post, test_weighted_topic_selection, test_image_annotation_regressions) | PASS | `45 passed in 1.95s` |
-| Differenziale di /get_sentiment e delle righe di annotazione (riferimento e YForum, stessi input) | PASS | `8 passed in 32.23s` |
-| Test della CI, parte A (marker unit e integration) | PASS | `175 passed in 54.01s` |
-| Test della CI, parte B | PASS | `775 passed, 41 skipped, 4 deselected in 58.55s` |
-| Test della CI, parte B2 (differenziale dei recommender a 100 utenti e variante Redis) | PASS | `17 passed, 46 deselected in 102.85s (0:01:42)` |
-| Test della CI, parte C | PASS | `236 passed, 10 skipped, 6 deselected in 15.40s` |
-| Provenienza (hash dei file copiati, tabella) e indipendenza | PASS | `178 passed in 11.18s` |
-| annotation_parity: confronto sul corpus fisso (>= 200 testi EN/IT), 0 differenze nei controlli eseguiti | PASS | `result: 0 differences in the executed checks; SKIPPED: toxicity_model (the gate stays open); 1861 comparisons` |
+| Test portati dal riferimento (test_toxicity_runtime, test_hashtag_normalization, test_one_topic_per_post, test_weighted_topic_selection, test_image_annotation_regressions) | PASS | `45 passed in 1.36s` |
+| Differenziale di /get_sentiment e delle righe di annotazione (riferimento e YForum, stessi input) | PASS | `7 passed, 1 skipped in 101.24s (0:01:41)` |
+| Test della CI, parte A (marker unit e integration) | PASS | `272 passed, 3 skipped in 117.58s (0:01:57)` |
+| Test della CI, parte B | PASS | `941 passed, 42 skipped, 4 deselected in 144.41s (0:02:24)` |
+| Test della CI, parte B2 (differenziale dei recommender a 100 utenti e variante Redis) | PASS | `17 passed, 46 deselected in 96.75s (0:01:36)` |
+| Test della CI, parte C | PASS | `265 passed, 10 skipped, 6 deselected in 15.48s` |
+| Provenienza (hash dei file copiati, tabella) e indipendenza | PASS | `200 passed in 22.88s` |
+| annotation_parity: confronto sul corpus fisso (>= 200 testi EN/IT), 0 differenze nei controlli eseguiti | PASS | `result: 0 differences, all checks executed; 1901 comparisons` |
 | Pilota YForum (stub): 100 agenti x 3 giorni con le annotazioni accese, nessuna azione rifiutata | PASS | `segments: 3 rejected: 0` |
-| Pilota riferimento (stub, sentiment acceso): 100 agenti x 3 giorni | PASS | `` |
+| Pilota riferimento (stub, sentiment acceso): 100 agenti x 3 giorni | PASS | `[stub_model seed=1] wall=32.8s posts=48 comments=73 reactions=92 follows=10 requests=9364 llm_calls=1213 fp=cff93e7c008c` |
 | Vincoli delle tabelle di annotazione uguali nei due pilota (12 vincoli, 0 violazioni in entrambi) | PASS | `result: every constraint holds in both` |
-| parity_status: nessuna rotta di una fase chiusa e rossa (/get_sentiment inclusa) | PASS | `42 routes verde, 5 non ancora` |
-| Test su Ray (marker ray, un cluster alla volta): G1-G6 | PASS | `9 passed, 1301 deselected in 97.79s (0:01:37)` |
+| parity_status: nessuna rotta di una fase chiusa e rossa (/get_sentiment inclusa) | PASS | `42 routes verde, 0 non ancora` |
+| Test su Ray (marker ray, un cluster alla volta): G1-G6 | PASS | `9 passed, 1 skipped, 1596 deselected in 137.83s (0:02:17)` |
 | Nessun processo Ray orfano | PASS | `0 nuovi processi` |
 
 ## Confronto con il riferimento (`scripts/annotation_parity.py`)
@@ -31,7 +31,7 @@ annotation_parity: 255 texts (135 en, 120 it), 80 emotion replies, 63 topic case
   [EXECUTED] vader                      compared  255 differences 0
   [EXECUTED] toxicity_mapping           compared   44 differences 0
   [EXECUTED] toxicity_fallback          compared    2 differences 0
-  [SKIPPED ] toxicity_model             compared    0 differences 0 (detoxify is not installed (No module named 'detoxify'))
+  [EXECUTED] toxicity_model             compared   40 differences 0
   [EXECUTED] should_annotate            compared    4 differences 0
   [EXECUTED] hashtag_extract            compared  255 differences 0
   [EXECUTED] hashtag_normalize          compared   13 differences 0
@@ -45,30 +45,18 @@ annotation_parity: 255 texts (135 en, 120 it), 80 emotion replies, 63 topic case
   [EXECUTED] topic_draws                compared   63 differences 0
   [EXECUTED] pool_fallback              compared    1 differences 0
   [EXECUTED] topic_distribution         compared  126 differences 0
-result: 0 differences in the executed checks; SKIPPED: toxicity_model (the gate stays open); 1861 comparisons
+result: 0 differences, all checks executed; 1901 comparisons
 ```
 
 ## Criteri di G7, uno per uno
 
 | Criterio | Stato | Evidenza |
 |---|---|---|
-| annotation_parity: 0 differenze su un corpus fisso di almeno 200 testi EN/IT, eseguito con i pacchetti opzionali | **NON soddisfatto: controlli SALTATI (toxicity_model)**; 0 differenze negli altri | `scripts/annotation_parity.py`, corpus `tests/golden/annotation_corpus.json` |
+| annotation_parity: 0 differenze su un corpus fisso di almeno 200 testi EN/IT, eseguito con i pacchetti opzionali | soddisfatto: eseguito con i pacchetti opzionali, 0 differenze | `scripts/annotation_parity.py`, corpus `tests/golden/annotation_corpus.json` |
 | I test portati passano | soddisfatto | elenco nel controllo "Test portati" |
 | /get_sentiment: replay e differenziale | soddisfatto | `tests/test_annotation_differential.py`, `docs/parity/route_tests.csv` |
 | Le tabelle di annotazione si riempiono con gli stessi vincoli del riferimento (pilota stub) | soddisfatto | `scripts/annotation_pilot_check.py` |
 | Nessuna deviazione di F7 in attesa | nessuna in attesa | nessuna: `docs/parity/deviations.md` |
-
-## Cosa eseguire per chiudere G7
-
-Mancano pacchetti opzionali (toxicity_model). Su una macchina che li ha (il Mac della persona), con l'ambiente Python del progetto:
-
-```bash
-python3 -m pip install -r requirements-annotation.txt   # detoxify (porta torch); una tantum, scarica il modello
-export YFORUM_REF_ROOT=<cartella con YServerReddit, YClientReddit e YSimulator>
-PYTHON=<ambiente con detoxify> YF_G7_STATE=/tmp/g7state scripts/run_gate_tests.sh G7
-```
-
-Con detoxify e torch presenti il confronto `toxicity_model` viene ESEGUITO; se dà 0 differenze, G7 risulta "superato".
 
 ## Note
 
@@ -91,7 +79,7 @@ F7    in corso        1        0  G7 (automatico): Annotazioni
 F8    in corso        7        0  G8 (automatico): Interessi, opinion dynamics, stress/reward, churn, voting
 F9    in corso       11        0  G9 (automatico): Memoria degli agenti e log delle decisioni
 F10   in corso        7        0  G10 (automatico): Notizie (RSS) e immagini
-F11   da fare         5        0  G11 (persona): Federazione e partecipanti umani
+F11   in corso        5        0  G11 (persona): Federazione e partecipanti umani
 F12   da fare         0        0  G12 (persona): Integrazione con YWeb e distribuzione
 F13   da fare         0        0  G13 (persona): Campagna di equivalenza, prestazioni, documentazione, release candidate
 Routes covered by finished phases: 42/73 (58%)
@@ -164,11 +152,11 @@ Route                             Phase Status      Tests
 /timeline                         F3    verde       test_user_service.py, test_golden_replay.py
 /update_user                      F3    verde       test_user_service.py, test_golden_replay.py
 /user_exists                      F3    verde       test_user_service.py, test_golden_replay.py
-/federation/attention             F11   non ancora  -
-/federation/destinations          F11   non ancora  -
-/federation/inactive_users        F11   non ancora  -
-/federation/provisioned           F11   non ancora  -
-/federation/provisioned/adopted   F11   non ancora  -
+/federation/attention             F11   in corso    test_federation_bus.py, test_federation_differential.py, test_client_federation.py
+/federation/destinations          F11   in corso    test_federation_bus.py, test_federation_differential.py, test_client_federation.py
+/federation/inactive_users        F11   in corso    test_federation_bus.py, test_federation_differential.py, test_client_federation.py
+/federation/provisioned           F11   in corso    test_federation_bus.py, test_federation_differential.py, test_client_federation.py
+/federation/provisioned/adopted   F11   in corso    test_federation_bus.py, test_federation_differential.py, test_client_federation.py
 /cast_preference                  F5    verde       test_interest_service.py, test_interest_differential.py, test_golden_replay.py
 ```
 

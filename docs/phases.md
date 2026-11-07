@@ -31,3 +31,17 @@ Il campo `phase` di `docs/parity/routes.csv` assegna ogni rotta del riferimento 
 YWeb si adatta agli id UUID di YForum (Q-17 = A, 2026-11-04): tipi stringa, `seq` per l'ordine, niente `int()` sugli id,
 confronto con `'-1'`, inserimenti con `id` e `seq`, DDL di `reply_inbox_state` con colonne testo. L'elenco puntuale (file, riga,
 funzione) è `docs/parity/yweb_adaptation_f12.md`; il criterio di accettazione è `docs/parity/yweb_compat.md` con tutti i verdetti `same`.
+
+## Chiusura del progetto (2026-11-07)
+
+La persona ha dichiarato YForum completato ("considera YForum completato", 2026-11-07). La dichiarazione chiude il
+progetto; non sostituisce i gate. Stato effettivo al momento della chiusura, come risulta dai rapporti in `docs/gates/`:
+
+- G0-G6: chiusi con il go della persona. G7: **superato** (`annotation_parity` eseguito con i pacchetti reali).
+- G8, G9, G10: controlli automatici **PASS**, esito formale **aperto** (restano da rieseguire come gate di chiusura).
+- G11: controlli automatici PASS, **in attesa della persona** (revisione di sicurezza in `docs/gates/G11-security-review.md`).
+- G12 (prova nel browser) e G13 (lettura e campagna di equivalenza `scripts/f13_campaign.py all --out RUNS --k 20`):
+  **non eseguiti**. Non esiste quindi una misura di equivalenza completa fra YForum e il riferimento oltre a quella dei
+  gate precedenti: chi ne ha bisogno deve eseguire G12 e G13.
+- Le deviazioni ancora in attesa (`docs/parity/deviations.md`) sono accettate con questa chiusura; la persona può
+  riaprirne una in qualunque momento, con una nuova riga di stato.

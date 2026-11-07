@@ -490,3 +490,9 @@ Domanda aperta Q-F12-1 (non decisa dall'agente). YWeb scrive nel `server_config.
 ## Q-F12-1 — esito (F12)
 
 La persona ha scelto l'opzione A (2026-11-06) con un requisito: gli interruttori di `/admin/experiment_details/` (annotazioni, memoria, opinioni, stress/reward) devono funzionare per il forum HPC come per gli altri esperimenti, cioè attivare davvero i moduli. Lo schema del server accetta quindi i metadati di YSocial e gli specchi degli interruttori (opzionali, senza default, ignorati dal runtime) e YSocial scrive anche le chiavi che il runtime legge davvero: `*_annotation` e `stress_reward.enabled` nel server; `simulation.emotion_annotation`, `simulation.opinion_dynamics.enabled`, `stress_reward.enabled` e `agents.memory_enabled` nel client. Nessun cambiamento di comportamento del runtime; le chiavi sono elencate come nuove in `docs/parity/config-translation.md`.
+
+## Chiusura del progetto (2026-11-07)
+
+La persona ha dichiarato YForum completato. Registrato: le deviazioni in attesa (DV-1, DV-2, DV-9 e seguenti) sono
+accettate con la chiusura; G12 e G13 non sono stati eseguiti (vedi `phases.md`, "Chiusura del progetto"). Nessuna
+decisione tecnica cambia: i comportamenti e le impostazioni descritti sopra restano quelli in vigore.

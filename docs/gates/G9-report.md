@@ -1,34 +1,34 @@
 # Rapporto del gate G9 (automatico)
 
-Esito di G9: **aperto**. Controlli automatici: **PASS**. Fase F9: memoria degli agenti e registro delle decisioni. Commit `e5621cf`, 2026-11-05 (UTC).
+Esito di G9: **aperto**. Controlli automatici: **PASS**. Fase F9: memoria degli agenti e registro delle decisioni. Commit `7f4883b`, 2026-11-07 (UTC).
 
 Generato da `scripts/run_gate_tests.sh G9`; non si modifica a mano. Regola: G9 è "superato" solo se ogni criterio è stato eseguito e soddisfatto e nessuna deviazione di F9 attende la persona; se una politica di scrittura cambia l'esito è "non superato"; con confronti non eseguiti o deviazioni in attesa l'esito resta "aperto".
 
-F9 è stata avviata su istruzione della persona (2026-11-05, "passa a F9") con G7 e G8 ancora aperti (G7: **non superato**, G8: **aperto**): G9 non cambia il loro stato.
+F9 è stata avviata su istruzione della persona (2026-11-05, "passa a F9") con G7 e G8 ancora aperti (G7: **superato**, G8: **aperto**): G9 non cambia il loro stato.
 
 ## Controlli eseguiti
 
 | Controllo | Esito | Evidenza |
 |---|---|---|
 | Lint come nella CI (flake8, black, isort) | PASS | `lint passed` |
-| Test portati dal riferimento (test_forum_memory_prompt_mode, test_high_affect_memory_callback, test_memory_language): modalità subtle_forum, high-affect (soglie e callback), solo segnale di voto, lingua | PASS | `19 passed in 0.56s` |
-| Servizio di memoria e registro delle decisioni: politiche di scrittura (soglia di partenza a freddo, filtro dei testi da impalcatura, 422), recupero semantico con ripiego lessicale, decadimento, stati pending/ready/failed, agente LLM con memoria | PASS | `34 passed in 5.58s` |
-| Differenziale contro il server del riferimento: le 10 rotte /memory/* e /log/agent_decision (stati, corpi, righe scritte) | PASS | `3 passed in 1.99s` |
-| Replay delle tracce d'oro delle rotte di F3, F4, F5, F8 e F9 (memoria e registro delle decisioni compresi) | PASS | `12 passed in 3.00s` |
-| Scenario di memoria scriptato (scripts/memory_scenario.py): richiami uguali a quelli del riferimento (stessi elementi, stesso ordine, punteggi entro 1e-9); recall italiano/inglese misurato | PASS | `SKIPPED  recall_it_vs_en_real_embeddings: Ollama at http://127.0.0.1:11434 does not answer or the model embeddinggemma cannot embed: ollama connect/embed failed (embeddinggemma): Failed to connect to Ollama. Please check that Ollama is downloaded, running and accessible. https://ollama.com/download` |
-| Test dello scenario (logica del criterio italiano >= 80% inglese con un fornitore che stia al posto del modello) | PASS | `4 passed in 2.56s` |
-| G6 ancora vero: hash dei prompt resi uguali a quelli del riferimento (tests/golden/prompt_hashes.json) | PASS | `214 passed, 39 skipped in 0.71s` |
-| Test della CI, parte A (marker unit e integration) | PASS | `175 passed in 52.47s` |
-| Test della CI, parte B | PASS | `708 passed, 42 skipped, 4 deselected in 47.00s` |
-| Test della CI, parte B2 (differenziale dei recommender a 100 utenti e variante Redis) | PASS | `17 passed, 46 deselected in 101.24s (0:01:41)` |
-| Test della CI, parte C | PASS | `236 passed, 10 skipped, 6 deselected in 14.78s` |
-| Provenienza (hash dei file copiati, tabella) e indipendenza | PASS | `152 passed in 10.13s` |
-| G6 ancora vero: hash dei prompt resi uguali a quelli del riferimento (tests/golden/prompt_hashes.json) | PASS | `214 passed, 39 skipped in 0.71s` |
-| Provenienza (hash dei file copiati, tabella) e indipendenza | PASS | `152 passed in 10.13s` |
+| Test portati dal riferimento (test_forum_memory_prompt_mode, test_high_affect_memory_callback, test_memory_language): modalità subtle_forum, high-affect (soglie e callback), solo segnale di voto, lingua | PASS | `13 passed, 1 skipped in 0.32s` |
+| Servizio di memoria e registro delle decisioni: politiche di scrittura (soglia di partenza a freddo, filtro dei testi da impalcatura, 422), recupero semantico con ripiego lessicale, decadimento, stati pending/ready/failed, agente LLM con memoria | PASS | `34 passed in 4.18s` |
+| Differenziale contro il server del riferimento: le 10 rotte /memory/* e /log/agent_decision (stati, corpi, righe scritte) | PASS | `3 passed in 2.62s` |
+| Replay delle tracce d'oro delle rotte di F3, F4, F5, F8 e F9 (memoria e registro delle decisioni compresi) | PASS | `12 passed in 2.52s` |
+| Scenario di memoria scriptato (scripts/memory_scenario.py): richiami uguali a quelli del riferimento (stessi elementi, stesso ordine, punteggi entro 1e-9); recall italiano/inglese misurato | PASS | `PASS     equivalence_with_reference: 36/36 searches recall the same items in the same order, largest score gap 0.0e+00` |
+| Test dello scenario (logica del criterio italiano >= 80% inglese con un fornitore che stia al posto del modello) | PASS | `4 passed in 2.89s` |
+| G6 ancora vero: hash dei prompt resi uguali a quelli del riferimento (tests/golden/prompt_hashes.json) | PASS | `214 passed, 39 skipped in 0.31s` |
+| Test della CI, parte A (marker unit e integration) | PASS | `272 passed, 3 skipped in 117.19s (0:01:57)` |
+| Test della CI, parte B | PASS | `941 passed, 42 skipped, 4 deselected in 144.51s (0:02:24)` |
+| Test della CI, parte B2 (differenziale dei recommender a 100 utenti e variante Redis) | PASS | `17 passed, 46 deselected in 97.55s (0:01:37)` |
+| Test della CI, parte C | PASS | `265 passed, 10 skipped, 6 deselected in 13.58s` |
+| Provenienza (hash dei file copiati, tabella) e indipendenza | PASS | `200 passed in 21.42s` |
+| G6 ancora vero: hash dei prompt resi uguali a quelli del riferimento (tests/golden/prompt_hashes.json) | PASS | `214 passed, 39 skipped in 0.31s` |
+| Provenienza (hash dei file copiati, tabella) e indipendenza | PASS | `200 passed in 21.42s` |
 | Pilota YForum (stub): 100 agenti LLM x 3 giorni con memoria, affetto proattivo e registro delle decisioni accesi (come nel riferimento), nessuna azione rifiutata | PASS | `segments: 3 rejected: 0` |
 | Tabelle di memoria del pilota: eventi, elementi e schede validi, riferimenti esistenti, round interi, soglia di partenza a freddo | PASS | `ok     embedding status is pending, ready or failed: 0 other` |
-| parity_status: nessuna rotta di una fase chiusa e rossa | PASS | `42 routes verde, 12 non ancora` |
-| Test su Ray (marker ray, un cluster alla volta): G1-G9 | PASS | `9 passed, 1235 deselected in 94.77s (0:01:34)` |
+| parity_status: nessuna rotta di una fase chiusa e rossa | PASS | `42 routes verde, 0 non ancora` |
+| Test su Ray (marker ray, un cluster alla volta): G1-G9 | PASS | `9 passed, 1 skipped, 1596 deselected in 131.36s (0:02:11)` |
 | Nessun processo Ray orfano | PASS | `0 nuovi processi` |
 
 ## Criteri di G9, uno per uno
@@ -48,7 +48,7 @@ F9 è stata avviata su istruzione della persona (2026-11-05, "passa a F9") con G
 ## Che cosa è stato eseguito e che cosa no
 
 - Eseguito qui: tutto ciò che è nella tabella dei controlli con esito PASS.
-- Non eseguito o saltato: recall con il modello reale (Ollama + embeddinggemma): non eseguito; equivalenza con il riferimento: non eseguito;
+- Non eseguito o saltato: recall con il modello reale (Ollama + embeddinggemma): non eseguito; equivalenza con il riferimento: non eseguito; test di yclient_memory saltati (pacchetto assente);
 - Il fornitore finto (`FakeEmbeddingProvider`, parole raggruppate con una funzione hash) serve ai test e non è multilingue: con esso gira solo il confronto di ripiego lessicale (informativo); il criterio italiano >= 80% inglese si giudica soltanto con `embeddinggemma` reale.
 - `yclient_memory` (dipendenza dichiarata, `requirements-memory.txt`) è usato, non copiato; senza di esso i test che lo richiedono sono SALTATI.
 
@@ -72,8 +72,8 @@ F6    fatta           0        0  G6 (persona): Livello LLM, prompt, agenti LLM
 F7    in corso        1        0  G7 (automatico): Annotazioni
 F8    in corso        7        0  G8 (automatico): Interessi, opinion dynamics, stress/reward, churn, voting
 F9    in corso       11        0  G9 (automatico): Memoria degli agenti e log delle decisioni
-F10   da fare         7        0  G10 (automatico): Notizie (RSS) e immagini
-F11   da fare         5        0  G11 (persona): Federazione e partecipanti umani
+F10   in corso        7        0  G10 (automatico): Notizie (RSS) e immagini
+F11   in corso        5        0  G11 (persona): Federazione e partecipanti umani
 F12   da fare         0        0  G12 (persona): Integrazione con YWeb e distribuzione
 F13   da fare         0        0  G13 (persona): Campagna di equivalenza, prestazioni, documentazione, release candidate
 Routes covered by finished phases: 42/73 (58%)
@@ -109,17 +109,17 @@ Route                             Phase Status      Tests
 /change_db                        F2    verde       test_database_service.py, test_server_database.py
 /reset                            F2    verde       test_database_service.py, test_server_database.py
 /shutdown                         F3    verde       test_action_router.py, test_golden_replay.py
-/comment_image                    F10   non ancora  -
-/get_image_post                   F10   non ancora  -
-/image_post                       F10   non ancora  -
+/comment_image                    F10   in corso    test_news_service.py, test_news_differential.py, test_golden_replay.py
+/get_image_post                   F10   in corso    test_news_service.py, test_news_differential.py, test_golden_replay.py
+/image_post                       F10   in corso    test_news_service.py, test_news_differential.py, test_golden_replay.py
 /check_follow_relationship        F3    verde       test_follow.py, test_golden_replay.py
 /follow                           F3    verde       test_follow.py, test_golden_replay.py
 /follow_suggestions               F4    verde       test_recsys_follow.py, test_recsys_differential.py, test_golden_replay.py
 /followers                        F3    verde       test_follow.py, test_golden_replay.py
-/get_article                      F10   non ancora  -
-/get_article_by_title             F10   non ancora  -
-/news                             F10   non ancora  -
-/share                            F10   non ancora  -
+/get_article                      F10   in corso    test_news_service.py, test_news_differential.py, test_golden_replay.py
+/get_article_by_title             F10   in corso    test_news_service.py, test_news_differential.py, test_golden_replay.py
+/news                             F10   in corso    test_news_service.py, test_news_differential.py, test_golden_replay.py
+/share                            F10   in corso    test_news_service.py, test_news_differential.py, test_golden_replay.py
 /get_stress_reward                F8    in corso    test_opinion_differential.py, test_golden_replay.py, test_stress_reward_routes.py
 /set_stress_reward_variations     F8    in corso    test_opinion_differential.py, test_golden_replay.py, test_stress_reward_routes.py
 /complete_client                  F1    verde       test_sync_barrier.py, test_server.py, test_coordination.py
@@ -146,11 +146,11 @@ Route                             Phase Status      Tests
 /timeline                         F3    verde       test_user_service.py, test_golden_replay.py
 /update_user                      F3    verde       test_user_service.py, test_golden_replay.py
 /user_exists                      F3    verde       test_user_service.py, test_golden_replay.py
-/federation/attention             F11   non ancora  -
-/federation/destinations          F11   non ancora  -
-/federation/inactive_users        F11   non ancora  -
-/federation/provisioned           F11   non ancora  -
-/federation/provisioned/adopted   F11   non ancora  -
+/federation/attention             F11   in corso    test_federation_bus.py, test_federation_differential.py, test_client_federation.py
+/federation/destinations          F11   in corso    test_federation_bus.py, test_federation_differential.py, test_client_federation.py
+/federation/inactive_users        F11   in corso    test_federation_bus.py, test_federation_differential.py, test_client_federation.py
+/federation/provisioned           F11   in corso    test_federation_bus.py, test_federation_differential.py, test_client_federation.py
+/federation/provisioned/adopted   F11   in corso    test_federation_bus.py, test_federation_differential.py, test_client_federation.py
 /cast_preference                  F5    verde       test_interest_service.py, test_interest_differential.py, test_golden_replay.py
 ```
 
