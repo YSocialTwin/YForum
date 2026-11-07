@@ -102,7 +102,7 @@ def test_validate_cli_prints_the_path_of_the_key(tmp_path):
 
 def test_every_schema_key_is_mapped_or_new_and_the_table_is_current():
     assert tc.uncovered_schema_keys() == []
-    assert (REPO / "docs" / "parity" / "config-translation.md").read_text(
+    assert (REPO / "tests" / "parity" / "config-translation.md").read_text(
         encoding="utf-8"
     ) == tc.markdown()
 

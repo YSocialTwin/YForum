@@ -8,7 +8,7 @@ ottenuti, come rifarli e cosa è emerso. Il riferimento non è mai modificato (v
 
 ```
 python tools/run_baseline.py --reference-server <REF>/YServerReddit --reference-client <REF>/YClientReddit \
-    --all --agents 100 --days 3 --out <RUNS> --metrics-json docs/parity/baseline-metrics.json
+    --all --agents 100 --days 3 --out <RUNS> --metrics-json tests/parity/baseline-metrics.json
 ```
 
 `--all` esegue in sequenza `rule_based` e `stub_model` x seed 1, 2, 3, poi ripete ogni coppia (scenario, seed) una

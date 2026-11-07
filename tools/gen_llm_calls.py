@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes docs/parity/llm-calls.md: every model call of the reference agent, with its prompt, parameters and reading.
+"""Writes tests/parity/llm-calls.md: every model call of the reference agent, with its prompt, parameters and reading.
 
     python tools/gen_llm_calls.py --reference-client ../YClientReddit [--check]
 
@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-OUT = REPO / "docs" / "parity" / "llm-calls.md"
+OUT = REPO / "tests" / "parity" / "llm-calls.md"
 
 IMPL = "implementata"
 OUT_OF_PHASE = "fuori fase"
@@ -296,7 +296,7 @@ def main(argv=None) -> int:
     text = render(Path(args.reference_client))
     if args.check:
         if not OUT.exists() or OUT.read_text(encoding="utf-8") != text:
-            print("docs/parity/llm-calls.md is out of date", file=sys.stderr)
+            print("tests/parity/llm-calls.md is out of date", file=sys.stderr)
             return 1
         return 0
     OUT.write_text(text, encoding="utf-8")

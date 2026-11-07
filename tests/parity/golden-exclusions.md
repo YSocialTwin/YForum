@@ -10,7 +10,7 @@ configurazione non raggiunge sono elencati qui; ognuno ha una fase che lo copre.
 | `/federation/inactive_users`, `/federation/destinations`, `/federation/provisioned`, `/federation/provisioned/adopted`, `/federation/attention` | registrate solo da `init_federation`, che richiede il pacchetto `ysocial_federation` e una sezione `federation` della configurazione | F11, con i test di federazione del riferimento (12 file) |
 | Modalità stress/reward abilitata | disattivata nella configurazione di esempio: registrato solo il comportamento disabilitato | F8, con configurazione dedicata |
 | Pulizia dei client "stale" | richiede attese reali | F1/F13 con orologio simulato |
-| `/news` e `/get_article*` con successo | lo schema pulito del riferimento non ha le colonne `websites.fetch_images_from_url` e `fetch_images_timeout`: la rotta risponde 500 | domanda aperta Q-3 in `decisions.md` |
+| `/news` e `/get_article*` con successo | lo schema pulito del riferimento non ha le colonne `websites.fetch_images_from_url` e `fetch_images_timeout`: la rotta risponde 500 | decisione di progetto Q-3 |
 
 Il dettaglio per gruppo segue, così come lo hanno scritto gli autori degli scenari.
 

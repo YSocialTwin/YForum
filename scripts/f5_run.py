@@ -9,7 +9,7 @@ calls of a few minutes. State is in ``<out>/f5_state.json``; the result (metrics
     python scripts/f5_run.py run --out DIR --agents 1000 --days 7 --clients 2 --seed 1 [--segment-days 2]
     python scripts/f5_run.py status --out DIR
 
-The scenario is the baseline of the reference (``docs/parity/baseline-scenarios.md``): the weights of ``post``, ``comment``,
+The scenario is the baseline of the reference (``tests/parity/baseline-scenarios.md``): the weights of ``post``, ``comment``,
 ``read`` and ``search`` of the reference, no image or link sharing, the other parameters at their reference defaults.
 """
 
@@ -105,7 +105,7 @@ def prepare(out: Path, args) -> dict:
             "agents": {"llm_agents": [None], "probability_of_daily_follow": args.daily_follow},
             "logging": {"enable_console_log": False},
         }
-        if args.llm_model:  # pilot of F6: language-model agents (docs/pilot.md)
+        if args.llm_model:  # pilot of F6: language-model agents 
             client["agents"]["llm_agents"] = [args.llm_model]
             client["simulation"]["emotion_annotation"] = bool(
                 getattr(args, "client_emotions", False)

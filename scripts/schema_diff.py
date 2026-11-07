@@ -7,14 +7,14 @@
     python scripts/schema_diff.py --yforum-db x.db      # an existing YForum database instead of a fresh one
     python scripts/schema_diff.py --json                # machine-readable
 
-Reference schemas (``docs/parity/ref_schema/*.json``, frozen by ``tools/gen_ref_schema.py``):
+Reference schemas (``tests/parity/ref_schema/*.json``, frozen by ``tools/gen_ref_schema.py``):
 
 * ``clean``                ``data_schema/database_clean_server.db`` as shipped;
 * ``migrated``             after the start-up migrations and ``create_all`` of the reference (what a running server holds);
 * ``migrated_federation``  ``migrated`` plus the federation tables.
 
 Each difference (table, column, type, nullability, length, primary key, foreign key, unique constraint, index, check
-constraint) is matched against the rules of ``docs/parity/schema_allowlist.md`` (``RULES`` below: one function per
+constraint) is matched against the rules of ``tests/parity/schema_allowlist.md`` (``RULES`` below: one function per
 numbered entry). A difference that no rule accepts is not allowed and makes the exit code 1. Every rule must be both
 documented in the allowlist file and used by at least one difference, and the reverse: ``tests/test_schema_diff.py``
 checks it, so the list the person approves is exactly the list the tool applies.
@@ -39,8 +39,8 @@ from sqlalchemy import create_engine  # noqa: E402
 
 from YForum.utils.schema_snapshot import snapshot  # noqa: E402
 
-REF_DIR = REPO / "docs" / "parity" / "ref_schema"
-ALLOWLIST = REPO / "docs" / "parity" / "schema_allowlist.md"
+REF_DIR = REPO / "tests" / "parity" / "ref_schema"
+ALLOWLIST = REPO / "tests" / "parity" / "schema_allowlist.md"
 TARGETS = ("clean", "migrated", "migrated_federation")  # "real": a database given with --ref-db
 
 Diff = Dict[str, Any]
@@ -135,7 +135,7 @@ def _set_diff(add: Callable, name: str, table: str, ref: set, new: set) -> None:
 
 
 # ------------------------------------------------------------------------------------------ rules
-# One function per entry of docs/parity/schema_allowlist.md. A rule gets the difference, the reference table and the
+# One function per entry of tests/parity/schema_allowlist.md. A rule gets the difference, the reference table and the
 # YForum table (snapshot dicts) and returns True when the entry covers it. Rule ids are the entry numbers.
 
 RULES: Dict[str, Callable[..., bool]] = {}

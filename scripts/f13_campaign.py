@@ -4,7 +4,7 @@
     python scripts/f13_campaign.py all    --out DIR [--k 20] [--scenarios rule_based stub_model] [--perf-agents 1000]
     python scripts/f13_campaign.py run    --out DIR --scenario rule_based --stack both --k 20
     python scripts/f13_campaign.py perf   --out DIR --agents 1000 --days 3 --clients 1 2 4 8
-    python scripts/f13_campaign.py report --out DIR --k 20 --md docs/parity/equivalence-report.md
+    python scripts/f13_campaign.py report --out DIR --k 20 --md tests/parity/equivalence-report.md
 
 Everything is resumable: a finished run (``result.json`` for YForum, ``server.db`` + ``metrics.json`` for the reference) is
 skipped, so the command can be repeated until it prints ``done``. One run of the reference takes about 35 s (rule_based) and
@@ -18,12 +18,12 @@ Layout of DIR::
     perf/c<clients>/             f5_run output of the scalability runs
     equivalence.json             the verdicts of ``report``
 
-The criteria are those of docs/parity/thresholds.md section 2 and are never changed here: (a) |mean_YF - mean_ref| <= 1 sigma_ref
+The criteria are those of tests/parity/thresholds.md section 2 and are never changed here: (a) |mean_YF - mean_ref| <= 1 sigma_ref
 (sigma_ref: sample std between the reference seeds; not used when both means are below 1), (b) two-sided Mann-Whitney U per metric
 and Kolmogorov-Smirnov per per-slot profile, Holm correction, alpha 0.05. With fewer than 20 seeds per stack the report says the
 result is provisional. Per-slot values are compared per kind on the pooled slots.
 
-The scenarios are the two of docs/parity/baseline-scenarios.md: ``rule_based`` and ``stub_model`` (language-model agents answered
+The scenarios are the two of tests/parity/baseline-scenarios.md: ``rule_based`` and ``stub_model`` (language-model agents answered
 by the deterministic stub; the reference counts its own calls, YForum's stub is the same function of the prompt).
 The reference trees are ``--ref-root`` (default: the parent of this repository, where YSocial keeps them).
 """
@@ -305,7 +305,7 @@ def ray_version():
 NOTES = [
     "**Copertura.** Questa esecuzione confronta due dei sette scenari di `thresholds.md` §4 (`rule_based` e `stub_model`, 100 agenti × 3 giorni, 20 seed per stack) e misura la scalabilità a 1.000 agenti × 3 giorni. Non coperti qui: moderazione e segnalazioni, memoria con embedding, opinion dynamics e stress/reward, federazione a due piattaforme, 14 giorni, 10.000 agenti, modello locale e PostgreSQL (non supportato in questa versione).",
     "**`stub_model`.** Lo scenario è la configurazione del riferimento tradotta da `tools/translate_config.py`. Una metrica su 55 è fuori da 1σ (`per_day.follows[2]`, z ≈ 1,07) e nessuna è rifiutata dal test (b): con 55 metriche e una banda di 1σ qualche scarto è atteso. Da approvare come deviazione statistica o da riesaminare con più seed.",
-    '**Navigazione dei thread (DV-22).** Nel riferimento la chiave `agents.thread_browse_mode`, se assente, vale `"None"` e spegne la navigazione dei thread; YForum, col default `llm`, la accende. Il primo confronto `stub_model` (con la navigazione accesa in YForum) dava 18 metriche su 55 fuori da 1σ e 10 rifiutate dal test (b), tra cui commenti 73 contro 51; con lo scenario del riferimento (navigazione spenta) rientra. Vedi `docs/parity/reference-anomalies.md` e `deviations.md`.',
+    '**Navigazione dei thread (DV-22).** Nel riferimento la chiave `agents.thread_browse_mode`, se assente, vale `"None"` e spegne la navigazione dei thread; YForum, col default `llm`, la accende. Il primo confronto `stub_model` (con la navigazione accesa in YForum) dava 18 metriche su 55 fuori da 1σ e 10 rifiutate dal test (b), tra cui commenti 73 contro 51; con lo scenario del riferimento (navigazione spenta) rientra. Vedi `tests/parity/reference-anomalies.md` e `deviations.md`.',
     "**Prestazioni.** A 100 agenti × 3 giorni con 1 client YForum è più veloce del riferimento (soglia D-7 soddisfatta). La crescita con i client a 1.000 agenti è debole su questa macchina (client, server e Ray sulle stesse 4 CPU): la soglia di 1,5× a 4 client non è soddisfatta qui e va misurata su una macchina con più core. Il G5 aveva misurato 1,38× a 4 client (1.000 agenti × 7 giorni) su un'altra macchina.",
     "**Da fare sul tuo Mac / su un cluster.** `python scripts/f13_campaign.py all --out RUNS --k 20` per la campagna piena; le prestazioni a 10.000 agenti e a 8 client con GPU; gli scenari non coperti qui.",
 ]
@@ -333,7 +333,7 @@ def perf_rows(out):
 def render(verdicts, args, perf):
     L = ["# Rapporto di equivalenza e prestazioni (F13)", ""]
     L.append(
-        "Generato da `scripts/f13_campaign.py report`; non si modifica a mano. Soglie: `docs/parity/thresholds.md` §2, "
+        "Generato da `scripts/f13_campaign.py report`; non si modifica a mano. Soglie: `tests/parity/thresholds.md` §2, "
         "mai cambiate qui."
     )
     L.append("")
@@ -492,7 +492,7 @@ def render(verdicts, args, perf):
     L.append("```")
     L.append("")
     L.append(
-        "Le deviazioni approvate sono elencate in `docs/parity/deviations.md`; il rapporto non ne nasconde nessuna: una metrica fuori "
+        "Le deviazioni approvate sono elencate in `tests/parity/deviations.md`; il rapporto non ne nasconde nessuna: una metrica fuori "
         "soglia appare qui anche se ha una deviazione registrata."
     )
     return "\n".join(L) + "\n"

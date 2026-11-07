@@ -1,6 +1,6 @@
 """The five ``/federation/*`` routes against the reference server: the same scenario, the same answers (F11).
 
-The golden traces cannot hold these routes (``docs/parity/golden-exclusions.md``: the reference registers them only after
+The golden traces cannot hold these routes (``tests/parity/golden-exclusions.md``: the reference registers them only after
 ``init_federation``, which needs a coordinator), so they are covered here. The reference (YServerReddit, through
 ``tools/ref_federation_worker.py``: the application of its own federation tests, a clean database with users 1..3 and the
 adapter with accounts g1..g3, no gate) and YForum (the methods ``federation_*`` of a ``ForumServerCore`` with the adapter of

@@ -1,6 +1,6 @@
 """Reaction service: likes, dislikes and the other reactions to a post or comment (``/reaction``).
 
-Differences from the reference are intentional and listed in ``docs/parity/deviations.md``:
+Differences from the reference are intentional and listed in ``tests/parity/deviations.md``:
 
 * Q-5: the reference reads *every* sentiment row of the post, including the rows that earlier reactions wrote, and
   writes one more for each, so the rows double with every reaction. Here the reaction sentiment is derived only from the

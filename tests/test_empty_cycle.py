@@ -3,7 +3,7 @@
 2 simulated days x 24 slots and no agents, with 1 and with 3 clients: server start, registration, barrier,
 heartbeats, logs, completion, clean shutdown and no Ray process left behind. Ported in spirit from
 YDating/tests/test_empty_cycle.py (test_two_days_without_actions, test_two_clients_cross_the_barrier_together).
-Marked ``ray``: it starts a cluster, so the GitHub CI does not run it (``scripts/run_gate_tests.sh G1`` does).
+Marked ``ray``: it starts a cluster, so the GitHub CI does not run it (run it with ``pytest -m ray``).
 """
 
 import json

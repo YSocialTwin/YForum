@@ -3,7 +3,7 @@
 Raccolte dagli scenari di F0 (commit congelati in `reference.md`). Ogni voce richiede una
 decisione: **replicare** (YForum si comporta come il riferimento) o **correggere** (deviazione
 registrata). Il default proposto è replicare il comportamento osservabile per input validi e
-la classe di stato (2xx/4xx/5xx) per input non validi; vedi Q-4 in `../decisions.md`.
+la classe di stato (2xx/4xx/5xx) per input non validi.
 
 ## Comportamento con input validi
 

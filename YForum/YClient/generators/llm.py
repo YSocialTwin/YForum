@@ -8,7 +8,7 @@ collected (``ActionDTO``), which the round executor sends. A generator never wri
 
 ``LLMSelectActionGenerator`` is the one the executor uses (it is ``select_action``: the model picks among the candidate
 actions and the matching method runs). The others run one action directly, for the pilot tools and the tests; their
-branches are the ones of ``select_action`` (the reference lines are in ``docs/parity/llm-calls.md``).
+branches are the ones of ``select_action`` (the reference lines are in ``tests/parity/llm-calls.md``).
 """
 
 import json

@@ -3,7 +3,7 @@
 Same role as ``ContentRecommender`` of YSimulator (``YServer/recommendation/content_recommender.py``): one object that
 knows every mode, takes the parsed request and answers a list of post ids. The modes are the 13 of the reference
 (``routes/content_management.py``, ``read``); an unknown mode behaves like ``default`` (random order), as there. The
-rules for ties are in ``docs/parity/recsys-tiebreak.md``: they are part of the dynamics and are replicated, not improved.
+rules for ties are in ``tests/parity/recsys-tiebreak.md``: they are part of the dynamics and are replicated, not improved.
 
 Randomness is injected (``rng``, a ``random.Random``): the reference uses SQLite's ``random()``, which cannot be seeded.
 """

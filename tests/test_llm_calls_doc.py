@@ -1,4 +1,4 @@
-"""docs/parity/llm-calls.md is generated from the reference agent: it must be current and cover every call site."""
+"""tests/parity/llm-calls.md is generated from the reference agent: it must be current and cover every call site."""
 
 from pathlib import Path
 

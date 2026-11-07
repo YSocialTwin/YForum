@@ -1,8 +1,8 @@
 """Life cycle of the experiment database: open, reset, change (no HTTP).
 
 Equivalents of ``/reset`` and ``/change_db`` of YServerReddit (``routes/experiment_management.py``) as plain
-functions, with the two reference quirks of ``docs/parity/reference-anomalies.md`` settled conservatively
-(``docs/decisions.md``, Q-13):
+functions, with the two reference quirks of ``tests/parity/reference-anomalies.md`` settled conservatively
+(design decision Q-13):
 
 * ``reset_experiment`` clears **every** table of the experiment, not the subset the reference deletes (which leaves
   ``post_sentiment``, ``post_toxicity``, ``reported``, ``sys_messages``, ``agent_custom_features`` and the memory

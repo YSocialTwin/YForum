@@ -2,7 +2,7 @@
 
 Ported from the golden traces of ``s20_content`` (steps ``read common_interests ratio 0.5``, ``read common_user_interests
 ratio 0.5``, ``read edge: user without interests common_interests`` and ``... common_user_interests`` (the ``[1, 2, 1, 2]``
-anomaly of ``docs/parity/reference-anomalies.md``)).
+anomaly of ``tests/parity/reference-anomalies.md``)).
 """
 
 import logging

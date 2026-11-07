@@ -1,10 +1,10 @@
 """Group C (misc): /memory/*, /log/agent_decision, follow routes, /reaction, /cast_preference,
-stress/reward, image routes.  Federation routes are excluded (docs/parity/golden-exclusions-C.md).
+stress/reward, image routes.  Federation routes are excluded (tests/parity/golden-exclusions-C.md).
 
 Relies only on the seed (users 1..6, posts 1..4, comments 5..7, follows 1->2, 3->1, 4->1, reactions).
 Only ADDS state.  Own actors: users 1..6.  Own follows are created here (see FOLLOWS below).
 
-Two determinism measures (documented in docs/parity/golden-exclusions-C.md):
+Two determinism measures (documented in tests/parity/golden-exclusions-C.md):
 
 * The reference starts a background thread that flips MemoryItem.embedding_status pending -> failed
   when no embedding backend is configured.  That is a race against the recorder, so it is frozen by

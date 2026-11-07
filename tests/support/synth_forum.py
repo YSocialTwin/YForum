@@ -9,7 +9,7 @@ What the data contains, because the recommenders react to it:
 
 * deep threads: a comment answers a recent post of its thread with probability 0.6 (else the root), so depth grows;
 * many ties: reaction counts, comment counts and topic matches are small integers, so most orderings are decided by the
-  tie-break rule of the reference (``docs/parity/recsys-tiebreak.md``);
+  tie-break rule of the reference (``tests/parity/recsys-tiebreak.md``);
 * votes: likes and dislikes, a few repeated by the same user; ``post.reaction_count`` is the number of reactions;
 * follows: the reference's storage (``follow.user_id`` follows ``follow.follower_id``, ``action`` follow/unfollow, each
   pair a short alternating history, so the parity rule of ``get_follows`` matters);

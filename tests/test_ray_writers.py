@@ -2,7 +2,7 @@
 
 The real ``ForumServer`` actor runs on a local cluster; two writer actors send posts, comments, reactions and a shared
 idempotency token at the same time. Nothing may be duplicated or lost and ``seq`` stays unique. Kept out of the GitHub CI
-like the other ray tests (``scripts/run_gate_tests.sh G3`` runs it).
+like the other ray tests (``pytest -m ray`` runs it).
 """
 
 import os

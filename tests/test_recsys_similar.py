@@ -3,7 +3,7 @@
 Ported from the golden traces of ``s20_content`` (steps ``read similar_users_react``, ``read similar_users_posts``,
 ``read edge: unknown uid similar_users_react -> reference 500``, ``... similar_users_posts -> reference 500``).
 
-The reference computes the "similar user" with an aggregate query that has no ``GROUP BY`` (``docs/parity/recsys-tiebreak.md``,
+The reference computes the "similar user" with an aggregate query that has no ``GROUP BY`` (``tests/parity/recsys-tiebreak.md``,
 Q-24): it answers one user, the first (lowest ``seq``) other than the viewer, whatever the profiles are. The tests pin that.
 """
 

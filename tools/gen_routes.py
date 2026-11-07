@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate docs/parity/routes.csv from the YServerReddit source (F0).
+"""Generate tests/parity/routes.csv from the YServerReddit source (F0).
 
 Usage: python tools/gen_routes.py <path-to-YServerReddit> [out.csv]
 
@@ -119,7 +119,7 @@ def collect(root: Path):
 
 def main():
     root = Path(sys.argv[1])
-    out = Path(sys.argv[2]) if len(sys.argv) > 2 else Path("docs/parity/routes.csv")
+    out = Path(sys.argv[2]) if len(sys.argv) > 2 else Path("tests/parity/routes.csv")
     rows = collect(root)
     out.parent.mkdir(parents=True, exist_ok=True)
     with out.open("w", newline="", encoding="utf-8") as fh:

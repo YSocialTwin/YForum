@@ -1,6 +1,6 @@
 """A reference-schema database (integer ids) with data, built without the reference code.
 
-``create_reference_db`` makes the tables from the frozen reference schema (``docs/parity/ref_schema``); ``populate``
+``create_reference_db`` makes the tables from the frozen reference schema (``tests/parity/ref_schema``); ``populate``
 fills them with a small, consistent social network (users, rounds, posts, comments, shares, reactions, follows,
 mentions, hashtags, topics, sentiment, news, votes, recommendations, memory, federation, ...) that includes every
 reference quirk the conversion must keep: the ``-1`` sentinel, ``NULL`` references, a ``post_ids`` list with ``|``.
@@ -18,7 +18,7 @@ from YForum.YServer.classes.seed_data import EMOTIONS
 
 SNAPSHOT = (
     Path(__file__).resolve().parent.parent
-    / "docs"
+    / "tests"
     / "parity"
     / "ref_schema"
     / "migrated_federation.json"

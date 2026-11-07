@@ -2,7 +2,7 @@
 """Translate the configuration of the reference into YForum's (F2).
 
     python tools/translate_config.py --exp-config exp_config.json --config config.json --out DIR
-    python tools/translate_config.py --doc docs/parity/config-translation.md
+    python tools/translate_config.py --doc tests/parity/config-translation.md
 
 ``exp_config.json`` of YServerReddit becomes ``server_config.json`` and ``config.json`` of YClientReddit becomes
 ``client_config.json`` (written to ``--out``, validated against ``schemas/config``). Every key of the reference is
@@ -13,7 +13,7 @@ classified in ``RULES`` below as
 
 and every key of the YForum schemas that has no reference counterpart is listed in ``NEW`` with the reason it exists.
 A key of the input that no rule covers is an error (exit 1): the translation never loses a setting silently.
-``--doc`` writes the full table as Markdown (``docs/parity/config-translation.md``).
+``--doc`` writes the full table as Markdown (``tests/parity/config-translation.md``).
 """
 
 import argparse
@@ -347,7 +347,7 @@ def write_documents(result: Dict[str, Any], out: Path) -> Dict[str, Path]:
 
 
 def markdown() -> str:
-    """The translation table as Markdown (``docs/parity/config-translation.md``)."""
+    """The translation table as Markdown (``tests/parity/config-translation.md``)."""
     lines = [
         "# Translation of the reference configuration (F2)",
         "",

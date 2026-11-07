@@ -9,9 +9,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = [ROOT / "README.md"] + sorted((ROOT / "docs").glob("*.md"))
-USER_PAGES = [
-    p for p in PAGES if p.name not in {"decisions.md", "phases.md", "pilot.md", "provenance.md"}
-]
+USER_PAGES = PAGES
 
 pytestmark = pytest.mark.unit
 

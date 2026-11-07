@@ -10,10 +10,10 @@ routes of ``routes.csv`` (phase F1) to the Ray calls is:
 ``/submit_round``  ``submit_actions`` (an empty list: the empty cycle); ``advanced`` = the round changed
 ``/complete_client``  ``complete_client``
 ``/deregister_client``  ``deregister_client``
-``/update_time``   no counterpart: the clock only moves through the barrier (Q-12 in docs/decisions.md)
+``/update_time``   no counterpart: the clock only moves through the barrier (the design decision Q-12)
 =================  ===================================================================
 
-Two differences are deliberate and recorded in docs/decisions.md: round ids are UUID strings (D-1), and the first
+Two differences are deliberate and by design: round ids are UUID strings (D-1), and the first
 slot of the copied coordination layer is 1, not 0 (Q-12), so the ``round`` counted from 0 in the reference is
 ``slot - 1`` here.
 """

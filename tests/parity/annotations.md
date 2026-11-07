@@ -21,7 +21,7 @@ predefinita). L'annotazione delle emozioni ha anche l'interruttore del client (`
 
 ## Come YForum rispetta il confine
 
-* Le funzioni di annotazione sono copie con provenienza (`docs/provenance.md`): `annotation/textual_data.py` per sentiment e tossicità,
+* Le funzioni di annotazione sono copie con provenienza: `annotation/textual_data.py` per sentiment e tossicità,
   i metodi del client in `reference_methods.py`. `scripts/annotation_parity.py` esegue le funzioni del riferimento (dai suoi sorgenti,
   in un processo separato) e quelle di YForum su un corpus fisso e confronta le uscite.
 * Il server calcola, il client manda: i campi `emotions`, `hashtags`, `mentions`, `topics` arrivano nel corpo dell'azione come nel riferimento.

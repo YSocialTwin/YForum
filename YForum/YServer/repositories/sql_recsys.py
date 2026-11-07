@@ -550,7 +550,7 @@ class SQLRecsysRepository(SQLRepository, RecsysRepository):
 
 
 # Indexes that make the recommender queries of a large forum (10,000 users and more) fast. The reference has none:
-# they are entry A-19 of ``docs/parity/schema_allowlist.md`` (Q-28, DV-5). The server creates them at start-up and after a
+# they are entry A-19 of ``tests/parity/schema_allowlist.md`` (Q-28, DV-5). The server creates them at start-up and after a
 # database change (``CREATE INDEX IF NOT EXISTS``, idempotent); ``ServiceConfig(extra={"recsys_indexes": False})``, the
 # key ``recsys_indexes`` of the simulation configuration or ``YFORUM_RECSYS_INDEXES=0`` turns that off (diagnostics).
 PERFORMANCE_INDEXES = (

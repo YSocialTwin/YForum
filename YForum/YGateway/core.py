@@ -8,7 +8,7 @@ gateway checks who is asking, drops the fields a person must not set, limits the
 round to the server. ``call(method, *args)`` reaches the server: through Ray when it is running (``run_gateway.py``),
 in process when it is stopped (``run_offline_gateway.py``). The server checks everything again (``YServer/human.py``).
 
-SECURITY SURFACE: ``ACTION_FIELDS`` is the whole list of what a person can set; docs/gates/G11-security-review.md
+SECURITY SURFACE: ``ACTION_FIELDS`` is the whole list of what a person can set; docs/human-gateway-security.md
 lists it with the fields that are reserved to the agents.
 """
 

@@ -65,4 +65,4 @@ python scripts/f13_campaign.py all --out RUNS --k 20
 ```
 
 It is resumable, so it can be run in pieces. The output of a reduced campaign is
-[`parity/equivalence-report.md`](parity/equivalence-report.md).
+[`tests/parity/equivalence-report.md`](../tests/parity/equivalence-report.md).

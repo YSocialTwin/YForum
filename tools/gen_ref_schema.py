@@ -13,7 +13,7 @@ Three snapshots, all taken on a throw-away copy of ``data_schema/database_clean_
                            adds on first use of the memory routes;
 * ``migrated_federation``  ``migrated`` plus the federation tables (``federation.tables.ensure_tables``).
 
-The snapshots are written to ``docs/parity/ref_schema/<name>.json`` and are what ``scripts/schema_diff.py`` compares
+The snapshots are written to ``tests/parity/ref_schema/<name>.json`` and are what ``scripts/schema_diff.py`` compares
 with; with them in the repository the comparison needs no reference checkout. Deterministic output.
 """
 import json
@@ -31,7 +31,7 @@ def main() -> int:
         print(__doc__)
         return 2
     reference = Path(sys.argv[1]).resolve()
-    out = Path(sys.argv[2]) if len(sys.argv) > 2 else REPO / "docs" / "parity" / "ref_schema"
+    out = Path(sys.argv[2]) if len(sys.argv) > 2 else REPO / "tests" / "parity" / "ref_schema"
     out.mkdir(parents=True, exist_ok=True)
     sys.path.insert(0, str(REPO))
     from sqlalchemy import create_engine

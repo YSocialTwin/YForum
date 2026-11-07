@@ -17,7 +17,7 @@ Determinism: /read default mode and /search order by random(); they are only exe
 candidate set has at most one element (articles of a single page, or a single hashtag match) or limit 0.
 No wall clock values are used.
 
-Not covered: see docs/parity/golden-exclusions-B.md (/share normal: share disabled in the runner
+Not covered: see tests/parity/golden-exclusions-B.md (/share normal: share disabled in the runner
 config; /get_active_system_messages with rows: no route creates sys_messages).
 """
 

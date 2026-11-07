@@ -3,7 +3,7 @@
 Thirty-one queries of YWeb, re-implemented in SQLAlchemy Core (``tests/yweb_core.py``; YWeb is not imported), run on a
 reference-schema database and on a YForum database with the same rows; the results are compared modulo the id mapping
 and each query is classified (same, order, different, error). The declared verdicts (``EXPECTED``) are what
-``docs/parity/yweb_compat.md`` reports. Four flavours: SQLite and PostgreSQL, with the ids of a converted database (they
+``tests/parity/yweb_compat.md`` reports. Four flavours: SQLite and PostgreSQL, with the ids of a converted database (they
 keep the order of the old integers) and with new ids (no order).
 
 The tests that read the YWeb checkout (``YFORUM_REF_ROOT/yweb``) skip without it; PostgreSQL tests skip without a server.
@@ -217,7 +217,7 @@ def test_the_inventory_of_queries_is_current():
     root = _yweb_root()
     rows = inventory.scan(root)
     text_ = inventory.markdown(rows, inventory.experiment_models(root))
-    assert (REPO / "docs" / "parity" / "yweb_queries.md").read_text(encoding="utf-8") == text_
+    assert (REPO / "tests" / "parity" / "yweb_queries.md").read_text(encoding="utf-8") == text_
     assert len(rows) > 500 and any(r["tags"] for r in rows)
 
 
@@ -244,7 +244,7 @@ def test_the_inventory_finds_the_patterns_the_curated_queries_rely_on():
 
 def test_the_compatibility_report_is_current():
     root = _yweb_root()
-    assert (REPO / "docs" / "parity" / "yweb_compat.md").read_text(
+    assert (REPO / "tests" / "parity" / "yweb_compat.md").read_text(
         encoding="utf-8"
     ) == gen_yweb_compat.render(root)
 
@@ -252,7 +252,7 @@ def test_the_compatibility_report_is_current():
 def test_the_f12_adaptation_checklist_is_current_and_lists_every_tagged_statement():
     root = _yweb_root()
     text = gen_yweb_adaptation.render(root)
-    assert (REPO / "docs" / "parity" / "yweb_adaptation_f12.md").read_text(encoding="utf-8") == text
+    assert (REPO / "tests" / "parity" / "yweb_adaptation_f12.md").read_text(encoding="utf-8") == text
     tagged = [r for r in inventory.scan(root) if r["tags"]]
     assert len(tagged) == 263 and all(
         f"line {r['line']}, `{r['function']}`" in text for r in tagged
@@ -276,7 +276,7 @@ def test_no_column_of_the_reference_is_missing_and_the_type_changes_are_the_id_c
     assert report["type_changed"]  # the no-go criterion of G2: the ids are strings
     changed = {item.split(":")[0] for item in report["type_changed"]}
     allowed = json.loads(
-        (REPO / "docs" / "parity" / "ref_schema" / "migrated_federation.json").read_text()
+        (REPO / "tests" / "parity" / "ref_schema" / "migrated_federation.json").read_text()
     )["tables"]
     for where in changed:
         table, column = where.split(".")

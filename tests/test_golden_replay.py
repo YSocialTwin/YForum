@@ -1,8 +1,8 @@
 """Golden traces of the reference replayed against YForum for every route assigned to F3.
 
 Each step is sent through ``tests/support/route_client.py``; status and body are compared modulo the declared id
-mapping (docs/parity/golden_replay.md); every unexplained difference fails, every declared deviation
-(docs/parity/deviations.md) must still differ.
+mapping (tests/parity/golden_replay.md); every unexplained difference fails, every declared deviation
+(tests/parity/deviations.md) must still differ.
 """
 
 import tempfile

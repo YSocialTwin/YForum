@@ -4,7 +4,7 @@ Every difference between the YForum schema and the reference schema, grouped int
 applies exactly these entries (one rule per id) and exits 1 on any difference no entry covers; `tests/test_schema_diff.py`
 checks that this file and the rules list the same ids and that each rule is used. Status of every entry: **approved by the person, 2026-11-04 (gate G2)**.
 
-Reference schemas compared (`docs/parity/ref_schema/`): `clean` (the shipped clean file), `migrated` (after the reference
+Reference schemas compared (`tests/parity/ref_schema/`): `clean` (the shipped clean file), `migrated` (after the reference
 start-up migrations and `create_all`), `migrated_federation` (plus the federation tables).
 
 | Id | Entry | Reason | Applies to |
@@ -30,4 +30,4 @@ start-up migrations and `create_all`), `migrated_federation` (plus the federatio
 | A-19 | Ten non-unique indexes for the recommender queries (`ix_recsys_*` on `post`, `reactions`, `follow`, `post_topics`, `user_interest`; list in `sql_recsys.PERFORMANCE_INDEXES`). | Q-28: at 10,000 users the reference queries read whole tables; with the indexes the 13 `/read` modes are within the D-7 margin of the reference. The reference has no such indexes. They are created at server start and after `/change_db` with `CREATE INDEX IF NOT EXISTS` (idempotent); `ServiceConfig(extra={"recsys_indexes": False})`, the `recsys_indexes` key of the simulation configuration or `YFORUM_RECSYS_INDEXES=0` turns that off for diagnostics. Approved by the person, 2026-11-04 (Q-28 = B, gate G4). | all |
 
 Not in this list because no difference exists: the columns YWeb reads that are absent from the reference are discussed in
-`docs/parity/yweb_queries.md` and `docs/decisions.md`; no column was added for them.
+`tests/parity/yweb_queries.md`; no column was added for them.

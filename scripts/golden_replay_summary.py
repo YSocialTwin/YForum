@@ -2,7 +2,7 @@
 """Replay the golden traces against YForum and print the counts per group and per route.
 
 usage: scripts/golden_replay_summary.py [--json]
-Exit code 0 when every difference is a declared deviation (docs/parity/deviations.md), 1 otherwise.
+Exit code 0 when every difference is a declared deviation (tests/parity/deviations.md), 1 otherwise.
 """
 
 import argparse

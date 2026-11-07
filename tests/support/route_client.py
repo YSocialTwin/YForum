@@ -175,8 +175,8 @@ ALL_TABLES = tuple(m.Base.metadata.tables)
 
 
 def route_methods() -> Dict[str, set]:
-    """Methods each route accepts, from ``docs/parity/routes.csv``."""
-    with (ROOT / "docs" / "parity" / "routes.csv").open(newline="", encoding="utf-8") as handle:
+    """Methods each route accepts, from ``tests/parity/routes.csv``."""
+    with (ROOT / "tests" / "parity" / "routes.csv").open(newline="", encoding="utf-8") as handle:
         return {
             row["path"]: set(row["method"].replace("|", " ").split())
             for row in csv.DictReader(handle)

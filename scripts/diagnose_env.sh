@@ -26,7 +26,7 @@ for r in YServerReddit YClientReddit YSimulator YDating; do
     echo "$r: not present at $refroot/$r"
   fi
 done
-echo "frozen commits (docs/parity/frozen_references.json):"
+echo "frozen commits (tests/parity/frozen_references.json):"
 "$PY" scripts/frozen_refs.py --root "$refroot"
 echo "(exit code $?: 0 = every present checkout is the frozen one and clean)"
 

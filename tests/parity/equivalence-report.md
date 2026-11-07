@@ -1,6 +1,6 @@
 # Rapporto di equivalenza e prestazioni (F13)
 
-Generato da `scripts/f13_campaign.py report`; non si modifica a mano. Soglie: `docs/parity/thresholds.md` §2, mai cambiate qui.
+Generato da `scripts/f13_campaign.py report`; non si modifica a mano. Soglie: `tests/parity/thresholds.md` §2, mai cambiate qui.
 
 ## Esito per scenario
 
@@ -129,7 +129,7 @@ Soglia D-7 (crescita monotona, almeno 1,5× a 4 client rispetto a 1): 1.148× a 
 
 - **Copertura.** Questa esecuzione confronta due dei sette scenari di `thresholds.md` §4 (`rule_based` e `stub_model`, 100 agenti × 3 giorni, 20 seed per stack) e misura la scalabilità a 1.000 agenti × 3 giorni. Non coperti qui: moderazione e segnalazioni, memoria con embedding, opinion dynamics e stress/reward, federazione a due piattaforme, 14 giorni, 10.000 agenti, modello locale e PostgreSQL (non supportato in questa versione).
 - **`stub_model`.** Lo scenario è la configurazione del riferimento tradotta da `tools/translate_config.py`. Una metrica su 55 è fuori da 1σ (`per_day.follows[2]`, z ≈ 1,07) e nessuna è rifiutata dal test (b): con 55 metriche e una banda di 1σ qualche scarto è atteso. Da approvare come deviazione statistica o da riesaminare con più seed.
-- **Navigazione dei thread (DV-22).** Nel riferimento la chiave `agents.thread_browse_mode`, se assente, vale `"None"` e spegne la navigazione dei thread; YForum, col default `llm`, la accende. Il primo confronto `stub_model` (con la navigazione accesa in YForum) dava 18 metriche su 55 fuori da 1σ e 10 rifiutate dal test (b), tra cui commenti 73 contro 51; con lo scenario del riferimento (navigazione spenta) rientra. Vedi `docs/parity/reference-anomalies.md` e `deviations.md`.
+- **Navigazione dei thread (DV-22).** Nel riferimento la chiave `agents.thread_browse_mode`, se assente, vale `"None"` e spegne la navigazione dei thread; YForum, col default `llm`, la accende. Il primo confronto `stub_model` (con la navigazione accesa in YForum) dava 18 metriche su 55 fuori da 1σ e 10 rifiutate dal test (b), tra cui commenti 73 contro 51; con lo scenario del riferimento (navigazione spenta) rientra. Vedi `tests/parity/reference-anomalies.md` e `deviations.md`.
 - **Prestazioni.** A 100 agenti × 3 giorni con 1 client YForum è più veloce del riferimento (soglia D-7 soddisfatta). La crescita con i client a 1.000 agenti è debole su questa macchina (client, server e Ray sulle stesse 4 CPU): la soglia di 1,5× a 4 client non è soddisfatta qui e va misurata su una macchina con più core. Il G5 aveva misurato 1,38× a 4 client (1.000 agenti × 7 giorni) su un'altra macchina.
 - **Da fare sul tuo Mac / su un cluster.** `python scripts/f13_campaign.py all --out RUNS --k 20` per la campagna piena; le prestazioni a 10.000 agenti e a 8 client con GPU; gli scenari non coperti qui.
 
@@ -143,4 +143,4 @@ Soglia D-7 (crescita monotona, almeno 1,5× a 4 client rispetto a 1): 1.148× a 
 python scripts/f13_campaign.py all --out RUNS --k 20 --scenarios rule_based stub_model
 ```
 
-Le deviazioni approvate sono elencate in `docs/parity/deviations.md`; il rapporto non ne nasconde nessuna: una metrica fuori soglia appare qui anche se ha una deviazione registrata.
+Le deviazioni approvate sono elencate in `tests/parity/deviations.md`; il rapporto non ne nasconde nessuna: una metrica fuori soglia appare qui anche se ha una deviazione registrata.

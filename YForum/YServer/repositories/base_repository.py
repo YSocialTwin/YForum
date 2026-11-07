@@ -182,7 +182,7 @@ class RecsysRepository(BaseRepository):
     """Queries of the content and follow recommenders (``/read``, ``/search``, ``/read_mentions``, ``/follow_suggestions``).
 
     Every ordering the reference leaves to the autoincrement id is ``seq`` here, with the same direction (Q-2), and the
-    rule for ties is the one of ``docs/parity/recsys-tiebreak.md``. A ``limit`` below zero means "no limit", as it does
+    rule for ties is the one of ``tests/parity/recsys-tiebreak.md``. A ``limit`` below zero means "no limit", as it does
     in the SQLite database of the reference.
     """
 
@@ -257,7 +257,7 @@ class RecsysRepository(BaseRepository):
 
     @abstractmethod
     def similar_user_ids(self, user_id: str, limit: int) -> List[str]:
-        """The users the reference calls "similar" to ``user_id`` (see ``docs/parity/recsys-tiebreak.md``)."""
+        """The users the reference calls "similar" to ``user_id`` (see ``tests/parity/recsys-tiebreak.md``)."""
 
     @abstractmethod
     def posts_by_authors(self, flt, user_ids: List[str], limit: int) -> List[str]:

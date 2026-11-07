@@ -1,7 +1,7 @@
 """The schema snapshot helper and the frozen reference schemas (F2).
 
-Ported in spirit from the F0 inventory checks: ``docs/parity/schema.md`` lists the 33 models of
-``YServerReddit/y_server/modals.py`` and ``docs/parity/ref_schema/`` holds the physical schema of the reference
+Ported in spirit from the F0 inventory checks: ``tests/parity/schema.md`` lists the 33 models of
+``YServerReddit/y_server/modals.py`` and ``tests/parity/ref_schema/`` holds the physical schema of the reference
 databases; the differential test regenerates them from the reference checkout and compares.
 """
 
@@ -16,7 +16,7 @@ from sqlalchemy import create_engine, text
 from tests.conftest import REPO_ROOT, reference_root
 from YForum.utils.schema_snapshot import logical_type, snapshot
 
-REF_SCHEMA = REPO_ROOT / "docs" / "parity" / "ref_schema"
+REF_SCHEMA = REPO_ROOT / "tests" / "parity" / "ref_schema"
 
 
 @pytest.mark.unit
@@ -121,5 +121,5 @@ def test_frozen_snapshots_match_the_reference(tmp_path):
 
 @pytest.mark.unit
 def test_inventory_of_models_lists_33_models():
-    text_value = (REPO_ROOT / "docs" / "parity" / "schema.md").read_text(encoding="utf-8")
+    text_value = (REPO_ROOT / "tests" / "parity" / "schema.md").read_text(encoding="utf-8")
     assert "Modelli con tabella: **33**" in text_value

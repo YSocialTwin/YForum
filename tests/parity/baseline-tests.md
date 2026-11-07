@@ -19,7 +19,7 @@ Tutti in `tests/test_length_enforcement.py` di YClientReddit, stessa causa
 - `test_enforce_text_limits_post_uses_post_caps`
 - `test_clean_text_preserves_period_spacing_and_hyphen`
 
-Da verificare se la causa è l'ambiente o un difetto del riferimento (voce aperta in `docs/decisions.md`).
+Da verificare se la causa è l'ambiente o un difetto del riferimento.
 
 ## Saltati
 

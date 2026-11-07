@@ -2,7 +2,7 @@
 
 One function, ``snapshot``, used for both sides of a schema comparison: a YForum database and the reference
 databases (``tools/gen_ref_schema.py`` freezes the reference schemas as JSON files under
-``docs/parity/ref_schema/``; ``scripts/schema_diff.py`` compares a snapshot of a YForum database with them).
+``tests/parity/ref_schema/``; ``scripts/schema_diff.py`` compares a snapshot of a YForum database with them).
 
 Types are reduced to a *logical type* (integer, real, string, boolean, datetime) so that ``VARCHAR(20)``, ``TEXT``
 and a hand-written ``text`` column compare equal; the declared length is kept apart, as information.

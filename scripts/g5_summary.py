@@ -4,7 +4,7 @@
 
 DIR holds the 1,000-agent x 7-day runs ``c1``, ``c2``, ``c4`` (1, 2 and 4 clients) and the two 100 x 3 runs ``rep_a`` and
 ``rep_b`` of the reproducibility check; --campaign is the folder of the mini-campaign (``seed<k>/result.json``).
-Criteria (docs/parity/thresholds.md section 3, D-7): 1-client throughput at 100 x 3 not below the reference (2.1 rounds/s,
+Criteria (tests/parity/thresholds.md section 3, D-7): 1-client throughput at 100 x 3 not below the reference (2.1 rounds/s,
 10 % measurement margin) and the throughput at 1,000 agents grows monotonically with 1, 2 and 4 clients.
 """
 

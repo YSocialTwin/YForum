@@ -184,7 +184,7 @@ def _write(route: str, body: Dict[str, Any]) -> Optional[Response]:
         return Response({"status": 200, "written": len(body.get("variations") or [])})
     if route in MEMORY_WRITE_ROUTES:
         # the answer is the success the reference reads; the counters it would carry (``interaction_event_count`` ...)
-        # are absent, and the agent then counts its own events (docs/parity/deviations.md, DV-14)
+        # are absent, and the agent then counts its own events (tests/parity/deviations.md, DV-14)
         binding.actions.append(_dto("MEMORY_WRITE", route=route, body=dict(body)))
         return Response({"status": 200})
     if route == "log/agent_decision":

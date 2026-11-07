@@ -1,11 +1,11 @@
-"""The G5 mini-campaign: the rule-based baseline scenario on YForum against the reference (docs/parity/baseline-metrics.json).
+"""The G5 mini-campaign: the rule-based baseline scenario on YForum against the reference (tests/parity/baseline-metrics.json).
 
     python scripts/g5_campaign.py run --out DIR [--seeds 1 2 3] [--extra-seeds 17]
     python scripts/g5_campaign.py report --out DIR [--json FILE] [--md FILE]
 
 ``run`` plays 100 agents x 3 days with one client through Ray for every seed (resumable: a finished seed is skipped;
 every seed takes a few seconds). ``extra-seeds`` adds seeds 4.. that are reported separately (supplementary evidence,
-not part of the gate). ``report`` applies the criteria of docs/parity/thresholds.md section 2 to the metrics of the seeds
+not part of the gate). ``report`` applies the criteria of tests/parity/thresholds.md section 2 to the metrics of the seeds
 of the reference:
 
   (a) |mean_YF - mean_ref| <= 1 sigma_ref, sigma_ref the sample std between the reference seeds (scalar metrics and
@@ -30,7 +30,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
-BASELINE = ROOT / "docs" / "parity" / "baseline-metrics.json"
+BASELINE = ROOT / "tests" / "parity" / "baseline-metrics.json"
 SKIP_PREFIXES = (
     "db_row_counts.",
     "requests_",
@@ -162,7 +162,7 @@ def reference_metrics(db_path):
     """The baseline metrics of a reference run without the ``Admin`` row of the reference's clean database.
 
     The reference metric tool filters ``username != 'admin'`` (the intent is to leave the account out) but the row is
-    called ``Admin`` and SQLite compares case-sensitively, so docs/parity/baseline-metrics.json counts it among the
+    called ``Admin`` and SQLite compares case-sensitively, so tests/parity/baseline-metrics.json counts it among the
     users. YForum creates no such row (open question Q-31), so the comparison leaves it out of the reference too: the
     copy of the database is edited, the reference and the metric tool are not.
     """

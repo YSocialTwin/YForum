@@ -13,7 +13,7 @@ Usage
     python tools/run_baseline.py --reference-server REF/YServerReddit --reference-client REF/YClientReddit \\
         --scenario rule_based --seed 1 --agents 100 --days 3 --out runs
     python tools/run_baseline.py --reference-server ... --reference-client ... --all --out runs \\
-        --metrics-json docs/parity/baseline-metrics.json
+        --metrics-json tests/parity/baseline-metrics.json
 
 Seeds: the client process is started with PYTHONHASHSEED=<seed> and, before anything of the reference is imported,
 ``random.seed``, ``numpy.random.seed`` and ``Faker.seed`` are set to <seed> (the reference sets no seed itself; Faker owns
@@ -95,7 +95,7 @@ REACTION_BUG_NEW = ("post_sentiment = db.session.scalars(select(Post_Sentiment).
 
 def prepare_server_copy(ref_server: Path, work: Path, patch: bool) -> Path:
     """Private copy of the reference server (the reference tree itself stays untouched). With ``patch`` the one-line
-    fix for the reference's exponential post_sentiment growth is applied to the copy (see docs/parity/baseline-scenarios.md):
+    fix for the reference's exponential post_sentiment growth is applied to the copy (see tests/parity/baseline-scenarios.md):
     POST /reaction reads ALL post_sentiment rows of the post, including the rows earlier reactions added, and writes one new
     row per row read, so a post's rows double with every reaction (13 reactions = 8192 rows, one request = 93 s).
     The fix reads only the text rows (is_reaction=0), which is what the code comment ("get compound sentiment of post") means."""
@@ -666,7 +666,7 @@ def main():
     ap.add_argument("--server-seed", type=int, default=None, help=argparse.SUPPRESS)
     ap.add_argument("--unpatched", action="store_true",
                     help="run the reference server exactly as is (no reaction-sentiment fix); with >~15 reactions on one post "
-                         "a single /reaction request can take minutes, see docs/parity/baseline-scenarios.md")
+                         "a single /reaction request can take minutes, see tests/parity/baseline-scenarios.md")
     ap.add_argument("--_server"), ap.add_argument("--_client")
     a = ap.parse_args()
     a.reference_server = str(Path(a.reference_server).resolve())

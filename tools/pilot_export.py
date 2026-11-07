@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exports the threads of the F6 pilot for the blind reading (``docs/pilot.md``).
+"""Exports the threads of the F6 pilot for the blind reading.
 
     python tools/pilot_export.py --yforum-db DIR/database_server.db --reference-db RUN/server.db --out OUT [--n 20] [--seed 1]
 

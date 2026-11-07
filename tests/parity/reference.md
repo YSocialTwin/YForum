@@ -26,6 +26,6 @@ Verificati in F0 con `git log -1` in ciascun repository (stato pulito per i tre 
 
 ### Conseguenze di D-1 (UUID) da gestire nelle fasi successive
 
-- Ordine cronologico: con UUID l'ordine per id non coincide più con l'ordine di inserimento. Serve una colonna di ordinamento esplicita (round/slot più numero di sequenza assegnato dal server) per feed cronologici e timeline; da decidere in F2 e registrare in `docs/decisions.md`.
+- Ordine cronologico: con UUID l'ordine per id non coincide più con l'ordine di inserimento. Serve una colonna di ordinamento esplicita (round/slot più numero di sequenza assegnato dal server) per feed cronologici e timeline.
 - Compatibilità: YWeb e la federazione leggono chiavi intere; l'impatto va chiarito in F2 e in F12.
 - Il test differenziale degli elenchi ordinati (F4) confronta contenuti e ordine logico, non gli id grezzi.

@@ -42,11 +42,7 @@ def _repo(path, files=1):
     ).stdout.strip()
 
 
-def test_the_frozen_commits_are_the_ones_of_the_provenance_table(frozen_refs):
-    table = (REPO_ROOT / "docs" / "provenance.md").read_text(encoding="utf-8")
-    for repo, commit in frozen_refs.frozen().items():
-        assert f"| {repo} | " in table or f"| {repo}" in table
-        assert f"`{commit}`" in table, f"{repo} {commit} is not used by any row of the table"
+def test_the_frozen_commits_include_the_reference_repositories(frozen_refs):
     assert {"YServerReddit", "YClientReddit", "YSimulator"} <= set(frozen_refs.frozen())
 
 
@@ -80,5 +76,5 @@ def test_states_ok_mismatch_modified_absent(frozen_refs, tmp_path, monkeypatch):
 
 
 def test_the_json_is_well_formed():
-    data = json.loads((REPO_ROOT / "docs" / "parity" / "frozen_references.json").read_text())
+    data = json.loads((REPO_ROOT / "tests" / "parity" / "frozen_references.json").read_text())
     assert all(len(v) == 7 for k, v in data.items() if not k.startswith("_"))

@@ -34,7 +34,7 @@ def _files(*suffixes):
 def test_plugin_metadata():
     info = json.loads((REPO_ROOT / "meta" / "info.json").read_text(encoding="utf-8"))
     assert info["plugin_name"] == "YForum"
-    assert info["group"] == "HPC"  # D-8 (the F1 text said "Forum"; see docs/decisions.md)
+    assert info["group"] == "HPC"  # YForum is listed with the HPC runtimes
     assert info["version"] == "0.1.0"
     assert info["license"] == "GPL-3.0-only"
     assert info["repository_url"] == "https://github.com/YSocialTwin/YForum"

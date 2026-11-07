@@ -29,7 +29,7 @@ python -m YForum.cli.validate --config my_experiment
 The first command writes `server_config.json` and `client_config.json` into `my_experiment`. Every key of the two source
 files is either mapped to a YForum key or dropped with a reason, and a key the translator does not know stops it with an
 error, so no setting is lost silently. The complete table is in
-[`parity/config-translation.md`](parity/config-translation.md).
+[`tests/parity/config-translation.md`](../tests/parity/config-translation.md).
 
 Three points deserve attention:
 
@@ -57,15 +57,15 @@ you pass `--merge-duplicate-rounds`.
 ## Documented differences
 
 The behaviour of YForum was compared with the reference route by route and then statistically. Where YForum deliberately
-behaves differently, the difference is listed with its reason in [`parity/deviations.md`](parity/deviations.md);
-[`parity/reference-anomalies.md`](parity/reference-anomalies.md) lists defects of the reference that YForum does not copy.
+behaves differently, the difference is listed with its reason in [`tests/parity/deviations.md`](../tests/parity/deviations.md);
+[`tests/parity/reference-anomalies.md`](../tests/parity/reference-anomalies.md) lists defects of the reference that YForum does not copy.
 Typical cases: a reaction that doubled the rows of `post_sentiment` of its post, a reaction on a post id that does not exist
 that left a half-written row, and memory routes that always answered 500 for some arguments.
 
 ## Statistical equivalence
 
-[`parity/equivalence-report.md`](parity/equivalence-report.md) compares the two stacks over 20 seeds each for the
+[`tests/parity/equivalence-report.md`](../tests/parity/equivalence-report.md) compares the two stacks over 20 seeds each for the
 rule-based scenario and the stub-model scenario (100 agents, 3 days), with the criteria of
-[`parity/thresholds.md`](parity/thresholds.md). The rule-based scenario meets both criteria. In the stub-model scenario one
+[`tests/parity/thresholds.md`](../tests/parity/thresholds.md). The rule-based scenario meets both criteria. In the stub-model scenario one
 metric of 55 lies outside one standard deviation of the reference, and no metric is rejected by the distribution test.
 The report also lists what was not measured.

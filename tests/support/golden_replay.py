@@ -3,7 +3,7 @@
 ``tests/golden/<group>/requests.json`` holds the requests that were sent to YServerReddit and the answers it gave
 (integer ids); ``db_snapshot.json`` the database after the run. ``replay_group`` sends every step of an F3 route through
 ``RouteClient`` and compares status and body; steps of other phases are skipped, except ``/reset`` and ``/shutdown``
-which are mapped to the server. Every difference must be declared in ``docs/parity/deviations.md``.
+which are mapped to the server. Every difference must be declared in ``tests/parity/deviations.md``.
 
 Comparison rules (Q-4): status 5xx in the reference matches any 5xx (its body is an HTML page); 405 matches 405; any other
 status and the JSON body must be equal once ids are mapped back to integers.
@@ -20,7 +20,7 @@ from tests.support.route_client import HANDLERS, SPECIAL, RouteClient
 
 ROOT = Path(__file__).resolve().parents[2]
 GROUPS = ("s10_time_users", "s20_content", "s30_misc", "s99_experiment")
-DEVIATIONS = ROOT / "docs" / "parity" / "deviations.md"
+DEVIATIONS = ROOT / "tests" / "parity" / "deviations.md"
 
 # tables of F3 that a group can be compared on, with the columns that steps of other phases change and the reason
 SNAPSHOT_TABLES = {
@@ -48,7 +48,7 @@ SERVED_PHASES = ("F3", "F4", "F5", "F8", "F9", "F10")
 
 def f3_paths() -> set:
     """Paths of the routes the replay serves (phases F3, F4, F5 and F8)."""
-    with (ROOT / "docs" / "parity" / "routes.csv").open(newline="", encoding="utf-8") as handle:
+    with (ROOT / "tests" / "parity" / "routes.csv").open(newline="", encoding="utf-8") as handle:
         return {row["path"] for row in csv.DictReader(handle) if row["phase"] in SERVED_PHASES}
 
 
@@ -65,7 +65,7 @@ def load_snapshot(group: str) -> Dict[str, list]:
 
 
 def declared_deviations() -> Dict[Tuple[str, str], str]:
-    """``(group, step name) -> deviation id`` for every step listed in ``docs/parity/deviations.md``."""
+    """``(group, step name) -> deviation id`` for every step listed in ``tests/parity/deviations.md``."""
     found: Dict[Tuple[str, str], str] = {}
     if not DEVIATIONS.is_file():
         return found

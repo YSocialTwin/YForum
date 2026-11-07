@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-FROZEN = REPO / "docs" / "parity" / "frozen_references.json"
+FROZEN = REPO / "tests" / "parity" / "frozen_references.json"
 
 
 def frozen():

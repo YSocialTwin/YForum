@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Check that every route in docs/parity/routes.csv has a normal and an edge golden request.
+"""Check that every route in tests/parity/routes.csv has a normal and an edge golden request.
 
-Usage: python tools/check_golden_coverage.py [--golden tests/golden] [--routes docs/parity/routes.csv]
-Routes listed in docs/parity/golden-exclusions.md (as `/path`) are reported separately.
+Usage: python tools/check_golden_coverage.py [--golden tests/golden] [--routes tests/parity/routes.csv]
+Routes listed in tests/parity/golden-exclusions.md (as `/path`) are reported separately.
 Exit status 1 if a non-excluded route lacks a normal or an edge step.
 """
 import argparse
@@ -16,8 +16,8 @@ from pathlib import Path
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--golden", default="tests/golden")
-    ap.add_argument("--routes", default="docs/parity/routes.csv")
-    ap.add_argument("--exclusions", default="docs/parity/golden-exclusions.md")
+    ap.add_argument("--routes", default="tests/parity/routes.csv")
+    ap.add_argument("--exclusions", default="tests/parity/golden-exclusions.md")
     a = ap.parse_args()
     seen = {}
     for f in sorted(Path(a.golden).glob("*/requests.json")):

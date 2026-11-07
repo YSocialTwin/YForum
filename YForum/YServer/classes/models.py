@@ -1,7 +1,7 @@
 """SQLAlchemy models of the YForum database.
 
-The 33 models of ``YServerReddit/y_server/modals.py`` (``docs/parity/schema.md``) with the column names and logical
-types of the reference. Every difference from the reference schema is listed in ``docs/parity/schema_allowlist.md``
+The 33 models of ``YServerReddit/y_server/modals.py`` (``tests/parity/schema.md``) with the column names and logical
+types of the reference. Every difference from the reference schema is listed in ``tests/parity/schema_allowlist.md``
 and approved at gate G2; ``scripts/schema_diff.py`` fails on any difference that the list does not cover.
 
 Identifier strategy (D-1 = UUID strings, Q-2):

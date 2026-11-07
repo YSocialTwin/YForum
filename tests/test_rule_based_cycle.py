@@ -1,6 +1,6 @@
 """G5: the rule-based cycle on a local Ray cluster, through the real entry points (scripts/f5_run.py drives them).
 
-Marked ``ray``: one cluster at a time (``scripts/run_gate_tests.sh G5`` runs them), not in the GitHub CI.
+Marked ``ray``: one cluster at a time (``pytest -m ray`` runs them), not in the GitHub CI.
 """
 
 import json

@@ -12,7 +12,7 @@ database (db.session.configure(bind=...) is not honoured), so the step right aft
 day 3 and the runner snapshot is unaffected. Parity target = that observable behaviour.
 
 /shutdown: under the Flask test client request.environ has no 'werkzeug.server.shutdown', so the handler
-raises RuntimeError (HTTP 500); it can never really stop the process. See docs/parity/golden-exclusions-A.md.
+raises RuntimeError (HTTP 500); it can never really stop the process. See tests/parity/golden-exclusions-A.md.
 """
 import os
 import shutil

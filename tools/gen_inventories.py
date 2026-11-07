@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate docs/parity/{schema,config-keys,prompt-keys}.md from the reference (F0).
+"""Generate tests/parity/{schema,config-keys,prompt-keys}.md from the reference (F0).
 
 Usage: python tools/gen_inventories.py <YServerReddit> <YClientReddit> [out_dir]
 
@@ -87,7 +87,7 @@ def prompts_md(client: Path) -> str:
 
 def main():
     server, client = Path(sys.argv[1]), Path(sys.argv[2])
-    out = Path(sys.argv[3]) if len(sys.argv) > 3 else Path("docs/parity")
+    out = Path(sys.argv[3]) if len(sys.argv) > 3 else Path("tests/parity")
     out.mkdir(parents=True, exist_ok=True)
     (out / "schema.md").write_text(schema_md(server), encoding="utf-8")
     (out / "config-keys.md").write_text(config_md(server, client), encoding="utf-8")

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Inventory of the queries YWeb runs on the tables of the experiment database (F2).
 
-    python tools/extract_yweb_queries.py [--root <YWeb checkout>] [--out docs/parity/yweb_queries.md] [--json]
+    python tools/extract_yweb_queries.py [--root <YWeb checkout>] [--out tests/parity/yweb_queries.md] [--json]
 
 YWeb is read, never imported or modified. The scan is static (Python ``ast``): every statement of ``y_web/routes`` and
 ``y_web/src`` that uses a model of ``y_web/src/models/experiment.py`` (the ``db_exp`` models: the forum tables and the

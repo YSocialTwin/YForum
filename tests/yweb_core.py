@@ -11,7 +11,7 @@ YForum ids back with the legacy-id decoding, and classifies each query:
     different  a different result, no error: the query silently means something else
     error      the query raises (an exception of the driver or of the Python around it)
 
-The verdicts are what ``docs/parity/yweb_compat.md`` reports and ``tests/test_yweb_compat.py`` asserts.
+The verdicts are what ``tests/parity/yweb_compat.md`` reports and ``tests/test_yweb_compat.py`` asserts.
 """
 
 import datetime as _dt
