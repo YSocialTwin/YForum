@@ -252,7 +252,9 @@ def test_the_compatibility_report_is_current():
 def test_the_f12_adaptation_checklist_is_current_and_lists_every_tagged_statement():
     root = _yweb_root()
     text = gen_yweb_adaptation.render(root)
-    assert (REPO / "tests" / "parity" / "yweb_adaptation_f12.md").read_text(encoding="utf-8") == text
+    assert (REPO / "tests" / "parity" / "yweb_adaptation_f12.md").read_text(
+        encoding="utf-8"
+    ) == text
     tagged = [r for r in inventory.scan(root) if r["tags"]]
     assert len(tagged) == 263 and all(
         f"line {r['line']}, `{r['function']}`" in text for r in tagged

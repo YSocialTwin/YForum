@@ -105,7 +105,7 @@ def prepare(out: Path, args) -> dict:
             "agents": {"llm_agents": [None], "probability_of_daily_follow": args.daily_follow},
             "logging": {"enable_console_log": False},
         }
-        if args.llm_model:  # pilot of F6: language-model agents 
+        if args.llm_model:  # pilot of F6: language-model agents
             client["agents"]["llm_agents"] = [args.llm_model]
             client["simulation"]["emotion_annotation"] = bool(
                 getattr(args, "client_emotions", False)
