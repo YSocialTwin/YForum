@@ -34,6 +34,14 @@ def _coerce_http_base_url(config: Dict[str, Any]) -> str:
     return f"http://{address}:{config['port']}".rstrip("/")
 
 
+def _ollama_client_kwargs(config: Dict[str, Any]) -> Dict[str, Any]:
+    """``client_kwargs`` of ``ChatOllama`` carrying the API key as a bearer token (empty without a key)."""
+    key = str(config.get("llm_api_key") or "").strip()
+    if key.upper() in {"", "NULL", "NONE", "EMPTY"}:
+        return {}
+    return {"headers": {"Authorization": f"Bearer {key}"}}
+
+
 def _normalize_ollama_base_url(config: Dict[str, Any]) -> str:
     """Return base URL suitable for Ollama's /api endpoints."""
     base_url = _coerce_http_base_url(config)
@@ -217,6 +225,8 @@ def _probe_ollama_batch_support(
         }
         if "timeout" in llm_config:
             probe_kwargs["timeout"] = llm_config["timeout"]
+        if _ollama_client_kwargs(llm_config):
+            probe_kwargs["client_kwargs"] = _ollama_client_kwargs(llm_config)
 
         probe_model = ChatOllama(**probe_kwargs)
         probe_inputs = [
@@ -366,6 +376,8 @@ class RemoteBatchLLMService(_VLLMServiceBase):
         }
         if "timeout" in config:
             llm_kwargs["timeout"] = config["timeout"]
+        if _ollama_client_kwargs(config):
+            llm_kwargs["client_kwargs"] = _ollama_client_kwargs(config)
         return _OllamaChatModelAdapter(ChatOllama(**llm_kwargs))
 
     def get_capabilities(self) -> Dict[str, Any]:
