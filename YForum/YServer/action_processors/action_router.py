@@ -19,6 +19,10 @@ from YForum.YServer.action_processors.base_processor import (
     BaseActionProcessor,
 )
 from YForum.YServer.action_processors.comment_processor import CommentProcessor
+from YForum.YServer.action_processors.community_processor import (
+    CreateTopicProcessor,
+    CrosspostProcessor,
+)
 from YForum.YServer.action_processors.follow_processor import FollowProcessor
 from YForum.YServer.action_processors.interest_processor import (
     CastProcessor,
@@ -63,6 +67,8 @@ class ActionRouter:
             "UNFOLLOW": UnfollowProcessor(services, logger),
             "SET_INTERESTS": SetInterestsProcessor(services, logger),
             "CAST": CastProcessor(services, logger),
+            "CREATE_TOPIC": CreateTopicProcessor(services, logger),
+            "CROSSPOST": CrosspostProcessor(services, logger),
             "SET_OPINIONS": SetOpinionsProcessor(services, logger),
             "STRESS_VARIATION": StressVariationProcessor(services, logger),
             "MEMORY_WRITE": MemoryWriteProcessor(services, logger),

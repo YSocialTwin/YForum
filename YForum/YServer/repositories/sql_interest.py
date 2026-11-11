@@ -30,10 +30,16 @@ class SQLInterestRepository(SQLRepository):
                 session.add(row)
             return row.iid
 
-    def add_interest(self, name: str) -> str:
-        """A new interest row (a second one with the same name is allowed, as in the reference)."""
+    def add_interest(self, name: str, iid: Optional[str] = None) -> str:
+        """A new interest row (a second one with the same name is allowed, as in the reference).
+
+        ``iid`` lets a batched client name the topic it founds (the id is derived from the name); a row that already
+        has that id is left as it is.
+        """
         with self.session() as session:
-            row = Interests(iid=new_id_for("interests"), interest=name)
+            if iid is not None and session.get(Interests, iid) is not None:
+                return iid
+            row = Interests(iid=iid or new_id_for("interests"), interest=name)
             session.add(row)
             return row.iid
 

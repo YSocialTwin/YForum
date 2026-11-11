@@ -105,6 +105,13 @@ MEMORY_WRITE_ROUTES = (
 
 
 ARTICLE_NAMESPACE = uuid.UUID("0b2f6a0e-3d1b-5a51-9a36-6f0e2f4c7a10")
+TOPIC_NAMESPACE = uuid.UUID("5d0c6a52-7a3e-5c1b-9f0d-2b8e41c3a9d7")
+
+
+def topic_id_for(name: Any) -> str:
+    """The id a founded community gets: derived from its name (case-insensitive), so the batched client can name it
+    in the ``POST`` that follows and two agents founding the same name in a slot found one community."""
+    return str(uuid.uuid5(TOPIC_NAMESPACE, " ".join(str(name).lower().split())))
 
 
 def article_id_for(rss: Any, link: Any) -> str:
@@ -157,6 +164,22 @@ def _write(route: str, body: Dict[str, Any]) -> Optional[Response]:
         return Response({"status": 200})
     if route == "report":
         binding.actions.append(_dto("REPORT", post_id=body.get("post_id"), type=body.get("type")))
+        return Response({"status": 200})
+    if route == "create_topic":
+        topic_id = topic_id_for(body.get("name"))
+        binding.actions.append(
+            _dto(
+                "CREATE_TOPIC",
+                name=body.get("name"),
+                topic_id=topic_id,
+                max_topics=body.get("max_topics"),
+            )
+        )
+        return Response({"status": 200, "id": topic_id, "name": body.get("name"), "created": True})
+    if route == "crosspost_thread":
+        binding.actions.append(
+            _dto("CROSSPOST", topic_id=body.get("topic_id"), text=body.get("text"))
+        )
         return Response({"status": 200})
     if route == "set_user_interests":
         binding.actions.append(_dto("SET_INTERESTS", topics=list(body.get("interests") or [])))
@@ -226,6 +249,8 @@ WRITE_ROUTES = (
     "follow",
     "report",
     "set_user_interests",
+    "create_topic",
+    "crosspost_thread",
     "cast_preference",
     "set_user_opinions",
     "set_stress_reward_variations",

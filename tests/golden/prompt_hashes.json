@@ -725,6 +725,27 @@
   },
   {
    "source": "internal",
+   "key": "community_create",
+   "language": "en",
+   "variant": 0,
+   "sha256": "54b0d934e4653f5b2a920b35db231b734707eafb00f32e42cda4f4791c63bd7f"
+  },
+  {
+   "source": "internal",
+   "key": "community_crosspost",
+   "language": "en",
+   "variant": 0,
+   "sha256": "caef079a81dd720f7ea9812ce563992ce1adc87396fb0ffd7ee586c9e1b28377"
+  },
+  {
+   "source": "internal",
+   "key": "community_crosspost_note",
+   "language": "en",
+   "variant": 0,
+   "sha256": "798b7feb4620ee396929af7bfdce3a8847c9399b37a31d70d63c6e2698d1ec95"
+  },
+  {
+   "source": "internal",
    "key": "annotator__annotate__1",
    "language": "it",
    "variant": 1,
@@ -1088,6 +1109,27 @@
    "sha256": "1a7a0d4ec8166583a30eaddfe91c70cda499307c9b7474d7e3d7286b55054a69"
   },
   {
+   "source": "internal",
+   "key": "community_create",
+   "language": "it",
+   "variant": 1,
+   "sha256": "ea2cb37bd8c69e2831074c7caaa42de19d877373325b71518f4a324a35a94df5"
+  },
+  {
+   "source": "internal",
+   "key": "community_crosspost",
+   "language": "it",
+   "variant": 1,
+   "sha256": "e87bdee37e32f4570453f3f62b184453e5bfc063528ae21142ae49620effee2f"
+  },
+  {
+   "source": "internal",
+   "key": "community_crosspost_note",
+   "language": "it",
+   "variant": 1,
+   "sha256": "790d7330c404d1db9e46dc77826cdf6f107e87d73a22e5221cd6468a400fbeaa"
+  },
+  {
    "source": "config",
    "key": "/agent_roleplay_base",
    "language": "en",
@@ -1359,48 +1401,6 @@
    "language": "en",
    "variant": 1,
    "sha256": "5a9f18bc65c0f866ec2230080c41f7379d299d2027d0f1dff110b9a3a9d247f3"
-  },
-  {
-   "source": "config",
-   "key": "/handler_memory_resummarize_social_card",
-   "language": "en",
-   "variant": 1,
-   "sha256": "1c9f8877f191c19ad818fa3cad101e4a0e7fe403c72d416168517e05df1dac40"
-  },
-  {
-   "source": "config",
-   "key": "/handler_memory_update_thread_card",
-   "language": "en",
-   "variant": 1,
-   "sha256": "33a4bef888550874a0758b08061e1e62dfba81fbc0f65d511a3449e978ccfc02"
-  },
-  {
-   "source": "config",
-   "key": "/handler_memory_update_community_digest",
-   "language": "en",
-   "variant": 1,
-   "sha256": "19a72dc4558b313e007580818c415febfdd84879d21c5d100a5b86d830d1e69a"
-  },
-  {
-   "source": "config",
-   "key": "/handler_memory_generate_reflections",
-   "language": "en",
-   "variant": 1,
-   "sha256": "80fd58a32ef01b35af65857dfe4304c96fb9ff8c3396e3e7e1c20cfb40f40680"
-  },
-  {
-   "source": "config",
-   "key": "/handler_high_affect_classifier",
-   "language": "en",
-   "variant": 1,
-   "sha256": "8b356aa6b460a18d459c25be6c1fe15110dd8ba777d7a6144089039ac89b9a78"
-  },
-  {
-   "source": "config",
-   "key": "/handler_proactive_high_affect_classifier",
-   "language": "en",
-   "variant": 1,
-   "sha256": "36865d160972a55a886ff165e5b96cbf56d32f19bb59da0ece0777b93e97e166"
   }
  ]
 }

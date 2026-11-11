@@ -1429,6 +1429,74 @@
           "description": "Take part in a federation when true."
         }
       }
+    },
+    "communities": {
+      "type": "object",
+      "default": {},
+      "additionalProperties": false,
+      "description": "Opt-in community actions of the agents (YForum): creation founds a new thematic community (a topic) before a post, with the given probability, capped at max_topics communities (0 = no cap); crosspost shows the post just written in up to max_per_post related communities the model names. Both are off by default.",
+      "properties": {
+        "creation": {
+          "type": "object",
+          "additionalProperties": false,
+          "default": {
+            "enabled": false,
+            "probability": 0.05,
+            "max_topics": 0
+          },
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": false,
+              "description": "Turn the action on (off by default)."
+            },
+            "probability": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "default": 0.05,
+              "description": "Probability, for each post, that the agent takes the action (0-1)."
+            },
+            "max_topics": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "description": "Cap on the communities of the forum: no new one is founded beyond it (0 = no cap)."
+            }
+          },
+          "description": "Found a new thematic community (a topic) before a post: the model proposes the name, the server creates it or answers the existing one and the post is the first of the community."
+        },
+        "crosspost": {
+          "type": "object",
+          "additionalProperties": false,
+          "default": {
+            "enabled": false,
+            "probability": 0.15,
+            "max_per_post": 1
+          },
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": false,
+              "description": "Turn the action on (off by default)."
+            },
+            "probability": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "default": 0.15,
+              "description": "Probability, for each post, that the agent takes the action (0-1)."
+            },
+            "max_per_post": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 1,
+              "description": "Largest number of other communities a post is shown in."
+            }
+          },
+          "description": "Show the post just written in related communities: the model names those where it is clearly on topic and the server adds a cross-post (a share) of the thread in each."
+        }
+      }
     }
   }
 }

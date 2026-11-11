@@ -505,6 +505,8 @@ SERVICE_METHODS = (
     # brought forward from F7/F8 to F5 (Q-29)
     ("set_interests", "interest_service", "set_interests"),
     ("get_topics", "interest_service", "get_topics"),
+    ("create_topic", "interest_service", "create_topic"),
+    ("crosspost_thread", "interest_service", "crosspost_thread"),
     ("set_user_interests", "interest_service", "set_user_interests"),
     ("get_user_interests", "interest_service", "get_user_interests"),
     ("get_post_topics", "interest_service", "get_post_topics"),

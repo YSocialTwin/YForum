@@ -16,6 +16,7 @@ from YForum.YServer.classes.models import (
     Post_emotions,
     Post_hashtags,
     Post_Sentiment,
+    NO_VALUE,
     Post_topics,
     Post_Toxicity,
     Reactions,
@@ -99,6 +100,31 @@ class SQLPostRepository(SQLRepository, PostRepository):
                 select(Interests.iid, Interests.interest).where(Interests.iid.in_(topic_ids))
             ).all()
             return {iid: name for iid, name in rows}
+
+    def latest_root_post(self, user_id: str, round_id: str) -> Optional[str]:
+        """Id of the last original thread root the user wrote in the round (``None`` when there is none)."""
+        with self.session() as session:
+            return session.scalar(
+                select(Post.id)
+                .where(
+                    Post.user_id == str(user_id),
+                    Post.round == str(round_id),
+                    Post.comment_to == NO_VALUE,
+                    Post.shared_from == NO_VALUE,
+                )
+                .order_by(Post.seq.desc())
+                .limit(1)
+            )
+
+    def find_crosspost(self, original_id: str, topic_id: str) -> Optional[str]:
+        """Id of a share of ``original_id`` already placed in ``topic_id`` (``None`` when there is none)."""
+        with self.session() as session:
+            return session.scalar(
+                select(Post.id)
+                .join(Post_topics, Post_topics.post_id == Post.id)
+                .where(Post.shared_from == str(original_id), Post_topics.topic_id == str(topic_id))
+                .limit(1)
+            )
 
     def add_post_emotion(self, post_id: str, emotion: str) -> bool:
         with self.session() as session:

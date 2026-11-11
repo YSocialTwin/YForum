@@ -15,7 +15,7 @@ import time
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional
 
-from YForum.YClient import federation
+from YForum.YClient import communities, federation
 from YForum.YClient.agent import ClientAgent
 from YForum.YClient.classes.ray_models import AgentProfile
 from YForum.YClient.executor import BatchProcessor, RoundExecutor
@@ -65,6 +65,7 @@ class Simulator:
         )
         # federation (F11, opt-in): off, nothing below draws a number or calls the server (INV-01)
         federation.install(config, link)
+        communities.install(config)  # opt-in community actions (creation, cross-post)
         self.share_enabled = bool(sim.get("share_enabled", False)) or federation.share_allowed()
         actions_likelihood = {
             str(a).upper(): v for a, v in sim.get("actions_likelihood", {}).items()

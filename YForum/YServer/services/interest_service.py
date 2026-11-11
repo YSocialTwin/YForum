@@ -8,6 +8,9 @@ routes are not here.
 
 from typing import Any, Dict, List
 
+from YForum.ids import new_id_for
+from YForum.YServer.classes.models import NO_VALUE
+
 from YForum.YServer.services.common import is_id, require_id, require_key
 from YForum.YServer.services.errors import InvalidRequest
 from YForum.YServer.services.post_service import resolve_thread_root_id
@@ -132,3 +135,88 @@ class InterestService:
             self.repo.mark_left(user_id, left_on)
             removed[user_id] = None
         return {"status": 200, "removed": removed}
+
+    # ------------------------------------------------------------- communities
+
+    TOPIC_NAME_MAX = 20
+    TOPIC_NAME_MIN = 3
+
+    @classmethod
+    def _topic_name(cls, raw: Any) -> str:
+        name = " ".join(str(raw or "").replace("\n", " ").split()).lstrip("#").strip()
+        return name[: cls.TOPIC_NAME_MAX].strip()
+
+    def create_topic(self, data: Dict[str, Any]) -> Dict[str, Any]:
+        """``/create_topic``: a thematic community founded by an agent (opt-in feature, same contract as YServerReddit).
+
+        An existing name (case-insensitive) is returned with ``created: false``; the founder gets the topic among
+        its interests. 400 for an unusable name, 404 for an unknown user, 409 when ``max_topics`` is reached.
+        """
+        user_id = require_id(require_key(data, "user_id"), "user_id")
+        tid = require_id(require_key(data, "tid"), "tid")
+        name = self._topic_name(require_key(data, "name"))
+        if len(name) < self.TOPIC_NAME_MIN:
+            raise InvalidRequest("invalid topic name", 400)
+        if not self.repo.user_exists(user_id):
+            raise InvalidRequest("user not found", 404)
+        existing = None
+        for row in self.repo.list_interests():
+            if row["name"].lower() == name.lower():
+                existing = row
+                break
+        created = existing is None
+        if created:
+            limit = int(data.get("max_topics") or 0)
+            if limit and len(self.repo.list_interests()) >= limit:
+                raise InvalidRequest("topic limit reached", 409)
+            given = data.get("topic_id")
+            topic_id = self.repo.add_interest(name, given if is_id(given) else None)
+            topic_name = name
+        else:
+            topic_id, topic_name = existing["id"], existing["name"]
+        self.repo.add_user_interests(user_id, [topic_id], tid)
+        return {"status": 200, "id": topic_id, "name": topic_name, "created": created}
+
+    def crosspost_thread(self, data: Dict[str, Any]) -> Dict[str, Any]:
+        """``/crosspost_thread``: the thread of ``post_id`` is shown in another community as a share (``shared_from``)."""
+        user_id = require_id(require_key(data, "user_id"), "user_id")
+        tid = require_id(require_key(data, "tid"), "tid")
+        post_id = data.get("post_id")
+        if not post_id:  # a batched client does not know the id yet: the last original post of the user in the round
+            post_id = self.posts.latest_root_post(user_id, tid)
+            if post_id is None:
+                raise InvalidRequest("post not found", 404)
+        post_id = require_id(post_id, "post_id")
+        topic_id = require_id(require_key(data, "topic_id"), "topic_id")
+        text = str(data.get("text") or "").strip('"').strip()
+        if not self.repo.user_exists(user_id):
+            raise InvalidRequest("user not found", 404)
+        original = self.posts.get_post(post_id)
+        if original is None:
+            raise InvalidRequest("post not found", 404)
+        if not self.repo.interest_exists(topic_id):
+            raise InvalidRequest("topic not found", 404)
+        if original.get("comment_to") not in (None, "", NO_VALUE):
+            raise InvalidRequest("only thread roots can be cross-posted", 400)
+        if original.get("shared_from") not in (None, "", NO_VALUE):
+            original = self.posts.get_post(original["shared_from"]) or original
+        if topic_id in self.posts.get_post_topic_ids(original["id"]):
+            raise InvalidRequest("already in that topic", 409)
+        existing = self.posts.find_crosspost(original["id"], topic_id)
+        if existing is not None:
+            return {"status": 200, "id": existing, "deduped": True}
+        new_id = new_id_for("post")
+        self.posts.create_post(
+            dict(
+                id=new_id,
+                tweet=text or original["tweet"],
+                round=tid,
+                user_id=user_id,
+                comment_to=NO_VALUE,
+                thread_id=new_id,
+                shared_from=original["id"],
+            )
+        )
+        self.posts.add_post_topic(new_id, topic_id)
+        self.repo.add_user_interests(user_id, [topic_id], tid)
+        return {"status": 200, "id": new_id, "deduped": False}

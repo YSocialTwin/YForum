@@ -202,6 +202,11 @@ NEW: List[Tuple[str, str, str]] = [
     ),
     (
         "client",
+        "communities.*",
+        "opt-in community actions of the agents (creation of thematic communities, cross-post): the reference reads the same section in YClientReddit y_client/communities.py; off by default",
+    ),
+    (
+        "client",
         "llm.*",
         "language-model backend of the client (F6): compat or stub, prompts file and language, call recording; the reference reads the servers section and its own prompt files",
     ),
