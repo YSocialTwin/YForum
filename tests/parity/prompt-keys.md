@@ -1,0 +1,174 @@
+# Chiavi dei prompt del riferimento
+
+Hash = primi 16 caratteri di SHA-256 del testo (o del JSON canonico per valori non stringa).
+
+## `config_files/prompts.json` (51 chiavi)
+
+| Chiave | Hash |
+|---|---|
+| `agent_comment_stress_reward_annotation` | `137987096763d911` |
+| `agent_post_stress_reward_annotation` | `540703a4d52d6c06` |
+| `agent_roleplay` | `bb09a876f40409f6` |
+| `agent_roleplay_base` | `e2b6471cd7603493` |
+| `agent_roleplay_comments_share` | `f5a865dc05e5f7ac` |
+| `agent_roleplay_simple` | `294b0670703bfcee` |
+| `handler_action` | `08a6d94d7dc302e2` |
+| `handler_cast` | `c56aecdfa57960eb` |
+| `handler_comment` | `4353c6101ffc48ad` |
+| `handler_comment_ELABORATE` | `947692526203de9c` |
+| `handler_comment_MEDIUM_ENGAGE` | `4c9b9cd7e130473f` |
+| `handler_comment_PERSONAL_ANECDOTE` | `789ce9c0ec74c351` |
+| `handler_comment_QUESTION` | `b02f79ce4b2f1c1d` |
+| `handler_comment_QUICK_AFFIRM` | `c1beef95876a6e2d` |
+| `handler_comment_QUICK_DISAGREE` | `eba641f7c82540c5` |
+| `handler_comment_TROLL` | `d8ca96d54b093b29` |
+| `handler_comment_TROLL_SOFT` | `c556b4631c5cd3e3` |
+| `handler_comment_image` | `59accd02b19a3e35` |
+| `handler_follow` | `32d280ebaaa88b7d` |
+| `handler_high_affect_classifier` | `2918df08b2c812ac` |
+| `handler_image_post` | `518682e993647129` |
+| `handler_instructions` | `9707a6f1d38964e5` |
+| `handler_instructions_simple` | `c458fbd73f7249e1` |
+| `handler_instructions_topics` | `ddfbdcbd506a1195` |
+| `handler_memory_callback_rewrite` | `d2ac1beba6a7841b` |
+| `handler_memory_generate_reflections` | `ac9fd60ee876731a` |
+| `handler_memory_interaction_note` | `bea035a86531f362` |
+| `handler_memory_reply_planner` | `5e886c461595a02c` |
+| `handler_memory_resummarize_social_card` | `b19c695995fa2fe3` |
+| `handler_memory_update_community_digest` | `c526f8a34eb9f434` |
+| `handler_memory_update_thread_card` | `a5328ee2ff74a9f8` |
+| `handler_mention_action_decision` | `7aad9780d446647e` |
+| `handler_news` | `090a2a896c5646e9` |
+| `handler_post` | `ffb1fe7f71e20f4f` |
+| `handler_post_structure_repair` | `c025a2716c323dd3` |
+| `handler_proactive_high_affect_classifier` | `e539036d8134cd1c` |
+| `handler_reactions` | `5e4c4ccae139950a` |
+| `handler_reply_length_rewrite` | `c5b998d23e00ccf1` |
+| `handler_share` | `8ade32293aee62b2` |
+| `handler_share_CONTEXT_ADD` | `00546ecfe0a94848` |
+| `handler_share_CRITICAL_ESSAY` | `3b03c643badbf60c` |
+| `handler_share_ENTHUSIASTIC` | `c98006081a21700a` |
+| `handler_share_MINIMAL` | `fa0f82064805e2fa` |
+| `handler_share_QUESTIONING` | `28b61660f95ad491` |
+| `handler_share_SKEPTICAL` | `c18b25409543459f` |
+| `handler_share_page` | `7322ff8d4e1aef02` |
+| `handler_thread_browse_decision` | `d997424e799f44fc` |
+| `memory_callback_requirements_comment` | `051b40cdd33beaf3` |
+| `page_roleplay` | `35c329de1780bf78` |
+| `style_select_comment` | `cdbdbb9a2c13fd9d` |
+| `style_select_share` | `fb387656a1efd3c0` |
+
+## `y_client/prompts_internal.json` (52 chiavi)
+
+| Chiave | Hash |
+|---|---|
+| `annotator__annotate__1` | `bbd7c2d83a37c2e1` |
+| `base_agent__annotate_stress_reward_text__1` | `333f036b99e64ee6` |
+| `base_agent__append_system_messages_to_prompt__1` | `4cc33748a09afa84` |
+| `base_agent__build_comment_style_options__1` | `1456a662fb2e18ba` |
+| `base_agent__comment__1` | `c1d0f5be8ebe6fd5` |
+| `base_agent__comment__2` | `3861a40d3689df0e` |
+| `base_agent__decide_report_type__1` | `2e444a037c91a362` |
+| `base_agent__decide_report_type__2` | `81c21bed863660ba` |
+| `base_agent__memory_build_conversation_cues__1` | `55ffa2d7b5d8aaad` |
+| `base_agent__memory_build_conversation_cues__2` | `40bd19388a724397` |
+| `base_agent__memory_build_conversation_cues__3` | `c5e3e6395a27604a` |
+| `base_agent__memory_build_conversation_cues__4` | `0d4f3a63275c6875` |
+| `base_agent__memory_build_conversation_cues__5` | `6200e16ee3d47e81` |
+| `base_agent__memory_build_conversation_cues__6` | `b39702adb2225210` |
+| `base_agent__memory_build_conversation_cues__7` | `cc0de8d21f5da365` |
+| `base_agent__memory_build_post_style_context_legacy__1` | `8e439bdfa4fd532a` |
+| `base_agent__memory_llm_interaction_note__1` | `728ce7ef91545e94` |
+| `base_agent__memory_maybe_generate_reflections__1` | `ed9cf8e81023ec73` |
+| `base_agent__memory_maybe_update_community_digest__1` | `ea4be0284c26def4` |
+| `base_agent__memory_maybe_update_thread_card__1` | `b1e6aa588af8e5e6` |
+| `base_agent__memory_plan_reply_strategy__1` | `c458fbd73f7249e1` |
+| `base_agent__memory_upsert_social_card__1` | `fa010cba1388cfb4` |
+| `base_agent__module__1` | `286bf8694f42738a` |
+| `base_agent__opt_line__1` | `04746fd8356497f6` |
+| `base_agent__post__1` | `52d81859bf211b54` |
+| `base_agent__post__2` | `3dbc86c26d3f73db` |
+| `base_agent__post__3` | `6afc88f4820435df` |
+| `base_agent__reply__1` | `fe82ee447282e359` |
+| `base_agent__reply__2` | `497eeefabb7e240e` |
+| `base_agent__reply__3` | `729431ced1841d9f` |
+| `base_agent__select_comment_style__1` | `59461faa32e9ed0f` |
+| `base_agent__select_comment_target_via_thread_browse__1` | `5f9b50657ee9b43b` |
+| `base_agent__select_share_style__1` | `eea2205e6de55c6e` |
+| `base_agent__share__1` | `982f05a0a983c759` |
+| `base_agent__share_image__1` | `14c2e197b2e1ae3d` |
+| `base_agent__should_reciprocate_follow_event__1` | `56226e0a8715d00c` |
+| `base_agent__stress_prompt_block__1` | `e71412f7dfe6b2e1` |
+| `crosspost_adapt_dating` | `a547a04e2890227f` |
+| `crosspost_adapt_forum` | `1d4b53b7cf684ca5` |
+| `crosspost_adapt_instant_messaging` | `8ff3acdf484d1708` |
+| `crosspost_adapt_microblogging` | `29c5e3b1383a01d6` |
+| `crosspost_adapt_photo_sharing` | `e6fd9803493edd3b` |
+| `crosspost_decide` | `c22618f77269a74f` |
+| `crosspost_decide_action_comment` | `08b9d668934c849b` |
+| `crosspost_decide_action_reaction` | `2e70388f7669d5b5` |
+| `crosspost_decide_action_reply` | `c6e8f228cc252f02` |
+| `crosspost_decide_action_share` | `eff07beb0551274f` |
+| `crosspost_decide_interaction` | `091ef45a06c6f63b` |
+| `crosspost_decide_publish` | `ab16283e659f0e5a` |
+| `custom_features_persona` | `15977008710468e7` |
+| `fake_page_agent__effify__1` | `689db2a6ccb492da` |
+| `llm_evaluation__llm_evaluation__1` | `d1dc5a4e29c56144` |
+
+## `y_client/prompts_internal.it.json` (52 chiavi)
+
+| Chiave | Hash |
+|---|---|
+| `annotator__annotate__1` | `820870b2e42d3af7` |
+| `base_agent__annotate_stress_reward_text__1` | `756f421bfc535247` |
+| `base_agent__append_system_messages_to_prompt__1` | `3bb2cf42a720aebc` |
+| `base_agent__build_comment_style_options__1` | `aa4ba61f23bbc09e` |
+| `base_agent__comment__1` | `b9717210e558001f` |
+| `base_agent__comment__2` | `d7ad4be4a162117b` |
+| `base_agent__decide_report_type__1` | `f1d54f8e0bc455a5` |
+| `base_agent__decide_report_type__2` | `8ce0aef8c922b755` |
+| `base_agent__memory_build_conversation_cues__1` | `dd7616faac0383f0` |
+| `base_agent__memory_build_conversation_cues__2` | `c289107eb4e5d65d` |
+| `base_agent__memory_build_conversation_cues__3` | `3b5182114407950a` |
+| `base_agent__memory_build_conversation_cues__4` | `2c636e3593728bc0` |
+| `base_agent__memory_build_conversation_cues__5` | `efe1ef84702e4fa9` |
+| `base_agent__memory_build_conversation_cues__6` | `04ee51668ce21c4d` |
+| `base_agent__memory_build_conversation_cues__7` | `4784c29bbc0be006` |
+| `base_agent__memory_build_post_style_context_legacy__1` | `913affa7b4808874` |
+| `base_agent__memory_llm_interaction_note__1` | `bb922e4bdd40ac24` |
+| `base_agent__memory_maybe_generate_reflections__1` | `8d79804d65f22c4b` |
+| `base_agent__memory_maybe_update_community_digest__1` | `a4f2e8928eba7a69` |
+| `base_agent__memory_maybe_update_thread_card__1` | `d2fa057fff5090d2` |
+| `base_agent__memory_plan_reply_strategy__1` | `033d1184c099c563` |
+| `base_agent__memory_upsert_social_card__1` | `cb0ffa9cb30c8719` |
+| `base_agent__module__1` | `1fd5cbb1f76252e1` |
+| `base_agent__opt_line__1` | `9e8ff8ee293a28a3` |
+| `base_agent__post__1` | `51854cc8fdb871df` |
+| `base_agent__post__2` | `5602590373f8c03a` |
+| `base_agent__post__3` | `d23003c5f46d5843` |
+| `base_agent__reply__1` | `6d381bf100fc1cd0` |
+| `base_agent__reply__2` | `c99b7c277b91250b` |
+| `base_agent__reply__3` | `7d94805c55c2ccba` |
+| `base_agent__select_comment_style__1` | `6e502b301fe0f3b7` |
+| `base_agent__select_comment_target_via_thread_browse__1` | `17c7e0dbe8127b98` |
+| `base_agent__select_share_style__1` | `18168736d312e550` |
+| `base_agent__share__1` | `b9717210e558001f` |
+| `base_agent__share_image__1` | `70c6b6274abf8cf1` |
+| `base_agent__should_reciprocate_follow_event__1` | `85172745a35588ea` |
+| `base_agent__stress_prompt_block__1` | `56a054b59bbad623` |
+| `crosspost_adapt_dating` | `73e6e61839787023` |
+| `crosspost_adapt_forum` | `04b67ddca7dcd6fe` |
+| `crosspost_adapt_instant_messaging` | `b9c3c0994cb74d87` |
+| `crosspost_adapt_microblogging` | `af4f9ff15759c145` |
+| `crosspost_adapt_photo_sharing` | `0130fa4ced59a72f` |
+| `crosspost_decide` | `0a99682c2a4f6301` |
+| `crosspost_decide_action_comment` | `184d7b3157daf104` |
+| `crosspost_decide_action_reaction` | `1a7a0d4ec8166583` |
+| `crosspost_decide_action_reply` | `52e9a010791856b5` |
+| `crosspost_decide_action_share` | `a455beb4feaba754` |
+| `crosspost_decide_interaction` | `b8413fa0a7c19b5b` |
+| `crosspost_decide_publish` | `8b90dcf76e26fe0d` |
+| `custom_features_persona` | `8371bb5ebda92b30` |
+| `fake_page_agent__effify__1` | `5a0da4dc20bf9652` |
+| `llm_evaluation__llm_evaluation__1` | `784af6c2801238bd` |
+

@@ -1,0 +1,128 @@
+{
+ "emotions": [
+  {
+   "emotion": "admiration",
+   "id": 2
+  },
+  {
+   "emotion": "amusement",
+   "id": 1
+  },
+  {
+   "emotion": "anger",
+   "id": 3
+  },
+  {
+   "emotion": "annoyance",
+   "id": 4
+  },
+  {
+   "emotion": "approval",
+   "id": 5
+  },
+  {
+   "emotion": "caring",
+   "id": 6
+  },
+  {
+   "emotion": "confusion",
+   "id": 7
+  },
+  {
+   "emotion": "curiosity",
+   "id": 8
+  },
+  {
+   "emotion": "desire",
+   "id": 9
+  },
+  {
+   "emotion": "disappointment",
+   "id": 10
+  },
+  {
+   "emotion": "disapproval",
+   "id": 11
+  },
+  {
+   "emotion": "disgust",
+   "id": 12
+  },
+  {
+   "emotion": "embarrassment",
+   "id": 13
+  },
+  {
+   "emotion": "excitement",
+   "id": 14
+  },
+  {
+   "emotion": "fear",
+   "id": 15
+  },
+  {
+   "emotion": "gratitude",
+   "id": 16
+  },
+  {
+   "emotion": "grief",
+   "id": 17
+  },
+  {
+   "emotion": "joy",
+   "id": 18
+  },
+  {
+   "emotion": "love",
+   "id": 19
+  },
+  {
+   "emotion": "nervousness",
+   "id": 20
+  },
+  {
+   "emotion": "optimism",
+   "id": 21
+  },
+  {
+   "emotion": "pride",
+   "id": 22
+  },
+  {
+   "emotion": "realization",
+   "id": 23
+  },
+  {
+   "emotion": "relief",
+   "id": 24
+  },
+  {
+   "emotion": "remorse",
+   "id": 25
+  },
+  {
+   "emotion": "sadness",
+   "id": 26
+  },
+  {
+   "emotion": "surprise",
+   "id": 27
+  },
+  {
+   "emotion": "trust",
+   "id": 28
+  }
+ ],
+ "rounds": [
+  {
+   "day": 0,
+   "hour": 0,
+   "id": 1
+  },
+  {
+   "day": 3,
+   "hour": 3,
+   "id": 2
+  }
+ ]
+}

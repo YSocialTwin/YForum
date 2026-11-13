@@ -1,0 +1,8 @@
+{
+  "_comment": "The reference checkouts YForum is compared with (decision D-2, frozen commits). Read by scripts/frozen_refs.py, the preflight of the gates and tests/test_provenance.py.",
+  "YServerReddit": "efc237a",
+  "YClientReddit": "7339e56",
+  "YSimulator": "2fc1721",
+  "YDating": "7279981",
+  "YFederation": "6f0dc1d"
+}

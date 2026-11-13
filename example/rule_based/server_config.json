@@ -1,0 +1,8 @@
+{
+  "server_name": "orchestrator_server",
+  "namespace": "forum_sim",
+  "min_to_start": 1,
+  "seed": 42,
+  "database": {"type": "sqlite", "sqlite": {"filename": "database_server.db"}},
+  "simulation": {"num_slots_per_day": 24}
+}

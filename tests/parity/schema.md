@@ -1,0 +1,361 @@
+# Schema del riferimento (YServerReddit `y_server/modals.py`)
+
+Modelli con tabella: **33**.
+Generato da `tools/gen_inventories.py`. Una sezione per modello; "nome derivato" = nessun `__tablename__`, vale la convenzione di Flask-SQLAlchemy.
+
+## User_mgmt (`user_mgmt`, nome derivato)
+
+- `id`: `db.Column(db.Integer, primary_key=True)`
+- `username`: `db.Column(db.String(15), nullable=False, unique=True)`
+- `email`: `db.Column(db.String(50), nullable=False, unique=True)`
+- `password`: `db.Column(db.String(80), nullable=False)`
+- `leaning`: `db.Column(db.String(10), default='neutral')`
+- `user_type`: `db.Column(db.String(10), nullable=False, default='user')`
+- `age`: `db.Column(db.Integer, default=0)`
+- `oe`: `db.Column(db.String(50))`
+- `co`: `db.Column(db.String(50))`
+- `ex`: `db.Column(db.String(50))`
+- `ag`: `db.Column(db.String(50))`
+- `ne`: `db.Column(db.String(50))`
+- `recsys_type`: `db.Column(db.String(50), default='default')`
+- `frecsys_type`: `db.Column(db.String(50), default='default')`
+- `language`: `db.Column(db.String(10), default='en')`
+- `owner`: `db.Column(db.String(10), default=None)`
+- `education_level`: `db.Column(db.String(10), default=None)`
+- `joined_on`: `db.Column(db.Integer, nullable=False)`
+- `gender`: `db.Column(db.String(10), default=None)`
+- `nationality`: `db.Column(db.String(15), default=None)`
+- `round_actions`: `db.Column(db.Integer, default=3)`
+- `toxicity`: `db.Column(db.String(10), default='no')`
+- `is_page`: `db.Column(db.Integer, default=0)`
+- `left_on`: `db.Column(db.Integer, default=None)`
+- `daily_activity_level`: `db.Column(db.Integer(), default=1)`
+- `profession`: `db.Column(db.String(50), default='')`
+- `cover_image`: `db.Column(db.String(400), nullable=False, default='')`
+
+## Post (`post`, nome derivato)
+
+- `id`: `db.Column(db.Integer, primary_key=True)`
+- `tweet`: `db.Column(db.String(500), nullable=False)`
+- `round`: `db.Column(db.Integer, nullable=False)`
+- `post_img`: `db.Column(db.String(20))`
+- `user_id`: `db.Column(db.Integer, db.ForeignKey('user_mgmt.id'), nullable=False)`
+- `comment_to`: `db.Column(db.Integer, default=-1)`
+- `thread_id`: `db.Column(db.Integer)`
+- `news_id`: `db.Column(db.String(50), db.ForeignKey('articles.id'), default=None)`
+- `image_id`: `db.Column(db.Integer(), db.ForeignKey('images.id'), default=None)`
+- `image_post_id`: `db.Column(db.Integer(), db.ForeignKey('image_posts.id'), default=None)`
+- `dedupe_key`: `db.Column(db.String(64), nullable=True, default=None)`
+- `client_action_id`: `db.Column(db.String(96), nullable=True, default=None)`
+- `shared_from`: `db.Column(db.Integer, default=-1)`
+- `reaction_count`: `db.Column(db.Integer, default=0)`
+- `moderated`: `db.Column(db.Integer, default=0, nullable=False)`
+- `is_moderation_comment`: `db.Column(db.Integer, default=0, nullable=False)`
+
+## Hashtags (`hashtags`, nome derivato)
+
+- `id`: `db.Column(db.Integer, primary_key=True)`
+- `hashtag`: `db.Column(db.String(20), nullable=False)`
+
+## Emotions (`emotions`, nome derivato)
+
+- `id`: `db.Column(db.Integer, primary_key=True)`
+- `emotion`: `db.Column(db.String(20), nullable=False)`
+
+## Post_emotions (`post_emotions`, nome derivato)
+
+- `id`: `db.Column(db.Integer, primary_key=True)`
+- `post_id`: `db.Column(db.Integer, db.ForeignKey('post.id'), nullable=False)`
+- `emotion_id`: `db.Column(db.Integer, db.ForeignKey('emotions.id'), nullable=False)`
+
+## Post_hashtags (`post_hashtags`, nome derivato)
+
+- `id`: `db.Column(db.Integer, primary_key=True)`
+- `post_id`: `db.Column(db.Integer, db.ForeignKey('post.id'), nullable=False)`
+- `hashtag_id`: `db.Column(db.Integer, db.ForeignKey('hashtags.id'), nullable=False)`
+
+## Mentions (`mentions`, nome derivato)
+
+- `id`: `db.Column(db.Integer, primary_key=True)`
+- `user_id`: `db.Column(db.Integer, db.ForeignKey('user_mgmt.id'), nullable=False)`
+- `post_id`: `db.Column(db.Integer, db.ForeignKey('post.id'), nullable=False)`
+- `round`: `db.Column(db.Integer, nullable=False)`
+- `answered`: `db.Column(db.Integer, default=0)`
+
+## Reactions (`reactions`, nome derivato)
+
+- `id`: `db.Column(db.Integer, primary_key=True)`
+- `round`: `db.Column(db.Integer, nullable=False)`
+- `user_id`: `db.Column(db.Integer, db.ForeignKey('user_mgmt.id'), nullable=False)`
+- `post_id`: `db.Column(db.Integer, db.ForeignKey('post.id'), nullable=False)`
+- `type`: `db.Column(db.String(10), nullable=False)`
+
+## Follow (`follow`, nome derivato)
+
+- `id`: `db.Column(db.Integer, primary_key=True)`
+- `user_id`: `db.Column(db.Integer, db.ForeignKey('user_mgmt.id'), nullable=False)`
+- `follower_id`: `db.Column(db.Integer, db.ForeignKey('user_mgmt.id'), nullable=False)`
+- `round`: `db.Column(db.Integer, nullable=False)`
+- `action`: `db.Column(db.String(10), nullable=False)`
+
+## Rounds (`rounds`, nome derivato)
+
+- `id`: `db.Column(db.Integer, primary_key=True)`
+- `day`: `db.Column(db.Integer, nullable=False)`
+- `hour`: `db.Column(db.Integer, nullable=False)`
+
+## SimulationClient (`simulation_client`, nome derivato)
+
+- `id`: `db.Column(db.Integer, primary_key=True)`
+- `client_id`: `db.Column(db.String(128), nullable=False, unique=True, index=True)`
+- `status`: `db.Column(db.String(16), nullable=False, default='active', index=True)`
+- `last_heartbeat`: `db.Column(db.Float, nullable=False, default=0.0)`
+- `submitted_round_id`: `db.Column(db.Integer, db.ForeignKey('rounds.id'), nullable=True)`
+- `created_at`: `db.Column(db.Float, nullable=False, default=0.0)`
+- `updated_at`: `db.Column(db.Float, nullable=False, default=0.0)`
+
+## Recommendations (`recommendations`, nome derivato)
+
+- `id`: `db.Column(db.Integer, primary_key=True)`
+- `user_id`: `db.Column(db.Integer, db.ForeignKey('user_mgmt.id'), nullable=False)`
+- `post_ids`: `db.Column(db.String(500), nullable=False)`
+- `round`: `db.Column(db.Integer, nullable=False)`
+
+## SysMessage (`sys_messages`)
+
+- `id`: `db.Column(db.Integer, primary_key=True)`
+- `type`: `db.Column(db.String(50), nullable=False)`
+- `to_uid`: `db.Column(db.Integer, db.ForeignKey('user_mgmt.id'), nullable=True)`
+- `message`: `db.Column(db.Text, nullable=False)`
+- `from_round`: `db.Column(db.Integer, db.ForeignKey('rounds.id'), nullable=True)`
+- `duration`: `db.Column(db.Integer, nullable=True)`
+
+## Reported (`reported`)
+
+- `id`: `db.Column(db.Integer, primary_key=True)`
+- `type`: `db.Column(db.String(50), nullable=False)`
+- `to_uid`: `db.Column(db.Integer, db.ForeignKey('user_mgmt.id'), nullable=True)`
+- `to_post`: `db.Column(db.Integer, db.ForeignKey('post.id'), nullable=True)`
+- `from_uid`: `db.Column(db.Integer, db.ForeignKey('user_mgmt.id'), nullable=False)`
+- `tid`: `db.Column(db.Integer, db.ForeignKey('rounds.id'), nullable=False)`
+
+## Articles (`articles`, nome derivato)
+
+- `id`: `db.Column(db.Integer, primary_key=True)`
+- `title`: `db.Column(db.String(200), nullable=False)`
+- `summary`: `db.Column(db.String(500), nullable=False)`
+- `website_id`: `db.Column(db.Integer, db.ForeignKey('websites.id'), nullable=False)`
+- `link`: `db.Column(db.String(200), nullable=False)`
+- `fetched_on`: `db.Column(db.Integer, nullable=False)`
+
+## Websites (`websites`, nome derivato)
+
+- `id`: `db.Column(db.Integer, primary_key=True)`
+- `name`: `db.Column(db.String(50), nullable=False)`
+- `rss`: `db.Column(db.String(200), nullable=False)`
+- `leaning`: `db.Column(db.String(10), nullable=False)`
+- `category`: `db.Column(db.String(20), nullable=False)`
+- `last_fetched`: `db.Column(db.Integer, nullable=False)`
+- `language`: `db.Column(db.String(10), nullable=False)`
+- `country`: `db.Column(db.String(10), nullable=False)`
+- `fetch_images_from_url`: `db.Column(db.Boolean, default=False)`
+- `fetch_images_timeout`: `db.Column(db.Integer, default=10)`
+
+## Voting (`voting`, nome derivato)
+
+- `vid`: `db.Column(db.Integer, primary_key=True)`
+- `user_id`: `db.Column(db.Integer, db.ForeignKey('user_mgmt.id'), nullable=False)`
+- `preference`: `db.Column(db.String(10), nullable=False)`
+- `content_type`: `db.Column(db.String(10), nullable=False)`
+- `content_id`: `db.Column(db.Integer, db.ForeignKey('post.id'), nullable=False)`
+- `round`: `db.Column(db.Integer, nullable=False)`
+
+## Interests (`interests`, nome derivato)
+
+- `iid`: `db.Column(db.Integer, primary_key=True)`
+- `interest`: `db.Column(db.String(20), nullable=False)`
+
+## Agent_Opinion (`agent_opinion`)
+
+- `id`: `db.Column(db.Integer, primary_key=True)`
+- `agent_id`: `db.Column(db.Integer, nullable=False, index=True)`
+- `tid`: `db.Column(db.Integer, nullable=False, index=True)`
+- `topic_id`: `db.Column(db.Integer, db.ForeignKey('interests.iid'), nullable=False, index=True)`
+- `id_interacted_with`: `db.Column(db.Integer, nullable=False, default=-1)`
+- `id_post`: `db.Column(db.Integer, db.ForeignKey('post.id'), nullable=False, default=-1)`
+- `opinion`: `db.Column(db.REAL, nullable=False)`
+- `stubborn`: `db.Column(db.Integer, nullable=False, default=0)`
+
+## StressReward (`stress_reward`)
+
+- `id`: `db.Column(db.String(36), primary_key=True)`
+- `uid`: `db.Column(db.Integer, db.ForeignKey('user_mgmt.id'), nullable=False, index=True)`
+- `variable`: `db.Column(db.String(16), nullable=False)`
+- `value`: `db.Column(db.Float, nullable=False)`
+- `type`: `db.Column(db.String(16), nullable=False)`
+- `action`: `db.Column(db.String(64), nullable=True)`
+- `tid`: `db.Column(db.Integer, db.ForeignKey('rounds.id'), nullable=False, index=True)`
+
+## Agent_Custom_Feature (`agent_custom_features`)
+
+- `id`: `db.Column(db.Integer, primary_key=True)`
+- `user_id`: `db.Column(db.Integer, db.ForeignKey('user_mgmt.id'), nullable=False, index=True)`
+- `feature_type`: `db.Column(db.String(20), nullable=False, default='custom')`
+- `key`: `db.Column(db.String(120), nullable=False)`
+- `value`: `db.Column(db.Text, nullable=True, default='')`
+
+## MemoryInteractionEvent (`memory_interaction_events`)
+
+- `id`: `db.Column(db.Integer, primary_key=True)`
+- `run_id`: `db.Column(db.String(64), nullable=False, index=True)`
+- `round_id`: `db.Column(db.Integer, nullable=False, index=True)`
+- `actor_user_id`: `db.Column(db.Integer, nullable=False, index=True)`
+- `target_user_id`: `db.Column(db.Integer, nullable=True, index=True)`
+- `thread_root_id`: `db.Column(db.Integer, nullable=True, index=True)`
+- `target_post_id`: `db.Column(db.Integer, nullable=True, index=True)`
+- `actor_post_id`: `db.Column(db.Integer, nullable=True, index=True)`
+- `event_type`: `db.Column(db.String(16), nullable=False)`
+- `relation_label`: `db.Column(db.String(16), nullable=True)`
+- `tone_label`: `db.Column(db.String(16), nullable=True)`
+- `topics_json`: `db.Column(db.Text, nullable=True)`
+- `salient_claim`: `db.Column(db.String(200), nullable=True)`
+- `weight`: `db.Column(db.Float, default=1.0)`
+- `event_text`: `db.Column(db.Text, nullable=True)`
+- `importance`: `db.Column(db.Float, default=0.0)`
+- `last_accessed_round`: `db.Column(db.Integer, nullable=True, index=True)`
+- `access_count`: `db.Column(db.Integer, default=0)`
+
+## MemorySocialCard (`memory_social_cards`)
+
+- `id`: `db.Column(db.Integer, primary_key=True)`
+- `run_id`: `db.Column(db.String(64), nullable=False, index=True)`
+- `agent_user_id`: `db.Column(db.Integer, nullable=False, index=True)`
+- `other_user_id`: `db.Column(db.Integer, nullable=False, index=True)`
+- `affinity`: `db.Column(db.Float, default=0.0)`
+- `conflict`: `db.Column(db.Float, default=0.0)`
+- `humor`: `db.Column(db.Float, default=0.0)`
+- `trust`: `db.Column(db.Float, default=0.0)`
+- `last_relation_label`: `db.Column(db.String(16), nullable=True)`
+- `last_round_id`: `db.Column(db.Integer, nullable=True, index=True)`
+- `last_thread_root_id`: `db.Column(db.Integer, nullable=True, index=True)`
+- `last_updated_round`: `db.Column(db.Integer, nullable=True, index=True)`
+- `event_count`: `db.Column(db.Integer, default=0)`
+- `summary_text`: `db.Column(db.Text, nullable=True)`
+- `evidence_tail_json`: `db.Column(db.Text, nullable=True)`
+
+## MemoryThreadCard (`memory_thread_cards`)
+
+- `id`: `db.Column(db.Integer, primary_key=True)`
+- `run_id`: `db.Column(db.String(64), nullable=False, index=True)`
+- `agent_user_id`: `db.Column(db.Integer, nullable=False, index=True)`
+- `thread_root_id`: `db.Column(db.Integer, nullable=False, index=True)`
+- `gist_text`: `db.Column(db.Text, nullable=True)`
+- `my_role`: `db.Column(db.String(16), nullable=True)`
+- `participants_top_json`: `db.Column(db.Text, nullable=True)`
+- `entry_points_json`: `db.Column(db.Text, nullable=True)`
+- `last_seen_round_id`: `db.Column(db.Integer, nullable=True, index=True)`
+
+## MemoryCommunityDigest (`memory_community_digests`)
+
+- `id`: `db.Column(db.Integer, primary_key=True)`
+- `run_id`: `db.Column(db.String(64), nullable=False, index=True)`
+- `round_id`: `db.Column(db.Integer, nullable=True, index=True)`
+- `digest_text`: `db.Column(db.Text, nullable=True)`
+- `top_topics_json`: `db.Column(db.Text, nullable=True)`
+- `norms_json`: `db.Column(db.Text, nullable=True)`
+- `memes_json`: `db.Column(db.Text, nullable=True)`
+- `polarizing_issues_json`: `db.Column(db.Text, nullable=True)`
+
+## MemoryItem (`memory_items`)
+
+- `id`: `db.Column(db.Integer, primary_key=True)`
+- `run_id`: `db.Column(db.String(64), nullable=False, index=True)`
+- `agent_user_id`: `db.Column(db.Integer, nullable=False, index=True)`
+- `item_type`: `db.Column(db.String(16), nullable=False, index=True)`
+- `text`: `db.Column(db.Text, nullable=False)`
+- `metadata_json`: `db.Column(db.Text, nullable=True)`
+- `source_event_id`: `db.Column(db.Integer, nullable=True, index=True)`
+- `thread_root_id`: `db.Column(db.Integer, nullable=True, index=True)`
+- `other_user_id`: `db.Column(db.Integer, nullable=True, index=True)`
+- `topic_tags_json`: `db.Column(db.Text, nullable=True)`
+- `round_id`: `db.Column(db.Integer, nullable=True, index=True)`
+- `importance`: `db.Column(db.Float, default=0.0, index=True)`
+- `recency_anchor_round`: `db.Column(db.Integer, nullable=True, index=True)`
+- `last_accessed_round`: `db.Column(db.Integer, nullable=True, index=True)`
+- `access_count`: `db.Column(db.Integer, default=0)`
+- `embedding_json`: `db.Column(db.Text, nullable=True)`
+- `embedding_model`: `db.Column(db.String(64), nullable=True)`
+- `embedding_dim`: `db.Column(db.Integer, nullable=True)`
+- `embedding_status`: `db.Column(db.String(16), default='pending', index=True)`
+- `created_at`: `db.Column(db.DateTime, server_default=db.func.now())`
+- `updated_at`: `db.Column(db.DateTime, server_default=db.func.now(), onupdate=db.func.now())`
+
+## User_interest (`user_interest`, nome derivato)
+
+- `id`: `db.Column(db.Integer, primary_key=True)`
+- `user_id`: `db.Column(db.Integer, db.ForeignKey('user_mgmt.id'), nullable=False)`
+- `interest_id`: `db.Column(db.Integer, db.ForeignKey('interests.iid'), nullable=False)`
+- `round_id`: `db.Column(db.Integer, db.ForeignKey('rounds.id'), nullable=False)`
+
+## Post_topics (`post_topics`, nome derivato)
+
+- `id`: `db.Column(db.Integer, primary_key=True)`
+- `post_id`: `db.Column(db.Integer, db.ForeignKey('post.id'), nullable=False)`
+- `topic_id`: `db.Column(db.Integer, db.ForeignKey('interests.iid'), nullable=False)`
+
+## Images (`images`, nome derivato)
+
+- `id`: `db.Column(db.Integer, primary_key=True)`
+- `url`: `db.Column(db.String(200), nullable=True)`
+- `description`: `db.Column(db.String(400), nullable=True)`
+- `article_id`: `db.Column(db.Integer, db.ForeignKey('articles.id'), nullable=True)`
+- `remote_article_id`: `db.Column(db.Integer, nullable=True)`
+
+## ImagePosts (`image_posts`)
+
+- `id`: `db.Column(db.Integer, primary_key=True)`
+- `url`: `db.Column(db.String(500), nullable=False)`
+- `source_url`: `db.Column(db.String(500), nullable=True)`
+- `title`: `db.Column(db.String(300), nullable=True)`
+- `subreddit`: `db.Column(db.String(100), nullable=True)`
+- `description`: `db.Column(db.Text, nullable=True)`
+- `fetched_on`: `db.Column(db.String(20), nullable=True)`
+- `used`: `db.Column(db.Boolean, default=False)`
+- `local_path`: `db.Column(db.String(500), nullable=True)`
+- `high_res_url`: `db.Column(db.String(500), nullable=True)`
+
+## Article_topics (`article_topics`, nome derivato)
+
+- `id`: `db.Column(db.Integer, primary_key=True)`
+- `article_id`: `db.Column(db.Integer, db.ForeignKey('articles.id'), nullable=False)`
+- `topic_id`: `db.Column(db.Integer, db.ForeignKey('interests.iid'), nullable=False)`
+
+## Post_Sentiment (`post_sentiment`)
+
+- `id`: `db.Column(db.Integer, primary_key=True)`
+- `post_id`: `db.Column(db.Integer, db.ForeignKey('post.id'), nullable=False)`
+- `user_id`: `db.Column(db.Integer, db.ForeignKey('user_mgmt.id'), nullable=False)`
+- `round`: `db.Column(db.Integer, db.ForeignKey('rounds.id'), nullable=False)`
+- `topic_id`: `db.Column(db.Integer, db.ForeignKey('interests.iid'), nullable=False)`
+- `is_post`: `db.Column(db.Integer, default=0)`
+- `is_comment`: `db.Column(db.Integer, default=0)`
+- `is_reaction`: `db.Column(db.Integer, default=0)`
+- `neg`: `db.Column(db.REAL)`
+- `neu`: `db.Column(db.REAL)`
+- `pos`: `db.Column(db.REAL)`
+- `compound`: `db.Column(db.REAL)`
+- `sentiment_parent`: `db.Column(db.String(5), default='')`
+
+## Post_Toxicity (`post_toxicity`)
+
+- `id`: `db.Column(db.Integer, primary_key=True)`
+- `post_id`: `db.Column(db.Integer, db.ForeignKey('post.id'), nullable=False)`
+- `toxicity`: `db.Column(db.REAL, default=0)`
+- `severe_toxicity`: `db.Column(db.REAL, default=0)`
+- `identity_attack`: `db.Column(db.REAL, default=0)`
+- `insult`: `db.Column(db.REAL, default=0)`
+- `profanity`: `db.Column(db.REAL, default=0)`
+- `threat`: `db.Column(db.REAL, default=0)`
+- `sexually_explicit`: `db.Column(db.REAL, default=0)`
+- `flirtation`: `db.Column(db.REAL, default=0)`
+

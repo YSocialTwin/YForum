@@ -1,0 +1,19 @@
+# Extra dependencies to run the REFERENCE side of the F6 pilot and of the gates (tools/run_baseline.py starts
+# YServerReddit and YClientReddit as processes): one environment for everything is
+#     pip install -r requirements-dev.txt -r requirements-reference.txt
+# Only what the reference needs with the heavy annotators switched off (toxicity/emotion models are off in the baseline):
+# torch, sentence-transformers, detoxify and perspective of YServerReddit/requirements_server.txt are NOT needed.
+Flask>=3.0.0
+Flask-Login>=0.6.2
+Flask-SQLAlchemy>=3.1.1
+Flask-WTF
+WTForms>=3.0
+email_validator
+python-json-logger
+vaderSentiment
+nltk
+feedparser>=6.0.0
+beautifulsoup4
+bs4
+networkx
+psutil

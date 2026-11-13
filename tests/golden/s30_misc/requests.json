@@ -1,0 +1,6287 @@
+[
+ {
+  "group": "s00_seed",
+  "index": 0,
+  "json": {
+   "ag": "medium",
+   "age": 21,
+   "co": "medium",
+   "daily_activity_level": 1,
+   "education_level": "bachelor",
+   "email": "u1@example.org",
+   "ex": "low",
+   "gender": "female",
+   "joined_on": 0,
+   "language": "en",
+   "leaning": "right",
+   "name": "u1",
+   "nationality": "Italian",
+   "ne": "low",
+   "oe": "high",
+   "owner": "golden",
+   "password": "pw",
+   "profession": "teacher",
+   "round_actions": 3,
+   "toxicity": "none",
+   "user_type": "llm_agent"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed register u1",
+  "path": "/register",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 1,
+  "json": {
+   "ag": "medium",
+   "age": 22,
+   "co": "medium",
+   "daily_activity_level": 1,
+   "education_level": "bachelor",
+   "email": "u2@example.org",
+   "ex": "low",
+   "gender": "male",
+   "joined_on": 0,
+   "language": "en",
+   "leaning": "neutral",
+   "name": "u2",
+   "nationality": "Italian",
+   "ne": "low",
+   "oe": "high",
+   "owner": "golden",
+   "password": "pw",
+   "profession": "teacher",
+   "round_actions": 3,
+   "toxicity": "none",
+   "user_type": "llm_agent"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed register u2",
+  "path": "/register",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 2,
+  "json": {
+   "ag": "medium",
+   "age": 23,
+   "co": "medium",
+   "daily_activity_level": 1,
+   "education_level": "bachelor",
+   "email": "u3@example.org",
+   "ex": "low",
+   "gender": "female",
+   "joined_on": 0,
+   "language": "en",
+   "leaning": "left",
+   "name": "u3",
+   "nationality": "Italian",
+   "ne": "low",
+   "oe": "high",
+   "owner": "golden",
+   "password": "pw",
+   "profession": "teacher",
+   "round_actions": 3,
+   "toxicity": "none",
+   "user_type": "llm_agent"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed register u3",
+  "path": "/register",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 3,
+  "json": {
+   "ag": "medium",
+   "age": 24,
+   "co": "medium",
+   "daily_activity_level": 1,
+   "education_level": "bachelor",
+   "email": "u4@example.org",
+   "ex": "low",
+   "gender": "male",
+   "joined_on": 0,
+   "language": "en",
+   "leaning": "right",
+   "name": "u4",
+   "nationality": "Italian",
+   "ne": "low",
+   "oe": "high",
+   "owner": "golden",
+   "password": "pw",
+   "profession": "teacher",
+   "round_actions": 3,
+   "toxicity": "none",
+   "user_type": "llm_agent"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed register u4",
+  "path": "/register",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 4,
+  "json": {
+   "ag": "medium",
+   "age": 25,
+   "co": "medium",
+   "daily_activity_level": 1,
+   "education_level": "bachelor",
+   "email": "u5@example.org",
+   "ex": "low",
+   "gender": "female",
+   "joined_on": 0,
+   "language": "en",
+   "leaning": "neutral",
+   "name": "u5",
+   "nationality": "Italian",
+   "ne": "low",
+   "oe": "high",
+   "owner": "golden",
+   "password": "pw",
+   "profession": "teacher",
+   "round_actions": 3,
+   "toxicity": "none",
+   "user_type": "llm_agent"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed register u5",
+  "path": "/register",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 5,
+  "json": {
+   "ag": "medium",
+   "age": 26,
+   "co": "medium",
+   "daily_activity_level": 1,
+   "education_level": "bachelor",
+   "email": "u6@example.org",
+   "ex": "low",
+   "gender": "male",
+   "joined_on": 0,
+   "language": "en",
+   "leaning": "left",
+   "name": "u6",
+   "nationality": "Italian",
+   "ne": "low",
+   "oe": "high",
+   "owner": "golden",
+   "password": "pw",
+   "profession": "teacher",
+   "round_actions": 3,
+   "toxicity": "none",
+   "user_type": "llm_agent"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed register u6",
+  "path": "/register",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 6,
+  "json": {
+   "emotions": [
+    "hope"
+   ],
+   "hashtags": [
+    "#climate"
+   ],
+   "mentions": [],
+   "tid": 0,
+   "topics": [
+    1
+   ],
+   "tweet": "Climate policy needs bold targets #climate",
+   "user_id": 1
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed post 1",
+  "path": "/post",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 7,
+  "json": {
+   "emotions": [],
+   "hashtags": [],
+   "mentions": [],
+   "tid": 0,
+   "topics": [],
+   "tweet": "Markets reward steady investment",
+   "user_id": 2
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed post 2",
+  "path": "/post",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 8,
+  "json": {
+   "emotions": [
+    "anger"
+   ],
+   "hashtags": [],
+   "mentions": [],
+   "tid": 1,
+   "topics": [
+    2
+   ],
+   "tweet": "Local elections matter more than people think",
+   "user_id": 3
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed post 3",
+  "path": "/post",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 9,
+  "json": {
+   "emotions": [],
+   "hashtags": [],
+   "mentions": [],
+   "tid": 1,
+   "topics": [],
+   "tweet": "New park opens downtown this weekend",
+   "user_id": 4
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed post 4",
+  "path": "/post",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 10,
+  "json": {
+   "emotions": [],
+   "hashtags": [],
+   "mentions": [],
+   "post_id": 1,
+   "text": "Agreed, but costs must be shared fairly",
+   "tid": 1,
+   "user_id": 2
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed comment on 1",
+  "path": "/comment",
+  "query": null,
+  "response": {
+   "comment_id": 5,
+   "deduped": false,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 11,
+  "json": {
+   "emotions": [],
+   "hashtags": [],
+   "mentions": [],
+   "post_id": 1,
+   "text": "Targets without enforcement are empty",
+   "tid": 2,
+   "user_id": 3
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed comment on 1 by u3",
+  "path": "/comment",
+  "query": null,
+  "response": {
+   "comment_id": 6,
+   "deduped": false,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 12,
+  "json": {
+   "emotions": [],
+   "hashtags": [],
+   "mentions": [],
+   "post_id": 5,
+   "text": "Fair point on cost sharing",
+   "tid": 2,
+   "user_id": 1
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed nested comment",
+  "path": "/comment",
+  "query": null,
+  "response": {
+   "comment_id": 7,
+   "deduped": false,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 13,
+  "json": {
+   "action": "follow",
+   "target": 2,
+   "tid": 1,
+   "user_id": 1
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed follow 1->2",
+  "path": "/follow",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 14,
+  "json": {
+   "action": "follow",
+   "target": 1,
+   "tid": 1,
+   "user_id": 3
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed follow 3->1",
+  "path": "/follow",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 15,
+  "json": {
+   "action": "follow",
+   "target": 1,
+   "tid": 2,
+   "user_id": 4
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed follow 4->1",
+  "path": "/follow",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 16,
+  "json": {
+   "post_id": 1,
+   "tid": 1,
+   "type": "like",
+   "user_id": 2
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed like post 1",
+  "path": "/reaction",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 17,
+  "json": {
+   "post_id": 3,
+   "tid": 2,
+   "type": "dislike",
+   "user_id": 1
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed dislike post 3",
+  "path": "/reaction",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 0,
+  "json": {
+   "decision": "reply",
+   "reason": "agrees",
+   "sim_day": 0,
+   "sim_hour": 3,
+   "target_post": 1,
+   "tid": 3,
+   "user_id": 1
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "log decision normal",
+  "path": "/log/agent_decision",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 1,
+  "json": {
+   "day": 1,
+   "decision": "vote",
+   "duration": 9,
+   "hour": 2,
+   "path": "/x",
+   "tid": 4,
+   "time": "now"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "log decision reserved keys stripped",
+  "path": "/log/agent_decision",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 2,
+  "json": [
+   "a",
+   "list"
+  ],
+  "kind": "edge",
+  "method": "POST",
+  "name": "log decision non-dict body",
+  "path": "/log/agent_decision",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 3,
+  "json": null,
+  "kind": "edge",
+  "method": "POST",
+  "name": "log decision no body",
+  "path": "/log/agent_decision",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 4,
+  "json": {
+   "message": "clash",
+   "name": "clash"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "log decision reserved LogRecord key",
+  "path": "/log/agent_decision",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 5,
+  "json": {
+   "actor_user_id": 6,
+   "event_text": "scratch note to be wiped",
+   "event_type": "post",
+   "round_id": 0,
+   "run_id": "golden-scratch"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "memory event scratch",
+  "path": "/memory/event",
+  "query": null,
+  "response": {
+   "agent_item_count": 1,
+   "cold_start": true,
+   "cold_start_decay_level": 0,
+   "cold_start_importance_cap": null,
+   "cold_start_window": 5,
+   "event_id": 1,
+   "interaction_event_count": 1,
+   "memory_item_id": 1,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 6,
+  "json": {
+   "affinity": 0.5,
+   "agent_user_id": 6,
+   "other_user_id": 5,
+   "run_id": "golden-scratch"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "memory social scratch",
+  "path": "/memory/social/upsert",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 7,
+  "json": {
+   "digest_text": "scratch digest",
+   "round_id": 0,
+   "run_id": "golden-scratch"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "memory community scratch",
+  "path": "/memory/community/update",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 8,
+  "json": {
+   "run_id": "golden-scratch"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "memory reset normal",
+  "path": "/memory/reset",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 9,
+  "json": {
+   "run_id": "golden-scratch"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "memory events_recent after reset is empty",
+  "path": "/memory/events_recent",
+  "query": null,
+  "response": {
+   "events": [],
+   "run_id": "golden-scratch",
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 10,
+  "json": {
+   "run_id": "golden-scratch"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "memory community get after reset 404",
+  "path": "/memory/community/get",
+  "query": null,
+  "response": {
+   "status": 404
+  },
+  "status": 404
+ },
+ {
+  "group": "s30_misc",
+  "index": 11,
+  "json": {
+   "run_id": "never-used"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "memory reset unknown run is ok",
+  "path": "/memory/reset",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 12,
+  "json": {},
+  "kind": "edge",
+  "method": "POST",
+  "name": "memory reset missing run_id",
+  "path": "/memory/reset",
+  "query": null,
+  "response": {
+   "error": "run_id required",
+   "status": 400
+  },
+  "status": 400
+ },
+ {
+  "group": "s30_misc",
+  "index": 13,
+  "json": {
+   "run_id": "   "
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "memory reset blank run_id",
+  "path": "/memory/reset",
+  "query": null,
+  "response": {
+   "error": "run_id required",
+   "status": 400
+  },
+  "status": 400
+ },
+ {
+  "group": "s30_misc",
+  "index": 14,
+  "json": null,
+  "kind": "edge",
+  "method": "POST",
+  "name": "memory reset no body",
+  "path": "/memory/reset",
+  "query": null,
+  "response": {
+   "error": "run_id required",
+   "status": 400
+  },
+  "status": 400
+ },
+ {
+  "group": "s30_misc",
+  "index": 15,
+  "json": {
+   "run_id": "golden-run-a"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "memory community get before update 404",
+  "path": "/memory/community/get",
+  "query": null,
+  "response": {
+   "status": 404
+  },
+  "status": 404
+ },
+ {
+  "group": "s30_misc",
+  "index": 16,
+  "json": {},
+  "kind": "edge",
+  "method": "POST",
+  "name": "memory community get missing run_id",
+  "path": "/memory/community/get",
+  "query": null,
+  "response": {
+   "error": "run_id required",
+   "status": 400
+  },
+  "status": 400
+ },
+ {
+  "group": "s30_misc",
+  "index": 17,
+  "json": {
+   "digest_text": "Community talks about climate and local elections",
+   "memes": "park opening",
+   "norms": {
+    "tone": "civil"
+   },
+   "polarizing_issues": [
+    "climate"
+   ],
+   "round_id": 1,
+   "run_id": "golden-run-a",
+   "top_topics": [
+    "climate",
+    "elections"
+   ]
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "memory community update create",
+  "path": "/memory/community/update",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 18,
+  "json": {
+   "run_id": "golden-run-a"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "memory community get after update",
+  "path": "/memory/community/get",
+  "query": null,
+  "response": {
+   "digest_text": "Community talks about climate and local elections",
+   "memes": "park opening",
+   "norms": "{\"tone\": \"civil\"}",
+   "polarizing_issues": "[\"climate\"]",
+   "round_id": 1,
+   "run_id": "golden-run-a",
+   "status": 200,
+   "top_topics": "[\"climate\", \"elections\"]"
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 19,
+  "json": {
+   "digest_text": "Updated digest",
+   "round_id": "not-an-int",
+   "run_id": "golden-run-a"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "memory community update partial and round none",
+  "path": "/memory/community/update",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 20,
+  "json": {
+   "memes": "   ",
+   "norms": "memory context: should be dropped",
+   "round_id": 2,
+   "run_id": "golden-run-a"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "memory community update scaffold clears field",
+  "path": "/memory/community/update",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 21,
+  "json": {
+   "digest_text": "x"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "memory community update missing run_id",
+  "path": "/memory/community/update",
+  "query": null,
+  "response": {
+   "error": "run_id required",
+   "status": 400
+  },
+  "status": 400
+ },
+ {
+  "group": "s30_misc",
+  "index": 22,
+  "json": {
+   "digest_text": "Digest r2",
+   "memes": [
+    "park"
+   ],
+   "norms": [
+    "civil"
+   ],
+   "polarizing_issues": [
+    "climate"
+   ],
+   "round_id": 2,
+   "run_id": "golden-run-a",
+   "top_topics": [
+    "climate",
+    "elections"
+   ]
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "memory community update restore polarizing",
+  "path": "/memory/community/update",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 23,
+  "json": {
+   "run_id": "golden-run-a"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "memory community get after restore",
+  "path": "/memory/community/get",
+  "query": null,
+  "response": {
+   "digest_text": "Digest r2",
+   "memes": "[\"park\"]",
+   "norms": "[\"civil\"]",
+   "polarizing_issues": "[\"climate\"]",
+   "round_id": 2,
+   "run_id": "golden-run-a",
+   "status": 200,
+   "top_topics": "[\"climate\", \"elections\"]"
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 24,
+  "json": {
+   "actor_post_id": 1,
+   "actor_user_id": 1,
+   "event_text": "u1 posted about climate targets",
+   "event_type": "post",
+   "importance": 0.4,
+   "relation_label": "Neutral",
+   "round_id": 1,
+   "run_id": "golden-run-a",
+   "salient_claim": "Bold targets needed",
+   "target_post_id": 1,
+   "thread_root_id": 1,
+   "tone_label": "Hopeful",
+   "topics": [
+    "climate"
+   ]
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "memory event post explicit text",
+  "path": "/memory/event",
+  "query": null,
+  "response": {
+   "agent_item_count": 1,
+   "cold_start": true,
+   "cold_start_decay_level": 0,
+   "cold_start_importance_cap": null,
+   "cold_start_window": 5,
+   "event_id": 1,
+   "interaction_event_count": 1,
+   "memory_item_id": 1,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 25,
+  "json": {
+   "actor_post_id": 5,
+   "actor_user_id": 2,
+   "event_type": "comment",
+   "relation_label": "disagree",
+   "round_id": 1,
+   "run_id": "golden-run-a",
+   "salient_claim": "Costs must be shared",
+   "target_post_id": 1,
+   "target_user_id": 1,
+   "thread_root_id": 1,
+   "tone_label": "snarky",
+   "topics": [
+    "climate",
+    "costs"
+   ]
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "memory event comment generated text",
+  "path": "/memory/event",
+  "query": null,
+  "response": {
+   "agent_item_count": 1,
+   "cold_start": true,
+   "cold_start_decay_level": 0,
+   "cold_start_importance_cap": null,
+   "cold_start_window": 5,
+   "event_id": 2,
+   "interaction_event_count": 1,
+   "memory_item_id": 2,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 26,
+  "json": {
+   "actor_user_id": 3,
+   "event_type": "UPVOTE",
+   "round_id": 2,
+   "run_id": "golden-run-a",
+   "target_post_id": 1,
+   "target_user_id": 1,
+   "thread_root_id": 1,
+   "topics": "climate"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "memory event upvote topics string",
+  "path": "/memory/event",
+  "query": null,
+  "response": {
+   "agent_item_count": 1,
+   "cold_start": true,
+   "cold_start_decay_level": 0,
+   "cold_start_importance_cap": null,
+   "cold_start_window": 5,
+   "event_id": 3,
+   "interaction_event_count": 1,
+   "memory_item_id": 3,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 27,
+  "json": {
+   "actor_user_id": 1,
+   "event_type": "downvote",
+   "round_id": 2,
+   "run_id": "golden-run-a",
+   "target_post_id": 3,
+   "target_user_id": 3,
+   "thread_root_id": 3,
+   "topics": "[\"elections\", \"local\"]",
+   "weight": "2.5"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "memory event downvote json topics string",
+  "path": "/memory/event",
+  "query": null,
+  "response": {
+   "agent_item_count": 2,
+   "cold_start": true,
+   "cold_start_decay_level": 0,
+   "cold_start_importance_cap": null,
+   "cold_start_window": 5,
+   "event_id": 4,
+   "interaction_event_count": 2,
+   "memory_item_id": 4,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 28,
+  "json": {
+   "actor_user_id": 2,
+   "event_type": "comment",
+   "relation_label": "helpful",
+   "round_id": 2,
+   "run_id": "golden-run-a",
+   "salient_claim": "Enforcement matters",
+   "target_user_id": 3,
+   "topics": [
+    "climate"
+   ]
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "memory event polarizing topic importance bump",
+  "path": "/memory/event",
+  "query": null,
+  "response": {
+   "agent_item_count": 2,
+   "cold_start": true,
+   "cold_start_decay_level": 0,
+   "cold_start_importance_cap": null,
+   "cold_start_window": 5,
+   "event_id": 5,
+   "interaction_event_count": 2,
+   "memory_item_id": 5,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 29,
+  "json": {
+   "actor_user_id": 4,
+   "event_type": "post",
+   "round_id": 3,
+   "run_id": "golden-run-a"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "memory event minimal",
+  "path": "/memory/event",
+  "query": null,
+  "response": {
+   "agent_item_count": 1,
+   "cold_start": true,
+   "cold_start_decay_level": 0,
+   "cold_start_importance_cap": null,
+   "cold_start_window": 5,
+   "event_id": 6,
+   "interaction_event_count": 1,
+   "memory_item_id": 6,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 30,
+  "json": {
+   "actor_user_id": 5,
+   "cold_start_window": "abc",
+   "event_text": "importance clamps to 1",
+   "event_type": "post",
+   "importance": 7,
+   "round_id": 3,
+   "run_id": "golden-run-a",
+   "weight": "heavy"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "memory event bad window and weight and importance",
+  "path": "/memory/event",
+  "query": null,
+  "response": {
+   "agent_item_count": 1,
+   "cold_start": true,
+   "cold_start_decay_level": 0,
+   "cold_start_importance_cap": null,
+   "cold_start_window": 5,
+   "event_id": 7,
+   "interaction_event_count": 1,
+   "memory_item_id": 7,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 31,
+  "json": {
+   "actor_user_id": 6,
+   "cold_start_window": 2,
+   "event_text": "u6 comment number 1 on climate",
+   "event_type": "comment",
+   "importance": 0.9,
+   "round_id": 4,
+   "run_id": "golden-run-a",
+   "target_user_id": 1,
+   "thread_root_id": 1
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "memory event cold-start window 2 #1",
+  "path": "/memory/event",
+  "query": null,
+  "response": {
+   "agent_item_count": 1,
+   "cold_start": true,
+   "cold_start_decay_level": 0,
+   "cold_start_importance_cap": null,
+   "cold_start_window": 2,
+   "event_id": 8,
+   "interaction_event_count": 1,
+   "memory_item_id": 8,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 32,
+  "json": {
+   "actor_user_id": 6,
+   "cold_start_window": 2,
+   "event_text": "u6 comment number 2 on climate",
+   "event_type": "comment",
+   "importance": 0.9,
+   "round_id": 5,
+   "run_id": "golden-run-a",
+   "target_user_id": 1,
+   "thread_root_id": 1
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "memory event cold-start window 2 #2",
+  "path": "/memory/event",
+  "query": null,
+  "response": {
+   "agent_item_count": 2,
+   "cold_start": true,
+   "cold_start_decay_level": 0,
+   "cold_start_importance_cap": null,
+   "cold_start_window": 2,
+   "event_id": 9,
+   "interaction_event_count": 2,
+   "memory_item_id": 9,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 33,
+  "json": {
+   "actor_user_id": 6,
+   "cold_start_window": 2,
+   "event_text": "u6 comment number 3 on climate",
+   "event_type": "comment",
+   "importance": 0.9,
+   "round_id": 6,
+   "run_id": "golden-run-a",
+   "target_user_id": 1,
+   "thread_root_id": 1
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "memory event cold-start window 2 #3",
+  "path": "/memory/event",
+  "query": null,
+  "response": {
+   "agent_item_count": 3,
+   "cold_start": false,
+   "cold_start_decay_level": 1,
+   "cold_start_importance_cap": 0.62,
+   "cold_start_window": 2,
+   "event_id": 10,
+   "interaction_event_count": 3,
+   "memory_item_id": 10,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 34,
+  "json": {
+   "actor_user_id": 6,
+   "cold_start_window": 2,
+   "event_text": "u6 comment number 4 on climate",
+   "event_type": "comment",
+   "importance": 0.9,
+   "round_id": 7,
+   "run_id": "golden-run-a",
+   "target_user_id": 1,
+   "thread_root_id": 1
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "memory event cold-start window 2 #4",
+  "path": "/memory/event",
+  "query": null,
+  "response": {
+   "agent_item_count": 4,
+   "cold_start": false,
+   "cold_start_decay_level": 2,
+   "cold_start_importance_cap": 0.5399999999999999,
+   "cold_start_window": 2,
+   "event_id": 11,
+   "interaction_event_count": 4,
+   "memory_item_id": 11,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 35,
+  "json": {
+   "actor_user_id": 1,
+   "cold_start_window": -5,
+   "event_text": "window below 1 is clamped",
+   "event_type": "post",
+   "round_id": 1,
+   "run_id": "golden-run-b"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "memory event window clamped low",
+  "path": "/memory/event",
+  "query": null,
+  "response": {
+   "agent_item_count": 1,
+   "cold_start": true,
+   "cold_start_decay_level": 0,
+   "cold_start_importance_cap": null,
+   "cold_start_window": 1,
+   "event_id": 12,
+   "interaction_event_count": 1,
+   "memory_item_id": 12,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 36,
+  "json": {
+   "actor_user_id": 2,
+   "cold_start_window": 99999,
+   "event_text": "window above 1000 is clamped",
+   "event_type": "post",
+   "round_id": 1,
+   "run_id": "golden-run-b"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "memory event window clamped high",
+  "path": "/memory/event",
+  "query": null,
+  "response": {
+   "agent_item_count": 1,
+   "cold_start": true,
+   "cold_start_decay_level": 0,
+   "cold_start_importance_cap": null,
+   "cold_start_window": 1000,
+   "event_id": 13,
+   "interaction_event_count": 1,
+   "memory_item_id": 13,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 37,
+  "json": {
+   "actor_user_id": 1,
+   "event_type": "post",
+   "round_id": 1
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "memory event missing run_id",
+  "path": "/memory/event",
+  "query": null,
+  "response": {
+   "error": "run_id required",
+   "status": 400
+  },
+  "status": 400
+ },
+ {
+  "group": "s30_misc",
+  "index": 38,
+  "json": {
+   "event_type": "post",
+   "round_id": 1,
+   "run_id": "golden-run-a"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "memory event missing actor",
+  "path": "/memory/event",
+  "query": null,
+  "response": {
+   "error": "round_id and actor_user_id required",
+   "status": 400
+  },
+  "status": 400
+ },
+ {
+  "group": "s30_misc",
+  "index": 39,
+  "json": {
+   "actor_user_id": 1,
+   "event_type": "post",
+   "round_id": "x",
+   "run_id": "golden-run-a"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "memory event non-int round",
+  "path": "/memory/event",
+  "query": null,
+  "response": {
+   "error": "round_id and actor_user_id required",
+   "status": 400
+  },
+  "status": 400
+ },
+ {
+  "group": "s30_misc",
+  "index": 40,
+  "json": {
+   "actor_user_id": 1,
+   "event_type": "share",
+   "round_id": 1,
+   "run_id": "golden-run-a"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "memory event invalid type",
+  "path": "/memory/event",
+  "query": null,
+  "response": {
+   "error": "invalid event_type",
+   "status": 400
+  },
+  "status": 400
+ },
+ {
+  "group": "s30_misc",
+  "index": 41,
+  "json": {
+   "actor_user_id": 4,
+   "event_text": "joy anger",
+   "event_type": "post",
+   "round_id": 8,
+   "run_id": "golden-run-a"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "memory event emotion payload text falls back",
+  "path": "/memory/event",
+  "query": null,
+  "response": {
+   "agent_item_count": 2,
+   "cold_start": true,
+   "cold_start_decay_level": 0,
+   "cold_start_importance_cap": null,
+   "cold_start_window": 5,
+   "event_id": 14,
+   "interaction_event_count": 2,
+   "memory_item_id": 14,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 42,
+  "json": {
+   "actor_user_id": 4,
+   "event_text": "memory context block",
+   "event_type": "comment",
+   "round_id": 8,
+   "run_id": "golden-run-a",
+   "salient_claim": "I am the handler",
+   "topics": "memory tier a dump"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "memory event scaffold text falls back",
+  "path": "/memory/event",
+  "query": null,
+  "response": {
+   "agent_item_count": 3,
+   "cold_start": true,
+   "cold_start_decay_level": 0,
+   "cold_start_importance_cap": null,
+   "cold_start_window": 5,
+   "event_id": 15,
+   "interaction_event_count": 3,
+   "memory_item_id": 15,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 43,
+  "json": {
+   "affinity": 0.2,
+   "agent_user_id": 2,
+   "conflict": 0.6,
+   "event_count": 2,
+   "evidence_tail": [
+    {
+     "salient_claim": "Costs"
+    }
+   ],
+   "humor": 0.1,
+   "last_relation_label": "Disagree",
+   "last_round_id": 1,
+   "last_thread_root_id": 1,
+   "last_updated_round": 1,
+   "other_user_id": 1,
+   "run_id": "golden-run-a",
+   "summary_text": "u2 disagrees with u1 on costs",
+   "trust": 0.3
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "memory social upsert create",
+  "path": "/memory/social/upsert",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 44,
+  "json": {
+   "affinity": 0.25,
+   "agent_user_id": 2,
+   "event_count": 3,
+   "evidence_tail": "string tail",
+   "other_user_id": 1,
+   "run_id": "golden-run-a"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "memory social upsert update",
+  "path": "/memory/social/upsert",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 45,
+  "json": {
+   "affinity": "high",
+   "agent_user_id": 2,
+   "event_count": "many",
+   "evidence_tail": null,
+   "last_relation_label": 5,
+   "other_user_id": 3,
+   "run_id": "golden-run-a",
+   "summary_text": null,
+   "trust": null
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "memory social upsert bad values ignored",
+  "path": "/memory/social/upsert",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 46,
+  "json": {
+   "agent_user_id": 3,
+   "evidence_tail": [
+    "facts pack"
+   ],
+   "last_relation_label": "a-very-long-relation-label-exceeding-sixteen",
+   "other_user_id": 1,
+   "run_id": "golden-run-a",
+   "summary_text": "memory pack leak"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "memory social upsert scaffold",
+  "path": "/memory/social/upsert",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 47,
+  "json": {
+   "agent_user_id": 2,
+   "run_id": "golden-run-a"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "memory social upsert missing other",
+  "path": "/memory/social/upsert",
+  "query": null,
+  "response": {
+   "error": "agent_user_id and other_user_id required",
+   "status": 400
+  },
+  "status": 400
+ },
+ {
+  "group": "s30_misc",
+  "index": 48,
+  "json": {
+   "agent_user_id": 2,
+   "other_user_id": 1
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "memory social upsert missing run_id",
+  "path": "/memory/social/upsert",
+  "query": null,
+  "response": {
+   "error": "run_id required",
+   "status": 400
+  },
+  "status": 400
+ },
+ {
+  "group": "s30_misc",
+  "index": 49,
+  "json": {
+   "agent_user_id": 2,
+   "entry_points": {
+    "post": 1
+   },
+   "gist_text": "Debate on climate targets and cost sharing",
+   "last_seen_round_id": 2,
+   "my_role": "Commenter",
+   "participants_top": [
+    1,
+    2,
+    3
+   ],
+   "run_id": "golden-run-a",
+   "thread_root_id": 1
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "memory thread upsert create",
+  "path": "/memory/thread/upsert",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 50,
+  "json": {
+   "agent_user_id": 2,
+   "entry_points": null,
+   "gist_text": "Updated gist",
+   "last_seen_round_id": 3,
+   "participants_top": "u1,u2",
+   "run_id": "golden-run-a",
+   "thread_root_id": 1
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "memory thread upsert update",
+  "path": "/memory/thread/upsert",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 51,
+  "json": {
+   "agent_user_id": 3,
+   "gist_text": "memory search brief",
+   "last_seen_round_id": "x",
+   "my_role": 3,
+   "participants_top": [
+    "memory context"
+   ],
+   "run_id": "golden-run-a",
+   "thread_root_id": 3
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "memory thread upsert bad round and scaffold",
+  "path": "/memory/thread/upsert",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 52,
+  "json": {
+   "agent_user_id": 2,
+   "run_id": "golden-run-a"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "memory thread upsert missing thread",
+  "path": "/memory/thread/upsert",
+  "query": null,
+  "response": {
+   "error": "agent_user_id and thread_root_id required",
+   "status": 400
+  },
+  "status": 400
+ },
+ {
+  "group": "s30_misc",
+  "index": 53,
+  "json": {
+   "agent_user_id": 2,
+   "thread_root_id": 1
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "memory thread upsert missing run_id",
+  "path": "/memory/thread/upsert",
+  "query": null,
+  "response": {
+   "error": "run_id required",
+   "status": 400
+  },
+  "status": 400
+ },
+ {
+  "group": "s30_misc",
+  "index": 54,
+  "json": {
+   "agent_user_id": 1,
+   "importance": 0.8,
+   "item_type": "reflection",
+   "metadata": {
+    "supporting_event_ids": [
+     1,
+     2
+    ]
+   },
+   "other_user_id": 2,
+   "round_id": 4,
+   "run_id": "golden-run-a",
+   "text": "I tend to push climate arguments hard",
+   "thread_root_id": 1,
+   "topic_tags": [
+    "climate"
+   ]
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "memory item upsert reflection new",
+  "path": "/memory/item/upsert",
+  "query": null,
+  "response": {
+   "embedding_status": "pending",
+   "id": 16,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 55,
+  "json": {
+   "agent_user_id": 1,
+   "item_type": "Summary",
+   "metadata": "plain metadata",
+   "round_id": 5,
+   "run_id": "golden-run-a",
+   "text": "Summary of climate thread",
+   "topic_tags": "elections"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "memory item upsert summary default importance",
+  "path": "/memory/item/upsert",
+  "query": null,
+  "response": {
+   "embedding_status": "pending",
+   "id": 17,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 56,
+  "json": {
+   "access_count": 2,
+   "agent_user_id": 1,
+   "embedding": [
+    0.1,
+    0.2,
+    0.3
+   ],
+   "embedding_model": "test-model",
+   "item_type": "event",
+   "last_accessed_round": 6,
+   "recency_anchor_round": 4,
+   "round_id": 5,
+   "run_id": "golden-run-a",
+   "text": "Embedded memory item about parks"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "memory item upsert with embedding ready",
+  "path": "/memory/item/upsert",
+  "query": null,
+  "response": {
+   "embedding_status": "ready",
+   "id": 18,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 57,
+  "json": {
+   "agent_user_id": 1,
+   "id": 1,
+   "importance": 0.55,
+   "item_type": "summary",
+   "round_id": 6,
+   "run_id": "golden-run-a",
+   "source_event_id": 1,
+   "text": "Rewritten first item"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "memory item upsert update by id",
+  "path": "/memory/item/upsert",
+  "query": null,
+  "response": {
+   "embedding_status": "pending",
+   "id": 1,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 58,
+  "json": {
+   "agent_user_id": 3,
+   "id": 1,
+   "item_type": "reflection",
+   "round_id": 6,
+   "run_id": "golden-run-a",
+   "text": "u3 cannot overwrite u1 item"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "memory item upsert id of other agent creates new",
+  "path": "/memory/item/upsert",
+  "query": null,
+  "response": {
+   "embedding_status": "pending",
+   "id": 19,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 59,
+  "json": {
+   "agent_user_id": 2,
+   "force_sync_embedding": true,
+   "importance": "bad",
+   "item_type": "event",
+   "round_id": 6,
+   "run_id": "golden-run-a",
+   "text": "Force sync falls back to pending"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "memory item upsert force_sync without backend",
+  "path": "/memory/item/upsert",
+  "query": null,
+  "response": {
+   "embedding_status": "pending",
+   "id": 20,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 60,
+  "json": {
+   "agent_user_id": 2,
+   "embedding": [
+    "x",
+    "y"
+   ],
+   "item_type": "event",
+   "round_id": 6,
+   "run_id": "golden-run-a",
+   "text": "Embedding with junk"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "memory item upsert bad embedding",
+  "path": "/memory/item/upsert",
+  "query": null,
+  "response": {
+   "embedding_status": "pending",
+   "id": 21,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 61,
+  "json": {
+   "agent_user_id": 1,
+   "item_type": "dream",
+   "run_id": "golden-run-a",
+   "text": "nope"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "memory item upsert invalid type",
+  "path": "/memory/item/upsert",
+  "query": null,
+  "response": {
+   "error": "invalid item_type",
+   "status": 400
+  },
+  "status": 400
+ },
+ {
+  "group": "s30_misc",
+  "index": 62,
+  "json": {
+   "agent_user_id": 1,
+   "item_type": "event",
+   "run_id": "golden-run-a",
+   "text": "   "
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "memory item upsert empty text",
+  "path": "/memory/item/upsert",
+  "query": null,
+  "response": {
+   "error": "text required",
+   "status": 400
+  },
+  "status": 400
+ },
+ {
+  "group": "s30_misc",
+  "index": 63,
+  "json": {
+   "agent_user_id": 1,
+   "item_type": "event",
+   "run_id": "golden-run-a",
+   "text": "memory tier a: dump"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "memory item upsert scaffold text",
+  "path": "/memory/item/upsert",
+  "query": null,
+  "response": {
+   "error": "prompt_scaffold_detected",
+   "field": "text",
+   "status": 422
+  },
+  "status": 422
+ },
+ {
+  "group": "s30_misc",
+  "index": 64,
+  "json": {
+   "item_type": "event",
+   "run_id": "golden-run-a",
+   "text": "x"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "memory item upsert missing agent",
+  "path": "/memory/item/upsert",
+  "query": null,
+  "response": {
+   "error": "agent_user_id required",
+   "status": 400
+  },
+  "status": 400
+ },
+ {
+  "group": "s30_misc",
+  "index": 65,
+  "json": {
+   "agent_user_id": 1,
+   "item_type": "event",
+   "text": "x"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "memory item upsert missing run_id",
+  "path": "/memory/item/upsert",
+  "query": null,
+  "response": {
+   "error": "run_id required",
+   "status": 400
+  },
+  "status": 400
+ },
+ {
+  "group": "s30_misc",
+  "index": 66,
+  "json": {
+   "agent_user_id": 1,
+   "k": 5,
+   "query_text": "climate targets",
+   "round_id": 6,
+   "run_id": "golden-run-a"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "memory search lexical",
+  "path": "/memory/search",
+  "query": null,
+  "response": {
+   "items": [
+    {
+     "actor_post_id": null,
+     "actor_user_id": null,
+     "actor_username": null,
+     "importance": 0.8,
+     "item_id": 16,
+     "item_type": "reflection",
+     "other_user_id": 2,
+     "other_username": "u1",
+     "recency": 0.9856631986401876,
+     "relevance": 0.2672612419124244,
+     "round_id": 4,
+     "score": 0.5534094827118804,
+     "supporting_event_ids": [
+      1,
+      2
+     ],
+     "target_post_id": null,
+     "target_user_id": 2,
+     "target_username": "u1",
+     "text": "I tend to push climate arguments hard",
+     "text_humanized": "I tend to push climate arguments hard",
+     "thread_root_id": 1
+    },
+    {
+     "actor_post_id": null,
+     "actor_user_id": null,
+     "actor_username": null,
+     "importance": 0.35,
+     "item_id": 17,
+     "item_type": "summary",
+     "other_user_id": null,
+     "other_username": null,
+     "recency": 0.9928057204912689,
+     "relevance": 0.35355339059327373,
+     "round_id": 5,
+     "score": 0.5126557949491177,
+     "supporting_event_ids": [],
+     "target_post_id": null,
+     "target_user_id": null,
+     "target_username": null,
+     "text": "Summary of climate thread",
+     "text_humanized": "Summary of climate thread",
+     "thread_root_id": null
+    },
+    {
+     "actor_post_id": null,
+     "actor_user_id": 1,
+     "actor_username": "Admin",
+     "importance": 0.7,
+     "item_id": 4,
+     "item_type": "event",
+     "other_user_id": 3,
+     "other_username": "u2",
+     "recency": 0.9715319411536059,
+     "relevance": 0.0,
+     "round_id": 2,
+     "score": 0.3828829852884015,
+     "supporting_event_ids": [
+      4
+     ],
+     "target_post_id": 3,
+     "target_user_id": 3,
+     "target_username": "u2",
+     "text": "downvote event | actor:1 | target_user_id:3 | thread_root_id:3 | target_post_id:3 | topics:elections, local",
+     "text_humanized": "downvote event | actor:@Admin | target=@u2 | thread_root_id:3 | target_post_id:3 | topics:elections, local",
+     "thread_root_id": 3
+    },
+    {
+     "actor_post_id": null,
+     "actor_user_id": null,
+     "actor_username": null,
+     "importance": 0.55,
+     "item_id": 1,
+     "item_type": "summary",
+     "other_user_id": null,
+     "other_username": null,
+     "recency": 1.0,
+     "relevance": 0.0,
+     "round_id": 6,
+     "score": 0.36,
+     "supporting_event_ids": [
+      1
+     ],
+     "target_post_id": null,
+     "target_user_id": null,
+     "target_username": null,
+     "text": "Rewritten first item",
+     "text_humanized": "Rewritten first item",
+     "thread_root_id": null
+    },
+    {
+     "actor_post_id": null,
+     "actor_user_id": null,
+     "actor_username": null,
+     "importance": 0.35,
+     "item_id": 18,
+     "item_type": "event",
+     "other_user_id": null,
+     "other_username": null,
+     "recency": 0.9928057204912689,
+     "relevance": 0.0,
+     "round_id": 5,
+     "score": 0.3182014301228172,
+     "supporting_event_ids": [],
+     "target_post_id": null,
+     "target_user_id": null,
+     "target_username": null,
+     "text": "Embedded memory item about parks",
+     "text_humanized": "Embedded memory item about parks",
+     "thread_root_id": null
+    }
+   ],
+   "memory_brief": "[MEMORY SEARCH BRIEF]\n- (reflection, r4, s=0.55) target=@u1 thread_root_id=1: I tend to push climate arguments hard\n- (summary, r5, s=0.51): Summary of climate thread\n- (event, r2, s=0.38) target=@u2 target_post_id=3 actor=@Admin thread_root_id=3: downvote event | actor:@Admin | target=@u2 | thread_root_id:3 | target_post_id:3 | topics:elections, local\n- (summary, r6, s=0.36): Rewritten first item\n- (event, r5, s=0.32): Embedded memory item about parks",
+   "retrieval_meta": {
+    "candidate_count": 5,
+    "degraded_mode": true,
+    "embedding_degraded": true,
+    "embedding_status_summary": {
+     "failed": 0,
+     "pending": 4,
+     "query_embedding_available": false,
+     "ready": 1
+    },
+    "fallback_channel_used": "lexical",
+    "lexical_top_candidates": [
+     {
+      "item_id": 17,
+      "matched_terms": [
+       "climate"
+      ],
+      "query_variant": "climate targets",
+      "round_id": 5,
+      "score": 0.35355339059327373,
+      "text": "Summary of climate thread",
+      "thread_root_id": null
+     },
+     {
+      "item_id": 16,
+      "matched_terms": [
+       "climate"
+      ],
+      "query_variant": "climate targets",
+      "round_id": 4,
+      "score": 0.2672612419124244,
+      "text": "I tend to push climate arguments hard",
+      "thread_root_id": 1
+     },
+     {
+      "item_id": 18,
+      "matched_terms": [],
+      "query_variant": "",
+      "round_id": 5,
+      "score": 0.0,
+      "text": "Embedded memory item about parks",
+      "thread_root_id": null
+     },
+     {
+      "item_id": 4,
+      "matched_terms": [],
+      "query_variant": "",
+      "round_id": 2,
+      "score": 0.0,
+      "text": "downvote event | actor:1 | target_user_id:3 | thread_root_id:3 | target_post_id:3 | topics:elections, local",
+      "thread_root_id": 3
+     },
+     {
+      "item_id": 1,
+      "matched_terms": [],
+      "query_variant": "",
+      "round_id": 6,
+      "score": 0.0,
+      "text": "Rewritten first item",
+      "thread_root_id": null
+     }
+    ],
+    "no_ready_candidates": false,
+    "normalization_applied": false,
+    "query_variants": [
+     "climate targets"
+    ],
+    "returned_k": 5,
+    "scoring": {
+     "recency_half_life_rounds": 96.0,
+     "recency_lambda": 0.007220283130832763,
+     "w_imp": 0.2,
+     "w_rec": 0.25,
+     "w_rel": 0.55
+    }
+   },
+   "run_id": "golden-run-a",
+   "status": 200,
+   "user_map": {
+    "1": "Admin",
+    "2": "u1",
+    "3": "u2"
+   }
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 67,
+  "json": {
+   "agent_user_id": 2,
+   "include_evidence_tail": true,
+   "max_chars": 500,
+   "other_user_id": 1,
+   "query_text": "costs shared",
+   "run_id": "golden-run-a",
+   "thread_root_id": 1,
+   "time_window_rounds": 10,
+   "types": "event"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "memory search by other user and thread with window",
+  "path": "/memory/search",
+  "query": null,
+  "response": {
+   "items": [
+    {
+     "actor_post_id": 5,
+     "actor_user_id": 2,
+     "actor_username": "u1",
+     "importance": 0.8,
+     "item_id": 2,
+     "item_type": "event",
+     "other_user_id": 1,
+     "other_username": "Admin",
+     "recency": 0.9645424688172868,
+     "relevance": 0.29488391230979427,
+     "round_id": 1,
+     "score": 0.5633217689747085,
+     "supporting_event_ids": [
+      2
+     ],
+     "target_post_id": 1,
+     "target_user_id": 1,
+     "target_username": "Admin",
+     "text": "comment event | actor:2 | target_user_id:1 | thread_root_id:1 | target_post_id:1 | actor_post_id:5 | relation:disagree | tone:snarky | claim:Costs must be shared | topics:climate, costs",
+     "text_humanized": "comment event | actor:@u1 | target=@Admin | thread_root_id:1 | target_post_id:1 | actor_post_id:5 | relation:disagree | tone:snarky | claim:Costs must be shared | topics:climate, costs",
+     "thread_root_id": 1
+    }
+   ],
+   "memory_brief": "[MEMORY SEARCH BRIEF]\n- (event, r1, s=0.56) target=@Admin target_post_id=1 actor=@u1 actor_post_id=5 thread_root_id=1: comment event | actor:@u1 | target=@Admin | thread_root_id:1 | target_post_id:1 | actor_post_id:5 | relation:disagree | tone:snarky | claim:Costs must be shared | topics:climate, costs",
+   "retrieval_meta": {
+    "candidate_count": 1,
+    "degraded_mode": true,
+    "embedding_degraded": true,
+    "embedding_status_summary": {
+     "failed": 0,
+     "pending": 1,
+     "query_embedding_available": false,
+     "ready": 0
+    },
+    "fallback_channel_used": "lexical",
+    "lexical_top_candidates": [
+     {
+      "item_id": 2,
+      "matched_terms": [
+       "costs",
+       "shared"
+      ],
+      "query_variant": "costs shared",
+      "round_id": 1,
+      "score": 0.29488391230979427,
+      "text": "comment event | actor:2 | target_user_id:1 | thread_root_id:1 | target_post_id:1 | actor_post_id:5 | relation:disagree | tone:snarky | claim",
+      "thread_root_id": 1
+     }
+    ],
+    "no_ready_candidates": true,
+    "normalization_applied": false,
+    "query_variants": [
+     "costs shared"
+    ],
+    "returned_k": 1,
+    "scoring": {
+     "recency_half_life_rounds": 96.0,
+     "recency_lambda": 0.007220283130832763,
+     "w_imp": 0.2,
+     "w_rec": 0.25,
+     "w_rel": 0.55
+    }
+   },
+   "run_id": "golden-run-a",
+   "status": 200,
+   "user_map": {
+    "1": "Admin",
+    "2": "u1"
+   }
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 68,
+  "json": {
+   "agent_user_id": 1,
+   "query_text": "climate",
+   "recency_half_life_rounds": 10,
+   "run_id": "golden-run-a",
+   "topic_tags": [
+    "Climate"
+   ],
+   "types": [
+    "reflection",
+    "summary",
+    "bogus"
+   ]
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "memory search topic tags and types list",
+  "path": "/memory/search",
+  "query": null,
+  "response": {
+   "items": [
+    {
+     "actor_post_id": null,
+     "actor_user_id": null,
+     "actor_username": null,
+     "importance": 0.8,
+     "item_id": 16,
+     "item_type": "reflection",
+     "other_user_id": 2,
+     "other_username": "u1",
+     "recency": 0.8705505632961241,
+     "relevance": 0.3779644730092272,
+     "round_id": 4,
+     "score": 0.5855181009791061,
+     "supporting_event_ids": [
+      1,
+      2
+     ],
+     "target_post_id": null,
+     "target_user_id": 2,
+     "target_username": "u1",
+     "text": "I tend to push climate arguments hard",
+     "text_humanized": "I tend to push climate arguments hard",
+     "thread_root_id": 1
+    }
+   ],
+   "memory_brief": "[MEMORY SEARCH BRIEF]\n- (reflection, r4, s=0.59) target=@u1 thread_root_id=1: I tend to push climate arguments hard",
+   "retrieval_meta": {
+    "candidate_count": 1,
+    "degraded_mode": true,
+    "embedding_degraded": true,
+    "embedding_status_summary": {
+     "failed": 0,
+     "pending": 1,
+     "query_embedding_available": false,
+     "ready": 0
+    },
+    "fallback_channel_used": "lexical",
+    "lexical_top_candidates": [
+     {
+      "item_id": 16,
+      "matched_terms": [
+       "climate"
+      ],
+      "query_variant": "climate",
+      "round_id": 4,
+      "score": 0.3779644730092272,
+      "text": "I tend to push climate arguments hard",
+      "thread_root_id": 1
+     }
+    ],
+    "no_ready_candidates": true,
+    "normalization_applied": false,
+    "query_variants": [
+     "climate"
+    ],
+    "returned_k": 1,
+    "scoring": {
+     "recency_half_life_rounds": 10.0,
+     "recency_lambda": 0.06931471805599453,
+     "w_imp": 0.2,
+     "w_rec": 0.25,
+     "w_rel": 0.55
+    }
+   },
+   "run_id": "golden-run-a",
+   "status": 200,
+   "user_map": {
+    "1": "Admin",
+    "2": "u1"
+   }
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 69,
+  "json": {
+   "agent_user_id": 1,
+   "k": 1,
+   "query_text": "elections",
+   "run_id": "golden-run-a",
+   "topic_tags": "[\"elections\"]"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "memory search topic tags string json",
+  "path": "/memory/search",
+  "query": null,
+  "response": {
+   "items": [
+    {
+     "actor_post_id": null,
+     "actor_user_id": 1,
+     "actor_username": "Admin",
+     "importance": 0.7,
+     "item_id": 4,
+     "item_type": "event",
+     "other_user_id": 3,
+     "other_username": "u2",
+     "recency": 0.9715319411536059,
+     "relevance": 0.2672612419124244,
+     "round_id": 2,
+     "score": 0.529876668340235,
+     "supporting_event_ids": [
+      4
+     ],
+     "target_post_id": 3,
+     "target_user_id": 3,
+     "target_username": "u2",
+     "text": "downvote event | actor:1 | target_user_id:3 | thread_root_id:3 | target_post_id:3 | topics:elections, local",
+     "text_humanized": "downvote event | actor:@Admin | target=@u2 | thread_root_id:3 | target_post_id:3 | topics:elections, local",
+     "thread_root_id": 3
+    }
+   ],
+   "memory_brief": "[MEMORY SEARCH BRIEF]\n- (event, r2, s=0.53) target=@u2 target_post_id=3 actor=@Admin thread_root_id=3: downvote event | actor:@Admin | target=@u2 | thread_root_id:3 | target_post_id:3 | topics:elections, local",
+   "retrieval_meta": {
+    "candidate_count": 1,
+    "degraded_mode": true,
+    "embedding_degraded": true,
+    "embedding_status_summary": {
+     "failed": 0,
+     "pending": 1,
+     "query_embedding_available": false,
+     "ready": 0
+    },
+    "fallback_channel_used": "lexical",
+    "lexical_top_candidates": [
+     {
+      "item_id": 4,
+      "matched_terms": [
+       "elections"
+      ],
+      "query_variant": "elections",
+      "round_id": 2,
+      "score": 0.2672612419124244,
+      "text": "downvote event | actor:1 | target_user_id:3 | thread_root_id:3 | target_post_id:3 | topics:elections, local",
+      "thread_root_id": 3
+     }
+    ],
+    "no_ready_candidates": true,
+    "normalization_applied": false,
+    "query_variants": [
+     "elections"
+    ],
+    "returned_k": 1,
+    "scoring": {
+     "recency_half_life_rounds": 96.0,
+     "recency_lambda": 0.007220283130832763,
+     "w_imp": 0.2,
+     "w_rec": 0.25,
+     "w_rel": 0.55
+    }
+   },
+   "run_id": "golden-run-a",
+   "status": 200,
+   "user_map": {
+    "1": "Admin",
+    "3": "u2"
+   }
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 70,
+  "json": {
+   "agent_user_id": 4,
+   "query_text": "DnD night",
+   "run_id": "golden-run-a"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "memory search alias query dnd",
+  "path": "/memory/search",
+  "query": null,
+  "response": {
+   "items": [
+    {
+     "actor_post_id": null,
+     "actor_user_id": 4,
+     "actor_username": "u3",
+     "importance": 0.7,
+     "item_id": 15,
+     "item_type": "event",
+     "other_user_id": null,
+     "other_username": null,
+     "recency": 1.0,
+     "relevance": 0.0,
+     "round_id": 8,
+     "score": 0.39,
+     "supporting_event_ids": [
+      15
+     ],
+     "target_post_id": null,
+     "target_user_id": null,
+     "target_username": null,
+     "text": "comment event | actor:4",
+     "text_humanized": "comment event | actor:@u3",
+     "thread_root_id": null
+    },
+    {
+     "actor_post_id": null,
+     "actor_user_id": 4,
+     "actor_username": "u3",
+     "importance": 0.7,
+     "item_id": 14,
+     "item_type": "event",
+     "other_user_id": null,
+     "other_username": null,
+     "recency": 1.0,
+     "relevance": 0.0,
+     "round_id": 8,
+     "score": 0.39,
+     "supporting_event_ids": [
+      14
+     ],
+     "target_post_id": null,
+     "target_user_id": null,
+     "target_username": null,
+     "text": "post event | actor:4",
+     "text_humanized": "post event | actor:@u3",
+     "thread_root_id": null
+    },
+    {
+     "actor_post_id": null,
+     "actor_user_id": 4,
+     "actor_username": "u3",
+     "importance": 0.7,
+     "item_id": 6,
+     "item_type": "event",
+     "other_user_id": null,
+     "other_username": null,
+     "recency": 0.9645424688172868,
+     "relevance": 0.0,
+     "round_id": 3,
+     "score": 0.38113561720432165,
+     "supporting_event_ids": [
+      6
+     ],
+     "target_post_id": null,
+     "target_user_id": null,
+     "target_username": null,
+     "text": "post event | actor:4",
+     "text_humanized": "post event | actor:@u3",
+     "thread_root_id": null
+    }
+   ],
+   "memory_brief": "[MEMORY SEARCH BRIEF]\n- (event, r8, s=0.39) actor=@u3: comment event | actor:@u3\n- (event, r8, s=0.39) actor=@u3: post event | actor:@u3\n- (event, r3, s=0.38) actor=@u3: post event | actor:@u3",
+   "retrieval_meta": {
+    "candidate_count": 3,
+    "degraded_mode": true,
+    "embedding_degraded": true,
+    "embedding_status_summary": {
+     "failed": 0,
+     "pending": 3,
+     "query_embedding_available": false,
+     "ready": 0
+    },
+    "fallback_channel_used": "lexical",
+    "lexical_top_candidates": [
+     {
+      "item_id": 15,
+      "matched_terms": [],
+      "query_variant": "",
+      "round_id": 8,
+      "score": 0.0,
+      "text": "comment event | actor:4",
+      "thread_root_id": null
+     },
+     {
+      "item_id": 14,
+      "matched_terms": [],
+      "query_variant": "",
+      "round_id": 8,
+      "score": 0.0,
+      "text": "post event | actor:4",
+      "thread_root_id": null
+     },
+     {
+      "item_id": 6,
+      "matched_terms": [],
+      "query_variant": "",
+      "round_id": 3,
+      "score": 0.0,
+      "text": "post event | actor:4",
+      "thread_root_id": null
+     }
+    ],
+    "no_ready_candidates": true,
+    "normalization_applied": false,
+    "query_variants": [
+     "DnD night",
+     "d and d",
+     "d and d night",
+     "d&d",
+     "d&d night",
+     "dungeons and dragons",
+     "dungeons and dragons night"
+    ],
+    "returned_k": 3,
+    "scoring": {
+     "recency_half_life_rounds": 96.0,
+     "recency_lambda": 0.007220283130832763,
+     "w_imp": 0.2,
+     "w_rec": 0.25,
+     "w_rel": 0.55
+    }
+   },
+   "run_id": "golden-run-a",
+   "status": 200,
+   "user_map": {
+    "4": "u3"
+   }
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 71,
+  "json": {
+   "agent_user_id": 5,
+   "other_user_id": 99,
+   "query_text": "anything",
+   "run_id": "golden-run-a"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "memory search no candidates",
+  "path": "/memory/search",
+  "query": null,
+  "response": {
+   "items": [],
+   "memory_brief": "[MEMORY SEARCH BRIEF]",
+   "retrieval_meta": {
+    "candidate_count": 0,
+    "degraded_mode": true,
+    "embedding_degraded": true,
+    "embedding_status_summary": {
+     "failed": 0,
+     "pending": 0,
+     "query_embedding_available": false,
+     "ready": 0
+    },
+    "fallback_channel_used": "none",
+    "lexical_top_candidates": [],
+    "no_ready_candidates": true,
+    "normalization_applied": false,
+    "query_variants": [
+     "anything"
+    ],
+    "returned_k": 0,
+    "scoring": {
+     "recency_half_life_rounds": 96.0,
+     "recency_lambda": 0.007220283130832763,
+     "w_imp": 0.2,
+     "w_rec": 0.25,
+     "w_rel": 0.55
+    }
+   },
+   "run_id": "golden-run-a",
+   "status": 200,
+   "user_map": {
+    "5": "u4"
+   }
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 72,
+  "json": {
+   "agent_user_id": 1,
+   "query_text": "anything",
+   "run_id": "no-such-run"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "memory search unknown run",
+  "path": "/memory/search",
+  "query": null,
+  "response": {
+   "items": [],
+   "memory_brief": "[MEMORY SEARCH BRIEF]",
+   "retrieval_meta": {
+    "candidate_count": 0,
+    "degraded_mode": true,
+    "embedding_degraded": true,
+    "embedding_status_summary": {
+     "failed": 0,
+     "pending": 0,
+     "query_embedding_available": false,
+     "ready": 0
+    },
+    "fallback_channel_used": "none",
+    "lexical_top_candidates": [],
+    "no_ready_candidates": true,
+    "normalization_applied": false,
+    "query_variants": [
+     "anything"
+    ],
+    "returned_k": 0,
+    "scoring": {
+     "recency_half_life_rounds": 96.0,
+     "recency_lambda": 0.007220283130832763,
+     "w_imp": 0.2,
+     "w_rec": 0.25,
+     "w_rel": 0.55
+    }
+   },
+   "run_id": "no-such-run",
+   "status": 200,
+   "user_map": {
+    "1": "Admin"
+   }
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 73,
+  "json": {
+   "agent_user_id": 6,
+   "k": 9999,
+   "max_chars": 99999,
+   "query_text": "comment climate",
+   "recency_half_life_rounds": -3,
+   "run_id": "golden-run-a",
+   "time_window_rounds": 0,
+   "types": []
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "memory search k and max_chars clamped",
+  "path": "/memory/search",
+  "query": null,
+  "response": {
+   "items": [
+    {
+     "actor_post_id": null,
+     "actor_user_id": 6,
+     "actor_username": "u5",
+     "importance": 0.9,
+     "item_id": 11,
+     "item_type": "event",
+     "other_user_id": 1,
+     "other_username": "Admin",
+     "recency": 1.0,
+     "relevance": 0.5773502691896258,
+     "round_id": 7,
+     "score": 0.7475426480542943,
+     "supporting_event_ids": [
+      11
+     ],
+     "target_post_id": null,
+     "target_user_id": 1,
+     "target_username": "Admin",
+     "text": "u6 comment number 4 on climate",
+     "text_humanized": "u6 comment number 4 on climate",
+     "thread_root_id": 1
+    },
+    {
+     "actor_post_id": null,
+     "actor_user_id": 6,
+     "actor_username": "u5",
+     "importance": 0.9,
+     "item_id": 10,
+     "item_type": "event",
+     "other_user_id": 1,
+     "other_username": "Admin",
+     "recency": 0.9928057204912689,
+     "relevance": 0.5773502691896258,
+     "round_id": 6,
+     "score": 0.7457440781771115,
+     "supporting_event_ids": [
+      10
+     ],
+     "target_post_id": null,
+     "target_user_id": 1,
+     "target_username": "Admin",
+     "text": "u6 comment number 3 on climate",
+     "text_humanized": "u6 comment number 3 on climate",
+     "thread_root_id": 1
+    },
+    {
+     "actor_post_id": null,
+     "actor_user_id": 6,
+     "actor_username": "u5",
+     "importance": 0.5399999999999999,
+     "item_id": 9,
+     "item_type": "event",
+     "other_user_id": 1,
+     "other_username": "Admin",
+     "recency": 0.9856631986401876,
+     "relevance": 0.5773502691896258,
+     "round_id": 5,
+     "score": 0.6719584477143411,
+     "supporting_event_ids": [
+      9
+     ],
+     "target_post_id": null,
+     "target_user_id": 1,
+     "target_username": "Admin",
+     "text": "u6 comment number 2 on climate",
+     "text_humanized": "u6 comment number 2 on climate",
+     "thread_root_id": 1
+    },
+    {
+     "actor_post_id": null,
+     "actor_user_id": 6,
+     "actor_username": "u5",
+     "importance": 0.5399999999999999,
+     "item_id": 8,
+     "item_type": "event",
+     "other_user_id": 1,
+     "other_username": "Admin",
+     "recency": 0.9785720620877001,
+     "relevance": 0.5773502691896258,
+     "round_id": 4,
+     "score": 0.6701856635762192,
+     "supporting_event_ids": [
+      8
+     ],
+     "target_post_id": null,
+     "target_user_id": 1,
+     "target_username": "Admin",
+     "text": "u6 comment number 1 on climate",
+     "text_humanized": "u6 comment number 1 on climate",
+     "thread_root_id": 1
+    }
+   ],
+   "memory_brief": "[MEMORY SEARCH BRIEF]\n- (event, r7, s=0.75) target=@Admin actor=@u5 thread_root_id=1: u6 comment number 4 on climate\n- (event, r6, s=0.75) target=@Admin actor=@u5 thread_root_id=1: u6 comment number 3 on climate\n- (event, r5, s=0.67) target=@Admin actor=@u5 thread_root_id=1: u6 comment number 2 on climate\n- (event, r4, s=0.67) target=@Admin actor=@u5 thread_root_id=1: u6 comment number 1 on climate",
+   "retrieval_meta": {
+    "candidate_count": 4,
+    "degraded_mode": true,
+    "embedding_degraded": true,
+    "embedding_status_summary": {
+     "failed": 0,
+     "pending": 4,
+     "query_embedding_available": false,
+     "ready": 0
+    },
+    "fallback_channel_used": "lexical",
+    "lexical_top_candidates": [
+     {
+      "item_id": 11,
+      "matched_terms": [
+       "climate",
+       "comment"
+      ],
+      "query_variant": "comment climate",
+      "round_id": 7,
+      "score": 0.5773502691896258,
+      "text": "u6 comment number 4 on climate",
+      "thread_root_id": 1
+     },
+     {
+      "item_id": 10,
+      "matched_terms": [
+       "climate",
+       "comment"
+      ],
+      "query_variant": "comment climate",
+      "round_id": 6,
+      "score": 0.5773502691896258,
+      "text": "u6 comment number 3 on climate",
+      "thread_root_id": 1
+     },
+     {
+      "item_id": 9,
+      "matched_terms": [
+       "climate",
+       "comment"
+      ],
+      "query_variant": "comment climate",
+      "round_id": 5,
+      "score": 0.5773502691896258,
+      "text": "u6 comment number 2 on climate",
+      "thread_root_id": 1
+     },
+     {
+      "item_id": 8,
+      "matched_terms": [
+       "climate",
+       "comment"
+      ],
+      "query_variant": "comment climate",
+      "round_id": 4,
+      "score": 0.5773502691896258,
+      "text": "u6 comment number 1 on climate",
+      "thread_root_id": 1
+     }
+    ],
+    "no_ready_candidates": true,
+    "normalization_applied": false,
+    "query_variants": [
+     "comment climate"
+    ],
+    "returned_k": 4,
+    "scoring": {
+     "recency_half_life_rounds": 96.0,
+     "recency_lambda": 0.007220283130832763,
+     "w_imp": 0.2,
+     "w_rec": 0.25,
+     "w_rel": 0.55
+    }
+   },
+   "run_id": "golden-run-a",
+   "status": 200,
+   "user_map": {
+    "1": "Admin",
+    "6": "u5"
+   }
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 74,
+  "json": {
+   "agent_user_id": 6,
+   "k": -1,
+   "max_chars": -1,
+   "query_text": "comment",
+   "run_id": "golden-run-a"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "memory search k negative max_chars negative",
+  "path": "/memory/search",
+  "query": null,
+  "response": {
+   "items": [
+    {
+     "actor_post_id": null,
+     "actor_user_id": 6,
+     "actor_username": "u5",
+     "importance": 0.9,
+     "item_id": 11,
+     "item_type": "event",
+     "other_user_id": 1,
+     "other_username": "Admin",
+     "recency": 1.0,
+     "relevance": 0.4082482904638631,
+     "round_id": 7,
+     "score": 0.6545365597551247,
+     "supporting_event_ids": [
+      11
+     ],
+     "target_post_id": null,
+     "target_user_id": 1,
+     "target_username": "Admin",
+     "text": "u6 comment number 4 on climate",
+     "text_humanized": "u6 comment number 4 on climate",
+     "thread_root_id": 1
+    },
+    {
+     "actor_post_id": null,
+     "actor_user_id": 6,
+     "actor_username": "u5",
+     "importance": 0.9,
+     "item_id": 10,
+     "item_type": "event",
+     "other_user_id": 1,
+     "other_username": "Admin",
+     "recency": 0.9928057204912689,
+     "relevance": 0.4082482904638631,
+     "round_id": 6,
+     "score": 0.652737989877942,
+     "supporting_event_ids": [
+      10
+     ],
+     "target_post_id": null,
+     "target_user_id": 1,
+     "target_username": "Admin",
+     "text": "u6 comment number 3 on climate",
+     "text_humanized": "u6 comment number 3 on climate",
+     "thread_root_id": 1
+    },
+    {
+     "actor_post_id": null,
+     "actor_user_id": 6,
+     "actor_username": "u5",
+     "importance": 0.5399999999999999,
+     "item_id": 9,
+     "item_type": "event",
+     "other_user_id": 1,
+     "other_username": "Admin",
+     "recency": 0.9856631986401876,
+     "relevance": 0.4082482904638631,
+     "round_id": 5,
+     "score": 0.5789523594151715,
+     "supporting_event_ids": [
+      9
+     ],
+     "target_post_id": null,
+     "target_user_id": 1,
+     "target_username": "Admin",
+     "text": "u6 comment number 2 on climate",
+     "text_humanized": "u6 comment number 2 on climate",
+     "thread_root_id": 1
+    },
+    {
+     "actor_post_id": null,
+     "actor_user_id": 6,
+     "actor_username": "u5",
+     "importance": 0.5399999999999999,
+     "item_id": 8,
+     "item_type": "event",
+     "other_user_id": 1,
+     "other_username": "Admin",
+     "recency": 0.9785720620877001,
+     "relevance": 0.4082482904638631,
+     "round_id": 4,
+     "score": 0.5771795752770497,
+     "supporting_event_ids": [
+      8
+     ],
+     "target_post_id": null,
+     "target_user_id": 1,
+     "target_username": "Admin",
+     "text": "u6 comment number 1 on climate",
+     "text_humanized": "u6 comment number 1 on climate",
+     "thread_root_id": 1
+    }
+   ],
+   "memory_brief": "[MEMORY SEARCH BRIEF]\n- (event, r7, s=0.65) target=@Admin actor=@u5 thread_root_id=1: u6 comment number 4 on climate\n- (event, r6, s=0.65) target=@Admin actor=@u5 thread_root_id=1: u6 comment number 3 on climate\n- (event, r5, s=0.58) target=@Admin actor=@u5 thread_root_id=1: u6 comment number 2 on climate\n- (event, r4, s=0.58) target=@Admin actor=@u5 thread_root_id=1: u6 comment number 1 on climate",
+   "retrieval_meta": {
+    "candidate_count": 4,
+    "degraded_mode": true,
+    "embedding_degraded": true,
+    "embedding_status_summary": {
+     "failed": 0,
+     "pending": 4,
+     "query_embedding_available": false,
+     "ready": 0
+    },
+    "fallback_channel_used": "lexical",
+    "lexical_top_candidates": [
+     {
+      "item_id": 11,
+      "matched_terms": [
+       "comment"
+      ],
+      "query_variant": "comment",
+      "round_id": 7,
+      "score": 0.4082482904638631,
+      "text": "u6 comment number 4 on climate",
+      "thread_root_id": 1
+     },
+     {
+      "item_id": 10,
+      "matched_terms": [
+       "comment"
+      ],
+      "query_variant": "comment",
+      "round_id": 6,
+      "score": 0.4082482904638631,
+      "text": "u6 comment number 3 on climate",
+      "thread_root_id": 1
+     },
+     {
+      "item_id": 9,
+      "matched_terms": [
+       "comment"
+      ],
+      "query_variant": "comment",
+      "round_id": 5,
+      "score": 0.4082482904638631,
+      "text": "u6 comment number 2 on climate",
+      "thread_root_id": 1
+     },
+     {
+      "item_id": 8,
+      "matched_terms": [
+       "comment"
+      ],
+      "query_variant": "comment",
+      "round_id": 4,
+      "score": 0.4082482904638631,
+      "text": "u6 comment number 1 on climate",
+      "thread_root_id": 1
+     }
+    ],
+    "no_ready_candidates": true,
+    "normalization_applied": false,
+    "query_variants": [
+     "comment"
+    ],
+    "returned_k": 4,
+    "scoring": {
+     "recency_half_life_rounds": 96.0,
+     "recency_lambda": 0.007220283130832763,
+     "w_imp": 0.2,
+     "w_rec": 0.25,
+     "w_rel": 0.55
+    }
+   },
+   "run_id": "golden-run-a",
+   "status": 200,
+   "user_map": {
+    "1": "Admin",
+    "6": "u5"
+   }
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 75,
+  "json": {
+   "agent_user_id": 1,
+   "run_id": "golden-run-a"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "memory search missing query_text",
+  "path": "/memory/search",
+  "query": null,
+  "response": {
+   "error": "query_text required",
+   "status": 400
+  },
+  "status": 400
+ },
+ {
+  "group": "s30_misc",
+  "index": 76,
+  "json": {
+   "agent_user_id": 1,
+   "query_text": "  ",
+   "run_id": "golden-run-a"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "memory search blank query_text",
+  "path": "/memory/search",
+  "query": null,
+  "response": {
+   "error": "query_text required",
+   "status": 400
+  },
+  "status": 400
+ },
+ {
+  "group": "s30_misc",
+  "index": 77,
+  "json": {
+   "query_text": "x",
+   "run_id": "golden-run-a"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "memory search missing agent",
+  "path": "/memory/search",
+  "query": null,
+  "response": {
+   "error": "agent_user_id required",
+   "status": 400
+  },
+  "status": 400
+ },
+ {
+  "group": "s30_misc",
+  "index": 78,
+  "json": {
+   "agent_user_id": 1,
+   "query_text": "x"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "memory search missing run_id",
+  "path": "/memory/search",
+  "query": null,
+  "response": {
+   "error": "run_id required",
+   "status": 400
+  },
+  "status": 400
+ },
+ {
+  "group": "s30_misc",
+  "index": 79,
+  "json": {
+   "agent_user_id": 2,
+   "run_id": "golden-run-a",
+   "thread_root_id": 1
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "memory get_context thread card and digest",
+  "path": "/memory/get_context",
+  "query": null,
+  "response": {
+   "community_digest": {
+    "digest_text": "Digest r2",
+    "memes": "[\"park\"]",
+    "norms": "[\"civil\"]",
+    "polarizing_issues": "[\"climate\"]",
+    "round_id": 2,
+    "top_topics": "[\"climate\", \"elections\"]"
+   },
+   "other_username": null,
+   "recent_pair_events": [],
+   "run_id": "golden-run-a",
+   "social_card": null,
+   "status": 200,
+   "thread_card": {
+    "entry_points": null,
+    "gist_text": "Updated gist",
+    "last_seen_round_id": 3,
+    "my_role": "commenter",
+    "participants_top": "u1,u2"
+   },
+   "user_map": {
+    "2": "u1"
+   }
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 80,
+  "json": {
+   "agent_user_id": 4,
+   "run_id": "golden-run-a"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "memory get_context digest only",
+  "path": "/memory/get_context",
+  "query": null,
+  "response": {
+   "community_digest": {
+    "digest_text": "Digest r2",
+    "memes": "[\"park\"]",
+    "norms": "[\"civil\"]",
+    "polarizing_issues": "[\"climate\"]",
+    "round_id": 2,
+    "top_topics": "[\"climate\", \"elections\"]"
+   },
+   "other_username": null,
+   "recent_pair_events": [],
+   "run_id": "golden-run-a",
+   "social_card": null,
+   "status": 200,
+   "thread_card": null,
+   "user_map": {
+    "4": "u3"
+   }
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 81,
+  "json": {
+   "agent_user_id": 1,
+   "run_id": "no-such-run",
+   "thread_root_id": 999
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "memory get_context unknown thread and run without digest",
+  "path": "/memory/get_context",
+  "query": null,
+  "response": {
+   "community_digest": null,
+   "other_username": null,
+   "recent_pair_events": [],
+   "run_id": "no-such-run",
+   "social_card": null,
+   "status": 200,
+   "thread_card": null,
+   "user_map": {
+    "1": "Admin"
+   }
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 82,
+  "json": {
+   "agent_user_id": 2,
+   "other_user_id": 1,
+   "pair_limit": 5,
+   "run_id": "golden-run-a",
+   "thread_root_id": 1
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "memory get_context BUG other_user_id gives 500",
+  "path": "/memory/get_context",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s30_misc",
+  "index": 83,
+  "json": {
+   "agent_user_id": 6,
+   "other_user_id": 1,
+   "pair_limit": 500,
+   "run_id": "golden-run-a"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "memory get_context BUG pair_limit clamped 500",
+  "path": "/memory/get_context",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s30_misc",
+  "index": 84,
+  "json": {
+   "agent_user_id": 1,
+   "other_user_id": 2,
+   "run_id": "no-such-run"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "memory get_context BUG unknown run with other 500",
+  "path": "/memory/get_context",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s30_misc",
+  "index": 85,
+  "json": {
+   "run_id": "golden-run-a"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "memory get_context missing agent",
+  "path": "/memory/get_context",
+  "query": null,
+  "response": {
+   "error": "agent_user_id required",
+   "status": 400
+  },
+  "status": 400
+ },
+ {
+  "group": "s30_misc",
+  "index": 86,
+  "json": {
+   "agent_user_id": 1
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "memory get_context missing run_id",
+  "path": "/memory/get_context",
+  "query": null,
+  "response": {
+   "error": "run_id required",
+   "status": 400
+  },
+  "status": 400
+ },
+ {
+  "group": "s30_misc",
+  "index": 87,
+  "json": {
+   "run_id": "golden-run-a"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "memory events_recent default",
+  "path": "/memory/events_recent",
+  "query": null,
+  "response": {
+   "events": [
+    {
+     "actor_user_id": 1,
+     "event_text": "u1 posted about climate targets",
+     "event_type": "post",
+     "importance": 0.4,
+     "relation_label": "neutral",
+     "round_id": 1,
+     "salient_claim": "Bold targets needed",
+     "target_post_id": 1,
+     "target_user_id": null,
+     "thread_root_id": 1,
+     "tone_label": "hopeful"
+    },
+    {
+     "actor_user_id": 2,
+     "event_text": "comment event | actor:2 | target_user_id:1 | thread_root_id:1 | target_post_id:1 | actor_post_id:5 | relation:disagree | tone:snarky | claim:Costs must be shared | topics:climate, costs",
+     "event_type": "comment",
+     "importance": 0.8,
+     "relation_label": "disagree",
+     "round_id": 1,
+     "salient_claim": "Costs must be shared",
+     "target_post_id": 1,
+     "target_user_id": 1,
+     "thread_root_id": 1,
+     "tone_label": "snarky"
+    },
+    {
+     "actor_user_id": 3,
+     "event_text": "upvote event | actor:3 | target_user_id:1 | thread_root_id:1 | target_post_id:1 | topics:climate",
+     "event_type": "upvote",
+     "importance": 0.30000000000000004,
+     "relation_label": null,
+     "round_id": 2,
+     "salient_claim": null,
+     "target_post_id": 1,
+     "target_user_id": 1,
+     "thread_root_id": 1,
+     "tone_label": null
+    },
+    {
+     "actor_user_id": 1,
+     "event_text": "downvote event | actor:1 | target_user_id:3 | thread_root_id:3 | target_post_id:3 | topics:elections, local",
+     "event_type": "downvote",
+     "importance": 0.35,
+     "relation_label": null,
+     "round_id": 2,
+     "salient_claim": null,
+     "target_post_id": 3,
+     "target_user_id": 3,
+     "thread_root_id": 3,
+     "tone_label": null
+    },
+    {
+     "actor_user_id": 2,
+     "event_text": "comment event | actor:2 | target_user_id:3 | relation:helpful | claim:Enforcement matters | topics:climate",
+     "event_type": "comment",
+     "importance": 0.75,
+     "relation_label": "helpful",
+     "round_id": 2,
+     "salient_claim": "Enforcement matters",
+     "target_post_id": null,
+     "target_user_id": 3,
+     "thread_root_id": null,
+     "tone_label": null
+    },
+    {
+     "actor_user_id": 4,
+     "event_text": "post event | actor:4",
+     "event_type": "post",
+     "importance": 0.35,
+     "relation_label": null,
+     "round_id": 3,
+     "salient_claim": null,
+     "target_post_id": null,
+     "target_user_id": null,
+     "thread_root_id": null,
+     "tone_label": null
+    },
+    {
+     "actor_user_id": 5,
+     "event_text": "importance clamps to 1",
+     "event_type": "post",
+     "importance": 1.0,
+     "relation_label": null,
+     "round_id": 3,
+     "salient_claim": null,
+     "target_post_id": null,
+     "target_user_id": null,
+     "thread_root_id": null,
+     "tone_label": null
+    },
+    {
+     "actor_user_id": 6,
+     "event_text": "u6 comment number 1 on climate",
+     "event_type": "comment",
+     "importance": 0.9,
+     "relation_label": null,
+     "round_id": 4,
+     "salient_claim": null,
+     "target_post_id": null,
+     "target_user_id": 1,
+     "thread_root_id": 1,
+     "tone_label": null
+    },
+    {
+     "actor_user_id": 6,
+     "event_text": "u6 comment number 2 on climate",
+     "event_type": "comment",
+     "importance": 0.9,
+     "relation_label": null,
+     "round_id": 5,
+     "salient_claim": null,
+     "target_post_id": null,
+     "target_user_id": 1,
+     "thread_root_id": 1,
+     "tone_label": null
+    },
+    {
+     "actor_user_id": 6,
+     "event_text": "u6 comment number 3 on climate",
+     "event_type": "comment",
+     "importance": 0.9,
+     "relation_label": null,
+     "round_id": 6,
+     "salient_claim": null,
+     "target_post_id": null,
+     "target_user_id": 1,
+     "thread_root_id": 1,
+     "tone_label": null
+    },
+    {
+     "actor_user_id": 6,
+     "event_text": "u6 comment number 4 on climate",
+     "event_type": "comment",
+     "importance": 0.9,
+     "relation_label": null,
+     "round_id": 7,
+     "salient_claim": null,
+     "target_post_id": null,
+     "target_user_id": 1,
+     "thread_root_id": 1,
+     "tone_label": null
+    },
+    {
+     "actor_user_id": 4,
+     "event_text": "post event | actor:4",
+     "event_type": "post",
+     "importance": 0.35,
+     "relation_label": null,
+     "round_id": 8,
+     "salient_claim": null,
+     "target_post_id": null,
+     "target_user_id": null,
+     "thread_root_id": null,
+     "tone_label": null
+    },
+    {
+     "actor_user_id": 4,
+     "event_text": "comment event | actor:4",
+     "event_type": "comment",
+     "importance": 0.45,
+     "relation_label": null,
+     "round_id": 8,
+     "salient_claim": null,
+     "target_post_id": null,
+     "target_user_id": null,
+     "thread_root_id": null,
+     "tone_label": null
+    }
+   ],
+   "run_id": "golden-run-a",
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 88,
+  "json": {
+   "limit": 3,
+   "run_id": "golden-run-a"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "memory events_recent limited",
+  "path": "/memory/events_recent",
+  "query": null,
+  "response": {
+   "events": [
+    {
+     "actor_user_id": 6,
+     "event_text": "u6 comment number 4 on climate",
+     "event_type": "comment",
+     "importance": 0.9,
+     "relation_label": null,
+     "round_id": 7,
+     "salient_claim": null,
+     "target_post_id": null,
+     "target_user_id": 1,
+     "thread_root_id": 1,
+     "tone_label": null
+    },
+    {
+     "actor_user_id": 4,
+     "event_text": "post event | actor:4",
+     "event_type": "post",
+     "importance": 0.35,
+     "relation_label": null,
+     "round_id": 8,
+     "salient_claim": null,
+     "target_post_id": null,
+     "target_user_id": null,
+     "thread_root_id": null,
+     "tone_label": null
+    },
+    {
+     "actor_user_id": 4,
+     "event_text": "comment event | actor:4",
+     "event_type": "comment",
+     "importance": 0.45,
+     "relation_label": null,
+     "round_id": 8,
+     "salient_claim": null,
+     "target_post_id": null,
+     "target_user_id": null,
+     "thread_root_id": null,
+     "tone_label": null
+    }
+   ],
+   "run_id": "golden-run-a",
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 89,
+  "json": {
+   "limit": 0,
+   "run_id": "golden-run-a"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "memory events_recent limit zero defaults",
+  "path": "/memory/events_recent",
+  "query": null,
+  "response": {
+   "events": [
+    {
+     "actor_user_id": 1,
+     "event_text": "u1 posted about climate targets",
+     "event_type": "post",
+     "importance": 0.4,
+     "relation_label": "neutral",
+     "round_id": 1,
+     "salient_claim": "Bold targets needed",
+     "target_post_id": 1,
+     "target_user_id": null,
+     "thread_root_id": 1,
+     "tone_label": "hopeful"
+    },
+    {
+     "actor_user_id": 2,
+     "event_text": "comment event | actor:2 | target_user_id:1 | thread_root_id:1 | target_post_id:1 | actor_post_id:5 | relation:disagree | tone:snarky | claim:Costs must be shared | topics:climate, costs",
+     "event_type": "comment",
+     "importance": 0.8,
+     "relation_label": "disagree",
+     "round_id": 1,
+     "salient_claim": "Costs must be shared",
+     "target_post_id": 1,
+     "target_user_id": 1,
+     "thread_root_id": 1,
+     "tone_label": "snarky"
+    },
+    {
+     "actor_user_id": 3,
+     "event_text": "upvote event | actor:3 | target_user_id:1 | thread_root_id:1 | target_post_id:1 | topics:climate",
+     "event_type": "upvote",
+     "importance": 0.30000000000000004,
+     "relation_label": null,
+     "round_id": 2,
+     "salient_claim": null,
+     "target_post_id": 1,
+     "target_user_id": 1,
+     "thread_root_id": 1,
+     "tone_label": null
+    },
+    {
+     "actor_user_id": 1,
+     "event_text": "downvote event | actor:1 | target_user_id:3 | thread_root_id:3 | target_post_id:3 | topics:elections, local",
+     "event_type": "downvote",
+     "importance": 0.35,
+     "relation_label": null,
+     "round_id": 2,
+     "salient_claim": null,
+     "target_post_id": 3,
+     "target_user_id": 3,
+     "thread_root_id": 3,
+     "tone_label": null
+    },
+    {
+     "actor_user_id": 2,
+     "event_text": "comment event | actor:2 | target_user_id:3 | relation:helpful | claim:Enforcement matters | topics:climate",
+     "event_type": "comment",
+     "importance": 0.75,
+     "relation_label": "helpful",
+     "round_id": 2,
+     "salient_claim": "Enforcement matters",
+     "target_post_id": null,
+     "target_user_id": 3,
+     "thread_root_id": null,
+     "tone_label": null
+    },
+    {
+     "actor_user_id": 4,
+     "event_text": "post event | actor:4",
+     "event_type": "post",
+     "importance": 0.35,
+     "relation_label": null,
+     "round_id": 3,
+     "salient_claim": null,
+     "target_post_id": null,
+     "target_user_id": null,
+     "thread_root_id": null,
+     "tone_label": null
+    },
+    {
+     "actor_user_id": 5,
+     "event_text": "importance clamps to 1",
+     "event_type": "post",
+     "importance": 1.0,
+     "relation_label": null,
+     "round_id": 3,
+     "salient_claim": null,
+     "target_post_id": null,
+     "target_user_id": null,
+     "thread_root_id": null,
+     "tone_label": null
+    },
+    {
+     "actor_user_id": 6,
+     "event_text": "u6 comment number 1 on climate",
+     "event_type": "comment",
+     "importance": 0.9,
+     "relation_label": null,
+     "round_id": 4,
+     "salient_claim": null,
+     "target_post_id": null,
+     "target_user_id": 1,
+     "thread_root_id": 1,
+     "tone_label": null
+    },
+    {
+     "actor_user_id": 6,
+     "event_text": "u6 comment number 2 on climate",
+     "event_type": "comment",
+     "importance": 0.9,
+     "relation_label": null,
+     "round_id": 5,
+     "salient_claim": null,
+     "target_post_id": null,
+     "target_user_id": 1,
+     "thread_root_id": 1,
+     "tone_label": null
+    },
+    {
+     "actor_user_id": 6,
+     "event_text": "u6 comment number 3 on climate",
+     "event_type": "comment",
+     "importance": 0.9,
+     "relation_label": null,
+     "round_id": 6,
+     "salient_claim": null,
+     "target_post_id": null,
+     "target_user_id": 1,
+     "thread_root_id": 1,
+     "tone_label": null
+    },
+    {
+     "actor_user_id": 6,
+     "event_text": "u6 comment number 4 on climate",
+     "event_type": "comment",
+     "importance": 0.9,
+     "relation_label": null,
+     "round_id": 7,
+     "salient_claim": null,
+     "target_post_id": null,
+     "target_user_id": 1,
+     "thread_root_id": 1,
+     "tone_label": null
+    },
+    {
+     "actor_user_id": 4,
+     "event_text": "post event | actor:4",
+     "event_type": "post",
+     "importance": 0.35,
+     "relation_label": null,
+     "round_id": 8,
+     "salient_claim": null,
+     "target_post_id": null,
+     "target_user_id": null,
+     "thread_root_id": null,
+     "tone_label": null
+    },
+    {
+     "actor_user_id": 4,
+     "event_text": "comment event | actor:4",
+     "event_type": "comment",
+     "importance": 0.45,
+     "relation_label": null,
+     "round_id": 8,
+     "salient_claim": null,
+     "target_post_id": null,
+     "target_user_id": null,
+     "thread_root_id": null,
+     "tone_label": null
+    }
+   ],
+   "run_id": "golden-run-a",
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 90,
+  "json": {
+   "limit": "x",
+   "run_id": "golden-run-a"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "memory events_recent limit invalid",
+  "path": "/memory/events_recent",
+  "query": null,
+  "response": {
+   "events": [
+    {
+     "actor_user_id": 1,
+     "event_text": "u1 posted about climate targets",
+     "event_type": "post",
+     "importance": 0.4,
+     "relation_label": "neutral",
+     "round_id": 1,
+     "salient_claim": "Bold targets needed",
+     "target_post_id": 1,
+     "target_user_id": null,
+     "thread_root_id": 1,
+     "tone_label": "hopeful"
+    },
+    {
+     "actor_user_id": 2,
+     "event_text": "comment event | actor:2 | target_user_id:1 | thread_root_id:1 | target_post_id:1 | actor_post_id:5 | relation:disagree | tone:snarky | claim:Costs must be shared | topics:climate, costs",
+     "event_type": "comment",
+     "importance": 0.8,
+     "relation_label": "disagree",
+     "round_id": 1,
+     "salient_claim": "Costs must be shared",
+     "target_post_id": 1,
+     "target_user_id": 1,
+     "thread_root_id": 1,
+     "tone_label": "snarky"
+    },
+    {
+     "actor_user_id": 3,
+     "event_text": "upvote event | actor:3 | target_user_id:1 | thread_root_id:1 | target_post_id:1 | topics:climate",
+     "event_type": "upvote",
+     "importance": 0.30000000000000004,
+     "relation_label": null,
+     "round_id": 2,
+     "salient_claim": null,
+     "target_post_id": 1,
+     "target_user_id": 1,
+     "thread_root_id": 1,
+     "tone_label": null
+    },
+    {
+     "actor_user_id": 1,
+     "event_text": "downvote event | actor:1 | target_user_id:3 | thread_root_id:3 | target_post_id:3 | topics:elections, local",
+     "event_type": "downvote",
+     "importance": 0.35,
+     "relation_label": null,
+     "round_id": 2,
+     "salient_claim": null,
+     "target_post_id": 3,
+     "target_user_id": 3,
+     "thread_root_id": 3,
+     "tone_label": null
+    },
+    {
+     "actor_user_id": 2,
+     "event_text": "comment event | actor:2 | target_user_id:3 | relation:helpful | claim:Enforcement matters | topics:climate",
+     "event_type": "comment",
+     "importance": 0.75,
+     "relation_label": "helpful",
+     "round_id": 2,
+     "salient_claim": "Enforcement matters",
+     "target_post_id": null,
+     "target_user_id": 3,
+     "thread_root_id": null,
+     "tone_label": null
+    },
+    {
+     "actor_user_id": 4,
+     "event_text": "post event | actor:4",
+     "event_type": "post",
+     "importance": 0.35,
+     "relation_label": null,
+     "round_id": 3,
+     "salient_claim": null,
+     "target_post_id": null,
+     "target_user_id": null,
+     "thread_root_id": null,
+     "tone_label": null
+    },
+    {
+     "actor_user_id": 5,
+     "event_text": "importance clamps to 1",
+     "event_type": "post",
+     "importance": 1.0,
+     "relation_label": null,
+     "round_id": 3,
+     "salient_claim": null,
+     "target_post_id": null,
+     "target_user_id": null,
+     "thread_root_id": null,
+     "tone_label": null
+    },
+    {
+     "actor_user_id": 6,
+     "event_text": "u6 comment number 1 on climate",
+     "event_type": "comment",
+     "importance": 0.9,
+     "relation_label": null,
+     "round_id": 4,
+     "salient_claim": null,
+     "target_post_id": null,
+     "target_user_id": 1,
+     "thread_root_id": 1,
+     "tone_label": null
+    },
+    {
+     "actor_user_id": 6,
+     "event_text": "u6 comment number 2 on climate",
+     "event_type": "comment",
+     "importance": 0.9,
+     "relation_label": null,
+     "round_id": 5,
+     "salient_claim": null,
+     "target_post_id": null,
+     "target_user_id": 1,
+     "thread_root_id": 1,
+     "tone_label": null
+    },
+    {
+     "actor_user_id": 6,
+     "event_text": "u6 comment number 3 on climate",
+     "event_type": "comment",
+     "importance": 0.9,
+     "relation_label": null,
+     "round_id": 6,
+     "salient_claim": null,
+     "target_post_id": null,
+     "target_user_id": 1,
+     "thread_root_id": 1,
+     "tone_label": null
+    },
+    {
+     "actor_user_id": 6,
+     "event_text": "u6 comment number 4 on climate",
+     "event_type": "comment",
+     "importance": 0.9,
+     "relation_label": null,
+     "round_id": 7,
+     "salient_claim": null,
+     "target_post_id": null,
+     "target_user_id": 1,
+     "thread_root_id": 1,
+     "tone_label": null
+    },
+    {
+     "actor_user_id": 4,
+     "event_text": "post event | actor:4",
+     "event_type": "post",
+     "importance": 0.35,
+     "relation_label": null,
+     "round_id": 8,
+     "salient_claim": null,
+     "target_post_id": null,
+     "target_user_id": null,
+     "thread_root_id": null,
+     "tone_label": null
+    },
+    {
+     "actor_user_id": 4,
+     "event_text": "comment event | actor:4",
+     "event_type": "comment",
+     "importance": 0.45,
+     "relation_label": null,
+     "round_id": 8,
+     "salient_claim": null,
+     "target_post_id": null,
+     "target_user_id": null,
+     "thread_root_id": null,
+     "tone_label": null
+    }
+   ],
+   "run_id": "golden-run-a",
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 91,
+  "json": {
+   "limit": 100000,
+   "run_id": "golden-run-b"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "memory events_recent limit clamped",
+  "path": "/memory/events_recent",
+  "query": null,
+  "response": {
+   "events": [
+    {
+     "actor_user_id": 1,
+     "event_text": "window below 1 is clamped",
+     "event_type": "post",
+     "importance": 0.35,
+     "relation_label": null,
+     "round_id": 1,
+     "salient_claim": null,
+     "target_post_id": null,
+     "target_user_id": null,
+     "thread_root_id": null,
+     "tone_label": null
+    },
+    {
+     "actor_user_id": 2,
+     "event_text": "window above 1000 is clamped",
+     "event_type": "post",
+     "importance": 0.35,
+     "relation_label": null,
+     "round_id": 1,
+     "salient_claim": null,
+     "target_post_id": null,
+     "target_user_id": null,
+     "thread_root_id": null,
+     "tone_label": null
+    }
+   ],
+   "run_id": "golden-run-b",
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 92,
+  "json": {
+   "run_id": "no-such-run"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "memory events_recent unknown run",
+  "path": "/memory/events_recent",
+  "query": null,
+  "response": {
+   "events": [],
+   "run_id": "no-such-run",
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 93,
+  "json": {},
+  "kind": "edge",
+  "method": "POST",
+  "name": "memory events_recent missing run_id",
+  "path": "/memory/events_recent",
+  "query": null,
+  "response": {
+   "error": "run_id required",
+   "status": 400
+  },
+  "status": 400
+ },
+ {
+  "group": "s30_misc",
+  "index": 94,
+  "json": {
+   "leaning_biased": 1,
+   "mode": "common_neighbors",
+   "n_neighbors": 5,
+   "user_id": 5
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "suggest common_neighbors no follows",
+  "path": "/follow_suggestions",
+  "query": null,
+  "response": {},
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 95,
+  "json": {
+   "leaning_biased": 1,
+   "mode": "jaccard",
+   "n_neighbors": 5,
+   "user_id": 5
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "suggest jaccard no follows",
+  "path": "/follow_suggestions",
+  "query": null,
+  "response": {},
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 96,
+  "json": {
+   "leaning_biased": 1,
+   "mode": "adamic_adar",
+   "n_neighbors": 5,
+   "user_id": 5
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "suggest adamic_adar no follows",
+  "path": "/follow_suggestions",
+  "query": null,
+  "response": {},
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 97,
+  "json": {
+   "leaning_biased": 1,
+   "mode": "random",
+   "n_neighbors": 0,
+   "user_id": 5
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "suggest random n=0 empty",
+  "path": "/follow_suggestions",
+  "query": null,
+  "response": {},
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 98,
+  "json": {
+   "leaning_biased": 1,
+   "mode": "nonsense",
+   "n_neighbors": 5,
+   "user_id": 5
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "suggest unknown mode no result",
+  "path": "/follow_suggestions",
+  "query": null,
+  "response": {},
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 99,
+  "json": {
+   "leaning_biased": 1,
+   "n_neighbors": 1000,
+   "user_id": 5
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "suggest random all users (n large, no bias)",
+  "path": "/follow_suggestions",
+  "query": null,
+  "response": {
+   "1": 0.14285714285714285,
+   "2": 0.14285714285714285,
+   "3": 0.14285714285714285,
+   "4": 0.14285714285714285,
+   "5": 0.14285714285714285,
+   "6": 0.14285714285714285,
+   "7": 0.14285714285714285
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 100,
+  "json": {
+   "leaning_biased": 1,
+   "mode": "random",
+   "n_neighbors": 1000,
+   "user_id": 5
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "suggest explicit random mode",
+  "path": "/follow_suggestions",
+  "query": null,
+  "response": {
+   "1": 0.14285714285714285,
+   "2": 0.14285714285714285,
+   "3": 0.14285714285714285,
+   "4": 0.14285714285714285,
+   "5": 0.14285714285714285,
+   "6": 0.14285714285714285,
+   "7": 0.14285714285714285
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 101,
+  "json": {
+   "leaning_biased": 1,
+   "n_neighbors": 3
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "suggest missing user_id",
+  "path": "/follow_suggestions",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s30_misc",
+  "index": 102,
+  "json": {
+   "leaning_biased": 1,
+   "n_neighbors": "many",
+   "user_id": 5
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "suggest non-int n_neighbors",
+  "path": "/follow_suggestions",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s30_misc",
+  "index": 103,
+  "json": {
+   "leaning_biased": 1,
+   "mode": "jaccard",
+   "n_neighbors": 5,
+   "user_id": 999
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "suggest unknown user",
+  "path": "/follow_suggestions",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s30_misc",
+  "index": 104,
+  "json": {
+   "action": "follow",
+   "target": 1,
+   "tid": 3,
+   "user_id": 5
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "follow 5->1",
+  "path": "/follow",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 105,
+  "json": {
+   "action": "follow",
+   "target": 2,
+   "tid": 3,
+   "user_id": 5
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "follow 5->2",
+  "path": "/follow",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 106,
+  "json": {
+   "action": "follow",
+   "target": 1,
+   "tid": 3,
+   "user_id": 6
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "follow 6->1",
+  "path": "/follow",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 107,
+  "json": {
+   "action": "follow",
+   "target": 3,
+   "tid": 4,
+   "user_id": 6
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "follow 6->3",
+  "path": "/follow",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 108,
+  "json": {
+   "action": "follow",
+   "target": 3,
+   "tid": 4,
+   "user_id": 2
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "follow 2->3",
+  "path": "/follow",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 109,
+  "json": {
+   "action": "follow",
+   "target": 4,
+   "tid": 4,
+   "user_id": 3
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "follow 3->4",
+  "path": "/follow",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 110,
+  "json": {
+   "action": "follow",
+   "target": 4,
+   "tid": 5,
+   "user_id": 2
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "follow 2->4",
+  "path": "/follow",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 111,
+  "json": {
+   "action": "follow",
+   "target": 5,
+   "tid": 5,
+   "user_id": 5
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "follow self ignored",
+  "path": "/follow",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 112,
+  "json": {
+   "action": "follow",
+   "target": 1,
+   "tid": 6,
+   "user_id": 5
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "follow duplicate ignored",
+  "path": "/follow",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 113,
+  "json": {
+   "action": "unfollow",
+   "target": 6,
+   "tid": 6,
+   "user_id": 5
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "unfollow without follow ignored",
+  "path": "/follow",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 114,
+  "json": {
+   "action": "unfollow",
+   "target": 4,
+   "tid": 6,
+   "user_id": 2
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "unfollow 2->4",
+  "path": "/follow",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 115,
+  "json": {
+   "action": "unfollow",
+   "target": 4,
+   "tid": 7,
+   "user_id": 2
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "unfollow duplicate ignored",
+  "path": "/follow",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 116,
+  "json": {
+   "action": "follow",
+   "target": 4,
+   "tid": 8,
+   "user_id": 2
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "refollow 2->4",
+  "path": "/follow",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 117,
+  "json": {
+   "action": "mute",
+   "target": 4,
+   "tid": 8,
+   "user_id": 6
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "follow odd action string stored",
+  "path": "/follow",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 118,
+  "json": {
+   "action": "follow",
+   "target": 2,
+   "tid": "9",
+   "user_id": 6
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "follow tid as numeric string",
+  "path": "/follow",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 119,
+  "json": {
+   "action": "follow",
+   "target": 1,
+   "tid": 3,
+   "user_id": 999
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "follow unknown user",
+  "path": "/follow",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s30_misc",
+  "index": 120,
+  "json": {
+   "action": "follow",
+   "target": 999,
+   "tid": 3,
+   "user_id": 1
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "follow unknown target",
+  "path": "/follow",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s30_misc",
+  "index": 121,
+  "json": {
+   "target": 2,
+   "tid": 3,
+   "user_id": 1
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "follow missing action",
+  "path": "/follow",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s30_misc",
+  "index": 122,
+  "json": {
+   "action": "follow",
+   "target": 2,
+   "tid": "soon",
+   "user_id": 1
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "follow non-int tid",
+  "path": "/follow",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s30_misc",
+  "index": 123,
+  "json": {
+   "user_id": 1
+  },
+  "kind": "normal",
+  "method": "GET",
+  "name": "followers of 1 (GET, json body)",
+  "path": "/followers",
+  "query": null,
+  "response": [
+   {
+    "since": 1,
+    "user_id": 2,
+    "username": "Admin"
+   }
+  ],
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 124,
+  "json": {
+   "user_id": 5
+  },
+  "kind": "normal",
+  "method": "GET",
+  "name": "followers of 5",
+  "path": "/followers",
+  "query": null,
+  "response": [
+   {
+    "since": 3,
+    "user_id": 1,
+    "username": "u4"
+   },
+   {
+    "since": 3,
+    "user_id": 2,
+    "username": "u4"
+   }
+  ],
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 125,
+  "json": {
+   "user_id": 2
+  },
+  "kind": "normal",
+  "method": "GET",
+  "name": "followers of 2 includes unfollow history",
+  "path": "/followers",
+  "query": null,
+  "response": [
+   {
+    "since": 4,
+    "user_id": 3,
+    "username": "u1"
+   },
+   {
+    "since": 5,
+    "user_id": 4,
+    "username": "u1"
+   },
+   {
+    "since": 6,
+    "user_id": 4,
+    "username": "u1"
+   },
+   {
+    "since": 8,
+    "user_id": 4,
+    "username": "u1"
+   }
+  ],
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 126,
+  "json": {
+   "user_id": 7
+  },
+  "kind": "edge",
+  "method": "GET",
+  "name": "followers of user without rows",
+  "path": "/followers",
+  "query": null,
+  "response": [],
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 127,
+  "json": {
+   "user_id": 999
+  },
+  "kind": "edge",
+  "method": "GET",
+  "name": "followers unknown user",
+  "path": "/followers",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s30_misc",
+  "index": 128,
+  "json": {},
+  "kind": "edge",
+  "method": "GET",
+  "name": "followers missing user_id",
+  "path": "/followers",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s30_misc",
+  "index": 129,
+  "json": {
+   "follower_id": 2,
+   "user_id": 1
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "check follow 1->2 active",
+  "path": "/check_follow_relationship",
+  "query": null,
+  "response": {
+   "is_following": true,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 130,
+  "json": {
+   "follower_id": 1,
+   "user_id": 2
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "check follow reverse is false",
+  "path": "/check_follow_relationship",
+  "query": null,
+  "response": {
+   "is_following": false,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 131,
+  "json": {
+   "follower_id": 4,
+   "user_id": 2
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "check follow 2->4 after refollow",
+  "path": "/check_follow_relationship",
+  "query": null,
+  "response": {
+   "is_following": true,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 132,
+  "json": {
+   "follower_id": 4,
+   "user_id": 6
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "check follow with mute action false",
+  "path": "/check_follow_relationship",
+  "query": null,
+  "response": {
+   "is_following": false,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 133,
+  "json": {
+   "follower_id": 999,
+   "user_id": 998
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "check follow unknown users false",
+  "path": "/check_follow_relationship",
+  "query": null,
+  "response": {
+   "is_following": false,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 134,
+  "json": {
+   "follower_id": "2",
+   "user_id": "1"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "check follow string ids",
+  "path": "/check_follow_relationship",
+  "query": null,
+  "response": {
+   "is_following": true,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 135,
+  "json": {
+   "follower_id": 2,
+   "user_id": "a"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "check follow non-int",
+  "path": "/check_follow_relationship",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s30_misc",
+  "index": 136,
+  "json": {
+   "user_id": 1
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "check follow missing field",
+  "path": "/check_follow_relationship",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s30_misc",
+  "index": 137,
+  "json": {
+   "leaning_biased": 1,
+   "mode": "common_neighbors",
+   "n_neighbors": 5,
+   "user_id": 5
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "suggest common_neighbors user 5 after follows",
+  "path": "/follow_suggestions",
+  "query": null,
+  "response": {
+   "3": 0.5,
+   "4": 0.5
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 138,
+  "json": {
+   "leaning_biased": 3,
+   "mode": "common_neighbors",
+   "n_neighbors": 5,
+   "user_id": 6
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "suggest common_neighbors user 6 leaning bias 3",
+  "path": "/follow_suggestions",
+  "query": null,
+  "response": {
+   "1": 0.16666666666666666,
+   "2": 0.16666666666666666,
+   "3": 0.5,
+   "4": 0.16666666666666666
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 139,
+  "json": {
+   "leaning_biased": 1,
+   "mode": "jaccard",
+   "n_neighbors": 5,
+   "user_id": 5
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "suggest jaccard user 5 after follows",
+  "path": "/follow_suggestions",
+  "query": null,
+  "response": {
+   "3": 0.4,
+   "4": 0.6000000000000001
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 140,
+  "json": {
+   "leaning_biased": 3,
+   "mode": "jaccard",
+   "n_neighbors": 5,
+   "user_id": 6
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "suggest jaccard user 6 leaning bias 3",
+  "path": "/follow_suggestions",
+  "query": null,
+  "response": {
+   "1": 0.19999999999999998,
+   "2": 0.15,
+   "3": 0.44999999999999996,
+   "4": 0.19999999999999998
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 141,
+  "json": {
+   "leaning_biased": 1,
+   "mode": "adamic_adar",
+   "n_neighbors": 5,
+   "user_id": 5
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "suggest adamic_adar user 5 after follows",
+  "path": "/follow_suggestions",
+  "query": null,
+  "response": {},
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 142,
+  "json": {
+   "leaning_biased": 3,
+   "mode": "adamic_adar",
+   "n_neighbors": 5,
+   "user_id": 6
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "suggest adamic_adar user 6 leaning bias 3",
+  "path": "/follow_suggestions",
+  "query": null,
+  "response": {
+   "1": 0.33333333333333337,
+   "2": 0.6666666666666667
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 143,
+  "json": {
+   "leaning_biased": 1,
+   "mode": "preferential_attachment",
+   "n_neighbors": 5,
+   "user_id": 5
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "suggest preferential_attachment user 5 after follows",
+  "path": "/follow_suggestions",
+  "query": null,
+  "response": {
+   "1": 0.3333333333333333,
+   "2": 0.25,
+   "3": 0.16666666666666666,
+   "4": 0.25
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 144,
+  "json": {
+   "leaning_biased": 3,
+   "mode": "preferential_attachment",
+   "n_neighbors": 5,
+   "user_id": 6
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "suggest preferential_attachment user 6 leaning bias 3",
+  "path": "/follow_suggestions",
+  "query": null,
+  "response": {
+   "1": 0.25,
+   "2": 0.1875,
+   "3": 0.375,
+   "4": 0.1875
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 145,
+  "json": {
+   "leaning_biased": 1,
+   "mode": "random",
+   "n_neighbors": 1000,
+   "user_id": 5
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "suggest random user 5 after follows",
+  "path": "/follow_suggestions",
+  "query": null,
+  "response": {
+   "1": 0.14285714285714285,
+   "2": 0.14285714285714285,
+   "3": 0.14285714285714285,
+   "4": 0.14285714285714285,
+   "5": 0.14285714285714285,
+   "6": 0.14285714285714285,
+   "7": 0.14285714285714285
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 146,
+  "json": {
+   "leaning_biased": 3,
+   "mode": "random",
+   "n_neighbors": 1000,
+   "user_id": 6
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "suggest random user 6 leaning bias 3",
+  "path": "/follow_suggestions",
+  "query": null,
+  "response": {
+   "1": 0.09090909090909091,
+   "2": 0.09090909090909091,
+   "3": 0.27272727272727276,
+   "4": 0.09090909090909091,
+   "5": 0.09090909090909091,
+   "6": 0.27272727272727276,
+   "7": 0.09090909090909091
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 147,
+  "json": {
+   "leaning_biased": 1,
+   "mode": "common_neighbors",
+   "n_neighbors": 5,
+   "user_id": 1
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "suggest common_neighbors user 1",
+  "path": "/follow_suggestions",
+  "query": null,
+  "response": {},
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 148,
+  "json": {
+   "leaning_biased": 0,
+   "mode": "common_neighbors",
+   "n_neighbors": 5,
+   "user_id": 5
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "suggest leaning bias zero",
+  "path": "/follow_suggestions",
+  "query": null,
+  "response": {
+   "3": 0.5,
+   "4": 0.5
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 149,
+  "json": {
+   "post_id": 1,
+   "tid": 3,
+   "type": "like",
+   "user_id": 3
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "reaction like post with topic sentiment",
+  "path": "/reaction",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 150,
+  "json": {
+   "post_id": 1,
+   "tid": 3,
+   "type": "dislike",
+   "user_id": 4
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "reaction dislike post with topic sentiment",
+  "path": "/reaction",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 151,
+  "json": {
+   "post_id": 3,
+   "tid": 3,
+   "type": "like",
+   "user_id": 5
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "reaction like post 3 (two topics path)",
+  "path": "/reaction",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 152,
+  "json": {
+   "post_id": 2,
+   "tid": 4,
+   "type": "dislike",
+   "user_id": 6
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "reaction dislike post without topics",
+  "path": "/reaction",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 153,
+  "json": {
+   "post_id": 5,
+   "tid": 4,
+   "type": "like",
+   "user_id": 4
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "reaction like comment",
+  "path": "/reaction",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 154,
+  "json": {
+   "post_id": 1,
+   "tid": 5,
+   "type": "like",
+   "user_id": 3
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "reaction repeated by same user",
+  "path": "/reaction",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 155,
+  "json": {
+   "post_id": 4,
+   "tid": 5,
+   "type": "love",
+   "user_id": 5
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "reaction unknown type stored",
+  "path": "/reaction",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 156,
+  "json": {
+   "post_id": 9999,
+   "tid": 5,
+   "type": "like",
+   "user_id": 5
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "reaction on nonexistent post",
+  "path": "/reaction",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 157,
+  "json": {
+   "post_id": "1",
+   "tid": 5,
+   "type": "like",
+   "user_id": 6
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "reaction post_id as string",
+  "path": "/reaction",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 158,
+  "json": {
+   "post_id": 1,
+   "tid": 5,
+   "type": "like",
+   "user_id": 999
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "reaction unknown user",
+  "path": "/reaction",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s30_misc",
+  "index": 159,
+  "json": {
+   "post_id": 1,
+   "tid": 5,
+   "user_id": 1
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "reaction missing type",
+  "path": "/reaction",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s30_misc",
+  "index": 160,
+  "json": {
+   "post_id": 1,
+   "tid": "x",
+   "type": "like",
+   "user_id": 1
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "reaction non-int tid",
+  "path": "/reaction",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s30_misc",
+  "index": 161,
+  "json": {
+   "post_id": "abc",
+   "tid": 5,
+   "type": "like",
+   "user_id": 1
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "reaction non-int post_id",
+  "path": "/reaction",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s30_misc",
+  "index": 162,
+  "json": {
+   "content_id": 1,
+   "content_type": "post",
+   "tid": 3,
+   "user_id": 3,
+   "vote": "up"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "vote up post",
+  "path": "/cast_preference",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 163,
+  "json": {
+   "content_id": 5,
+   "content_type": "comment",
+   "tid": 4,
+   "user_id": 4,
+   "vote": "down"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "vote down comment",
+  "path": "/cast_preference",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 164,
+  "json": {
+   "content_id": 1,
+   "content_type": "post",
+   "tid": 5,
+   "user_id": 3,
+   "vote": "up"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "vote repeated same content",
+  "path": "/cast_preference",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 165,
+  "json": {
+   "content_id": "2",
+   "content_type": "post",
+   "tid": "5",
+   "user_id": "5",
+   "vote": "up"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "vote numeric strings",
+  "path": "/cast_preference",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 166,
+  "json": {
+   "content_id": 9999,
+   "content_type": "post",
+   "tid": 5,
+   "user_id": 5,
+   "vote": "down"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "vote nonexistent content",
+  "path": "/cast_preference",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 167,
+  "json": {
+   "content_id": 1,
+   "content_type": "post",
+   "tid": 5,
+   "user_id": 999,
+   "vote": "up"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "vote unknown user",
+  "path": "/cast_preference",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 168,
+  "json": {
+   "content_type": "post",
+   "tid": 5,
+   "user_id": 5,
+   "vote": "up"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "vote missing field",
+  "path": "/cast_preference",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s30_misc",
+  "index": 169,
+  "json": {
+   "content_id": "x",
+   "content_type": "post",
+   "tid": 5,
+   "user_id": 5,
+   "vote": "up"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "vote non-int content_id",
+  "path": "/cast_preference",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s30_misc",
+  "index": 170,
+  "json": {
+   "content_id": 1,
+   "content_type": "post",
+   "tid": 5,
+   "user_id": 5,
+   "vote": null
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "vote null preference",
+  "path": "/cast_preference",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 171,
+  "json": {
+   "action": "post",
+   "tid": 3,
+   "user_id": 1,
+   "variations": [
+    {
+     "value": 0.2,
+     "variable": "stress"
+    },
+    {
+     "value": -0.1,
+     "variable": "reward"
+    }
+   ]
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "set stress variations disabled",
+  "path": "/set_stress_reward_variations",
+  "query": null,
+  "response": {
+   "status": 200,
+   "written": 0
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 172,
+  "json": {
+   "tid": 3,
+   "user_id": 1,
+   "value": 0.5,
+   "variable": "stress"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "set stress single variable disabled",
+  "path": "/set_stress_reward_variations",
+  "query": null,
+  "response": {
+   "status": 200,
+   "written": 0
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 173,
+  "json": {
+   "tid": 3,
+   "user_id": 1,
+   "variations": [
+    {
+     "value": 5,
+     "variable": "stress"
+    },
+    {
+     "value": 0.1,
+     "variable": "bogus"
+    }
+   ]
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "set stress out of range disabled",
+  "path": "/set_stress_reward_variations",
+  "query": null,
+  "response": {
+   "status": 200,
+   "written": 0
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 174,
+  "json": null,
+  "kind": "edge",
+  "method": "POST",
+  "name": "set stress empty body disabled",
+  "path": "/set_stress_reward_variations",
+  "query": null,
+  "response": {
+   "status": 200,
+   "written": 0
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 175,
+  "json": {
+   "variations": []
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "set stress missing ids disabled",
+  "path": "/set_stress_reward_variations",
+  "query": null,
+  "response": {
+   "status": 200,
+   "written": 0
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 176,
+  "json": {
+   "backward_rounds": 6,
+   "tid": 4,
+   "user_id": 1
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "get stress reward disabled",
+  "path": "/get_stress_reward",
+  "query": null,
+  "response": {
+   "reward": 0.0,
+   "status": 200,
+   "stress": 0.0
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 177,
+  "json": {
+   "agent_id": 2,
+   "tid": 4
+  },
+  "kind": "normal",
+  "method": "GET",
+  "name": "get stress reward via GET agent_id",
+  "path": "/get_stress_reward",
+  "query": null,
+  "response": {
+   "reward": 0.0,
+   "status": 200,
+   "stress": 0.0
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 178,
+  "json": {
+   "backward_rounds": 0,
+   "tid": 0,
+   "user_id": 3
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "get stress reward zero backward window",
+  "path": "/get_stress_reward",
+  "query": null,
+  "response": {
+   "reward": 0.0,
+   "status": 200,
+   "stress": 0.0
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 179,
+  "json": {
+   "backward_rounds": -5,
+   "tid": 2,
+   "user_id": 3
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "get stress reward negative backward",
+  "path": "/get_stress_reward",
+  "query": null,
+  "response": {
+   "reward": 0.0,
+   "status": 200,
+   "stress": 0.0
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 180,
+  "json": {
+   "tid": 4,
+   "user_id": 9999
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "get stress reward unknown user is neutral",
+  "path": "/get_stress_reward",
+  "query": null,
+  "response": {
+   "reward": 0.0,
+   "status": 200,
+   "stress": 0.0
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 181,
+  "json": {
+   "tid": 4
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "get stress reward missing user",
+  "path": "/get_stress_reward",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s30_misc",
+  "index": 182,
+  "json": {
+   "user_id": 1
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "get stress reward missing tid",
+  "path": "/get_stress_reward",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s30_misc",
+  "index": 183,
+  "json": {
+   "tid": "later",
+   "user_id": 1
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "get stress reward non-int tid",
+  "path": "/get_stress_reward",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s30_misc",
+  "index": 184,
+  "json": null,
+  "kind": "edge",
+  "method": "POST",
+  "name": "get stress reward empty body",
+  "path": "/get_stress_reward",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s30_misc",
+  "index": 185,
+  "json": {
+   "emotions": [
+    "joy",
+    ""
+   ],
+   "hashtags": [
+    "#cats",
+    "#x",
+    "cozy"
+   ],
+   "image_description": "a grey cat on a sofa",
+   "image_url": "https://img.example.org/golden/cat.jpg",
+   "mentions": [
+    "@u2",
+    "@nobody",
+    ""
+   ],
+   "tid": 3,
+   "topics": [
+    "pets"
+   ],
+   "tweet": "\"A cat on a sofa #cats\"",
+   "user_id": 1
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "image_post create with hashtags topics mentions",
+  "path": "/image_post",
+  "query": null,
+  "response": {
+   "image_post_id": 1,
+   "post_id": 8,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 186,
+  "json": {
+   "image_description": "ignored when set",
+   "image_url": "https://img.example.org/golden/cat.jpg",
+   "tid": 4,
+   "tweet": "Same cat again",
+   "user_id": 2
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "image_post reuse url keeps description",
+  "path": "/image_post",
+  "query": null,
+  "response": {
+   "image_post_id": 1,
+   "post_id": 9,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 187,
+  "json": {
+   "image_description": "",
+   "image_url": "https://img.example.org/golden/park.jpg",
+   "tid": 4,
+   "tweet": "The new park downtown",
+   "user_id": 3
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "image_post second image no topics",
+  "path": "/image_post",
+  "query": null,
+  "response": {
+   "image_post_id": 2,
+   "post_id": 10,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 188,
+  "json": {
+   "image_description": "a park with trees",
+   "image_url": "https://img.example.org/golden/park.jpg",
+   "tid": 5,
+   "tweet": "Park picture, described",
+   "user_id": 4
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "image_post reuse url fills empty description",
+  "path": "/image_post",
+  "query": null,
+  "response": {
+   "image_post_id": 2,
+   "post_id": 11,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 189,
+  "json": {
+   "image_url": "https://img.example.org/golden/cat.jpg",
+   "tid": 5,
+   "tweet": "ab",
+   "user_id": 1
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "image_post text too short",
+  "path": "/image_post",
+  "query": null,
+  "response": {
+   "error": "empty_post",
+   "status": 400
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 190,
+  "json": {
+   "image_url": "https://img.example.org/golden/cat.jpg",
+   "tid": 5,
+   "tweet": "\"\"\"\"",
+   "user_id": 1
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "image_post text only quotes",
+  "path": "/image_post",
+  "query": null,
+  "response": {
+   "error": "empty_post",
+   "status": 400
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 191,
+  "json": {
+   "image_url": "https://img.example.org/golden/cat.jpg",
+   "tid": 5,
+   "tweet": "Ghost post here",
+   "user_id": 999
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "image_post unknown user",
+  "path": "/image_post",
+  "query": null,
+  "response": {
+   "error": "User not found",
+   "status": 404
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 192,
+  "json": {
+   "tid": 5,
+   "tweet": "No picture here",
+   "user_id": 1
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "image_post missing image_url",
+  "path": "/image_post",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s30_misc",
+  "index": 193,
+  "json": {
+   "image_url": "https://img.example.org/golden/cat.jpg",
+   "tid": "x",
+   "tweet": "Bad tid here",
+   "user_id": 1
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "image_post non-int tid",
+  "path": "/image_post",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s30_misc",
+  "index": 194,
+  "json": {
+   "post_id": 8
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "get_image_post of first image post",
+  "path": "/get_image_post",
+  "query": null,
+  "response": {
+   "description": "a grey cat on a sofa",
+   "image_url": "https://img.example.org/golden/cat.jpg",
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 195,
+  "json": {
+   "post_id": 10
+  },
+  "kind": "normal",
+  "method": "GET",
+  "name": "get_image_post filled description",
+  "path": "/get_image_post",
+  "query": null,
+  "response": {
+   "description": "a park with trees",
+   "image_url": "https://img.example.org/golden/park.jpg",
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 196,
+  "json": {
+   "post_id": 1
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "get_image_post on plain post",
+  "path": "/get_image_post",
+  "query": null,
+  "response": {
+   "error": "Image post not found",
+   "status": 404
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 197,
+  "json": {
+   "post_id": 99999
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "get_image_post nonexistent post",
+  "path": "/get_image_post",
+  "query": null,
+  "response": {
+   "error": "Image post not found",
+   "status": 404
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 198,
+  "json": {},
+  "kind": "edge",
+  "method": "POST",
+  "name": "get_image_post missing post_id",
+  "path": "/get_image_post",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s30_misc",
+  "index": 199,
+  "json": {
+   "article_id": 1,
+   "emotions": [
+    "joy"
+   ],
+   "hashtags": [
+    "#view",
+    "#"
+   ],
+   "image_description": "a mountain view",
+   "image_url": "https://img.example.org/golden/view.jpg",
+   "text": "\"What a lovely view\"",
+   "tid": 4,
+   "user_id": 5
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "comment_image new image",
+  "path": "/comment_image",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 200,
+  "json": {
+   "article_id": "none",
+   "emotions": [],
+   "hashtags": [],
+   "image_description": "ignored",
+   "image_url": "https://img.example.org/golden/view.jpg",
+   "text": "Nice again",
+   "tid": 5,
+   "user_id": 6
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "comment_image existing image and bad article id",
+  "path": "/comment_image",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 201,
+  "json": {
+   "emotions": [],
+   "hashtags": [],
+   "image_description": "x",
+   "image_url": "https://img.example.org/golden/view.jpg",
+   "text": "I am the handler of this caption",
+   "tid": 5,
+   "user_id": 5
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "comment_image scaffold text rejected",
+  "path": "/comment_image",
+  "query": null,
+  "response": {
+   "error": "prompt_scaffold_detected",
+   "field": "text",
+   "status": 422
+  },
+  "status": 422
+ },
+ {
+  "group": "s30_misc",
+  "index": 202,
+  "json": {
+   "emotions": [],
+   "hashtags": [],
+   "image_description": "x",
+   "image_url": "https://img.example.org/golden/view.jpg",
+   "text": "\"\"",
+   "tid": 5,
+   "user_id": 5
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "comment_image empty text rejected",
+  "path": "/comment_image",
+  "query": null,
+  "response": {
+   "error": "prompt_scaffold_detected",
+   "field": "text",
+   "status": 422
+  },
+  "status": 422
+ },
+ {
+  "group": "s30_misc",
+  "index": 203,
+  "json": {
+   "emotions": [],
+   "hashtags": [],
+   "image_description": "other",
+   "image_url": "https://img.example.org/golden/other.jpg",
+   "text": "No article id given",
+   "tid": 5,
+   "user_id": 5
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "comment_image missing article_id key",
+  "path": "/comment_image",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s30_misc",
+  "index": 204,
+  "json": {
+   "text": "Missing parts",
+   "user_id": 5
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "comment_image missing field",
+  "path": "/comment_image",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s30_misc",
+  "index": 205,
+  "json": {
+   "emotions": [],
+   "hashtags": [],
+   "image_description": "d",
+   "image_url": "u",
+   "text": "bad user",
+   "tid": 5,
+   "user_id": "x"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "comment_image non-int user",
+  "path": "/comment_image",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ }
+]

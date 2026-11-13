@@ -1,0 +1,5 @@
+[
+  {"name": "Example World", "feed_url": "https://news.example.org/rss.xml", "category": "world", "leaning": "center", "language": "en", "country": "US"},
+  {"name": "Example Politics", "feed_url": "https://politics.example.org/feed", "category": "politics", "leaning": "left", "language": "en", "country": "US"},
+  {"name": "Reddit Politics", "feed_url": "https://www.reddit.com/r/politics/new.json?limit=100", "category": "politics", "leaning": "right", "language": "en", "country": "US"}
+]

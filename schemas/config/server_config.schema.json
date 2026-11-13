@@ -1,0 +1,463 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://ysocial.org/schemas/yforum/server_config.schema.json",
+  "title": "YForum server configuration",
+  "description": "server_config.json: everything the YForum server (Ray orchestrator actor) needs to start an experiment: the Ray connection, the database, the forum modules and the clock. The keys marked 'reference' come from exp_config.json of YServerReddit (see tools/translate_config.py).",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "server_name": {
+      "type": "string",
+      "default": "orchestrator_server",
+      "description": "Name of this server instance; prefix of its log files.",
+      "minLength": 1
+    },
+    "experiment_name": {
+      "type": "string",
+      "default": "forum",
+      "description": "Name of the experiment (reference: exp_config.json 'name'); used in logs and as the default database name.",
+      "minLength": 1
+    },
+    "namespace": {
+      "type": "string",
+      "default": "forum_sim",
+      "description": "Base Ray namespace; a hash of the experiment folder is appended so that servers sharing one Ray cluster stay isolated.",
+      "minLength": 1
+    },
+    "address": {
+      "type": "string",
+      "default": "auto",
+      "description": "Ray cluster address: 'auto' reuses a local cluster or starts one, otherwise host or ray:// URL."
+    },
+    "port": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "default": null,
+      "description": "Ray client port when 'address' is a host name.",
+      "minimum": 1,
+      "maximum": 65535
+    },
+    "min_to_start": {
+      "type": "integer",
+      "default": 1,
+      "description": "Minimum number of active clients before the simulation proceeds. With several clients set it to their number so that nobody joins late.",
+      "minimum": 1
+    },
+    "timeout_seconds": {
+      "type": "integer",
+      "default": 60,
+      "description": "Seconds without heartbeat before a client is considered stale and stops blocking the barrier.",
+      "minimum": 1
+    },
+    "seed": {
+      "type": "integer",
+      "default": 0,
+      "description": "Experiment seed; the identifiers and every random stream are derived from it."
+    },
+    "reset_db": {
+      "type": "boolean",
+      "default": false,
+      "description": "Clear every table of the experiment when the server starts (reference: 'reset_db', a string 'True'/'False' there; default True there, False here so that a restart resumes the run)."
+    },
+    "modules": {
+      "type": "array",
+      "default": [
+        "news",
+        "voting",
+        "image",
+        "image_post"
+      ],
+      "description": "Optional forum modules to enable (reference: 'modules').",
+      "items": {
+        "type": "string",
+        "enum": [
+          "news",
+          "voting",
+          "image",
+          "image_post"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "share_enabled": {
+      "type": "boolean",
+      "description": "Sharing of existing posts (the route /share, reference: app.config share_enabled or the federation): off in the forum unless the experiment opens it. No default is filled in: an absent key means off.",
+      "x-no-default": true
+    },
+    "perspective_api": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null,
+      "description": "Perspective API key used to score toxicity (reference: 'perspective_api'); null disables the scoring."
+    },
+    "database": {
+      "type": "object",
+      "additionalProperties": false,
+      "default": {},
+      "description": "Database backend: SQLite by default, PostgreSQL optional.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "default": "sqlite",
+          "description": "Backend.",
+          "enum": [
+            "sqlite",
+            "postgresql"
+          ]
+        },
+        "sqlite": {
+          "type": "object",
+          "additionalProperties": false,
+          "default": {},
+          "description": "SQLite settings.",
+          "properties": {
+            "filename": {
+              "type": "string",
+              "default": "database_server.db",
+              "description": "SQLite file, inside the experiment folder.",
+              "minLength": 1
+            }
+          }
+        },
+        "postgresql": {
+          "type": "object",
+          "additionalProperties": false,
+          "default": {},
+          "description": "PostgreSQL settings.",
+          "properties": {
+            "host": {
+              "type": "string",
+              "default": "localhost",
+              "description": "Host."
+            },
+            "port": {
+              "type": "integer",
+              "default": 5432,
+              "description": "Port."
+            },
+            "database": {
+              "type": "string",
+              "default": "yforum",
+              "description": "Database name; the server name is appended."
+            },
+            "username": {
+              "type": "string",
+              "default": "postgres",
+              "description": "User."
+            },
+            "password": {
+              "type": "string",
+              "default": "",
+              "description": "Password."
+            }
+          }
+        }
+      }
+    },
+    "redis": {
+      "type": "object",
+      "additionalProperties": false,
+      "default": {},
+      "description": "Optional Redis client (same keys as YSimulator); off by default. Redis never holds forum data.",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "Connect to Redis."
+        },
+        "host": {
+          "type": "string",
+          "default": "localhost",
+          "description": "Redis host."
+        },
+        "port": {
+          "type": "integer",
+          "default": 6379,
+          "description": "Redis port.",
+          "minimum": 1,
+          "maximum": 65535
+        },
+        "db": {
+          "type": "integer",
+          "default": 0,
+          "description": "Redis database number.",
+          "minimum": 0
+        },
+        "password": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null,
+          "description": "Redis password, null for none."
+        },
+        "connect_timeout": {
+          "type": "number",
+          "default": 5,
+          "description": "Seconds to wait for the connection.",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "simulation": {
+      "type": "object",
+      "additionalProperties": false,
+      "default": {},
+      "description": "Simulated time.",
+      "properties": {
+        "num_slots_per_day": {
+          "type": "integer",
+          "default": 24,
+          "description": "Slots (rounds) in one simulated day; must match the clients.",
+          "minimum": 1
+        }
+      }
+    },
+    "logging": {
+      "type": "object",
+      "additionalProperties": false,
+      "default": {},
+      "description": "Server logs, in the JSON format YSocial reads.",
+      "properties": {
+        "enable_server_log": {
+          "type": "boolean",
+          "default": true,
+          "description": "Write <server_name>_server.log from run_server.py."
+        },
+        "enable_console_log": {
+          "type": "boolean",
+          "default": true,
+          "description": "Mirror the server log on the console."
+        },
+        "enable_actor_log": {
+          "type": "boolean",
+          "default": true,
+          "description": "Write <server_name>_actor.log from the orchestrator actor."
+        },
+        "enable_request_log": {
+          "type": "boolean",
+          "default": true,
+          "description": "Write _server.log, one JSON line per server request."
+        }
+      }
+    },
+    "sentiment_annotation": {
+      "type": "boolean",
+      "default": false,
+      "description": "Write VADER sentiment rows (post_sentiment) for posts and comments (reference: sentiment_annotation read by wsgi.py)."
+    },
+    "emotion_annotation": {
+      "type": "boolean",
+      "default": false,
+      "description": "Write the emotion labels sent by the client (post_emotions) (reference: emotion_annotation)."
+    },
+    "toxicity_annotation": {
+      "type": "boolean",
+      "default": false,
+      "description": "Score the toxicity of posts and comments with Detoxify or the Perspective API (post_toxicity); without the package a text simply has no row (reference: toxicity_annotation)."
+    },
+    "annotation_workers": {
+      "type": "integer",
+      "default": 2,
+      "minimum": 0,
+      "description": "Worker threads of the toxicity pool; 0 scores inside the request, as the reference does. The model is loaded once per process."
+    },
+    "annotation_queue": {
+      "type": "integer",
+      "default": 64,
+      "minimum": 1,
+      "description": "Texts in flight in the toxicity pool before submit writes the oldest results (back-pressure)."
+    },
+    "stress_reward": {
+      "type": "object",
+      "additionalProperties": false,
+      "default": {},
+      "description": "Stress and reward routes (reference: stress_reward.enabled of the experiment file, or app.config stress_reward_enabled). Off by default: /get_stress_reward answers 0.0 and /set_stress_reward_variations writes nothing.",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "Serve and store stress and reward."
+        }
+      }
+    },
+    "federation": {
+      "type": "object",
+      "default": {
+        "enabled": false
+      },
+      "required": [
+        "enabled"
+      ],
+      "additionalProperties": true,
+      "description": "Opt-in federation of this forum with other platforms (shared synchronous clock, F11). enabled=false: the server is a single forum (INV-01). When true it also needs member (unique name of this instance, no ':') and federation_id, the files of the coordinator and of the token the SDK reads, and the optional package ysocial_federation (repository YFederation). Keys of the forum: accounts (global agent id -> user id), export_policy (marked|all), exposures, crosspost_mode (coordinator_rule|agent_action), topic_migration, bindings_file, crosspost_content.",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "Join a federation when true."
+        }
+      }
+    },
+    "human": {
+      "type": "object",
+      "additionalProperties": false,
+      "default": {},
+      "description": "Human participants (F11): people who play on the same forum as the agents through the gateway, with the same rules as the agents. Runs with people are not reproducible.",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "Accept human participants; with false the server refuses every human request."
+        },
+        "max_humans": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 200,
+          "description": "Maximum number of human accounts in one run."
+        },
+        "gateway": {
+          "type": "object",
+          "additionalProperties": false,
+          "default": {},
+          "description": "Local HTTP gateway between the web front end and the server (loopback only, per-run token).",
+          "properties": {
+            "host": {
+              "type": "string",
+              "enum": [
+                "127.0.0.1",
+                "::1",
+                "localhost"
+              ],
+              "default": "127.0.0.1",
+              "description": "Loopback address the gateway listens on; any other address is refused."
+            },
+            "port": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 65535,
+              "default": 0,
+              "description": "Port of the gateway; 0 lets the system choose a free one."
+            }
+          }
+        },
+        "limits": {
+          "type": "object",
+          "additionalProperties": false,
+          "default": {},
+          "description": "Limits applied to every human request (the gateway and the server both check them).",
+          "properties": {
+            "max_text_chars": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4000,
+              "default": 4000,
+              "description": "Longest text a person may send."
+            },
+            "max_actions_per_request": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20,
+              "default": 20,
+              "description": "Actions accepted in one request."
+            },
+            "requests_per_minute": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 120,
+              "description": "Sustained actions per minute for each person (token bucket)."
+            },
+            "burst": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 10,
+              "description": "Actions a person may send at once before the rate limit slows them down."
+            },
+            "max_body_bytes": {
+              "type": "integer",
+              "minimum": 1024,
+              "default": 65536,
+              "description": "Largest request body the gateway reads."
+            }
+          }
+        }
+      }
+    },
+    "platform_type": {
+      "type": "string",
+      "description": "Host metadata written by YSocial (YWeb) and read by its experiment pages; the runtime ignores it. No default is filled in. Always 'forum'.",
+      "x-no-default": true
+    },
+    "database_uri": {
+      "type": "string",
+      "description": "Host metadata written by YSocial (YWeb) and read by its experiment pages; the runtime ignores it. No default is filled in.",
+      "x-no-default": true
+    },
+    "data_path": {
+      "type": "string",
+      "description": "Host metadata written by YSocial (YWeb) and read by its experiment pages; the runtime ignores it. No default is filled in.",
+      "x-no-default": true
+    },
+    "is_remote": {
+      "type": "boolean",
+      "description": "Host metadata written by YSocial (YWeb) and read by its experiment pages; the runtime ignores it. No default is filled in.",
+      "x-no-default": true
+    },
+    "experiment_configuration_confirmed": {
+      "type": "boolean",
+      "description": "Host metadata written by YSocial (YWeb) and read by its experiment pages; the runtime ignores it. No default is filled in. False until the researcher confirms the configuration in the experiment page.",
+      "x-no-default": true
+    },
+    "opinion_dynamics_enabled": {
+      "type": "boolean",
+      "description": "Host metadata written by YSocial (YWeb) and read by its experiment pages; the runtime ignores it. No default is filled in. Mirror of the switch in the experiment page; the runtime reads simulation.opinion_dynamics.enabled of the client configuration.",
+      "x-no-default": true
+    },
+    "stress_reward_enabled": {
+      "type": "boolean",
+      "description": "Host metadata written by YSocial (YWeb) and read by its experiment pages; the runtime ignores it. No default is filled in. Mirror of stress_reward.enabled, which is the key the runtime reads.",
+      "x-no-default": true
+    },
+    "memory": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Host metadata written by YSocial (YWeb) and read by its experiment pages; the runtime ignores it. No default is filled in. Mirror of the memory switch of the experiment page; the runtime reads agents.memory_enabled of the client configuration.",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "description": "Memory switched on in the experiment page.",
+          "default": false
+        }
+      },
+      "x-no-default": true
+    },
+    "memory_embeddings": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Embedding provider of the memory service (service, host, model), read by the server and edited in the experiment page. No default is filled in.",
+      "x-no-default": true
+    },
+    "topics": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Host metadata written by YSocial (YWeb) and read by its experiment pages; the runtime ignores it. No default is filled in. Discussion topics chosen at creation.",
+      "x-no-default": true
+    },
+    "avatar_mode": {
+      "type": "string",
+      "description": "Host metadata written by YSocial (YWeb) and read by its experiment pages; the runtime ignores it. No default is filled in. Avatar mode of the forum pages.",
+      "x-no-default": true
+    },
+    "force_placeholder_avatars": {
+      "type": "boolean",
+      "description": "Host metadata written by YSocial (YWeb) and read by its experiment pages; the runtime ignores it. No default is filled in.",
+      "x-no-default": true
+    }
+  }
+}

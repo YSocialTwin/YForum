@@ -1,0 +1,74 @@
+method,path,module,function,endpoint,request_fields,tables,optional_module,phase,source
+POST|GET,/comment,content_management,add_comment,add_comment,client_action_id compound emotions hashtags mentions neg neu perspective_api pos post_id text tid user_id,Emotions Hashtags Mentions Post Post_Sentiment Post_emotions Post_hashtags Post_topics User_mgmt,,F3,y_server/routes/content_management.py:1474
+POST,/get_active_system_messages,content_management,get_active_system_messages,get_active_system_messages,tid user_id,Rounds,,F3,y_server/routes/content_management.py:310
+POST|GET,/get_post,content_management,get_post,get_post,post_id,Post,,F3,y_server/routes/content_management.py:3116
+GET,/get_post_topics,content_management,get_post_topics,get_post_topics,post_id,Post Post_topics,,F5,y_server/routes/content_management.py:3230
+GET|POST,/get_post_topics_name,content_management,get_post_topics_name,get_post_topics_name,post_id,Interests Post Post_topics,,F5,y_server/routes/content_management.py:3052
+POST|GET,/get_sentiment,content_management,get_sentiment,get_sentiment,interests user_id,Interests Post_Sentiment,,F7,y_server/routes/content_management.py:3079
+GET,/get_thread_root,content_management,get_thread_root,get_thread_root,post_id,Post,,F3,y_server/routes/content_management.py:3267
+POST|GET,/get_thread_tree,content_management,get_thread_tree,get_thread_tree,limit post_id,ImagePosts Post User_mgmt,,F3,y_server/routes/content_management.py:1725
+GET|POST,/get_topics,content_management,get_topics,get_topics,,Interests,,F5,y_server/routes/content_management.py:3256
+POST,/log/agent_decision,content_management,log_agent_decision,log_agent_decision,,,,F9,y_server/routes/content_management.py:1795
+POST,/memory/community/get,content_management,memory_community_get,memory_community_get,run_id,MemoryCommunityDigest,,F9,y_server/routes/content_management.py:2240
+POST,/memory/community/update,content_management,memory_community_update,memory_community_update,round_id run_id,MemoryCommunityDigest,,F9,y_server/routes/content_management.py:2268
+POST,/memory/event,content_management,memory_event,memory_event,actor_post_id actor_user_id cold_start_window event_text event_type importance relation_label round_id run_id salient_claim target_post_id target_user_id thread_root_id tone_label topics weight,MemoryInteractionEvent MemoryItem,,F9,y_server/routes/content_management.py:1847
+POST,/memory/events_recent,content_management,memory_events_recent,memory_events_recent,limit run_id,MemoryInteractionEvent,,F9,y_server/routes/content_management.py:3006
+POST,/memory/get_context,content_management,memory_get_context,memory_get_context,agent_user_id other_user_id pair_limit run_id thread_root_id,MemoryCommunityDigest MemoryInteractionEvent MemorySocialCard MemoryThreadCard,,F9,y_server/routes/content_management.py:2864
+POST,/memory/item/upsert,content_management,memory_item_upsert,memory_item_upsert,access_count agent_user_id embedding embedding_model force_sync_embedding id importance item_type last_accessed_round metadata other_user_id recency_anchor_round round_id run_id source_event_id text thread_root_id topic_tags,MemoryItem,,F9,y_server/routes/content_management.py:2317
+POST,/memory/reset,content_management,memory_reset,memory_reset,run_id,MemoryCommunityDigest MemoryInteractionEvent MemoryItem MemorySocialCard MemoryThreadCard,,F9,y_server/routes/content_management.py:1828
+POST,/memory/search,content_management,memory_search,memory_search,MEMORY_RECENCY_HALF_LIFE_ROUNDS actor_post_id actor_user_id agent_user_id evidence_tail importance include_evidence_tail item item_id k matched_terms max_chars other_user_id query_text query_variant recency recency_half_life_rounds relevance round_id run_id salient_claim score supporting_event_ids target_post_id target_user_id thread_root_id time_window_rounds topic_tags types,MemoryItem,,F9,y_server/routes/content_management.py:2450
+POST,/memory/social/upsert,content_management,memory_social_upsert,memory_social_upsert,agent_user_id evidence_tail last_relation_label other_user_id run_id summary_text,MemorySocialCard,,F9,y_server/routes/content_management.py:2097
+POST,/memory/thread/upsert,content_management,memory_thread_upsert,memory_thread_upsert,agent_user_id entry_points gist_text last_seen_round_id my_role participants_top run_id thread_root_id,MemoryThreadCard,,F9,y_server/routes/content_management.py:2165
+POST,/post,content_management,add_post,add_post,compound crosspost crosspost_to emotions federation_adapter hashtags mentions neg neu perspective_api pos tid topics tweet user_id,Emotions Hashtags Mentions Post Post_Sentiment Post_emotions Post_hashtags Post_topics User_mgmt,,F3,y_server/routes/content_management.py:1357
+POST|GET,/post_thread,content_management,post_thread,post_thread,post_id,ImagePosts Post User_mgmt,,F3,y_server/routes/content_management.py:1680
+POST,/reaction,content_management,add_reaction,add_reaction,post_id tid type user_id,Post Post_Sentiment Reactions User_mgmt,,F3,y_server/routes/content_management.py:3134
+POST,/read,content_management,read,read,article articles followers_ratio hot_longtail_j1 hot_longtail_j2 hot_vote_thresh1 hot_vote_thresh2 limit mode round_decay uid visibility_rounds,Post Reactions Recommendations Rounds User_mgmt,,F4,y_server/routes/content_management.py:855
+POST,/read_mentions,content_management,read_mention,read_mention,uid visibility_rounds,Mentions Rounds,,F4,y_server/routes/content_management.py:1317
+POST,/report,content_management,report_post,report_post,post_id tid type user_id,Post Reported User_mgmt,,F3,y_server/routes/content_management.py:3195
+POST,/search,content_management,search,search,uid visibility_rounds,Hashtags Post Post_hashtags Rounds,,F4,y_server/routes/content_management.py:1257
+POST,/change_db,experiment_management,change_db,change_db,SQLALCHEMY_DATABASE_URI SQLALCHEMY_ENGINE_OPTIONS SQLALCHEMY_TRACK_MODIFICATIONS SystemDrive path,,,F2,y_server/routes/experiment_management.py:112
+POST,/reset,experiment_management,reset_experiment,reset_experiment,,Agent_Opinion Article_topics Articles Follow Hashtags Images Interests Mentions Post Post_emotions Post_hashtags Post_topics Reactions Recommendations Rounds SimulationClient StressReward User_interest User_mgmt Voting Websites,,F2,y_server/routes/experiment_management.py:222
+POST,/shutdown,experiment_management,shutdown_server,shutdown_server,werkzeug.server.shutdown,,,F3,y_server/routes/experiment_management.py:211
+POST,/comment_image,image_management,post_image,post_image,article_id compound emotions hashtags image_description image_url neg neu perspective_api pos text tid user_id,Emotions Hashtags Images Post Post_Sentiment Post_emotions Post_hashtags,image,F10,y_server/routes/image_management.py:66
+POST|GET,/get_image_post,image_post_management,get_image_post,get_image_post,post_id,ImagePosts Post,image_post,F10,y_server/routes/image_post_management.py:147
+POST,/image_post,image_post_management,create_image_post,create_image_post,compound emotions hashtags image_description image_url mentions neg neu pos tid topics tweet user_id,Emotions Hashtags ImagePosts Interests Mentions Post Post_Sentiment Post_emotions Post_hashtags Post_topics User_mgmt,image_post,F10,y_server/routes/image_post_management.py:29
+POST,/check_follow_relationship,interaction_management,check_follow_relationship,check_follow_relationship,follower_id user_id,Follow,,F3,y_server/routes/interaction_management.py:87
+POST,/follow,interaction_management,add_follow,add_follow,action target tid user_id,Follow User_mgmt,,F3,y_server/routes/interaction_management.py:17
+POST,/follow_suggestions,interaction_management,get_follow_suggestions,get_follow_suggestions,leaning_biased mode n_neighbors user_id,,,F4,y_server/routes/interaction_management.py:107
+GET,/followers,interaction_management,followers,followers,user_id,Follow User_mgmt,,F3,y_server/routes/interaction_management.py:61
+POST|GET,/get_article,news_management,get_article,get_article,post_id,Articles Post,news,F10,y_server/routes/news_management.py:303
+POST|GET,/get_article_by_title,news_management,article_by_title,article_by_title,title,Articles,news,F10,y_server/routes/news_management.py:282
+POST,/news,news_management,comment_news,comment_news,category compound country emotions fetched_on hashtags image_url is_share_link language leaning link mentions neg neu perspective_api pos post_id publisher rss summary tid title topics tweet user_id,Article_topics Articles Emotions Hashtags Images Interests Mentions Post Post_Sentiment Post_emotions Post_hashtags Post_topics User_mgmt Websites,news,F10,y_server/routes/news_management.py:73
+POST|GET,/share,news_management,share,share,compound crosspost crosspost_to emotions federation_adapter hashtags mentions neg neu perspective_api pos post_id text tid user_id,Emotions Hashtags Mentions Post Post_Sentiment Post_emotions Post_hashtags Post_topics User_mgmt,news,F10,y_server/routes/news_management.py:334
+GET|POST,/get_stress_reward,stress_reward_management,get_stress_reward,get_stress_reward,agent_id backward_rounds tid user_id,StressReward,,F8,y_server/routes/stress_reward_management.py:36
+POST,/set_stress_reward_variations,stress_reward_management,set_stress_reward_variations,set_stress_reward_variations,action tid user_id value variable variations,StressReward,,F8,y_server/routes/stress_reward_management.py:103
+POST,/complete_client,time_management,complete_client,complete_client,advanced client_id round,SimulationClient,,F1,y_server/routes/time_management.py:288
+GET,/current_time,time_management,current_time,current_time,,,,F1,y_server/routes/time_management.py:135
+POST,/deregister_client,time_management,deregister_client,deregister_client,advanced client_id round,SimulationClient,,F1,y_server/routes/time_management.py:322
+POST,/heartbeat,time_management,heartbeat,heartbeat,client_id,SimulationClient,,F1,y_server/routes/time_management.py:215
+POST,/register_client,time_management,register_client,register_client,client_id,SimulationClient,,F1,y_server/routes/time_management.py:183
+POST,/submit_round,time_management,submit_round,submit_round,active_clients advanced client_id round round_id submitted_clients,SimulationClient,,F1,y_server/routes/time_management.py:237
+POST,/update_time,time_management,update_time,update_time,day force round,,,F1,y_server/routes/time_management.py:151
+POST,/churn,user_managment,churn_agents,churn_agents,left_on n_users user_id,Post User_mgmt,,F5,y_server/routes/user_managment.py:231
+POST,/get_user,user_managment,get_user,get_user,email username,User_mgmt,,F3,y_server/routes/user_managment.py:102
+POST,/get_user_custom_features,user_managment,get_user_custom_features,get_user_custom_features,user_id,Agent_Custom_Feature,,F8,y_server/routes/user_managment.py:689
+POST|GET,/get_user_from_post,user_managment,get_user_from_post,get_user_from_post,post_id,Post User_mgmt,,F3,y_server/routes/user_managment.py:322
+GET|POST,/get_user_id,user_managment,get_user_id,get_user_id,username,User_mgmt,,F3,y_server/routes/user_managment.py:85
+GET,/get_user_interests,user_managment,get_user_interests,get_user_interests,n_interests round_id time_window user_id,Interests User_interest,,F5,y_server/routes/user_managment.py:462
+POST,/get_user_opinions,user_managment,get_user_opinions,get_user_opinions,user_id,Agent_Opinion Interests,,F8,y_server/routes/user_managment.py:508
+POST|GET,/get_username_from_post,user_managment,get_username_from_post,get_username_from_post,post_id,Post User_mgmt,,F3,y_server/routes/user_managment.py:347
+POST,/get_users_opinions,user_managment,get_users_opinions,get_users_opinions,topic user_id,Agent_Opinion Follow Interests,,F8,y_server/routes/user_managment.py:545
+POST,/register,user_managment,register,register,ag age co daily_activity_level education_level email ex gender is_page joined_on language leaning name nationality ne oe owner password profession round_actions toxicity user_type,User_mgmt,,F3,y_server/routes/user_managment.py:149
+POST,/set_interests,user_managment,set_interests,set_interests,,Interests,,F5,y_server/routes/user_managment.py:404
+POST,/set_user_custom_features,user_managment,set_user_custom_features,set_user_custom_features,custom_features feature_type key user_id value,Agent_Custom_Feature,,F8,y_server/routes/user_managment.py:664
+POST,/set_user_interests,user_managment,set_user_interests,set_user_interests,interests round user_id,Interests User_interest,,F5,y_server/routes/user_managment.py:423
+POST,/set_user_opinions,user_managment,set_user_opinions,set_user_opinions,id_interacted_with id_post opinions round stubborn_topics user_id,Agent_Opinion Interests,,F8,y_server/routes/user_managment.py:599
+GET,/timeline,user_managment,get_timeline,get_timeline,user_id,Post Reactions User_mgmt,,F3,y_server/routes/user_managment.py:373
+POST,/update_user,user_managment,update_user,update_user,email frecsys_type recsys_type username,User_mgmt,,F3,y_server/routes/user_managment.py:276
+POST,/user_exists,user_managment,user_exists,user_exists,email name,User_mgmt,,F3,y_server/routes/user_managment.py:303
+GET,/federation/attention,visibility,_attention,federation_attention,federation_adapter,,,F11,y_server/federation/visibility.py:89
+GET,/federation/destinations,visibility,_destinations,federation_destinations,federation_adapter user_id,,,F11,y_server/federation/visibility.py:54
+GET,/federation/inactive_users,visibility,_inactive_users,federation_inactive_users,,,,F11,y_server/federation/visibility.py:49
+GET,/federation/provisioned,visibility,_provisioned,federation_provisioned,all federation_adapter,,,F11,y_server/federation/visibility.py:66
+POST,/federation/provisioned/adopted,visibility,_provisioned_adopted,federation_provisioned_adopted,federation_adapter user_ids,,,F11,y_server/federation/visibility.py:80
+POST,/cast_preference,voting_management,cast_preference,cast_preference,content_id content_type tid user_id vote,Voting,voting,F5,y_server/routes/voting_management.py:10

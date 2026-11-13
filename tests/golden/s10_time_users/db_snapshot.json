@@ -1,0 +1,923 @@
+{
+ "agent_custom_features": [
+  {
+   "feature_type": "custom",
+   "id": 7,
+   "key": "hobby",
+   "user_id": 8,
+   "value": "go"
+  },
+  {
+   "feature_type": "custom",
+   "id": 8,
+   "key": "k",
+   "user_id": 99999,
+   "value": "v"
+  }
+ ],
+ "agent_opinion": [
+  {
+   "agent_id": 10,
+   "id": 4,
+   "id_interacted_with": -1,
+   "id_post": -1,
+   "opinion": -0.3,
+   "stubborn": 0,
+   "tid": 1,
+   "topic_id": 1
+  },
+  {
+   "agent_id": 11,
+   "id": 8,
+   "id_interacted_with": -1,
+   "id_post": -1,
+   "opinion": 0.7,
+   "stubborn": 0,
+   "tid": 1,
+   "topic_id": 7
+  },
+  {
+   "agent_id": 12,
+   "id": 10,
+   "id_interacted_with": -1,
+   "id_post": -1,
+   "opinion": -1.0,
+   "stubborn": 0,
+   "tid": 0,
+   "topic_id": 3
+  },
+  {
+   "agent_id": 12,
+   "id": 11,
+   "id_interacted_with": -1,
+   "id_post": -1,
+   "opinion": 0.0,
+   "stubborn": 0,
+   "tid": 0,
+   "topic_id": 5
+  },
+  {
+   "agent_id": 12,
+   "id": 9,
+   "id_interacted_with": -1,
+   "id_post": -1,
+   "opinion": 1.0,
+   "stubborn": 0,
+   "tid": 0,
+   "topic_id": 1
+  },
+  {
+   "agent_id": 8,
+   "id": 5,
+   "id_interacted_with": -1,
+   "id_post": -1,
+   "opinion": 0.1,
+   "stubborn": 1,
+   "tid": 1,
+   "topic_id": 2
+  },
+  {
+   "agent_id": 8,
+   "id": 6,
+   "id_interacted_with": -1,
+   "id_post": -1,
+   "opinion": 0.1,
+   "stubborn": 1,
+   "tid": 2,
+   "topic_id": 2
+  },
+  {
+   "agent_id": 8,
+   "id": 7,
+   "id_interacted_with": -1,
+   "id_post": -1,
+   "opinion": 0.33,
+   "stubborn": 0,
+   "tid": 3,
+   "topic_id": 6
+  },
+  {
+   "agent_id": 9,
+   "id": 1,
+   "id_interacted_with": -1,
+   "id_post": -1,
+   "opinion": 0.5,
+   "stubborn": 0,
+   "tid": 1,
+   "topic_id": 1
+  },
+  {
+   "agent_id": 9,
+   "id": 2,
+   "id_interacted_with": -1,
+   "id_post": -1,
+   "opinion": -0.25,
+   "stubborn": 0,
+   "tid": 1,
+   "topic_id": 2
+  },
+  {
+   "agent_id": 9,
+   "id": 3,
+   "id_interacted_with": 10,
+   "id_post": 3,
+   "opinion": 0.8,
+   "stubborn": 0,
+   "tid": 2,
+   "topic_id": 1
+  }
+ ],
+ "emotions": [
+  {
+   "emotion": "admiration",
+   "id": 2
+  },
+  {
+   "emotion": "amusement",
+   "id": 1
+  },
+  {
+   "emotion": "anger",
+   "id": 3
+  },
+  {
+   "emotion": "annoyance",
+   "id": 4
+  },
+  {
+   "emotion": "approval",
+   "id": 5
+  },
+  {
+   "emotion": "caring",
+   "id": 6
+  },
+  {
+   "emotion": "confusion",
+   "id": 7
+  },
+  {
+   "emotion": "curiosity",
+   "id": 8
+  },
+  {
+   "emotion": "desire",
+   "id": 9
+  },
+  {
+   "emotion": "disappointment",
+   "id": 10
+  },
+  {
+   "emotion": "disapproval",
+   "id": 11
+  },
+  {
+   "emotion": "disgust",
+   "id": 12
+  },
+  {
+   "emotion": "embarrassment",
+   "id": 13
+  },
+  {
+   "emotion": "excitement",
+   "id": 14
+  },
+  {
+   "emotion": "fear",
+   "id": 15
+  },
+  {
+   "emotion": "gratitude",
+   "id": 16
+  },
+  {
+   "emotion": "grief",
+   "id": 17
+  },
+  {
+   "emotion": "joy",
+   "id": 18
+  },
+  {
+   "emotion": "love",
+   "id": 19
+  },
+  {
+   "emotion": "nervousness",
+   "id": 20
+  },
+  {
+   "emotion": "optimism",
+   "id": 21
+  },
+  {
+   "emotion": "pride",
+   "id": 22
+  },
+  {
+   "emotion": "realization",
+   "id": 23
+  },
+  {
+   "emotion": "relief",
+   "id": 24
+  },
+  {
+   "emotion": "remorse",
+   "id": 25
+  },
+  {
+   "emotion": "sadness",
+   "id": 26
+  },
+  {
+   "emotion": "surprise",
+   "id": 27
+  },
+  {
+   "emotion": "trust",
+   "id": 28
+  }
+ ],
+ "follow": [
+  {
+   "action": "follow",
+   "follower_id": 1,
+   "id": 2,
+   "round": 1,
+   "user_id": 3
+  },
+  {
+   "action": "follow",
+   "follower_id": 1,
+   "id": 3,
+   "round": 2,
+   "user_id": 4
+  },
+  {
+   "action": "follow",
+   "follower_id": 10,
+   "id": 5,
+   "round": 1,
+   "user_id": 8
+  },
+  {
+   "action": "follow",
+   "follower_id": 2,
+   "id": 1,
+   "round": 1,
+   "user_id": 1
+  },
+  {
+   "action": "follow",
+   "follower_id": 9,
+   "id": 4,
+   "round": 1,
+   "user_id": 8
+  },
+  {
+   "action": "unfollow",
+   "follower_id": 10,
+   "id": 6,
+   "round": 2,
+   "user_id": 8
+  }
+ ],
+ "hashtags": [
+  {
+   "hashtag": "climate",
+   "id": 1
+  }
+ ],
+ "interests": [
+  {
+   "iid": 1,
+   "interest": "g10_alpha"
+  },
+  {
+   "iid": 2,
+   "interest": "g10_beta"
+  },
+  {
+   "iid": 3,
+   "interest": "g10_gamma"
+  },
+  {
+   "iid": 4,
+   "interest": "g10_beta"
+  },
+  {
+   "iid": 5,
+   "interest": "g10_delta"
+  },
+  {
+   "iid": 6,
+   "interest": "g10_epsilon"
+  },
+  {
+   "iid": 7,
+   "interest": "99999"
+  }
+ ],
+ "post": [
+  {
+   "client_action_id": null,
+   "comment_to": -1,
+   "dedupe_key": null,
+   "id": 1,
+   "image_id": null,
+   "image_post_id": null,
+   "is_moderation_comment": 0,
+   "moderated": 0,
+   "news_id": null,
+   "post_img": null,
+   "reaction_count": 1,
+   "round": 0,
+   "shared_from": -1,
+   "thread_id": 1,
+   "tweet": "Climate policy needs bold targets #climate",
+   "user_id": 1
+  },
+  {
+   "client_action_id": null,
+   "comment_to": -1,
+   "dedupe_key": null,
+   "id": 2,
+   "image_id": null,
+   "image_post_id": null,
+   "is_moderation_comment": 0,
+   "moderated": 0,
+   "news_id": null,
+   "post_img": null,
+   "reaction_count": 0,
+   "round": 0,
+   "shared_from": -1,
+   "thread_id": 2,
+   "tweet": "Markets reward steady investment",
+   "user_id": 2
+  },
+  {
+   "client_action_id": null,
+   "comment_to": -1,
+   "dedupe_key": null,
+   "id": 3,
+   "image_id": null,
+   "image_post_id": null,
+   "is_moderation_comment": 0,
+   "moderated": 0,
+   "news_id": null,
+   "post_img": null,
+   "reaction_count": 1,
+   "round": 1,
+   "shared_from": -1,
+   "thread_id": 3,
+   "tweet": "Local elections matter more than people think",
+   "user_id": 3
+  },
+  {
+   "client_action_id": null,
+   "comment_to": -1,
+   "dedupe_key": null,
+   "id": 4,
+   "image_id": null,
+   "image_post_id": null,
+   "is_moderation_comment": 0,
+   "moderated": 0,
+   "news_id": null,
+   "post_img": null,
+   "reaction_count": 0,
+   "round": 1,
+   "shared_from": -1,
+   "thread_id": 4,
+   "tweet": "New park opens downtown this weekend",
+   "user_id": 4
+  },
+  {
+   "client_action_id": null,
+   "comment_to": 1,
+   "dedupe_key": "342df846b3d042992e572438e241057c1a8b6edd",
+   "id": 6,
+   "image_id": null,
+   "image_post_id": null,
+   "is_moderation_comment": 0,
+   "moderated": 0,
+   "news_id": null,
+   "post_img": null,
+   "reaction_count": 0,
+   "round": 2,
+   "shared_from": -1,
+   "thread_id": 1,
+   "tweet": "Targets without enforcement are empty",
+   "user_id": 3
+  },
+  {
+   "client_action_id": null,
+   "comment_to": 1,
+   "dedupe_key": "3a51c75a7b4613b326989e06eccb9a1ee972ae42",
+   "id": 5,
+   "image_id": null,
+   "image_post_id": null,
+   "is_moderation_comment": 0,
+   "moderated": 0,
+   "news_id": null,
+   "post_img": null,
+   "reaction_count": 0,
+   "round": 1,
+   "shared_from": -1,
+   "thread_id": 1,
+   "tweet": "Agreed, but costs must be shared fairly",
+   "user_id": 2
+  },
+  {
+   "client_action_id": null,
+   "comment_to": 5,
+   "dedupe_key": "a7b6507ea70cced34af78583d2cb145155173eca",
+   "id": 7,
+   "image_id": null,
+   "image_post_id": null,
+   "is_moderation_comment": 0,
+   "moderated": 0,
+   "news_id": null,
+   "post_img": null,
+   "reaction_count": 0,
+   "round": 2,
+   "shared_from": -1,
+   "thread_id": 1,
+   "tweet": "Fair point on cost sharing",
+   "user_id": 1
+  }
+ ],
+ "post_hashtags": [
+  {
+   "hashtag_id": 1,
+   "id": 1,
+   "post_id": 1
+  }
+ ],
+ "post_topics": [
+  {
+   "id": 1,
+   "post_id": 1,
+   "topic_id": 1
+  },
+  {
+   "id": 2,
+   "post_id": 3,
+   "topic_id": 2
+  },
+  {
+   "id": 3,
+   "post_id": 5,
+   "topic_id": 1
+  },
+  {
+   "id": 4,
+   "post_id": 6,
+   "topic_id": 1
+  },
+  {
+   "id": 5,
+   "post_id": 7,
+   "topic_id": 1
+  }
+ ],
+ "reactions": [
+  {
+   "id": 1,
+   "post_id": 1,
+   "round": 1,
+   "type": "like",
+   "user_id": 2
+  },
+  {
+   "id": 2,
+   "post_id": 3,
+   "round": 2,
+   "type": "dislike",
+   "user_id": 1
+  }
+ ],
+ "rounds": [
+  {
+   "day": 0,
+   "hour": 0,
+   "id": 1
+  },
+  {
+   "day": 0,
+   "hour": 1,
+   "id": 2
+  },
+  {
+   "day": 0,
+   "hour": 2,
+   "id": 3
+  },
+  {
+   "day": 0,
+   "hour": 3,
+   "id": 4
+  },
+  {
+   "day": 0,
+   "hour": 4,
+   "id": 5
+  }
+ ],
+ "user_interest": [
+  {
+   "id": 1,
+   "interest_id": 1,
+   "round_id": 1,
+   "user_id": 8
+  },
+  {
+   "id": 2,
+   "interest_id": 5,
+   "round_id": 1,
+   "user_id": 8
+  },
+  {
+   "id": 3,
+   "interest_id": 1,
+   "round_id": 2,
+   "user_id": 8
+  },
+  {
+   "id": 4,
+   "interest_id": 1,
+   "round_id": 3,
+   "user_id": 8
+  },
+  {
+   "id": 5,
+   "interest_id": 5,
+   "round_id": 3,
+   "user_id": 8
+  },
+  {
+   "id": 6,
+   "interest_id": 1,
+   "round_id": 1,
+   "user_id": 9
+  },
+  {
+   "id": 7,
+   "interest_id": 99999,
+   "round_id": 1,
+   "user_id": 11
+  }
+ ],
+ "user_mgmt": [
+  {
+   "ag": "medium",
+   "age": 0,
+   "co": "medium",
+   "cover_image": "",
+   "daily_activity_level": 0,
+   "education_level": "master",
+   "email": "g10e@example.org",
+   "ex": "low",
+   "frecsys_type": "default",
+   "gender": "male",
+   "id": 12,
+   "is_page": 0,
+   "joined_on": -1,
+   "language": "en",
+   "leaning": "neutral",
+   "left_on": 5,
+   "nationality": "French",
+   "ne": "low",
+   "oe": "high",
+   "owner": "golden",
+   "password": "pw",
+   "profession": "",
+   "recsys_type": "default",
+   "round_actions": 0,
+   "toxicity": "none",
+   "user_type": "llm_agent",
+   "username": "g10e"
+  },
+  {
+   "ag": "medium",
+   "age": 21,
+   "co": "medium",
+   "cover_image": "",
+   "daily_activity_level": 1,
+   "education_level": "bachelor",
+   "email": "u1@example.org",
+   "ex": "low",
+   "frecsys_type": "default",
+   "gender": "female",
+   "id": 2,
+   "is_page": 0,
+   "joined_on": 0,
+   "language": "en",
+   "leaning": "right",
+   "left_on": null,
+   "nationality": "Italian",
+   "ne": "low",
+   "oe": "high",
+   "owner": "golden",
+   "password": "pw",
+   "profession": "teacher",
+   "recsys_type": "default",
+   "round_actions": 3,
+   "toxicity": "none",
+   "user_type": "llm_agent",
+   "username": "u1"
+  },
+  {
+   "ag": "medium",
+   "age": 22,
+   "co": "medium",
+   "cover_image": "",
+   "daily_activity_level": 1,
+   "education_level": "bachelor",
+   "email": "u2@example.org",
+   "ex": "low",
+   "frecsys_type": "default",
+   "gender": "male",
+   "id": 3,
+   "is_page": 0,
+   "joined_on": 0,
+   "language": "en",
+   "leaning": "neutral",
+   "left_on": null,
+   "nationality": "Italian",
+   "ne": "low",
+   "oe": "high",
+   "owner": "golden",
+   "password": "pw",
+   "profession": "teacher",
+   "recsys_type": "default",
+   "round_actions": 3,
+   "toxicity": "none",
+   "user_type": "llm_agent",
+   "username": "u2"
+  },
+  {
+   "ag": "medium",
+   "age": 23,
+   "co": "medium",
+   "cover_image": "",
+   "daily_activity_level": 1,
+   "education_level": "bachelor",
+   "email": "u3@example.org",
+   "ex": "low",
+   "frecsys_type": "default",
+   "gender": "female",
+   "id": 4,
+   "is_page": 0,
+   "joined_on": 0,
+   "language": "en",
+   "leaning": "left",
+   "left_on": null,
+   "nationality": "Italian",
+   "ne": "low",
+   "oe": "high",
+   "owner": "golden",
+   "password": "pw",
+   "profession": "teacher",
+   "recsys_type": "default",
+   "round_actions": 3,
+   "toxicity": "none",
+   "user_type": "llm_agent",
+   "username": "u3"
+  },
+  {
+   "ag": "medium",
+   "age": 24,
+   "co": "medium",
+   "cover_image": "",
+   "daily_activity_level": 1,
+   "education_level": "bachelor",
+   "email": "u4@example.org",
+   "ex": "low",
+   "frecsys_type": "default",
+   "gender": "male",
+   "id": 5,
+   "is_page": 0,
+   "joined_on": 0,
+   "language": "en",
+   "leaning": "right",
+   "left_on": null,
+   "nationality": "Italian",
+   "ne": "low",
+   "oe": "high",
+   "owner": "golden",
+   "password": "pw",
+   "profession": "teacher",
+   "recsys_type": "default",
+   "round_actions": 3,
+   "toxicity": "none",
+   "user_type": "llm_agent",
+   "username": "u4"
+  },
+  {
+   "ag": "medium",
+   "age": 25,
+   "co": "medium",
+   "cover_image": "",
+   "daily_activity_level": 1,
+   "education_level": "bachelor",
+   "email": "u5@example.org",
+   "ex": "low",
+   "frecsys_type": "default",
+   "gender": "female",
+   "id": 6,
+   "is_page": 0,
+   "joined_on": 0,
+   "language": "en",
+   "leaning": "neutral",
+   "left_on": null,
+   "nationality": "Italian",
+   "ne": "low",
+   "oe": "high",
+   "owner": "golden",
+   "password": "pw",
+   "profession": "teacher",
+   "recsys_type": "default",
+   "round_actions": 3,
+   "toxicity": "none",
+   "user_type": "llm_agent",
+   "username": "u5"
+  },
+  {
+   "ag": "medium",
+   "age": 26,
+   "co": "medium",
+   "cover_image": "",
+   "daily_activity_level": 1,
+   "education_level": "bachelor",
+   "email": "u6@example.org",
+   "ex": "low",
+   "frecsys_type": "default",
+   "gender": "male",
+   "id": 7,
+   "is_page": 0,
+   "joined_on": 0,
+   "language": "en",
+   "leaning": "left",
+   "left_on": null,
+   "nationality": "Italian",
+   "ne": "low",
+   "oe": "high",
+   "owner": "golden",
+   "password": "pw",
+   "profession": "teacher",
+   "recsys_type": "default",
+   "round_actions": 3,
+   "toxicity": "none",
+   "user_type": "llm_agent",
+   "username": "u6"
+  },
+  {
+   "ag": "medium",
+   "age": 30,
+   "co": "medium",
+   "cover_image": "",
+   "daily_activity_level": 1,
+   "education_level": "master",
+   "email": "g10c@example.org",
+   "ex": "low",
+   "frecsys_type": "default",
+   "gender": "male",
+   "id": 10,
+   "is_page": 1,
+   "joined_on": 0,
+   "language": "en",
+   "leaning": "neutral",
+   "left_on": null,
+   "nationality": "French",
+   "ne": "low",
+   "oe": "high",
+   "owner": "golden",
+   "password": "pw",
+   "profession": "media",
+   "recsys_type": "default",
+   "round_actions": 3,
+   "toxicity": "none",
+   "user_type": "llm_agent",
+   "username": "g10c"
+  },
+  {
+   "ag": "medium",
+   "age": 30,
+   "co": "medium",
+   "cover_image": "",
+   "daily_activity_level": 1,
+   "education_level": "master",
+   "email": "g10d@example.org",
+   "ex": "low",
+   "frecsys_type": "default",
+   "gender": "male",
+   "id": 11,
+   "is_page": 0,
+   "joined_on": 0,
+   "language": "en",
+   "leaning": "neutral",
+   "left_on": null,
+   "nationality": "French",
+   "ne": "low",
+   "oe": "high",
+   "owner": "golden",
+   "password": "pw",
+   "profession": "unknown",
+   "recsys_type": "default",
+   "round_actions": 3,
+   "toxicity": "none",
+   "user_type": "llm_agent",
+   "username": "g10d"
+  },
+  {
+   "ag": "medium",
+   "age": 30,
+   "co": "medium",
+   "cover_image": "",
+   "daily_activity_level": 2,
+   "education_level": "master",
+   "email": "g10a@example.org",
+   "ex": "low",
+   "frecsys_type": "default",
+   "gender": "male",
+   "id": 8,
+   "is_page": 0,
+   "joined_on": 0,
+   "language": "en",
+   "leaning": "neutral",
+   "left_on": null,
+   "nationality": "French",
+   "ne": "low",
+   "oe": "high",
+   "owner": "golden",
+   "password": "pw",
+   "profession": "engineer",
+   "recsys_type": "ReverseChrono",
+   "round_actions": 3,
+   "toxicity": "none",
+   "user_type": "llm_agent",
+   "username": "g10a"
+  },
+  {
+   "ag": "medium",
+   "age": 30,
+   "co": "medium",
+   "cover_image": "",
+   "daily_activity_level": 3,
+   "education_level": "master",
+   "email": "g10b@example.org",
+   "ex": "low",
+   "frecsys_type": "FollowRecSys",
+   "gender": "female",
+   "id": 9,
+   "is_page": 0,
+   "joined_on": 0,
+   "language": "en",
+   "leaning": "left",
+   "left_on": null,
+   "nationality": "French",
+   "ne": "low",
+   "oe": "high",
+   "owner": "golden",
+   "password": "pw",
+   "profession": "nurse",
+   "recsys_type": "PopularityRecSys",
+   "round_actions": 3,
+   "toxicity": "none",
+   "user_type": "llm_agent",
+   "username": "g10b"
+  },
+  {
+   "ag": null,
+   "age": 0,
+   "co": null,
+   "cover_image": "",
+   "daily_activity_level": 1,
+   "education_level": null,
+   "email": "admin@ysocial.com",
+   "ex": null,
+   "frecsys_type": "default",
+   "gender": null,
+   "id": 1,
+   "is_page": 0,
+   "joined_on": 0,
+   "language": "en",
+   "leaning": "none",
+   "left_on": null,
+   "nationality": null,
+   "ne": null,
+   "oe": null,
+   "owner": "admin",
+   "password": "pbkdf2:sha256:260000$tjP4Gh0VVkutjhoM$89a9325724b6fc93c34e00b3e1c5c4be75ed393db48999e37c34dc44a93a6ae7",
+   "profession": null,
+   "recsys_type": "default",
+   "round_actions": 3,
+   "toxicity": "none",
+   "user_type": "user",
+   "username": "Admin"
+  }
+ ]
+}

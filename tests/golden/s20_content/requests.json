@@ -1,0 +1,5145 @@
+[
+ {
+  "group": "s00_seed",
+  "index": 0,
+  "json": {
+   "ag": "medium",
+   "age": 21,
+   "co": "medium",
+   "daily_activity_level": 1,
+   "education_level": "bachelor",
+   "email": "u1@example.org",
+   "ex": "low",
+   "gender": "female",
+   "joined_on": 0,
+   "language": "en",
+   "leaning": "right",
+   "name": "u1",
+   "nationality": "Italian",
+   "ne": "low",
+   "oe": "high",
+   "owner": "golden",
+   "password": "pw",
+   "profession": "teacher",
+   "round_actions": 3,
+   "toxicity": "none",
+   "user_type": "llm_agent"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed register u1",
+  "path": "/register",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 1,
+  "json": {
+   "ag": "medium",
+   "age": 22,
+   "co": "medium",
+   "daily_activity_level": 1,
+   "education_level": "bachelor",
+   "email": "u2@example.org",
+   "ex": "low",
+   "gender": "male",
+   "joined_on": 0,
+   "language": "en",
+   "leaning": "neutral",
+   "name": "u2",
+   "nationality": "Italian",
+   "ne": "low",
+   "oe": "high",
+   "owner": "golden",
+   "password": "pw",
+   "profession": "teacher",
+   "round_actions": 3,
+   "toxicity": "none",
+   "user_type": "llm_agent"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed register u2",
+  "path": "/register",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 2,
+  "json": {
+   "ag": "medium",
+   "age": 23,
+   "co": "medium",
+   "daily_activity_level": 1,
+   "education_level": "bachelor",
+   "email": "u3@example.org",
+   "ex": "low",
+   "gender": "female",
+   "joined_on": 0,
+   "language": "en",
+   "leaning": "left",
+   "name": "u3",
+   "nationality": "Italian",
+   "ne": "low",
+   "oe": "high",
+   "owner": "golden",
+   "password": "pw",
+   "profession": "teacher",
+   "round_actions": 3,
+   "toxicity": "none",
+   "user_type": "llm_agent"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed register u3",
+  "path": "/register",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 3,
+  "json": {
+   "ag": "medium",
+   "age": 24,
+   "co": "medium",
+   "daily_activity_level": 1,
+   "education_level": "bachelor",
+   "email": "u4@example.org",
+   "ex": "low",
+   "gender": "male",
+   "joined_on": 0,
+   "language": "en",
+   "leaning": "right",
+   "name": "u4",
+   "nationality": "Italian",
+   "ne": "low",
+   "oe": "high",
+   "owner": "golden",
+   "password": "pw",
+   "profession": "teacher",
+   "round_actions": 3,
+   "toxicity": "none",
+   "user_type": "llm_agent"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed register u4",
+  "path": "/register",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 4,
+  "json": {
+   "ag": "medium",
+   "age": 25,
+   "co": "medium",
+   "daily_activity_level": 1,
+   "education_level": "bachelor",
+   "email": "u5@example.org",
+   "ex": "low",
+   "gender": "female",
+   "joined_on": 0,
+   "language": "en",
+   "leaning": "neutral",
+   "name": "u5",
+   "nationality": "Italian",
+   "ne": "low",
+   "oe": "high",
+   "owner": "golden",
+   "password": "pw",
+   "profession": "teacher",
+   "round_actions": 3,
+   "toxicity": "none",
+   "user_type": "llm_agent"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed register u5",
+  "path": "/register",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 5,
+  "json": {
+   "ag": "medium",
+   "age": 26,
+   "co": "medium",
+   "daily_activity_level": 1,
+   "education_level": "bachelor",
+   "email": "u6@example.org",
+   "ex": "low",
+   "gender": "male",
+   "joined_on": 0,
+   "language": "en",
+   "leaning": "left",
+   "name": "u6",
+   "nationality": "Italian",
+   "ne": "low",
+   "oe": "high",
+   "owner": "golden",
+   "password": "pw",
+   "profession": "teacher",
+   "round_actions": 3,
+   "toxicity": "none",
+   "user_type": "llm_agent"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed register u6",
+  "path": "/register",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 6,
+  "json": {
+   "emotions": [
+    "hope"
+   ],
+   "hashtags": [
+    "#climate"
+   ],
+   "mentions": [],
+   "tid": 0,
+   "topics": [
+    1
+   ],
+   "tweet": "Climate policy needs bold targets #climate",
+   "user_id": 1
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed post 1",
+  "path": "/post",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 7,
+  "json": {
+   "emotions": [],
+   "hashtags": [],
+   "mentions": [],
+   "tid": 0,
+   "topics": [],
+   "tweet": "Markets reward steady investment",
+   "user_id": 2
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed post 2",
+  "path": "/post",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 8,
+  "json": {
+   "emotions": [
+    "anger"
+   ],
+   "hashtags": [],
+   "mentions": [],
+   "tid": 1,
+   "topics": [
+    2
+   ],
+   "tweet": "Local elections matter more than people think",
+   "user_id": 3
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed post 3",
+  "path": "/post",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 9,
+  "json": {
+   "emotions": [],
+   "hashtags": [],
+   "mentions": [],
+   "tid": 1,
+   "topics": [],
+   "tweet": "New park opens downtown this weekend",
+   "user_id": 4
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed post 4",
+  "path": "/post",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 10,
+  "json": {
+   "emotions": [],
+   "hashtags": [],
+   "mentions": [],
+   "post_id": 1,
+   "text": "Agreed, but costs must be shared fairly",
+   "tid": 1,
+   "user_id": 2
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed comment on 1",
+  "path": "/comment",
+  "query": null,
+  "response": {
+   "comment_id": 5,
+   "deduped": false,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 11,
+  "json": {
+   "emotions": [],
+   "hashtags": [],
+   "mentions": [],
+   "post_id": 1,
+   "text": "Targets without enforcement are empty",
+   "tid": 2,
+   "user_id": 3
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed comment on 1 by u3",
+  "path": "/comment",
+  "query": null,
+  "response": {
+   "comment_id": 6,
+   "deduped": false,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 12,
+  "json": {
+   "emotions": [],
+   "hashtags": [],
+   "mentions": [],
+   "post_id": 5,
+   "text": "Fair point on cost sharing",
+   "tid": 2,
+   "user_id": 1
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed nested comment",
+  "path": "/comment",
+  "query": null,
+  "response": {
+   "comment_id": 7,
+   "deduped": false,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 13,
+  "json": {
+   "action": "follow",
+   "target": 2,
+   "tid": 1,
+   "user_id": 1
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed follow 1->2",
+  "path": "/follow",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 14,
+  "json": {
+   "action": "follow",
+   "target": 1,
+   "tid": 1,
+   "user_id": 3
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed follow 3->1",
+  "path": "/follow",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 15,
+  "json": {
+   "action": "follow",
+   "target": 1,
+   "tid": 2,
+   "user_id": 4
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed follow 4->1",
+  "path": "/follow",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 16,
+  "json": {
+   "post_id": 1,
+   "tid": 1,
+   "type": "like",
+   "user_id": 2
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed like post 1",
+  "path": "/reaction",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s00_seed",
+  "index": 17,
+  "json": {
+   "post_id": 3,
+   "tid": 2,
+   "type": "dislike",
+   "user_id": 1
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "seed dislike post 3",
+  "path": "/reaction",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 0,
+  "json": null,
+  "kind": "normal",
+  "method": "GET",
+  "name": "setup current_time creates round",
+  "path": "/current_time",
+  "query": null,
+  "response": {
+   "day": 0,
+   "id": 1,
+   "round": 0
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 1,
+  "json": [
+   "climate",
+   "elections"
+  ],
+  "kind": "normal",
+  "method": "POST",
+  "name": "setup interests climate+elections",
+  "path": "/set_interests",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 2,
+  "json": {
+   "ag": "medium",
+   "age": 38,
+   "co": "medium",
+   "daily_activity_level": 1,
+   "education_level": "bachelor",
+   "email": "page_right@example.org",
+   "ex": "low",
+   "gender": "female",
+   "is_page": 1,
+   "joined_on": 0,
+   "language": "en",
+   "leaning": "right",
+   "name": "page_right",
+   "nationality": "Italian",
+   "ne": "low",
+   "oe": "high",
+   "owner": "golden",
+   "password": "pw",
+   "profession": "journalist",
+   "round_actions": 3,
+   "toxicity": "none",
+   "user_type": "llm_agent"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "setup register news page right (id 8)",
+  "path": "/register",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 3,
+  "json": {
+   "ag": "medium",
+   "age": 39,
+   "co": "medium",
+   "daily_activity_level": 1,
+   "education_level": "bachelor",
+   "email": "page_left@example.org",
+   "ex": "low",
+   "gender": "female",
+   "is_page": 1,
+   "joined_on": 0,
+   "language": "en",
+   "leaning": "left",
+   "name": "page_left",
+   "nationality": "Italian",
+   "ne": "low",
+   "oe": "high",
+   "owner": "golden",
+   "password": "pw",
+   "profession": "journalist",
+   "round_actions": 3,
+   "toxicity": "none",
+   "user_type": "llm_agent"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "setup register news page left (id 9)",
+  "path": "/register",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 4,
+  "json": {
+   "interests": [
+    1
+   ],
+   "round": 1,
+   "user_id": 2
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "setup user 2 interests [1]",
+  "path": "/set_user_interests",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 5,
+  "json": {
+   "interests": [
+    1
+   ],
+   "round": 1,
+   "user_id": 3
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "setup user 3 interests [1]",
+  "path": "/set_user_interests",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 6,
+  "json": {
+   "interests": [
+    1,
+    2
+   ],
+   "round": 1,
+   "user_id": 4
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "setup user 4 interests [1, 2]",
+  "path": "/set_user_interests",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 7,
+  "json": {
+   "interests": [
+    2
+   ],
+   "round": 1,
+   "user_id": 5
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "setup user 5 interests [2]",
+  "path": "/set_user_interests",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 8,
+  "json": {
+   "interests": [
+    1
+   ],
+   "round": 1,
+   "user_id": 6
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "setup user 6 interests [1]",
+  "path": "/set_user_interests",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 9,
+  "json": {
+   "emotions": [],
+   "hashtags": [
+    "#transit",
+    "#city"
+   ],
+   "mentions": [
+    "@u1"
+   ],
+   "tid": 1,
+   "topics": [
+    1
+   ],
+   "tweet": "Transit funding should be ring-fenced #transit #city",
+   "user_id": 5
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "post normal: topics, hashtags, known mention",
+  "path": "/post",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 10,
+  "json": {
+   "emotions": [
+    "joy"
+   ],
+   "hashtags": [
+    "#elections"
+   ],
+   "mentions": [],
+   "tid": 2,
+   "topics": [
+    2
+   ],
+   "tweet": "Turnout in local elections keeps falling",
+   "user_id": 6
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "post normal: topic 2, emotion, hashtag",
+  "path": "/post",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 11,
+  "json": {
+   "emotions": [],
+   "hashtags": [],
+   "mentions": [
+    "u2"
+   ],
+   "tid": 3,
+   "topics": [
+    1,
+    2
+   ],
+   "tweet": "Housing and climate are one debate",
+   "user_id": 7
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "post normal: two topics, mention without @",
+  "path": "/post",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 12,
+  "json": {
+   "emotions": [],
+   "hashtags": [],
+   "mentions": [],
+   "tid": 3,
+   "topics": [],
+   "tweet": "\"--A quoted claim--\"",
+   "user_id": 3
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "post normal: quotes and dashes stripped",
+  "path": "/post",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 13,
+  "json": {
+   "emotions": [],
+   "hashtags": [
+    "#climate"
+   ],
+   "mentions": [
+    "@ghost"
+   ],
+   "tid": 3,
+   "topics": [],
+   "tweet": "Hello @ghost world #climate",
+   "user_id": 2
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "post normal: unknown mention removed, hashtag reused",
+  "path": "/post",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 14,
+  "json": {
+   "emotions": [],
+   "hashtags": [],
+   "mentions": [],
+   "tid": 3,
+   "topics": [
+    1
+   ],
+   "tweet": "Should cities ban cars downtown?",
+   "user_id": 2
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "post normal: thread root for deep thread",
+  "path": "/post",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 15,
+  "json": {
+   "emotions": [],
+   "hashtags": [],
+   "mentions": [],
+   "post_id": 13,
+   "text": "Only with better transit first",
+   "tid": 3,
+   "user_id": 3
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "comment normal: depth1 on root 13",
+  "path": "/comment",
+  "query": null,
+  "response": {
+   "comment_id": 14,
+   "deduped": false,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 16,
+  "json": {
+   "emotions": [],
+   "hashtags": [],
+   "mentions": [],
+   "post_id": 14,
+   "text": "Transit takes years to build",
+   "tid": 3,
+   "user_id": 4
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "comment normal: depth2 (comment on a comment)",
+  "path": "/comment",
+  "query": null,
+  "response": {
+   "comment_id": 15,
+   "deduped": false,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 17,
+  "json": {
+   "emotions": [],
+   "hashtags": [],
+   "mentions": [],
+   "post_id": 15,
+   "text": "Buses can be rolled out in months",
+   "tid": 3,
+   "user_id": 5
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "comment normal: depth3",
+  "path": "/comment",
+  "query": null,
+  "response": {
+   "comment_id": 16,
+   "deduped": false,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 18,
+  "json": {
+   "emotions": [],
+   "hashtags": [],
+   "mentions": [],
+   "post_id": 16,
+   "text": "Buses without lanes get stuck",
+   "tid": 3,
+   "user_id": 6
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "comment normal: depth4",
+  "path": "/comment",
+  "query": null,
+  "response": {
+   "comment_id": 17,
+   "deduped": false,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 19,
+  "json": {
+   "emotions": [],
+   "hashtags": [],
+   "mentions": [],
+   "post_id": 17,
+   "text": "Then paint the lanes first",
+   "tid": 3,
+   "user_id": 7
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "comment normal: depth5",
+  "path": "/comment",
+  "query": null,
+  "response": {
+   "comment_id": 18,
+   "deduped": false,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 20,
+  "json": {
+   "emotions": [],
+   "hashtags": [
+    "#debate"
+   ],
+   "mentions": [
+    "@u4"
+   ],
+   "post_id": 14,
+   "text": "Agreed with the transit point",
+   "tid": 3,
+   "user_id": 2
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "comment normal: sibling branch with hashtag and mention",
+  "path": "/comment",
+  "query": null,
+  "response": {
+   "comment_id": 19,
+   "deduped": false,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 21,
+  "json": {
+   "emotions": [],
+   "hashtags": [],
+   "mentions": [],
+   "post_id": 4,
+   "text": "Great news for families",
+   "tid": 3,
+   "user_id": 5
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "comment normal: on seed root 4",
+  "path": "/comment",
+  "query": null,
+  "response": {
+   "comment_id": 20,
+   "deduped": false,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 22,
+  "json": {
+   "emotions": [],
+   "hashtags": [],
+   "mentions": [
+    "@nobody"
+   ],
+   "post_id": 2,
+   "text": "Nice one @nobody really",
+   "tid": 3,
+   "user_id": 3
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "comment normal: unknown mention stays when text has more words",
+  "path": "/comment",
+  "query": null,
+  "response": {
+   "comment_id": 21,
+   "deduped": false,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 23,
+  "json": {
+   "emotions": [],
+   "hashtags": [],
+   "mentions": [],
+   "post_id": 9999,
+   "text": "Orphan comment",
+   "tid": 3,
+   "user_id": 3
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "comment edge: unknown post -> 400",
+  "path": "/comment",
+  "query": null,
+  "response": {
+   "error": "invalid comment payload",
+   "status": 400
+  },
+  "status": 400
+ },
+ {
+  "group": "s20_content",
+  "index": 24,
+  "json": {
+   "emotions": [],
+   "hashtags": [],
+   "mentions": [],
+   "post_id": 1,
+   "text": "Ghost comment",
+   "tid": 3,
+   "user_id": 999
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "comment edge: unknown user -> 400",
+  "path": "/comment",
+  "query": null,
+  "response": {
+   "error": "invalid comment payload",
+   "status": 400
+  },
+  "status": 400
+ },
+ {
+  "group": "s20_content",
+  "index": 25,
+  "json": {
+   "emotions": [],
+   "hashtags": [],
+   "mentions": [],
+   "post_id": 1,
+   "text": "Memory context says hello",
+   "tid": 3,
+   "user_id": 3
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "comment edge: scaffold text -> 422",
+  "path": "/comment",
+  "query": null,
+  "response": {
+   "error": "prompt_scaffold_detected",
+   "field": "text",
+   "status": 422
+  },
+  "status": 422
+ },
+ {
+  "group": "s20_content",
+  "index": 26,
+  "json": {
+   "emotions": [],
+   "hashtags": [],
+   "mentions": [],
+   "post_id": 1,
+   "text": "   ",
+   "tid": 3,
+   "user_id": 3
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "comment edge: empty text -> 422",
+  "path": "/comment",
+  "query": null,
+  "response": {
+   "error": "prompt_scaffold_detected",
+   "field": "text",
+   "status": 422
+  },
+  "status": 422
+ },
+ {
+  "group": "s20_content",
+  "index": 27,
+  "json": {
+   "emotions": [],
+   "hashtags": [],
+   "mentions": [],
+   "post_id": 13,
+   "text": "Only with better transit first",
+   "tid": 3,
+   "user_id": 3
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "comment edge: duplicate same parent/round/text is deduped",
+  "path": "/comment",
+  "query": null,
+  "response": {
+   "comment_id": 14,
+   "deduped": true,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 28,
+  "json": {
+   "client_action_id": "act-1",
+   "emotions": [],
+   "hashtags": [],
+   "mentions": [],
+   "post_id": 13,
+   "text": "Idempotency probe text",
+   "tid": 3,
+   "user_id": 4
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "comment edge: client_action_id first",
+  "path": "/comment",
+  "query": null,
+  "response": {
+   "comment_id": 22,
+   "deduped": false,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 29,
+  "json": {
+   "client_action_id": "act-1",
+   "emotions": [],
+   "hashtags": [],
+   "mentions": [],
+   "post_id": 13,
+   "text": "Different text same token",
+   "tid": 3,
+   "user_id": 4
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "comment edge: client_action_id replay deduped",
+  "path": "/comment",
+  "query": null,
+  "response": {
+   "comment_id": 22,
+   "deduped": true,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 30,
+  "json": {
+   "post_id": 1,
+   "text": "hi",
+   "user_id": 3
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "comment edge: missing tid -> reference 500",
+  "path": "/comment",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s20_content",
+  "index": 31,
+  "json": {
+   "emotions": [],
+   "hashtags": [],
+   "mentions": [],
+   "post_id": 7,
+   "text": "GET comment on comment",
+   "tid": 3,
+   "user_id": 5
+  },
+  "kind": "edge",
+  "method": "GET",
+  "name": "comment edge: GET with body works",
+  "path": "/comment",
+  "query": null,
+  "response": {
+   "comment_id": 23,
+   "deduped": false,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 32,
+  "json": {
+   "tid": 3,
+   "tweet": "Write a new caption now",
+   "user_id": 3
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "post edge: scaffold tweet -> 422",
+  "path": "/post",
+  "query": null,
+  "response": {
+   "error": "prompt_scaffold_detected",
+   "field": "tweet",
+   "status": 422
+  },
+  "status": 422
+ },
+ {
+  "group": "s20_content",
+  "index": 33,
+  "json": {
+   "tid": 3,
+   "tweet": "---",
+   "user_id": 3
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "post edge: empty tweet -> 422",
+  "path": "/post",
+  "query": null,
+  "response": {
+   "error": "prompt_scaffold_detected",
+   "field": "tweet",
+   "status": 422
+  },
+  "status": 422
+ },
+ {
+  "group": "s20_content",
+  "index": 34,
+  "json": {
+   "tid": 3,
+   "tweet": "ghost",
+   "user_id": 999
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "post edge: unknown user -> reference 500",
+  "path": "/post",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s20_content",
+  "index": 35,
+  "json": {
+   "tweet": "no tid",
+   "user_id": 3
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "post edge: missing tid -> reference 500",
+  "path": "/post",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s20_content",
+  "index": 36,
+  "json": {
+   "emotions": null,
+   "hashtags": [
+    "#a",
+    "##",
+    "#ok1"
+   ],
+   "mentions": null,
+   "tid": 3,
+   "topics": null,
+   "tweet": "Null lists ok",
+   "user_id": 4
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "post edge: null lists and short hashtag ignored",
+  "path": "/post",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 37,
+  "json": {
+   "mentions": [
+    "@u3"
+   ],
+   "tid": 3,
+   "tweet": "Note to @u3 myself",
+   "user_id": 4
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "post edge: self mention removed from text",
+  "path": "/post",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 38,
+  "json": {
+   "tid": 3,
+   "tweet": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "user_id": 4
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "post edge: 600 chars accepted (column 500, sanitizer cap 4000)",
+  "path": "/post",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 39,
+  "json": {
+   "post_id": 8,
+   "tid": 3,
+   "type": "like",
+   "user_id": 3
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "setup reaction like u3 on 8",
+  "path": "/reaction",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 40,
+  "json": {
+   "post_id": 8,
+   "tid": 3,
+   "type": "like",
+   "user_id": 4
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "setup reaction like u4 on 8",
+  "path": "/reaction",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 41,
+  "json": {
+   "post_id": 8,
+   "tid": 3,
+   "type": "like",
+   "user_id": 6
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "setup reaction like u6 on 8",
+  "path": "/reaction",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 42,
+  "json": {
+   "post_id": 9,
+   "tid": 3,
+   "type": "dislike",
+   "user_id": 2
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "setup reaction dislike u2 on 9",
+  "path": "/reaction",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 43,
+  "json": {
+   "post_id": 13,
+   "tid": 3,
+   "type": "like",
+   "user_id": 5
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "setup reaction like u5 on 13",
+  "path": "/reaction",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 44,
+  "json": {
+   "post_id": 13,
+   "tid": 3,
+   "type": "like",
+   "user_id": 7
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "setup reaction like u7 on 13",
+  "path": "/reaction",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 45,
+  "json": {
+   "post_id": 13,
+   "tid": 3,
+   "type": "like",
+   "user_id": 3
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "setup reaction like u3 on 13",
+  "path": "/reaction",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 46,
+  "json": {
+   "post_id": 12,
+   "tid": 3,
+   "type": "like",
+   "user_id": 6
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "setup reaction like u6 on 12",
+  "path": "/reaction",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 47,
+  "json": {
+   "post_id": 10,
+   "tid": 3,
+   "type": "like",
+   "user_id": 2
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "setup reaction like u2 on 10",
+  "path": "/reaction",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 48,
+  "json": {
+   "post_id": 14,
+   "tid": 3,
+   "type": "like",
+   "user_id": 5
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "setup reaction like u5 on 14",
+  "path": "/reaction",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 49,
+  "json": {
+   "action": "follow",
+   "target": 2,
+   "tid": 3,
+   "user_id": 5
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "setup follow 5->2",
+  "path": "/follow",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 50,
+  "json": {
+   "action": "follow",
+   "target": 3,
+   "tid": 3,
+   "user_id": 5
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "setup follow 5->3",
+  "path": "/follow",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 51,
+  "json": {
+   "action": "follow",
+   "target": 2,
+   "tid": 3,
+   "user_id": 6
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "setup follow 6->2",
+  "path": "/follow",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 52,
+  "json": {
+   "action": "follow",
+   "target": 5,
+   "tid": 3,
+   "user_id": 3
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "setup follow 3->5",
+  "path": "/follow",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 53,
+  "json": {
+   "post_id": 9,
+   "tid": 3,
+   "type": "offensive",
+   "user_id": 3
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "report normal: offensive on post 9",
+  "path": "/report",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 54,
+  "json": {
+   "post_id": 17,
+   "tid": 3,
+   "type": " Toxic ",
+   "user_id": 4
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "report normal: type case/space normalised, on a comment",
+  "path": "/report",
+  "query": null,
+  "response": {
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 55,
+  "json": {
+   "post_id": 9,
+   "tid": 3,
+   "type": "spam",
+   "user_id": 3
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "report edge: invalid type",
+  "path": "/report",
+  "query": null,
+  "response": {
+   "error": "invalid report type",
+   "status": 400
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 56,
+  "json": {
+   "post_id": 9999,
+   "tid": 3,
+   "type": "toxic",
+   "user_id": 3
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "report edge: unknown post -> 404",
+  "path": "/report",
+  "query": null,
+  "response": {
+   "status": 404
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 57,
+  "json": {
+   "post_id": 9,
+   "tid": 3,
+   "type": "toxic",
+   "user_id": 999
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "report edge: unknown user -> 404",
+  "path": "/report",
+  "query": null,
+  "response": {
+   "status": 404
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 58,
+  "json": {
+   "post_id": 9,
+   "tid": 3,
+   "user_id": 3
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "report edge: missing type -> reference 500",
+  "path": "/report",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s20_content",
+  "index": 59,
+  "json": {
+   "articles": true,
+   "limit": 5,
+   "mode": "default",
+   "uid": 2,
+   "visibility_rounds": 1000
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "read default mode (random) articles single candidate",
+  "path": "/read",
+  "query": null,
+  "response": [],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 60,
+  "json": {
+   "limit": 6,
+   "mode": "rchrono",
+   "uid": 3,
+   "visibility_rounds": 1000
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "read rchrono",
+  "path": "/read",
+  "query": null,
+  "response": [
+   26,
+   25,
+   24,
+   23,
+   22,
+   20
+  ],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 61,
+  "json": {
+   "limit": 6,
+   "mode": "rchrono_popularity",
+   "uid": 3,
+   "visibility_rounds": 1000
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "read rchrono_popularity",
+  "path": "/read",
+  "query": null,
+  "response": [
+   13,
+   8,
+   12,
+   10,
+   9,
+   1
+  ],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 62,
+  "json": {
+   "followers_ratio": 0.5,
+   "limit": 4,
+   "mode": "rchrono_followers",
+   "uid": 3,
+   "visibility_rounds": 1000
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "read rchrono_followers ratio 0.5",
+  "path": "/read",
+  "query": null,
+  "response": [
+   23,
+   20,
+   26,
+   25
+  ],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 63,
+  "json": {
+   "followers_ratio": 1,
+   "limit": 4,
+   "mode": "rchrono_followers",
+   "uid": 3,
+   "visibility_rounds": 1000
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "read rchrono_followers ratio 1 (followed only)",
+  "path": "/read",
+  "query": null,
+  "response": [
+   23,
+   20,
+   16,
+   8
+  ],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 64,
+  "json": {
+   "followers_ratio": 0.5,
+   "limit": 4,
+   "mode": "rchrono_followers_popularity",
+   "uid": 3,
+   "visibility_rounds": 1000
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "read rchrono_followers_popularity ratio 0.5",
+  "path": "/read",
+  "query": null,
+  "response": [
+   8,
+   1,
+   13,
+   12
+  ],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 65,
+  "json": {
+   "limit": 6,
+   "mode": "top",
+   "uid": 3,
+   "visibility_rounds": 1000
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "read top",
+  "path": "/read",
+  "query": null,
+  "response": [
+   13,
+   8,
+   12,
+   10,
+   1,
+   26
+  ],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 66,
+  "json": {
+   "limit": 6,
+   "mode": "hot",
+   "uid": 3,
+   "visibility_rounds": 1000
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "read hot",
+  "path": "/read",
+  "query": null,
+  "response": [
+   13,
+   8,
+   10,
+   12,
+   25,
+   24
+  ],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 67,
+  "json": {
+   "limit": 6,
+   "mode": "most_commented",
+   "uid": 3,
+   "visibility_rounds": 1000
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "read most_commented",
+  "path": "/read",
+  "query": null,
+  "response": [
+   13,
+   1,
+   4,
+   2,
+   26,
+   25
+  ],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 68,
+  "json": {
+   "followers_ratio": 0.5,
+   "limit": 4,
+   "mode": "rchrono_comments",
+   "uid": 3,
+   "visibility_rounds": 1000
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "read rchrono_comments ratio 0.5",
+  "path": "/read",
+  "query": null,
+  "response": [
+   1,
+   8,
+   13,
+   4
+  ],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 69,
+  "json": {
+   "followers_ratio": 0.5,
+   "limit": 6,
+   "mode": "common_interests",
+   "uid": 4,
+   "visibility_rounds": 1000
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "read common_interests ratio 0.5",
+  "path": "/read",
+  "query": null,
+  "response": [
+   7,
+   1,
+   10,
+   23,
+   19
+  ],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 70,
+  "json": {
+   "followers_ratio": 0.5,
+   "limit": 6,
+   "mode": "common_user_interests",
+   "uid": 3,
+   "visibility_rounds": 1000
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "read common_user_interests ratio 0.5",
+  "path": "/read",
+  "query": null,
+  "response": [
+   1,
+   2,
+   3,
+   8,
+   12,
+   10
+  ],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 71,
+  "json": {
+   "limit": 6,
+   "mode": "similar_users_react",
+   "uid": 3,
+   "visibility_rounds": 1000
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "read similar_users_react",
+  "path": "/read",
+  "query": null,
+  "response": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 72,
+  "json": {
+   "limit": 6,
+   "mode": "similar_users_posts",
+   "uid": 3,
+   "visibility_rounds": 1000
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "read similar_users_posts",
+  "path": "/read",
+  "query": null,
+  "response": [
+   7,
+   1
+  ],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 73,
+  "json": {
+   "hot_longtail_j1": 0.5,
+   "hot_longtail_j2": 2.0,
+   "hot_vote_thresh1": 1,
+   "hot_vote_thresh2": 2,
+   "limit": 6,
+   "mode": "hot",
+   "round_decay": 3.5,
+   "uid": 5,
+   "visibility_rounds": 1000
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "read hot custom decay and longtail params",
+  "path": "/read",
+  "query": null,
+  "response": [
+   12,
+   13,
+   10,
+   26,
+   25,
+   24
+  ],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 74,
+  "json": {
+   "hot_longtail_j1": -1,
+   "hot_longtail_j2": "y",
+   "hot_vote_thresh1": -4,
+   "hot_vote_thresh2": "x",
+   "limit": 6,
+   "mode": "hot",
+   "round_decay": -1,
+   "uid": 5,
+   "visibility_rounds": 1000
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "read hot invalid tuning falls back to defaults",
+  "path": "/read",
+  "query": null,
+  "response": [
+   13,
+   12,
+   10,
+   26,
+   25,
+   24
+  ],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 75,
+  "json": {
+   "limit": 6,
+   "mode": "hot",
+   "uid": null,
+   "visibility_rounds": 1000
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "read hot without uid (viewer -1)",
+  "path": "/read",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s20_content",
+  "index": 76,
+  "json": {
+   "limit": 0,
+   "mode": "rchrono",
+   "uid": 3,
+   "visibility_rounds": 1000
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "read edge: limit 0 rchrono",
+  "path": "/read",
+  "query": null,
+  "response": [],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 77,
+  "json": {
+   "limit": 0,
+   "mode": "default",
+   "uid": 3,
+   "visibility_rounds": 1000
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "read edge: limit 0 default mode",
+  "path": "/read",
+  "query": null,
+  "response": [],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 78,
+  "json": {
+   "limit": 1,
+   "mode": "top",
+   "uid": 3,
+   "visibility_rounds": 1000
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "read edge: limit 1 top",
+  "path": "/read",
+  "query": null,
+  "response": [
+   13
+  ],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 79,
+  "json": {
+   "limit": -1,
+   "mode": "rchrono",
+   "uid": 3,
+   "visibility_rounds": 1000
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "read edge: limit -1 rchrono (SQLite: unbounded)",
+  "path": "/read",
+  "query": null,
+  "response": [
+   26,
+   25,
+   24,
+   23,
+   22,
+   20,
+   19,
+   18,
+   17,
+   16,
+   15,
+   13,
+   12,
+   10,
+   9,
+   8,
+   7,
+   5,
+   4,
+   2,
+   1
+  ],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 80,
+  "json": {
+   "limit": 1000000,
+   "mode": "rchrono",
+   "uid": 3,
+   "visibility_rounds": 1000
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "read edge: limit huge rchrono",
+  "path": "/read",
+  "query": null,
+  "response": [
+   26,
+   25,
+   24,
+   23,
+   22,
+   20,
+   19,
+   18,
+   17,
+   16,
+   15,
+   13,
+   12,
+   10,
+   9,
+   8,
+   7,
+   5,
+   4,
+   2,
+   1
+  ],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 81,
+  "json": {
+   "limit": 1000000,
+   "mode": "hot",
+   "uid": 3,
+   "visibility_rounds": 1000
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "read edge: limit huge hot (candidate cap 4000)",
+  "path": "/read",
+  "query": null,
+  "response": [
+   13,
+   8,
+   10,
+   12,
+   25,
+   24,
+   1,
+   26,
+   2,
+   4,
+   9
+  ],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 82,
+  "json": {
+   "limit": "abc",
+   "mode": "rchrono",
+   "uid": 3,
+   "visibility_rounds": 1000
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "read edge: limit non-numeric falls back to 10",
+  "path": "/read",
+  "query": null,
+  "response": [
+   26,
+   25,
+   24,
+   23,
+   22,
+   20,
+   19,
+   18,
+   17,
+   16
+  ],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 83,
+  "json": {
+   "mode": "rchrono",
+   "uid": 3,
+   "visibility_rounds": 1000
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "read edge: limit missing falls back to 10",
+  "path": "/read",
+  "query": null,
+  "response": [
+   26,
+   25,
+   24,
+   23,
+   22,
+   20,
+   19,
+   18,
+   17,
+   16
+  ],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 84,
+  "json": {
+   "followers_ratio": 0.5,
+   "limit": 1,
+   "mode": "rchrono_followers",
+   "uid": 3,
+   "visibility_rounds": 1000
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "read edge: limit 1 with ratio 0.5 (quota 0 + 1)",
+  "path": "/read",
+  "query": null,
+  "response": [
+   26
+  ],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 85,
+  "json": {
+   "followers_ratio": 0,
+   "limit": 4,
+   "mode": "rchrono_followers",
+   "uid": 3,
+   "visibility_rounds": 1000
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "read edge: ratio 0 (all from everybody)",
+  "path": "/read",
+  "query": null,
+  "response": [
+   26,
+   25,
+   24,
+   23
+  ],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 86,
+  "json": {
+   "followers_ratio": 1.5,
+   "limit": 4,
+   "mode": "rchrono_followers",
+   "uid": 3,
+   "visibility_rounds": 1000
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "read edge: ratio above 1",
+  "path": "/read",
+  "query": null,
+  "response": [
+   23,
+   20,
+   16,
+   8
+  ],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 87,
+  "json": {
+   "followers_ratio": -0.5,
+   "limit": 4,
+   "mode": "rchrono_followers",
+   "uid": 3,
+   "visibility_rounds": 1000
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "read edge: ratio negative",
+  "path": "/read",
+  "query": null,
+  "response": [
+   23,
+   20,
+   16,
+   8,
+   7,
+   1,
+   26,
+   25,
+   24,
+   22,
+   19,
+   18
+  ],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 88,
+  "json": {
+   "followers_ratio": "x",
+   "limit": 4,
+   "mode": "rchrono_followers",
+   "uid": 3,
+   "visibility_rounds": 1000
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "read edge: ratio non-numeric falls back to 1",
+  "path": "/read",
+  "query": null,
+  "response": [
+   23,
+   20,
+   16,
+   8
+  ],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 89,
+  "json": {
+   "limit": 10,
+   "mode": "rchrono",
+   "uid": 3,
+   "visibility_rounds": 0
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "read edge: visibility 0 (only recent rounds)",
+  "path": "/read",
+  "query": null,
+  "response": [
+   26,
+   25,
+   24,
+   23,
+   22,
+   20,
+   19,
+   18,
+   17,
+   16
+  ],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 90,
+  "json": {
+   "limit": 10,
+   "mode": "rchrono",
+   "uid": 3,
+   "visibility_rounds": -100
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "read edge: visibility negative (nothing visible)",
+  "path": "/read",
+  "query": null,
+  "response": [],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 91,
+  "json": {
+   "limit": 10,
+   "mode": "top",
+   "uid": 3,
+   "visibility_rounds": 1000000000
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "read edge: visibility huge",
+  "path": "/read",
+  "query": null,
+  "response": [
+   13,
+   8,
+   12,
+   10,
+   1,
+   26,
+   25,
+   24,
+   4,
+   2
+  ],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 92,
+  "json": {
+   "followers_ratio": 0.5,
+   "limit": 4,
+   "mode": "rchrono_followers",
+   "uid": 7,
+   "visibility_rounds": 1000
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "read edge: user without followers rchrono_followers",
+  "path": "/read",
+  "query": null,
+  "response": [
+   26,
+   25
+  ],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 93,
+  "json": {
+   "limit": 4,
+   "mode": "rchrono_followers",
+   "uid": 7,
+   "visibility_rounds": 1000
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "read edge: user without followers rchrono_followers ratio 1",
+  "path": "/read",
+  "query": null,
+  "response": [],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 94,
+  "json": {
+   "followers_ratio": 0.5,
+   "limit": 4,
+   "mode": "rchrono_comments",
+   "uid": 7,
+   "visibility_rounds": 1000
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "read edge: user without followers rchrono_comments",
+  "path": "/read",
+  "query": null,
+  "response": [
+   13,
+   1
+  ],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 95,
+  "json": {
+   "followers_ratio": 0.5,
+   "limit": 4,
+   "mode": "common_interests",
+   "uid": 7,
+   "visibility_rounds": 1000
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "read edge: user without interests common_interests",
+  "path": "/read",
+  "query": null,
+  "response": [],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 96,
+  "json": {
+   "followers_ratio": 0.5,
+   "limit": 4,
+   "mode": "common_user_interests",
+   "uid": 7,
+   "visibility_rounds": 1000
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "read edge: user without interests common_user_interests",
+  "path": "/read",
+  "query": null,
+  "response": [
+   1,
+   2,
+   1,
+   2
+  ],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 97,
+  "json": {
+   "limit": 3,
+   "mode": "rchrono",
+   "uid": 9999,
+   "visibility_rounds": 1000
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "read edge: unknown uid rchrono (nothing excluded)",
+  "path": "/read",
+  "query": null,
+  "response": [
+   26,
+   25,
+   24
+  ],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 98,
+  "json": {
+   "limit": 3,
+   "mode": "top",
+   "uid": 9999,
+   "visibility_rounds": 1000
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "read edge: unknown uid top",
+  "path": "/read",
+  "query": null,
+  "response": [
+   13,
+   8,
+   12
+  ],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 99,
+  "json": {
+   "limit": 3,
+   "mode": "rchrono",
+   "uid": null,
+   "visibility_rounds": 1000
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "read edge: uid null rchrono",
+  "path": "/read",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s20_content",
+  "index": 100,
+  "json": {
+   "limit": 3,
+   "mode": "rchrono",
+   "uid": "abc",
+   "visibility_rounds": 1000
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "read edge: uid non-numeric treated as null",
+  "path": "/read",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s20_content",
+  "index": 101,
+  "json": {
+   "limit": 3,
+   "mode": "similar_users_react",
+   "uid": 9999,
+   "visibility_rounds": 1000
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "read edge: unknown uid similar_users_react -> reference 500",
+  "path": "/read",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s20_content",
+  "index": 102,
+  "json": {
+   "limit": 3,
+   "mode": "similar_users_posts",
+   "uid": 9999,
+   "visibility_rounds": 1000
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "read edge: unknown uid similar_users_posts -> reference 500",
+  "path": "/read",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s20_content",
+  "index": 103,
+  "json": {
+   "articles": true,
+   "limit": 3,
+   "mode": "rchrono",
+   "uid": 9999,
+   "visibility_rounds": 1000
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "read edge: unknown uid with articles -> no pages",
+  "path": "/read",
+  "query": null,
+  "response": [],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 104,
+  "json": {
+   "articles": true,
+   "limit": 3,
+   "mode": "rchrono",
+   "uid": 3,
+   "visibility_rounds": 1000
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "read edge: user with no same-leaning page (articles)",
+  "path": "/read",
+  "query": null,
+  "response": [],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 105,
+  "json": {
+   "articles": true,
+   "limit": 5,
+   "mode": "no_such_mode",
+   "uid": 2,
+   "visibility_rounds": 1000
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "read edge: unknown mode with articles falls to random branch (1 candidate)",
+  "path": "/read",
+  "query": null,
+  "response": [],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 106,
+  "json": {
+   "limit": 0,
+   "mode": "no_such_mode",
+   "uid": 2,
+   "visibility_rounds": 1000
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "read edge: unknown mode limit 0",
+  "path": "/read",
+  "query": null,
+  "response": [],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 107,
+  "json": {
+   "limit": 0,
+   "mode": "",
+   "uid": 2,
+   "visibility_rounds": 1000
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "read edge: mode empty string limit 0",
+  "path": "/read",
+  "query": null,
+  "response": [],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 108,
+  "json": {
+   "limit": 0,
+   "mode": "RCHRONO",
+   "uid": 2,
+   "visibility_rounds": 1000
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "read edge: mode case sensitive (RCHRONO is unknown) limit 0",
+  "path": "/read",
+  "query": null,
+  "response": [],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 109,
+  "json": {
+   "limit": 3,
+   "uid": 3,
+   "visibility_rounds": 1000
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "read edge: missing mode -> reference 500",
+  "path": "/read",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s20_content",
+  "index": 110,
+  "json": {
+   "mode": "rchrono",
+   "uid": 3
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "read edge: missing visibility_rounds -> reference 500",
+  "path": "/read",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s20_content",
+  "index": 111,
+  "json": {
+   "mode": "rchrono",
+   "uid": 3,
+   "visibility_rounds": "many"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "read edge: visibility_rounds non-numeric -> reference 500",
+  "path": "/read",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s20_content",
+  "index": 112,
+  "json": null,
+  "kind": "edge",
+  "method": "POST",
+  "name": "read edge: body not json -> reference 500",
+  "path": "/read",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s20_content",
+  "index": 113,
+  "json": {
+   "uid": 1,
+   "visibility_rounds": 1000
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "search normal: uid 1 climate tag -> single match",
+  "path": "/search",
+  "query": null,
+  "response": [
+   12
+  ],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 114,
+  "json": {
+   "uid": 7,
+   "visibility_rounds": 1000
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "search edge: user with posts but no hashtags",
+  "path": "/search",
+  "query": null,
+  "response": [],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 115,
+  "json": {
+   "uid": 9999,
+   "visibility_rounds": 1000
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "search edge: unknown user",
+  "path": "/search",
+  "query": null,
+  "response": [],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 116,
+  "json": {
+   "uid": 1,
+   "visibility_rounds": -100
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "search edge: visibility negative",
+  "path": "/search",
+  "query": null,
+  "response": [],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 117,
+  "json": {
+   "uid": 1,
+   "visibility_rounds": 0
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "search edge: visibility 0 (window only newest round)",
+  "path": "/search",
+  "query": null,
+  "response": [],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 118,
+  "json": {
+   "uid": "1",
+   "visibility_rounds": 1000
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "search edge: uid as numeric string",
+  "path": "/search",
+  "query": null,
+  "response": [
+   12
+  ],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 119,
+  "json": {
+   "visibility_rounds": 1000
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "search edge: missing uid -> reference 500",
+  "path": "/search",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s20_content",
+  "index": 120,
+  "json": {
+   "uid": "x",
+   "visibility_rounds": 1000
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "search edge: non-numeric uid -> reference 500",
+  "path": "/search",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s20_content",
+  "index": 121,
+  "json": {
+   "uid": 2,
+   "visibility_rounds": 1000
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "read_mentions normal: u1 (id 2) mention from post 8",
+  "path": "/read_mentions",
+  "query": null,
+  "response": [
+   8
+  ],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 122,
+  "json": {
+   "uid": 2,
+   "visibility_rounds": 1000
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "read_mentions edge: same user again, already answered -> 404",
+  "path": "/read_mentions",
+  "query": null,
+  "response": {
+   "status": 404
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 123,
+  "json": {
+   "uid": 3,
+   "visibility_rounds": 1000
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "read_mentions normal: id 3 mention from post 10",
+  "path": "/read_mentions",
+  "query": null,
+  "response": [
+   10
+  ],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 124,
+  "json": {
+   "uid": 5,
+   "visibility_rounds": 1000
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "read_mentions normal: id 5 mention on comment 19",
+  "path": "/read_mentions",
+  "query": null,
+  "response": [
+   19
+  ],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 125,
+  "json": {
+   "uid": 4,
+   "visibility_rounds": 1000
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "read_mentions edge: user never mentioned (unknown mention was dropped)",
+  "path": "/read_mentions",
+  "query": null,
+  "response": {
+   "status": 404
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 126,
+  "json": {
+   "uid": 9999,
+   "visibility_rounds": 1000
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "read_mentions edge: unknown user",
+  "path": "/read_mentions",
+  "query": null,
+  "response": {
+   "status": 404
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 127,
+  "json": {
+   "uid": 7,
+   "visibility_rounds": -50
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "read_mentions edge: negative visibility",
+  "path": "/read_mentions",
+  "query": null,
+  "response": {
+   "status": 404
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 128,
+  "json": {
+   "visibility_rounds": 1000
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "read_mentions edge: missing uid -> reference 500",
+  "path": "/read_mentions",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s20_content",
+  "index": 129,
+  "json": {
+   "post_id": 13
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "post_thread normal: from root 13",
+  "path": "/post_thread",
+  "query": null,
+  "response": [
+   "@u1 - Should cities ban cars downtown?\n",
+   "@u2 - Only with better transit first\n",
+   "@u3 - Transit takes years to build\n",
+   "@u4 - Buses can be rolled out in months\n",
+   "@u5 - Buses without lanes get stuck\n",
+   "@u6 - Then paint the lanes first\n",
+   "@u1 - Agreed with the transit point\n",
+   "@u3 - Idempotency probe text\n"
+  ],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 130,
+  "json": {
+   "post_id": 18
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "post_thread normal: from deep comment 18 (same thread)",
+  "path": "/post_thread",
+  "query": null,
+  "response": [
+   "@u1 - Should cities ban cars downtown?\n",
+   "@u2 - Only with better transit first\n",
+   "@u3 - Transit takes years to build\n",
+   "@u4 - Buses can be rolled out in months\n",
+   "@u5 - Buses without lanes get stuck\n",
+   "@u6 - Then paint the lanes first\n",
+   "@u1 - Agreed with the transit point\n",
+   "@u3 - Idempotency probe text\n"
+  ],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 131,
+  "json": {
+   "post_id": 1
+  },
+  "kind": "normal",
+  "method": "GET",
+  "name": "post_thread normal: seed thread via GET with body",
+  "path": "/post_thread",
+  "query": null,
+  "response": [
+   "@Admin - Climate policy needs bold targets #climate\n",
+   "@u1 - Agreed, but costs must be shared fairly\n",
+   "@u2 - Targets without enforcement are empty\n",
+   "@Admin - Fair point on cost sharing\n",
+   "@u4 - GET comment on comment\n"
+  ],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 132,
+  "json": {
+   "post_id": 9999
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "post_thread edge: unknown post -> status 404 in body",
+  "path": "/post_thread",
+  "query": null,
+  "response": {
+   "error": "Post not found",
+   "status": 404
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 133,
+  "json": {
+   "post_id": "abc"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "post_thread edge: invalid id -> status 400 in body",
+  "path": "/post_thread",
+  "query": null,
+  "response": {
+   "error": "Invalid post_id",
+   "status": 400
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 134,
+  "json": {},
+  "kind": "edge",
+  "method": "POST",
+  "name": "post_thread edge: missing post_id",
+  "path": "/post_thread",
+  "query": null,
+  "response": {
+   "error": "Invalid post_id",
+   "status": 400
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 135,
+  "json": null,
+  "kind": "edge",
+  "method": "POST",
+  "name": "post_thread edge: empty body",
+  "path": "/post_thread",
+  "query": null,
+  "response": {
+   "error": "Invalid post_id",
+   "status": 400
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 136,
+  "json": {
+   "post_id": 11
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "post_thread edge: post with no comments",
+  "path": "/post_thread",
+  "query": null,
+  "response": [
+   "@u2 - A quoted claim\n"
+  ],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 137,
+  "json": {
+   "post_id": 13
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "get_thread_tree normal: depth-5 thread from root",
+  "path": "/get_thread_tree",
+  "query": null,
+  "response": {
+   "posts": [
+    {
+     "comment_to": null,
+     "post_id": 13,
+     "reaction_count": 3,
+     "round": 3,
+     "text": "Should cities ban cars downtown?",
+     "user_id": 2,
+     "username": "u1"
+    },
+    {
+     "comment_to": 13,
+     "post_id": 14,
+     "reaction_count": 1,
+     "round": 3,
+     "text": "Only with better transit first",
+     "user_id": 3,
+     "username": "u2"
+    },
+    {
+     "comment_to": 14,
+     "post_id": 15,
+     "reaction_count": 0,
+     "round": 3,
+     "text": "Transit takes years to build",
+     "user_id": 4,
+     "username": "u3"
+    },
+    {
+     "comment_to": 15,
+     "post_id": 16,
+     "reaction_count": 0,
+     "round": 3,
+     "text": "Buses can be rolled out in months",
+     "user_id": 5,
+     "username": "u4"
+    },
+    {
+     "comment_to": 16,
+     "post_id": 17,
+     "reaction_count": 0,
+     "round": 3,
+     "text": "Buses without lanes get stuck",
+     "user_id": 6,
+     "username": "u5"
+    },
+    {
+     "comment_to": 17,
+     "post_id": 18,
+     "reaction_count": 0,
+     "round": 3,
+     "text": "Then paint the lanes first",
+     "user_id": 7,
+     "username": "u6"
+    },
+    {
+     "comment_to": 14,
+     "post_id": 19,
+     "reaction_count": 0,
+     "round": 3,
+     "text": "Agreed with the transit point",
+     "user_id": 2,
+     "username": "u1"
+    },
+    {
+     "comment_to": 13,
+     "post_id": 22,
+     "reaction_count": 0,
+     "round": 3,
+     "text": "Idempotency probe text",
+     "user_id": 4,
+     "username": "u3"
+    }
+   ],
+   "status": 200,
+   "thread_root_id": 13
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 138,
+  "json": {
+   "limit": 3,
+   "post_id": 18
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "get_thread_tree normal: from deep comment resolves root",
+  "path": "/get_thread_tree",
+  "query": null,
+  "response": {
+   "posts": [
+    {
+     "comment_to": null,
+     "post_id": 13,
+     "reaction_count": 3,
+     "round": 3,
+     "text": "Should cities ban cars downtown?",
+     "user_id": 2,
+     "username": "u1"
+    },
+    {
+     "comment_to": 13,
+     "post_id": 14,
+     "reaction_count": 1,
+     "round": 3,
+     "text": "Only with better transit first",
+     "user_id": 3,
+     "username": "u2"
+    },
+    {
+     "comment_to": 14,
+     "post_id": 15,
+     "reaction_count": 0,
+     "round": 3,
+     "text": "Transit takes years to build",
+     "user_id": 4,
+     "username": "u3"
+    }
+   ],
+   "status": 200,
+   "thread_root_id": 13
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 139,
+  "json": {
+   "post_id": 1
+  },
+  "kind": "normal",
+  "method": "GET",
+  "name": "get_thread_tree normal: seed thread GET",
+  "path": "/get_thread_tree",
+  "query": null,
+  "response": {
+   "posts": [
+    {
+     "comment_to": null,
+     "post_id": 1,
+     "reaction_count": 1,
+     "round": 0,
+     "text": "Climate policy needs bold targets #climate",
+     "user_id": 1,
+     "username": "Admin"
+    },
+    {
+     "comment_to": 1,
+     "post_id": 5,
+     "reaction_count": 0,
+     "round": 1,
+     "text": "Agreed, but costs must be shared fairly",
+     "user_id": 2,
+     "username": "u1"
+    },
+    {
+     "comment_to": 1,
+     "post_id": 6,
+     "reaction_count": 0,
+     "round": 2,
+     "text": "Targets without enforcement are empty",
+     "user_id": 3,
+     "username": "u2"
+    },
+    {
+     "comment_to": 5,
+     "post_id": 7,
+     "reaction_count": 0,
+     "round": 2,
+     "text": "Fair point on cost sharing",
+     "user_id": 1,
+     "username": "Admin"
+    },
+    {
+     "comment_to": 7,
+     "post_id": 23,
+     "reaction_count": 0,
+     "round": 3,
+     "text": "GET comment on comment",
+     "user_id": 5,
+     "username": "u4"
+    }
+   ],
+   "status": 200,
+   "thread_root_id": 1
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 140,
+  "json": {
+   "limit": 0,
+   "post_id": 13
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "get_thread_tree edge: limit 0 -> 200",
+  "path": "/get_thread_tree",
+  "query": null,
+  "response": {
+   "posts": [
+    {
+     "comment_to": null,
+     "post_id": 13,
+     "reaction_count": 3,
+     "round": 3,
+     "text": "Should cities ban cars downtown?",
+     "user_id": 2,
+     "username": "u1"
+    },
+    {
+     "comment_to": 13,
+     "post_id": 14,
+     "reaction_count": 1,
+     "round": 3,
+     "text": "Only with better transit first",
+     "user_id": 3,
+     "username": "u2"
+    },
+    {
+     "comment_to": 14,
+     "post_id": 15,
+     "reaction_count": 0,
+     "round": 3,
+     "text": "Transit takes years to build",
+     "user_id": 4,
+     "username": "u3"
+    },
+    {
+     "comment_to": 15,
+     "post_id": 16,
+     "reaction_count": 0,
+     "round": 3,
+     "text": "Buses can be rolled out in months",
+     "user_id": 5,
+     "username": "u4"
+    },
+    {
+     "comment_to": 16,
+     "post_id": 17,
+     "reaction_count": 0,
+     "round": 3,
+     "text": "Buses without lanes get stuck",
+     "user_id": 6,
+     "username": "u5"
+    },
+    {
+     "comment_to": 17,
+     "post_id": 18,
+     "reaction_count": 0,
+     "round": 3,
+     "text": "Then paint the lanes first",
+     "user_id": 7,
+     "username": "u6"
+    },
+    {
+     "comment_to": 14,
+     "post_id": 19,
+     "reaction_count": 0,
+     "round": 3,
+     "text": "Agreed with the transit point",
+     "user_id": 2,
+     "username": "u1"
+    },
+    {
+     "comment_to": 13,
+     "post_id": 22,
+     "reaction_count": 0,
+     "round": 3,
+     "text": "Idempotency probe text",
+     "user_id": 4,
+     "username": "u3"
+    }
+   ],
+   "status": 200,
+   "thread_root_id": 13
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 141,
+  "json": {
+   "limit": -5,
+   "post_id": 13
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "get_thread_tree edge: limit negative -> 200",
+  "path": "/get_thread_tree",
+  "query": null,
+  "response": {
+   "posts": [
+    {
+     "comment_to": null,
+     "post_id": 13,
+     "reaction_count": 3,
+     "round": 3,
+     "text": "Should cities ban cars downtown?",
+     "user_id": 2,
+     "username": "u1"
+    },
+    {
+     "comment_to": 13,
+     "post_id": 14,
+     "reaction_count": 1,
+     "round": 3,
+     "text": "Only with better transit first",
+     "user_id": 3,
+     "username": "u2"
+    },
+    {
+     "comment_to": 14,
+     "post_id": 15,
+     "reaction_count": 0,
+     "round": 3,
+     "text": "Transit takes years to build",
+     "user_id": 4,
+     "username": "u3"
+    },
+    {
+     "comment_to": 15,
+     "post_id": 16,
+     "reaction_count": 0,
+     "round": 3,
+     "text": "Buses can be rolled out in months",
+     "user_id": 5,
+     "username": "u4"
+    },
+    {
+     "comment_to": 16,
+     "post_id": 17,
+     "reaction_count": 0,
+     "round": 3,
+     "text": "Buses without lanes get stuck",
+     "user_id": 6,
+     "username": "u5"
+    },
+    {
+     "comment_to": 17,
+     "post_id": 18,
+     "reaction_count": 0,
+     "round": 3,
+     "text": "Then paint the lanes first",
+     "user_id": 7,
+     "username": "u6"
+    },
+    {
+     "comment_to": 14,
+     "post_id": 19,
+     "reaction_count": 0,
+     "round": 3,
+     "text": "Agreed with the transit point",
+     "user_id": 2,
+     "username": "u1"
+    },
+    {
+     "comment_to": 13,
+     "post_id": 22,
+     "reaction_count": 0,
+     "round": 3,
+     "text": "Idempotency probe text",
+     "user_id": 4,
+     "username": "u3"
+    }
+   ],
+   "status": 200,
+   "thread_root_id": 13
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 142,
+  "json": {
+   "limit": 1000000000,
+   "post_id": 13
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "get_thread_tree edge: limit huge clamped",
+  "path": "/get_thread_tree",
+  "query": null,
+  "response": {
+   "posts": [
+    {
+     "comment_to": null,
+     "post_id": 13,
+     "reaction_count": 3,
+     "round": 3,
+     "text": "Should cities ban cars downtown?",
+     "user_id": 2,
+     "username": "u1"
+    },
+    {
+     "comment_to": 13,
+     "post_id": 14,
+     "reaction_count": 1,
+     "round": 3,
+     "text": "Only with better transit first",
+     "user_id": 3,
+     "username": "u2"
+    },
+    {
+     "comment_to": 14,
+     "post_id": 15,
+     "reaction_count": 0,
+     "round": 3,
+     "text": "Transit takes years to build",
+     "user_id": 4,
+     "username": "u3"
+    },
+    {
+     "comment_to": 15,
+     "post_id": 16,
+     "reaction_count": 0,
+     "round": 3,
+     "text": "Buses can be rolled out in months",
+     "user_id": 5,
+     "username": "u4"
+    },
+    {
+     "comment_to": 16,
+     "post_id": 17,
+     "reaction_count": 0,
+     "round": 3,
+     "text": "Buses without lanes get stuck",
+     "user_id": 6,
+     "username": "u5"
+    },
+    {
+     "comment_to": 17,
+     "post_id": 18,
+     "reaction_count": 0,
+     "round": 3,
+     "text": "Then paint the lanes first",
+     "user_id": 7,
+     "username": "u6"
+    },
+    {
+     "comment_to": 14,
+     "post_id": 19,
+     "reaction_count": 0,
+     "round": 3,
+     "text": "Agreed with the transit point",
+     "user_id": 2,
+     "username": "u1"
+    },
+    {
+     "comment_to": 13,
+     "post_id": 22,
+     "reaction_count": 0,
+     "round": 3,
+     "text": "Idempotency probe text",
+     "user_id": 4,
+     "username": "u3"
+    }
+   ],
+   "status": 200,
+   "thread_root_id": 13
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 143,
+  "json": {
+   "limit": "x",
+   "post_id": 13
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "get_thread_tree edge: limit non-numeric",
+  "path": "/get_thread_tree",
+  "query": null,
+  "response": {
+   "posts": [
+    {
+     "comment_to": null,
+     "post_id": 13,
+     "reaction_count": 3,
+     "round": 3,
+     "text": "Should cities ban cars downtown?",
+     "user_id": 2,
+     "username": "u1"
+    },
+    {
+     "comment_to": 13,
+     "post_id": 14,
+     "reaction_count": 1,
+     "round": 3,
+     "text": "Only with better transit first",
+     "user_id": 3,
+     "username": "u2"
+    },
+    {
+     "comment_to": 14,
+     "post_id": 15,
+     "reaction_count": 0,
+     "round": 3,
+     "text": "Transit takes years to build",
+     "user_id": 4,
+     "username": "u3"
+    },
+    {
+     "comment_to": 15,
+     "post_id": 16,
+     "reaction_count": 0,
+     "round": 3,
+     "text": "Buses can be rolled out in months",
+     "user_id": 5,
+     "username": "u4"
+    },
+    {
+     "comment_to": 16,
+     "post_id": 17,
+     "reaction_count": 0,
+     "round": 3,
+     "text": "Buses without lanes get stuck",
+     "user_id": 6,
+     "username": "u5"
+    },
+    {
+     "comment_to": 17,
+     "post_id": 18,
+     "reaction_count": 0,
+     "round": 3,
+     "text": "Then paint the lanes first",
+     "user_id": 7,
+     "username": "u6"
+    },
+    {
+     "comment_to": 14,
+     "post_id": 19,
+     "reaction_count": 0,
+     "round": 3,
+     "text": "Agreed with the transit point",
+     "user_id": 2,
+     "username": "u1"
+    },
+    {
+     "comment_to": 13,
+     "post_id": 22,
+     "reaction_count": 0,
+     "round": 3,
+     "text": "Idempotency probe text",
+     "user_id": 4,
+     "username": "u3"
+    }
+   ],
+   "status": 200,
+   "thread_root_id": 13
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 144,
+  "json": {
+   "limit": 1,
+   "post_id": 13
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "get_thread_tree edge: limit 1",
+  "path": "/get_thread_tree",
+  "query": null,
+  "response": {
+   "posts": [
+    {
+     "comment_to": null,
+     "post_id": 13,
+     "reaction_count": 3,
+     "round": 3,
+     "text": "Should cities ban cars downtown?",
+     "user_id": 2,
+     "username": "u1"
+    }
+   ],
+   "status": 200,
+   "thread_root_id": 13
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 145,
+  "json": {
+   "post_id": 9999
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "get_thread_tree edge: unknown post 404",
+  "path": "/get_thread_tree",
+  "query": null,
+  "response": {
+   "error": "Post not found",
+   "status": 404
+  },
+  "status": 404
+ },
+ {
+  "group": "s20_content",
+  "index": 146,
+  "json": {
+   "post_id": null
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "get_thread_tree edge: invalid id 400",
+  "path": "/get_thread_tree",
+  "query": null,
+  "response": {
+   "error": "Invalid post_id",
+   "status": 400
+  },
+  "status": 400
+ },
+ {
+  "group": "s20_content",
+  "index": 147,
+  "json": {
+   "limit": 2,
+   "post_id": "13"
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "get_thread_tree edge: post_id numeric string",
+  "path": "/get_thread_tree",
+  "query": null,
+  "response": {
+   "posts": [
+    {
+     "comment_to": null,
+     "post_id": 13,
+     "reaction_count": 3,
+     "round": 3,
+     "text": "Should cities ban cars downtown?",
+     "user_id": 2,
+     "username": "u1"
+    },
+    {
+     "comment_to": 13,
+     "post_id": 14,
+     "reaction_count": 1,
+     "round": 3,
+     "text": "Only with better transit first",
+     "user_id": 3,
+     "username": "u2"
+    }
+   ],
+   "status": 200,
+   "thread_root_id": 13
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 148,
+  "json": null,
+  "kind": "edge",
+  "method": "POST",
+  "name": "get_thread_tree edge: empty body",
+  "path": "/get_thread_tree",
+  "query": null,
+  "response": {
+   "error": "Invalid post_id",
+   "status": 400
+  },
+  "status": 400
+ },
+ {
+  "group": "s20_content",
+  "index": 149,
+  "json": {
+   "post_id": 18
+  },
+  "kind": "normal",
+  "method": "GET",
+  "name": "get_thread_root normal: comment resolves to root",
+  "path": "/get_thread_root",
+  "query": null,
+  "response": 13,
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 150,
+  "json": {
+   "post_id": 13
+  },
+  "kind": "normal",
+  "method": "GET",
+  "name": "get_thread_root normal: root resolves to itself",
+  "path": "/get_thread_root",
+  "query": null,
+  "response": 13,
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 151,
+  "json": {
+   "post_id": 9999
+  },
+  "kind": "edge",
+  "method": "GET",
+  "name": "get_thread_root edge: unknown post",
+  "path": "/get_thread_root",
+  "query": null,
+  "response": {
+   "status": 404
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 152,
+  "json": {},
+  "kind": "edge",
+  "method": "GET",
+  "name": "get_thread_root edge: missing post_id -> reference 500",
+  "path": "/get_thread_root",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s20_content",
+  "index": 153,
+  "json": {
+   "post_id": 13
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "get_thread_root edge: POST not allowed (405)",
+  "path": "/get_thread_root",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>405 Method Not Allowed</title>\n<h1>Method Not Allowed</h1>\n<p>The method is not allowed for the requested URL.</p>\n",
+  "status": 405
+ },
+ {
+  "group": "s20_content",
+  "index": 154,
+  "json": {
+   "post_id": 13
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "get_post normal: root",
+  "path": "/get_post",
+  "query": null,
+  "response": "Should cities ban cars downtown?",
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 155,
+  "json": {
+   "post_id": 18
+  },
+  "kind": "normal",
+  "method": "GET",
+  "name": "get_post normal: comment via GET",
+  "path": "/get_post",
+  "query": null,
+  "response": "Then paint the lanes first",
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 156,
+  "json": {
+   "post_id": 11
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "get_post normal: tweet with stripped quotes",
+  "path": "/get_post",
+  "query": null,
+  "response": "A quoted claim",
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 157,
+  "json": {
+   "post_id": 9999
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "get_post edge: unknown post -> reference 500",
+  "path": "/get_post",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s20_content",
+  "index": 158,
+  "json": {},
+  "kind": "edge",
+  "method": "POST",
+  "name": "get_post edge: missing post_id -> reference 500",
+  "path": "/get_post",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s20_content",
+  "index": 159,
+  "json": null,
+  "kind": "normal",
+  "method": "GET",
+  "name": "get_topics normal: GET",
+  "path": "/get_topics",
+  "query": null,
+  "response": [
+   {
+    "id": 1,
+    "name": "climate"
+   },
+   {
+    "id": 2,
+    "name": "elections"
+   }
+  ],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 160,
+  "json": {
+   "junk": 1
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "get_topics edge: POST with ignored body",
+  "path": "/get_topics",
+  "query": null,
+  "response": [
+   {
+    "id": 1,
+    "name": "climate"
+   },
+   {
+    "id": 2,
+    "name": "elections"
+   }
+  ],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 161,
+  "json": {
+   "post_id": 8
+  },
+  "kind": "normal",
+  "method": "GET",
+  "name": "get_post_topics normal: root with direct topic",
+  "path": "/get_post_topics",
+  "query": null,
+  "response": [
+   1
+  ],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 162,
+  "json": {
+   "post_id": 18
+  },
+  "kind": "normal",
+  "method": "GET",
+  "name": "get_post_topics normal: comment inherits via root",
+  "path": "/get_post_topics",
+  "query": null,
+  "response": [
+   1
+  ],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 163,
+  "json": {
+   "post_id": 11
+  },
+  "kind": "edge",
+  "method": "GET",
+  "name": "get_post_topics edge: post without topics",
+  "path": "/get_post_topics",
+  "query": null,
+  "response": [],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 164,
+  "json": {
+   "post_id": 9999
+  },
+  "kind": "edge",
+  "method": "GET",
+  "name": "get_post_topics edge: unknown post",
+  "path": "/get_post_topics",
+  "query": null,
+  "response": [],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 165,
+  "json": {
+   "post_id": 8
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "get_post_topics edge: POST not allowed (405)",
+  "path": "/get_post_topics",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>405 Method Not Allowed</title>\n<h1>Method Not Allowed</h1>\n<p>The method is not allowed for the requested URL.</p>\n",
+  "status": 405
+ },
+ {
+  "group": "s20_content",
+  "index": 166,
+  "json": {},
+  "kind": "edge",
+  "method": "GET",
+  "name": "get_post_topics edge: missing post_id -> reference 500",
+  "path": "/get_post_topics",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s20_content",
+  "index": 167,
+  "json": {
+   "post_id": 10
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "get_post_topics_name normal: two topics",
+  "path": "/get_post_topics_name",
+  "query": null,
+  "response": [
+   "climate",
+   "elections"
+  ],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 168,
+  "json": {
+   "post_id": 16
+  },
+  "kind": "normal",
+  "method": "GET",
+  "name": "get_post_topics_name normal: comment via GET",
+  "path": "/get_post_topics_name",
+  "query": null,
+  "response": [
+   "climate"
+  ],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 169,
+  "json": {
+   "post_id": 9999
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "get_post_topics_name edge: unknown post",
+  "path": "/get_post_topics_name",
+  "query": null,
+  "response": [],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 170,
+  "json": {},
+  "kind": "edge",
+  "method": "POST",
+  "name": "get_post_topics_name edge: missing post_id -> reference 500",
+  "path": "/get_post_topics_name",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s20_content",
+  "index": 171,
+  "json": {
+   "interests": [
+    "climate",
+    "elections"
+   ],
+   "user_id": 3
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "get_sentiment normal: topics known (annotation disabled -> empty)",
+  "path": "/get_sentiment",
+  "query": null,
+  "response": [],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 172,
+  "json": {
+   "interests": [
+    "nope"
+   ],
+   "user_id": 3
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "get_sentiment edge: unknown interest",
+  "path": "/get_sentiment",
+  "query": null,
+  "response": [],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 173,
+  "json": {
+   "interests": [],
+   "user_id": 3
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "get_sentiment edge: empty interests",
+  "path": "/get_sentiment",
+  "query": null,
+  "response": [],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 174,
+  "json": {
+   "interests": [
+    "climate"
+   ],
+   "user_id": 9999
+  },
+  "kind": "edge",
+  "method": "GET",
+  "name": "get_sentiment edge: unknown user",
+  "path": "/get_sentiment",
+  "query": null,
+  "response": [],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 175,
+  "json": {
+   "user_id": 3
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "get_sentiment edge: missing interests -> reference 500",
+  "path": "/get_sentiment",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s20_content",
+  "index": 176,
+  "json": {
+   "tid": 1,
+   "user_id": 3
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "get_active_system_messages normal: no messages",
+  "path": "/get_active_system_messages",
+  "query": null,
+  "response": [],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 177,
+  "json": {
+   "user_id": 3
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "get_active_system_messages normal: tid omitted uses current round",
+  "path": "/get_active_system_messages",
+  "query": null,
+  "response": [],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 178,
+  "json": {
+   "user_id": null
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "get_active_system_messages edge: null user",
+  "path": "/get_active_system_messages",
+  "query": null,
+  "response": [],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 179,
+  "json": {
+   "tid": 0,
+   "user_id": 9999
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "get_active_system_messages edge: unknown user",
+  "path": "/get_active_system_messages",
+  "query": null,
+  "response": [],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 180,
+  "json": {
+   "tid": "x",
+   "user_id": 3
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "get_active_system_messages edge: tid non-numeric",
+  "path": "/get_active_system_messages",
+  "query": null,
+  "response": [],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 181,
+  "json": {
+   "user_id": 3
+  },
+  "kind": "edge",
+  "method": "GET",
+  "name": "get_active_system_messages edge: GET not allowed (405)",
+  "path": "/get_active_system_messages",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>405 Method Not Allowed</title>\n<h1>Method Not Allowed</h1>\n<p>The method is not allowed for the requested URL.</p>\n",
+  "status": 405
+ },
+ {
+  "group": "s20_content",
+  "index": 182,
+  "json": null,
+  "kind": "edge",
+  "method": "POST",
+  "name": "get_active_system_messages edge: empty body -> reference 500",
+  "path": "/get_active_system_messages",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s20_content",
+  "index": 183,
+  "json": {
+   "category": "politics",
+   "country": "IT",
+   "emotions": [],
+   "fetched_on": 5,
+   "hashtags": [],
+   "language": "en",
+   "leaning": "right",
+   "link": "https://example.org/budget",
+   "mentions": [],
+   "publisher": "Example Daily",
+   "rss": "https://feeds.example.org/a.xml",
+   "summary": "Summary of Council approves budget",
+   "tid": 2,
+   "title": "Council approves budget",
+   "tweet": "Breaking: council approves budget",
+   "user_id": 8
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "news normal: page right article+post",
+  "path": "/news",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s20_content",
+  "index": 184,
+  "json": {
+   "category": "politics",
+   "country": "IT",
+   "emotions": [],
+   "fetched_on": 5,
+   "hashtags": [],
+   "image_url": "https://img.example.org/reform.png",
+   "language": "en",
+   "leaning": "left",
+   "link": "https://example.org/reform",
+   "mentions": [],
+   "publisher": "Example Daily",
+   "rss": "https://feeds.example.org/b.xml",
+   "summary": "Summary of Reform bill splits parliament",
+   "tid": 2,
+   "title": "Reform bill splits parliament",
+   "topics": [
+    "climate"
+   ],
+   "tweet": "Reform bill splits parliament",
+   "user_id": 9
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "news normal: page left first article, topic",
+  "path": "/news",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s20_content",
+  "index": 185,
+  "json": {
+   "category": "politics",
+   "country": "IT",
+   "emotions": [],
+   "fetched_on": 5,
+   "hashtags": [
+    "#energy"
+   ],
+   "language": "en",
+   "leaning": "left",
+   "link": "https://example.org/energy",
+   "mentions": [
+    "@u3"
+   ],
+   "publisher": "Example Daily",
+   "rss": "https://feeds.example.org/b.xml",
+   "summary": "Summary of Energy prices fall",
+   "tid": 3,
+   "title": "Energy prices fall",
+   "topics": [
+    "energy"
+   ],
+   "tweet": "Energy prices fall again",
+   "user_id": 9
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "news normal: page left second article, new topic",
+  "path": "/news",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s20_content",
+  "index": 186,
+  "json": {
+   "category": "politics",
+   "country": "IT",
+   "emotions": [],
+   "fetched_on": 5,
+   "hashtags": [],
+   "language": "en",
+   "leaning": "right",
+   "link": "https://example.org/saved",
+   "mentions": [],
+   "publisher": "Example Daily",
+   "rss": "https://feeds.example.org/a.xml",
+   "summary": "Summary of Saved article only",
+   "tid": 3,
+   "title": "Saved article only",
+   "tweet": "",
+   "user_id": 8
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "news normal: empty tweet only saves article",
+  "path": "/news",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s20_content",
+  "index": 187,
+  "json": {
+   "category": "politics",
+   "country": "IT",
+   "emotions": [],
+   "fetched_on": 5,
+   "hashtags": [],
+   "language": "en",
+   "leaning": "right",
+   "link": "https://example.org/budget",
+   "mentions": [],
+   "publisher": "Example Daily",
+   "rss": "https://feeds.example.org/a.xml",
+   "summary": "Summary of Council approves budget",
+   "tid": 3,
+   "title": "Council approves budget",
+   "tweet": "Second take on the budget",
+   "user_id": 4
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "news normal: same link again reuses article, new post",
+  "path": "/news",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s20_content",
+  "index": 188,
+  "json": {
+   "category": "politics",
+   "country": "IT",
+   "emotions": [],
+   "fetched_on": 5,
+   "hashtags": [],
+   "is_share_link": true,
+   "language": "en",
+   "leaning": "right",
+   "link": "https://example.org/budget",
+   "mentions": [],
+   "publisher": "Example Daily",
+   "rss": "https://feeds.example.org/a.xml",
+   "summary": "Summary of Council approves budget",
+   "tid": 3,
+   "title": "Council approves budget",
+   "tweet": "Second take on the budget",
+   "user_id": 4
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "news normal: share link duplicate suppressed",
+  "path": "/news",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s20_content",
+  "index": 189,
+  "json": {
+   "category": "politics",
+   "country": "IT",
+   "emotions": [],
+   "fetched_on": 5,
+   "hashtags": [],
+   "language": "en",
+   "leaning": "right",
+   "link": "https://example.org/x",
+   "mentions": [],
+   "publisher": "Example Daily",
+   "rss": "https://feeds.example.org/a.xml",
+   "summary": "Summary of Scaffold",
+   "tid": 3,
+   "title": "Scaffold",
+   "tweet": "I am the handler of memory context",
+   "user_id": 4
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "news edge: prompt scaffold text rejected (422)",
+  "path": "/news",
+  "query": null,
+  "response": {
+   "error": "prompt_scaffold_detected",
+   "field": "tweet",
+   "status": 422
+  },
+  "status": 422
+ },
+ {
+  "group": "s20_content",
+  "index": 190,
+  "json": {
+   "category": "politics",
+   "country": "IT",
+   "emotions": [],
+   "fetched_on": 5,
+   "hashtags": [],
+   "language": "en",
+   "leaning": "right",
+   "link": "https://example.org/y",
+   "mentions": [],
+   "publisher": "Example Daily",
+   "rss": "https://feeds.example.org/a.xml",
+   "summary": "Summary of Ghost user",
+   "tid": 3,
+   "title": "Ghost user",
+   "tweet": "text",
+   "user_id": 99
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "news edge: unknown user -> reference 500",
+  "path": "/news",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s20_content",
+  "index": 191,
+  "json": {
+   "tweet": "x",
+   "user_id": 4
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "news edge: missing keys -> reference 500",
+  "path": "/news",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s20_content",
+  "index": 192,
+  "json": null,
+  "kind": "edge",
+  "method": "POST",
+  "name": "news edge: invalid json -> reference 500",
+  "path": "/news",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s20_content",
+  "index": 193,
+  "json": {
+   "articles": true,
+   "limit": 5,
+   "mode": "rchrono",
+   "uid": 4,
+   "visibility_rounds": 1000
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "read rchrono articles (left pages)",
+  "path": "/read",
+  "query": null,
+  "response": [],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 194,
+  "json": {
+   "articles": true,
+   "limit": 5,
+   "mode": "rchrono_popularity",
+   "uid": 4,
+   "visibility_rounds": 1000
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "read rchrono_popularity articles",
+  "path": "/read",
+  "query": null,
+  "response": [],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 195,
+  "json": {
+   "article": true,
+   "limit": 5,
+   "mode": "top",
+   "uid": 4,
+   "visibility_rounds": 1000
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "read top articles legacy key 'article'",
+  "path": "/read",
+  "query": null,
+  "response": [],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 196,
+  "json": {
+   "articles": true,
+   "followers_ratio": 0.5,
+   "limit": 5,
+   "mode": "rchrono_followers",
+   "uid": 4,
+   "visibility_rounds": 1000
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "read rchrono_followers articles",
+  "path": "/read",
+  "query": null,
+  "response": [],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 197,
+  "json": {
+   "articles": true,
+   "followers_ratio": 0.5,
+   "limit": 5,
+   "mode": "common_interests",
+   "uid": 4,
+   "visibility_rounds": 1000
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "read common_interests articles",
+  "path": "/read",
+  "query": null,
+  "response": [],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 198,
+  "json": {
+   "articles": true,
+   "limit": 5,
+   "mode": "similar_users_posts",
+   "uid": 4,
+   "visibility_rounds": 1000
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "read similar_users_posts articles",
+  "path": "/read",
+  "query": null,
+  "response": [],
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 199,
+  "json": {
+   "title": "Council approves budget"
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "get_article_by_title normal: existing title (reference bug?)",
+  "path": "/get_article_by_title",
+  "query": null,
+  "response": {
+   "status": 404
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 200,
+  "json": {
+   "title": "No such"
+  },
+  "kind": "edge",
+  "method": "GET",
+  "name": "get_article_by_title edge: unknown title -> 404 body",
+  "path": "/get_article_by_title",
+  "query": null,
+  "response": {
+   "status": 404
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 201,
+  "json": {},
+  "kind": "edge",
+  "method": "POST",
+  "name": "get_article_by_title edge: missing title -> reference 500",
+  "path": "/get_article_by_title",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s20_content",
+  "index": 202,
+  "json": {
+   "post_id": 27
+  },
+  "kind": "normal",
+  "method": "POST",
+  "name": "get_article normal: news post 27 (needs working /news, see exclusions)",
+  "path": "/get_article",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s20_content",
+  "index": 203,
+  "json": {
+   "post_id": 28
+  },
+  "kind": "normal",
+  "method": "GET",
+  "name": "get_article normal: news post 28 via GET (needs working /news)",
+  "path": "/get_article",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s20_content",
+  "index": 204,
+  "json": {
+   "post_id": 22
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "get_article edge: comment without article -> 404 body",
+  "path": "/get_article",
+  "query": null,
+  "response": {
+   "status": 404
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 205,
+  "json": {
+   "post_id": 1
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "get_article edge: post without article -> 404 body",
+  "path": "/get_article",
+  "query": null,
+  "response": {
+   "status": 404
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 206,
+  "json": {
+   "post_id": 9999
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "get_article edge: unknown post -> reference 500",
+  "path": "/get_article",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s20_content",
+  "index": 207,
+  "json": {},
+  "kind": "edge",
+  "method": "POST",
+  "name": "get_article edge: missing post_id -> reference 500",
+  "path": "/get_article",
+  "query": null,
+  "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n",
+  "status": 500
+ },
+ {
+  "group": "s20_content",
+  "index": 208,
+  "json": {
+   "emotions": [],
+   "hashtags": [],
+   "mentions": [],
+   "post_id": 8,
+   "text": "sharing",
+   "tid": 3,
+   "user_id": 3
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "share edge: disabled by config -> 403",
+  "path": "/share",
+  "query": null,
+  "response": {
+   "message": "Sharing existing posts is disabled for forum experiments.",
+   "status": 403
+  },
+  "status": 403
+ },
+ {
+  "group": "s20_content",
+  "index": 209,
+  "json": {
+   "post_id": 22,
+   "user_id": 3
+  },
+  "kind": "edge",
+  "method": "GET",
+  "name": "share edge: GET also 403",
+  "path": "/share",
+  "query": null,
+  "response": {
+   "message": "Sharing existing posts is disabled for forum experiments.",
+   "status": 403
+  },
+  "status": 403
+ },
+ {
+  "group": "s20_content",
+  "index": 210,
+  "json": {
+   "emotions": [],
+   "hashtags": [],
+   "mentions": [
+    "@nobody"
+   ],
+   "post_id": 2,
+   "text": "@nobody",
+   "tid": 3,
+   "user_id": 3
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "comment edge: one-word comment with unknown mention is deleted again",
+  "path": "/comment",
+  "query": null,
+  "response": {
+   "comment_id": 27,
+   "deduped": false,
+   "status": 200
+  },
+  "status": 200
+ },
+ {
+  "group": "s20_content",
+  "index": 211,
+  "json": {
+   "limit": 3,
+   "mode": "rchrono",
+   "uid": 3,
+   "visibility_rounds": 1000
+  },
+  "kind": "edge",
+  "method": "POST",
+  "name": "read edge: after the deleted comment, rchrono unaffected",
+  "path": "/read",
+  "query": null,
+  "response": [
+   26,
+   25,
+   24
+  ],
+  "status": 200
+ }
+]

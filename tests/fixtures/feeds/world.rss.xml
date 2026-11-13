@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>Example World News</title>
+    <link>https://news.example.org/</link>
+    <description>Recorded fixture: the shape of an RSS 2.0 feed with media content</description>
+    <item>
+      <title>Council approves the city budget</title>
+      <link>https://news.example.org/2026/budget</link>
+      <description>The city council approved next year's budget after a long debate on transport and housing.</description>
+      <media:content url="https://img.example.org/budget.jpg?w=640" medium="image"/>
+    </item>
+    <item>
+      <title>Energy prices fall for a third month</title>
+      <link>https://news.example.org/2026/energy</link>
+      <description>Wholesale energy prices dropped again, easing pressure on households.</description>
+    </item>
+    <item>
+      <title>Reform bill splits parliament</title>
+      <link>https://news.example.org/2026/reform</link>
+      <description>&lt;p&gt;A bill to reform the electoral system divided the chamber.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Storm warning for the northern coast</title>
+      <link>https://news.example.org/2026/storm</link>
+      <description>Forecasters expect strong winds and heavy rain from Thursday.</description>
+    </item>
+    <item>
+      <title>Council approves the city budget</title>
+      <link>https://news.example.org/2026/budget</link>
+      <description>Duplicate entry of the first article (the same link appears twice in the feed).</description>
+    </item>
+  </channel>
+</rss>

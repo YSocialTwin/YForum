@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+  <title>r/pics</title>
+  <updated>2026-11-04T10:00:00+00:00</updated>
+  <entry>
+    <title>A grey cat on a sofa</title>
+    <link href="https://i.redd.it/cat123.jpg"/>
+    <id>t3_cat123</id>
+    <updated>2026-11-04T09:00:00+00:00</updated>
+    <content type="html">&lt;img src="https://i.redd.it/cat123.jpg"&gt;</content>
+  </entry>
+  <entry>
+    <title>[NSFW] not for the forum</title>
+    <link href="https://i.redd.it/nsfw456.jpg"/>
+    <id>t3_nsfw456</id>
+    <updated>2026-11-04T08:30:00+00:00</updated>
+    <content type="html">&lt;img src="https://i.redd.it/nsfw456.jpg"&gt;</content>
+  </entry>
+  <entry>
+    <title>A park with trees</title>
+    <link href="https://www.reddit.com/r/pics/comments/park789/a_park_with_trees/"/>
+    <id>t3_park789</id>
+    <updated>2026-11-04T08:00:00+00:00</updated>
+    <media:thumbnail url="https://thumbs.redditmedia.com/park789.jpg"/>
+    <content type="html">&lt;img src="https://i.imgur.com/park789.jpg"&gt;</content>
+  </entry>
+  <entry>
+    <title>Only a thumbnail</title>
+    <link href="https://www.reddit.com/r/pics/comments/thumb000/only_a_thumbnail/"/>
+    <id>t3_thumb000</id>
+    <updated>2026-11-04T07:00:00+00:00</updated>
+    <media:thumbnail url="https://thumbs.redditmedia.com/thumb000.jpg"/>
+  </entry>
+</feed>
