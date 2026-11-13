@@ -276,7 +276,9 @@ def get_thread_reddit(exp_id, post_id):
     )
     thread_id = root_post.id
 
-    from y_web.sdk.social import hidden_author_ids_for_viewer as _hidden_author_ids_for_viewer
+    from y_web.sdk.social import (
+        hidden_author_ids_for_viewer as _hidden_author_ids_for_viewer,
+    )
     from y_web.sdk.social import hidden_post_ids_in_thread as _hidden_post_ids_in_thread
 
     hidden_ids = _hidden_author_ids_for_viewer(exp_id, viewer_id)
@@ -637,7 +639,9 @@ def rnotifications(exp_id):
     # the order of the replies: their id for integer ids, the server sequence for UUID ids
     reply_order = seq_or_id(Reply)
 
-    from y_web.sdk.social import hidden_author_ids_for_viewer as _hidden_author_ids_for_viewer
+    from y_web.sdk.social import (
+        hidden_author_ids_for_viewer as _hidden_author_ids_for_viewer,
+    )
 
     hidden_ids = _hidden_author_ids_for_viewer(exp_id, exp_user_id)
 

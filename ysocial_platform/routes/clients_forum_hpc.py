@@ -55,8 +55,12 @@ from y_web.sdk.web import (
 from y_web.sdk.web import (
     apply_structured_features_to_agent_payload as _apply_structured_features_to_agent_payload,
 )
-from y_web.sdk.web import build_client_creation_context as _build_client_creation_context
-from y_web.sdk.web import client_config_path_for_platform as _client_config_path_for_platform
+from y_web.sdk.web import (
+    build_client_creation_context as _build_client_creation_context,
+)
+from y_web.sdk.web import (
+    client_config_path_for_platform as _client_config_path_for_platform,
+)
 from y_web.sdk.web import (
     collect_population_agent_attributes as _collect_population_agent_attributes,
 )

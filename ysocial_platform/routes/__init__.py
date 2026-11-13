@@ -7,7 +7,11 @@ Importing the package is what attaches them.
 
 from . import (  # noqa: F401
     api_reddit,
+    clients_forum,
+    clients_forum_details,
     clients_forum_hpc,
+    clients_forum_opinion,
+    experiments_forum,
     interactions_forum,
     social_forum,
 )
