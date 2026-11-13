@@ -1,0 +1,7 @@
+{
+  "platform": {
+    "key": "forum",
+    "api_version": "1.0",
+    "provider": "ysocial_platform.provider:Forum"
+  }
+}

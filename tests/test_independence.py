@@ -30,9 +30,20 @@ DECLARED_OPTIONAL = {"yclient_memory"}
 # federation is on, and the one module that needs it at import time is loaded by ``federation.build_gate`` only
 DECLARED_SDK = {"ysocial_federation"}
 SDK_MODULES = {"YForum/YServer/federation/adapter.py"}
+# ysocial_platform/ is the integration with YSocial (it talks to the application through y_web.sdk and is loaded by it,
+# never by the runtime); it imports the host on purpose.
 # tools/ is the F0 tooling that drives the frozen reference stack (record_golden.py, run_baseline.py): it imports
 # the reference on purpose and is not part of the run time. Everything else is scanned.
-SKIP_DIRS = {".git", "__pycache__", ".venv", "build", "dist", "golden", "tools"}
+SKIP_DIRS = {
+    ".git",
+    "__pycache__",
+    ".venv",
+    "build",
+    "dist",
+    "golden",
+    "tools",
+    "ysocial_platform",
+}
 
 
 def _python_files():

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- feat(ysocial): `ysocial_platform/` integrates the forum with YSocial as a platform (provider, views, templates, static files and library moved from YSocial; `meta/registry.json`)
 - feat(communities): opt-in community actions of the agents (client config `communities`, both off by default): `creation` founds a thematic community (a topic) before a post, `crosspost` shows the post just written in related communities the model names. Server: `create_topic` and `crosspost_thread` on the interest service and the batched actions `CREATE_TOPIC` and `CROSSPOST` (the id of a founded topic is derived from its name, a cross-post is a share with `shared_from` and its own topic); client: `YClient/communities.py`, hooks in `post()`, prompts `community_create`, `community_crosspost`, `community_crosspost_note` (en/it), schema and `docs/configuration.md`
 - fix(llm): Ollama endpoints that need a key (compat and remote batch service, probe included) get it as a bearer token
 - chore: repository skeleton, license and metadata (GPL-3.0-only, `meta/info.json` with group HPC, README, `pyproject.toml`, requirements files, pytest markers)
