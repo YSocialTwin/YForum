@@ -110,7 +110,8 @@ TOPIC_NAMESPACE = uuid.UUID("5d0c6a52-7a3e-5c1b-9f0d-2b8e41c3a9d7")
 
 def topic_id_for(name: Any) -> str:
     """The id a founded community gets: derived from its name (case-insensitive), so the batched client can name it
-    in the ``POST`` that follows and two agents founding the same name in a slot found one community."""
+    in the ``POST`` that follows and two agents founding the same name in a slot found one community.
+    """
     return str(uuid.uuid5(TOPIC_NAMESPACE, " ".join(str(name).lower().split())))
 
 

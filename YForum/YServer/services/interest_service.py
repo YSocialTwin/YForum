@@ -10,7 +10,6 @@ from typing import Any, Dict, List
 
 from YForum.ids import new_id_for
 from YForum.YServer.classes.models import NO_VALUE
-
 from YForum.YServer.services.common import is_id, require_id, require_key
 from YForum.YServer.services.errors import InvalidRequest
 from YForum.YServer.services.post_service import resolve_thread_root_id
@@ -182,7 +181,9 @@ class InterestService:
         user_id = require_id(require_key(data, "user_id"), "user_id")
         tid = require_id(require_key(data, "tid"), "tid")
         post_id = data.get("post_id")
-        if not post_id:  # a batched client does not know the id yet: the last original post of the user in the round
+        if (
+            not post_id
+        ):  # a batched client does not know the id yet: the last original post of the user in the round
             post_id = self.posts.latest_root_post(user_id, tid)
             if post_id is None:
                 raise InvalidRequest("post not found", 404)

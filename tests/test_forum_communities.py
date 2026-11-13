@@ -1,6 +1,7 @@
 """Opt-in community actions: an agent founds a thematic community and cross-posts a thread to a related one.
 
-Server side (service and batched actions) and client side (``communities``, the shim, the agent methods)."""
+Server side (service and batched actions) and client side (``communities``, the shim, the agent methods).
+"""
 
 import json
 import logging
@@ -46,7 +47,10 @@ def test_create_topic_refuses_bad_names_unknown_users_and_the_cap(world):
     svc = services.interest_service
     for payload, status in (
         ({"user_id": users[0], "name": "x", "tid": rounds[0]}, 400),
-        ({"user_id": "00000000-0000-0000-0000-000000000000", "name": "valid", "tid": rounds[0]}, 404),
+        (
+            {"user_id": "00000000-0000-0000-0000-000000000000", "name": "valid", "tid": rounds[0]},
+            404,
+        ),
     ):
         with pytest.raises(InvalidRequest) as err:
             svc.create_topic(payload)
@@ -93,17 +97,28 @@ def test_batched_actions_found_the_topic_then_post_then_crosspost(world):
     new_id = http_shim.topic_id_for("Retro Gaming")
     assert new_id == http_shim.topic_id_for("  retro   gaming ")
     actions = [
-        {"agent_id": users[0], "action_type": "CREATE_TOPIC",
-         "payload": {"name": "Retro Gaming", "topic_id": new_id}},
-        {"agent_id": users[0], "action_type": "POST",
-         "payload": {"tweet": "TITLE: nes\n\nI love it", "topics": [new_id]}},
-        {"agent_id": users[0], "action_type": "CROSSPOST",
-         "payload": {"topic_id": existing, "text": "TITLE: nes\n\nI love it"}},
+        {
+            "agent_id": users[0],
+            "action_type": "CREATE_TOPIC",
+            "payload": {"name": "Retro Gaming", "topic_id": new_id},
+        },
+        {
+            "agent_id": users[0],
+            "action_type": "POST",
+            "payload": {"tweet": "TITLE: nes\n\nI love it", "topics": [new_id]},
+        },
+        {
+            "agent_id": users[0],
+            "action_type": "CROSSPOST",
+            "payload": {"topic_id": existing, "text": "TITLE: nes\n\nI love it"},
+        },
     ]
     results = [router.route(a, context) for a in actions]
     assert all(r.success for r in results), [r.error for r in results]
     assert _topics(services)["Retro Gaming"] == new_id
-    assert services.post_repo.get_post(results[2].new_ids[0])["shared_from"] == results[1].new_ids[0]
+    assert (
+        services.post_repo.get_post(results[2].new_ids[0])["shared_from"] == results[1].new_ids[0]
+    )
 
 
 def test_the_shim_collects_the_actions_and_names_the_topic():
@@ -118,14 +133,21 @@ def test_the_shim_collects_the_actions_and_names_the_topic():
 def test_the_client_section_is_off_by_default_and_read_from_the_config():
     communities.install({})
     assert not communities.creation_enabled() and not communities.crosspost_enabled()
-    communities.install({"communities": {"crosspost": {"enabled": True, "probability": 1, "max_per_post": 2}}})
+    communities.install(
+        {"communities": {"crosspost": {"enabled": True, "probability": 1, "max_per_post": 2}}}
+    )
     assert communities.crosspost_enabled() and communities.max_per_post() == 2
     communities.install({})
 
 
 def test_the_agent_founds_and_crossposts_with_the_model_choices(monkeypatch):
     communities.install(
-        {"communities": {"creation": {"enabled": True, "probability": 1}, "crosspost": {"enabled": True, "probability": 1}}}
+        {
+            "communities": {
+                "creation": {"enabled": True, "probability": 1},
+                "crosspost": {"enabled": True, "probability": 1},
+            }
+        }
     )
     try:
         calls = []
@@ -138,14 +160,16 @@ def test_the_agent_founds_and_crossposts_with_the_model_choices(monkeypatch):
         topics = [{"id": "t1", "name": "windows"}]
         monkeypatch.setattr(reference_methods, "post", fake_post)
         monkeypatch.setattr(
-            reference_methods, "get",
+            reference_methods,
+            "get",
             lambda *a, **k: http_shim.Response(topics),
         )
         replies = iter(["Retro Gaming", "windows"])
         agent = SimpleNamespace(name="a", user_id="u", base_url="http://x", interests=["games"])
         cls = reference_methods.RedditAgent if hasattr(reference_methods, "RedditAgent") else None
         target = cls or next(
-            c for c in vars(reference_methods).values()
+            c
+            for c in vars(reference_methods).values()
             if isinstance(c, type) and hasattr(c, "_community_found")
         )
         for name in ("_community_found", "_community_crosspost", "_community_list"):

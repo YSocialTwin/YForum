@@ -7307,7 +7307,10 @@ class Agent:
 
     def _community_profile(self):
         me = prompt_store.localize(self)
-        facts = [getattr(me, a, None) for a in ("age", "gender", "nationality", "profession", "leaning", "education_level")]
+        facts = [
+            getattr(me, a, None)
+            for a in ("age", "gender", "nationality", "profession", "leaning", "education_level")
+        ]
         return ", ".join(str(f) for f in facts if f not in (None, ""))
 
     def _community_ask(self, prompt):
@@ -7319,7 +7322,9 @@ class Agent:
             asker = AssistantAgent(
                 name="CommunityAdvisor",
                 llm_config=self.llm_config,
-                system_message=(getattr(self, "prompts", {}) or {}).get("handler_instructions_simple", ""),
+                system_message=(getattr(self, "prompts", {}) or {}).get(
+                    "handler_instructions_simple", ""
+                ),
                 max_consecutive_auto_reply=1,
             )
             return asker._generate_reply(prompt)
@@ -7329,7 +7334,10 @@ class Agent:
     def _community_list(self):
         """[{"id", "name"}] of the communities of the forum, [] when the server cannot tell."""
         try:
-            response = get(f"{self.base_url}/get_topics", headers={"Content-Type": "application/x-www-form-urlencoded"})
+            response = get(
+                f"{self.base_url}/get_topics",
+                headers={"Content-Type": "application/x-www-form-urlencoded"},
+            )
             data = json.loads(response.__dict__["_content"].decode("utf-8"))
             return [t for t in data if isinstance(t, dict) and t.get("name")]
         except Exception:  # noqa: BLE001
@@ -7337,7 +7345,8 @@ class Agent:
 
     def _community_found(self, tid, interests):
         """Found a new community with the probability of the config. Returns ([name], [id]) of the community (new, or the
-        existing one the server answered for the same name) or None when the agent does not found one this time."""
+        existing one the server answered for the same name) or None when the agent does not found one this time.
+        """
         if not communities.draw_creation():
             return None
         existing = self._community_list()
@@ -7350,7 +7359,10 @@ class Agent:
                 "community_create",
                 name=self.name,
                 profile=self._community_profile(),
-                interests=", ".join(str(i) for i in (getattr(self, "interests", None) or interests or [])[:8]) or "-",
+                interests=", ".join(
+                    str(i) for i in (getattr(self, "interests", None) or interests or [])[:8]
+                )
+                or "-",
                 existing=", ".join(names) or "-",
             )
         )
@@ -7377,7 +7389,9 @@ class Agent:
         if not communities.draw_crosspost():
             return []
         sources = {str(t).strip().lower() for t in source_topics}
-        candidates = [t for t in self._community_list() if str(t["name"]).strip().lower() not in sources]
+        candidates = [
+            t for t in self._community_list() if str(t["name"]).strip().lower() not in sources
+        ]
         if not candidates:
             return []
         limit = communities.max_per_post()
@@ -7394,7 +7408,8 @@ class Agent:
         )
         chosen = communities.parse_choice(reply, names, limit)
         text = communities.crosspost_text(
-            post_text, prompt_store.prompt("community_crosspost_note", source=", ".join(source_topics))
+            post_text,
+            prompt_store.prompt("community_crosspost_note", source=", ".join(source_topics)),
         )
         made = []
         for name in chosen:
@@ -7403,7 +7418,9 @@ class Agent:
                 response = post(
                     f"{self.base_url}/crosspost_thread",
                     headers={"Content-Type": "application/x-www-form-urlencoded"},
-                    data=json.dumps({"user_id": self.user_id, "topic_id": topic_id, "text": text, "tid": tid}),
+                    data=json.dumps(
+                        {"user_id": self.user_id, "topic_id": topic_id, "text": text, "tid": tid}
+                    ),
                 )
                 data = json.loads(response.__dict__["_content"].decode("utf-8"))
             except Exception:  # noqa: BLE001

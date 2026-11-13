@@ -7,6 +7,7 @@ from sqlalchemy.exc import IntegrityError
 
 from YForum.ids import new_id_for
 from YForum.YServer.classes.models import (
+    NO_VALUE,
     Emotions,
     Hashtags,
     ImagePosts,
@@ -16,7 +17,6 @@ from YForum.YServer.classes.models import (
     Post_emotions,
     Post_hashtags,
     Post_Sentiment,
-    NO_VALUE,
     Post_topics,
     Post_Toxicity,
     Reactions,

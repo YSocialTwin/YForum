@@ -90,7 +90,8 @@ def parse_name(reply):
 def parse_choice(reply, candidates, limit=1):
     """The communities of ``candidates`` named in a model reply, in the order of the reply, at most ``limit``.
 
-    A name that is not in the list is ignored (the model may only choose among the existing communities)."""
+    A name that is not in the list is ignored (the model may only choose among the existing communities).
+    """
     by_lower = {str(c).strip().lower(): c for c in candidates}
     picked = []
     for part in re.split(r"[,\n;]", str(reply or "")):
