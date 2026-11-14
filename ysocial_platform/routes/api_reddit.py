@@ -40,9 +40,7 @@ from y_web.sdk.commons.service import (
 from y_web.sdk.interview import build_facts_snapshot as _build_facts_snapshot
 from y_web.sdk.interview import build_memory_snapshot as _build_memory_snapshot
 from y_web.sdk.interview import build_persona_snapshot as _build_persona_snapshot
-from y_web.sdk.interview import (
-    detect_run_id_from_server_log as _detect_run_id_from_server_log,
-)
+from y_web.sdk.interview import detect_run_id_from_server_log as _detect_run_id_from_server_log
 from y_web.sdk.interview import ensure_experiment_db_bind as _ensure_experiment_db_bind
 from y_web.sdk.interview import (
     ensure_experiment_server_db_binding as _ensure_experiment_server_db_binding,
@@ -50,13 +48,9 @@ from y_web.sdk.interview import (
 from y_web.sdk.interview import format_facts_pack as _format_facts_pack
 from y_web.sdk.interview import format_memory_pack as _format_memory_pack
 from y_web.sdk.interview import generate_reply as _generate_reply
-from y_web.sdk.interview import (
-    get_top_interests_for_user as _get_top_interests_for_user,
-)
+from y_web.sdk.interview import get_top_interests_for_user as _get_top_interests_for_user
 from y_web.sdk.interview import memory_server_unavailable as _memory_server_unavailable
-from y_web.sdk.interview import (
-    resolve_interview_profile_pic as _resolve_interview_profile_pic,
-)
+from y_web.sdk.interview import resolve_interview_profile_pic as _resolve_interview_profile_pic
 from y_web.sdk.interview import resolve_llm_backend as _resolve_llm_backend
 from y_web.sdk.interview import sanitize_interview_reply as _sanitize_interview_reply
 from y_web.sdk.models import (
@@ -1275,7 +1269,9 @@ def api_post(exp_id: int):
         )
         from y_web.sdk.models import Exps as _Exps
 
-        _community = _ho.forum_community(
+        from .. import gateway as _gateway
+
+        _community = _gateway.community_of(
             db.session.get(_Exps, int(exp_id)), community_slug
         )
         _sent = _ho.try_deliver(
@@ -1283,7 +1279,7 @@ def api_post(exp_id: int):
             current_user,
             _ho.requested_members(_wanted),
             _plain,
-            lambda t: _ho.forum_post(content, t, _community),
+            lambda t: _gateway.post(content, t, _community),
             only="forum",
         )
         if _sent is not None:
