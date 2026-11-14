@@ -33,6 +33,8 @@ class Forum(PlatformProvider):
     label = N_("Forum")
     icon = "message-square"
     order = 20
+    server_label = "YForum"
+    feeds_read_at_client_start = True
     federation_traits = FederationTraits(
         mdi_icon="mdi-forum-outline",
         local_kind="post",
