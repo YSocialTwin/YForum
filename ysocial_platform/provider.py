@@ -34,6 +34,27 @@ class Forum(PlatformProvider):
     icon = "message-square"
     order = 20
     server_label = "YForum"
+    hpc_launch = {
+        "runtime_repo": "YForum",
+        "supports_gunicorn": False,
+        "frozen_server_runs_script": True,
+        "client_config_only": True,
+        "normalizes_client_config": True,
+        # the experiment folder is --config and the per-client JSON is --client-config (as YDating)
+        "client_config_file_arg": True,
+        "prompts_filename": "prompts.json",
+        "orchestrator_actor": "Orchestrator",
+        # YForum clients are plain processes registered through the orchestrator, not named Ray actors,
+        # so the client lookup on stop finds nothing and falls back to the process kill
+        "client_actor_prefix": "",
+        # the offline validator is python -m YForum.cli.validate (y_web/src/forum/validation.py)
+        "validates_config": True,
+        # YForum has its own client schema (stress/reward, network, duration come from the translation of the
+        # client form) and ships its prompt packs: no YSimulator-style sync and no prompts file in the folder
+        "syncs_client_config": False,
+        "requires_prompts_file": False,
+        "supports_federation": True,
+    }
     feeds_read_at_client_start = True
     embedding_in_details = True
     avatar_settings_page = True
@@ -288,6 +309,17 @@ class Forum(PlatformProvider):
                 ),
                 "warning",
             )
+
+    def normalize_hpc_client_config(
+        self, exp_folder, client_name, population_name, client_path
+    ) -> bool:
+        # the file is the one the form wrote: it is only checked, and a mismatch stops the start
+        from y_web.src.hpc._client_checks import _normalize_forum_client_config
+
+        _normalize_forum_client_config(
+            exp_folder, client_name, population_name, client_path
+        )
+        return True
 
     def validate_hpc_folder(self, exp_folder: str, runtime_dir: str) -> None:
         self.library("validation").validate_forum_folder(exp_folder, runtime_dir)
