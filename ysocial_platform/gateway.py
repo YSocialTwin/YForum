@@ -1,4 +1,4 @@
-"""The forum composer's side of the human gateway, for the HPC runtime (the gateway itself is YServerReddit's)."""
+"""The forum composer's side of the human gateway for the HPC runtime (action builders)."""
 
 from __future__ import annotations
 
