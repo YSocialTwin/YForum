@@ -1,9 +1,9 @@
 """The forum platform: what YSocial needs to know to run, show and manage a forum experiment.
 
-One provider answers for both runtimes: the Flask pair (YServerReddit/YClientReddit, "Standard") and the Ray runtime
-(this repository, "HPC"). The provider is declared in ``meta/registry.json`` (``platform`` section) and loaded by YSocial
-at startup. It talks to the core through ``y_web.sdk`` only; the forum-specific modules (``forum/``, ``routes/``) are part
-of this repository.
+This provider serves the Ray runtime of the forum ("HPC"); the Flask pair (YServerReddit/YClientReddit, "Standard") has
+its own provider in the YServerReddit repository and the two are variants of the same platform key. The provider is
+declared in ``meta/registry.json`` (``platform`` section) and loaded by YSocial at startup. It talks to the core through
+``y_web.sdk`` only; the forum-specific modules (``forum/``, ``routes/``) are part of this repository.
 """
 
 from __future__ import annotations
@@ -18,12 +18,10 @@ from y_web.sdk import (
     COMMON_FRONTEND_CAPABILITIES,
     HPC,
     N_,
-    STANDARD,
     CreationRules,
     PlatformConfigError,
     PlatformProvider,
     ServerConfigRequest,
-    StandardRuntime,
 )
 from y_web.sdk import gettext as _
 from y_web.sdk import services, web
@@ -34,8 +32,9 @@ class Forum(PlatformProvider):
     label = N_("Forum")
     icon = "message-square"
     order = 20
+    simulator_types = (HPC,)
     library_package = f"{__package__}.forum"
-    # the Standard forum (YServerReddit/YClientReddit) behaves like any other platform; these hooks are YForum's
+    # the hooks below are the HPC runtime's
     hpc_only_hooks = True
     configures_memory = True
 
@@ -61,28 +60,18 @@ class Forum(PlatformProvider):
             **context,
         )
 
-    # The Flask pair (YServerReddit/YClientReddit) and the Ray runtime (YForum) have their own pages.
     def client_mode(self, simulator_type: str) -> str:
-        return "hpc" if simulator_type == HPC else "forum"
+        return "hpc"
 
     def clients_page(self, simulator_type: str) -> str:
-        return (
-            "clientsr.clients_forum_hpc"
-            if simulator_type == HPC
-            else "clientsr.clients_forum"
-        )
+        return "clientsr.clients_forum_hpc"
 
     def client_details_page(self, simulator_type: str) -> str:
-        return (
-            "clientsr.client_details_hpc"
-            if simulator_type == HPC
-            else "clientsr.client_details_forum"
-        )
+        return "clientsr.client_details_hpc"
 
     generic_hpc_client_creation = False
     client_file_has_simulation_days = False
     prompt_pack = ("prompts_forum.json", "prompts.json")
-    server_modules = ("news", "voting", "image", "image_post")
     details_template = "@forum/admin/experiment_details_forum.html"
     inherits_client_llm_defaults = True
     frontend_capabilities = COMMON_FRONTEND_CAPABILITIES | {
@@ -105,54 +94,27 @@ class Forum(PlatformProvider):
         except Exception:
             return {"forum_feed_health": None}
 
-    standard_runtime = StandardRuntime(
-        server_repo="YServerReddit",
-        client_repo="YClientReddit",
-        fake_agent_module="y_client.classes.fake_base_agent",
-        client_takes_log_file=True,
-    )
-
     def experiment_prompt_pack(self, simulator_type: str) -> Tuple[str, str]:
         return self.prompt_pack
 
     def prompts_page(self, simulator_type: str) -> str:
-        return (
-            "experiments.prompts_hpc"
-            if simulator_type == HPC
-            else "experiments.prompts_forum"
-        )
+        return "experiments.prompts_hpc"
 
     def creation_rules(self, simulator_type: str) -> CreationRules:
-        if simulator_type == HPC:
-            return CreationRules(
-                # the forum runtime has no use for the YSimulator cache in this version
-                forced={"redis_enabled": False},
-                remote_error=_("Remote forum HPC experiments are not supported."),
-                database="own",
-                sqlite_only_note="Forum HPC experiments use SQLite even if the platform uses PostgreSQL",
-            )
         return CreationRules(
-            forced={
-                "opinion_dynamics_enabled": False,
-                "sentiment_annotation": False,
-                "emotion_annotation": False,
-            },
-            database="server",
-            copies_clean_database=True,
+            # the forum runtime has no use for the YSimulator cache in this version
+            forced={"redis_enabled": False},
+            remote_error=_("Remote forum HPC experiments are not supported."),
+            database="own",
+            sqlite_only_note="Forum HPC experiments use SQLite even if the platform uses PostgreSQL",
         )
 
     def resolve_simulator(self, simulator_type: str, available: Mapping[str, bool]):
-        if simulator_type == HPC:
-            if not available.get("forum_hpc"):
-                return HPC, _(
-                    "Forum HPC experiments are unavailable because YForum is not present."
-                )
-            return HPC, None
-        if not available["forum"]:
-            return STANDARD, _(
-                "Forum experiments are unavailable because YServerReddit and YClientReddit are not both present."
+        if not available.get("forum_hpc"):
+            return HPC, _(
+                "Forum HPC experiments are unavailable because YForum is not present."
             )
-        return STANDARD, None
+        return HPC, None
 
     def hpc_server_config(self, request: ServerConfigRequest) -> dict:
         config = self.library("experiment_config")
