@@ -321,6 +321,12 @@ class Forum(PlatformProvider):
         )
         return True
 
+    slug_username_fallback = "forum_user"
+    threaded_posts = True
+
+    def feed_home_url(self, exp_id: int) -> Optional[str]:
+        return f"/{exp_id}/rfeed/all/feed/rf/1?feed_type=new"
+
     def validate_hpc_folder(self, exp_folder: str, runtime_dir: str) -> None:
         self.library("validation").validate_forum_folder(exp_folder, runtime_dir)
 
