@@ -42,6 +42,25 @@ class Forum(PlatformProvider):
     def entry_url(self, exp_id: int, user_id: int) -> Optional[str]:
         return f"/{exp_id}/rfeed/{user_id}/feed/rf/1"
 
+    has_interview = True
+
+    def interview_redirect(self, exp_id: int) -> str:
+        pages = importlib.import_module(f"{__package__}.routes.social_forum")
+        return f"/{exp_id}/rfeed/all/feed/rf/1?feed_type={pages._forum_default_feed_type(exp_id)}"
+
+    def render_interview(self, exp_id: int, context: dict) -> Any:
+        from flask import render_template
+
+        pages = importlib.import_module(f"{__package__}.routes.social_forum")
+        return render_template(
+            "@forum/forum/interview.html",
+            profile_pic=pages._forum_current_profile_pic(
+                exp_id, pages._forum_logged_user()
+            ),
+            forum_memory_enabled=True,
+            **context,
+        )
+
     # The Flask pair (YServerReddit/YClientReddit) and the Ray runtime (YForum) have their own pages.
     def client_mode(self, simulator_type: str) -> str:
         return "hpc" if simulator_type == HPC else "forum"
