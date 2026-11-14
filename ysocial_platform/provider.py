@@ -1,9 +1,9 @@
-"""The forum platform: what YSocial needs to know to run, show and manage a forum experiment.
+"""The forum platform on the Ray runtime ("HPC", this repository): what YSocial needs to run, show and manage an HPC
+forum experiment.
 
-This provider serves the Ray runtime of the forum ("HPC"); the Flask pair (YServerReddit/YClientReddit, "Standard") has
-its own provider in the YServerReddit repository and the two are variants of the same platform key. The provider is
-declared in ``meta/registry.json`` (``platform`` section) and loaded by YSocial at startup. It talks to the core through
-``y_web.sdk`` only; the forum-specific modules (``forum/``, ``routes/``) are part of this repository.
+The provider is declared in ``meta/registry.json`` (``platform`` section) and loaded by YSocial at startup. It talks to
+the core through ``y_web.sdk`` only; the forum-specific modules (``forum/``, ``routes/``) are part of this repository and
+work without any other forum repository installed.
 """
 
 from __future__ import annotations

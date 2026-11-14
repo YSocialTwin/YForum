@@ -86,7 +86,7 @@ Each module is off or optional by default and can be switched in the configurati
 
 ## YSocial integration
 
-`ysocial_platform/` is what YSocial loads to offer the forum (Standard and HPC) as a platform: the provider
+`ysocial_platform/` is what YSocial loads to offer the forum on the HPC runtime as a platform: the provider
 (`provider.py`, declared in `meta/registry.json`), the views of the forum pages and of its admin, the templates, the static
 files and the forum library (`forum/`). It talks to the application through `y_web.sdk` only and is never imported by the
 runtime. A YSocial without this repository has no forum; installing it adds the platform at the next start.

@@ -449,7 +449,7 @@ def publish_comment(exp_id):
     text = request.args.get("post")
     pid = request.args.get("parent")
 
-    # Handle both int and UUID parent ID formats (Standard vs HPC experiments)
+    # Handle both int and UUID parent ID formats
     try:
         pid = int(pid)
     except (ValueError, TypeError):

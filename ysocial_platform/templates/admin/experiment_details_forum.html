@@ -178,7 +178,7 @@
                                 <div class="box-line">
                                     <span class="left">{{ _('Edit LLM Prompts') }}</span>
                                     <span class="right">
-                                        <a class="link-tooltip" href="/admin/prompts_forum/{{ experiment.idexp }}" title="{{ _('Edit') }}">
+                                        <a class="link-tooltip" href="/admin/prompts_hpc/{{ experiment.idexp }}" title="{{ _('Edit') }}">
  <i class="mdi mdi-credit-card ys-icon-lg"></i></a>
                                     </span>
                                 </div>
@@ -580,12 +580,12 @@
  <div class="ys-text-flex-sm" style="display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1 1 auto; overflow: hidden;">
                                         <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; min-width: 0; flex: 1 1 auto;" title="{{ client.name }}">{{ client.name }}</span>
                                         {% if opinion_dynamics_enabled and (not configuration_update_required or experiment.running == 0) %}
-                                        <a href="/admin/opinion_configuration_forum/{{ experiment.idexp }}?client_id={{ client.id }}" class="link-tooltip" title="{{ _('Configure Opinion Dynamics') }}">
+                                        <a href="/admin/opinion_configuration_hpc/{{ experiment.idexp }}?client_id={{ client.id }}" class="link-tooltip" title="{{ _('Configure Opinion Dynamics') }}">
                                             <i class="mdi mdi-tune" style="font-size: 16px; color: #8b5cf6;"></i>
                                         </a>
                                         {% endif %}
                                         {% if experiment.running == 0 or (client_executions.get(client.id, False) and not configuration_update_required) %}
-                                        <a href="/admin/client_details_forum/{{client.id}}" class="link-tooltip" title="{{ _('View Client Details') }}">
+                                        <a href="/admin/client_details_hpc/{{client.id}}" class="link-tooltip" title="{{ _('View Client Details') }}">
  <i class="mdi mdi-open-in-new ys-icon-md-brand"></i>
                                         </a>
                                         {% endif %}
@@ -656,7 +656,7 @@
  <i class="mdi mdi-plus-circle-outline ys-icon-muted"></i>
                                 </span>
                                 {% else %}
-                                <a class="link-tooltip" href="/admin/clients_forum/{{ experiment.idexp }}" title="{{ _('Add Client') }}">
+                                <a class="link-tooltip" href="/admin/clients_forum_hpc/{{ experiment.idexp }}" title="{{ _('Add Client') }}">
  <i class="mdi mdi-plus-circle-outline ys-icon-lg"></i>
                                 </a>
                                 {% endif %}

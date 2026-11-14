@@ -29,7 +29,7 @@ from .actions import (  # noqa: F401
 
 
 def is_forum_hpc_experiment(experiment) -> bool:
-    """A forum experiment that runs on YForum (HPC) rather than on the Flask pair (Standard)."""
+    """A forum experiment that runs on YForum (HPC)."""
     return (
         getattr(experiment, "platform_type", None) == "forum"
         and getattr(experiment, "simulator_type", None) == "HPC"
