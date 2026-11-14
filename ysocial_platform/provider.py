@@ -178,12 +178,6 @@ class Forum(PlatformProvider):
     def attach_routes(self):
         importlib.import_module(f"{__package__}.routes")
 
-    def register_blueprints(self, app) -> None:
-        # the media and post-rendering endpoints are a blueprint of their own (``/api/reddit``)
-        app.register_blueprint(
-            importlib.import_module(f"{__package__}.routes.api_reddit").api_reddit
-        )
-
     def apply_experiment_switches(self, config, original, **switches) -> bool:
         # YForum's schemas are strict: write the keys it reads next to the mirrors the experiment page reads
         self.library("experiment_config").apply_experiment_switches(

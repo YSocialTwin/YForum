@@ -8,11 +8,12 @@ import uuid
 from datetime import datetime, timezone
 from io import BytesIO
 
-from flask import Blueprint, jsonify, render_template, request
+from flask import jsonify, render_template, request
 from flask_login import current_user, login_required
 from PIL import Image
 from werkzeug.datastructures import FileStorage
 from werkzeug.utils import safe_join
+from y_web.sdk import routes
 from y_web.sdk.commons.ids import opaque_id
 from y_web.sdk.commons.ordering import seq_or_id
 from y_web.sdk.models import db
@@ -94,7 +95,7 @@ try:
 except ImportError:
     ContentShown = None
 
-api_reddit = Blueprint("api_reddit", __name__, url_prefix="/api/reddit")
+api_reddit = routes.blueprint("api_reddit")
 
 _ALLOWED_IMAGE_EXTS = (".jpg", ".jpeg", ".png", ".gif", ".webp")
 _ALLOWED_VIDEO_EXTS = (".mp4",)
