@@ -314,7 +314,7 @@ class Forum(PlatformProvider):
         self, exp_folder, client_name, population_name, client_path
     ) -> bool:
         # the file is the one the form wrote: it is only checked, and a mismatch stops the start
-        from y_web.src.hpc._client_checks import _normalize_forum_client_config
+        from .forum.client_config import _normalize_forum_client_config
 
         _normalize_forum_client_config(
             exp_folder, client_name, population_name, client_path

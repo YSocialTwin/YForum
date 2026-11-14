@@ -7,6 +7,8 @@ opinions, stress/reward, memory) come from the server configuration through
 :func:`ysocial_platform.forum.experiment_config.apply_switches_to_client`. The module is pure: no Flask, no database.
 """
 
+import json
+import os
 from typing import Any, Dict, Iterable, Mapping, Optional
 
 from . import communities as forum_communities
@@ -373,3 +375,26 @@ def build_client_config(
         stress_reward_config=stress_reward_config,
     )
     return config
+
+
+def _normalize_forum_client_config(
+    exp_folder: str, client_name: str, population_name: str, client_config_path: str
+) -> None:
+    """Check that a forum client file still matches its client and its population file.
+
+    Nothing is rewritten (the file is the one the form wrote); a mismatch stops the start with a clear message.
+    """
+    with open(client_config_path, "r", encoding="utf-8") as handle:
+        client_config = json.load(handle)
+    if client_config.get("client_name") != client_name:
+        raise ValueError(
+            f"{os.path.basename(client_config_path)} is for client "
+            f"{client_config.get('client_name')!r}, not {client_name!r}"
+        )
+    population_file = (client_config.get("population") or {}).get("file") or ""
+    if not population_file or not os.path.isfile(
+        os.path.join(exp_folder, population_file)
+    ):
+        raise FileNotFoundError(
+            f"population file {population_file!r} of client {client_name!r} not found"
+        )
