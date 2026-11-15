@@ -33,6 +33,12 @@ class Forum(PlatformProvider):
     label = N_("Forum")
     icon = "message-square"
     order = 20
+
+    @property
+    def human_recsys(self):
+        """The recommender systems of the people who use the frontend (``recsys/``)."""
+        return importlib.import_module(f"{__package__}.recsys").RECSYS
+
     server_label = "YForum"
     hpc_launch = {
         "runtime_repo": "YForum",
