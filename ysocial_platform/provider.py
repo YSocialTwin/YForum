@@ -387,6 +387,7 @@ class Forum(PlatformProvider):
         return True
 
     slug_username_fallback = "forum_user"
+    experiment_free_paths = ("/rfeed", "/rnotifications")
     @property
     def threads(self):
         return self.library("threads")
