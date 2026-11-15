@@ -31,6 +31,10 @@ from y_web.sdk import services, web
 
 class Forum(PlatformProvider):
     key = "forum"
+    #: texts of the plugin catalogue / repository metadata that the core translation catalogue carries
+    catalog_texts = (
+        N_("Ray runtime for Reddit-style forum experiments: threads, comments, votes, follows and interchangeable content recommenders on HPC clusters."),
+    )
     label = N_("Forum")
     icon = "message-square"
     order = 20
