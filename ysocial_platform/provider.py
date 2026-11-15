@@ -20,6 +20,7 @@ from y_web.sdk import (
     N_,
     CreationRules,
     FederationTraits,
+    FrontendSetting,
     PlatformConfigError,
     PlatformProvider,
     ServerConfigRequest,
@@ -33,6 +34,20 @@ class Forum(PlatformProvider):
     label = N_("Forum")
     icon = "message-square"
     order = 20
+
+    # what the admin "frontend settings" page offers for this platform (the box is in templates/slots/)
+    frontend_settings = (
+        FrontendSetting(
+            "default_forum_feed_type",
+            "new",
+            choices=(
+                {"name": "new", "label": N_("New")},
+                {"name": "hot", "label": N_("Hot")},
+                {"name": "top", "label": N_("Top")},
+                {"name": "most_commented", "label": N_("Most commented")},
+            ),
+        ),
+    )
 
     @property
     def human_recsys(self):
