@@ -538,19 +538,8 @@
         },
         "interests": {
           "type": "array",
-          "default": [
-            "improbable sports",
-            "bad tv shows",
-            "niche music",
-            "surreal science fiction",
-            "smurfs habits",
-            "books without readers",
-            "silly political facts",
-            "extreme gardening",
-            "travel nightmares",
-            "eccentric hobbies"
-          ],
-          "description": "Interests agents are drawn from.",
+          "default": [],
+          "description": "Interests agents are drawn from: the topics of the experiment (YSocial writes them; there is no built-in list).",
           "items": {
             "type": "string"
           }

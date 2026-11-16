@@ -314,6 +314,9 @@ def create_forum_hpc_client(exp, name, descr, population_id, form):
             )
         except (TypeError, ValueError):
             percentages[topic.name] = 100.0
+    # the interests agents are drawn from (the new ones, on top of their own) are the experiment's topics, not the
+    # client schema's generic default list
+    config["agents"]["interests"] = list(topics)
     features = summarize_agent_custom_features_bulk([a.id for a in agents])
     payload = {"agents": []}
     for agent in agents:

@@ -149,9 +149,14 @@ def generate_profile(
     name = generate_username(fake, used, rng)
     email = f"{name}@{fake.free_email_domain()}"
     n_min, n_max = agents["n_interests"]["min"], agents["n_interests"]["max"]
-    interests = fake.random_elements(
-        elements=sorted(set(agents["interests"])),
-        length=fake.random_int(min=n_min, max=n_max),
+    topics = sorted(set(agents.get("interests") or []))
+    # no topics configured: the agent starts with none (there is no built-in list to draw from)
+    interests = (
+        fake.random_elements(
+            elements=topics, length=fake.random_int(min=n_min, max=n_max)
+        )
+        if topics
+        else []
     )
     big_five = {
         t: fake.random_element(elements=agents["big_five"][t])
