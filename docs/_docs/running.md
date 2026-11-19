@@ -7,7 +7,7 @@ time: "10 minutes"
 
 ## Install
 
-{% include shot.html file="new-hpc" caption="The "New Experiment" form with Forum and HPC selected, which creates a YForum experiment." %}
+{% include shot.html file="new-hpc" caption="The “New Experiment” form with Forum and HPC selected, which creates a YForum experiment." %}
 
 {% include shot.html file="experiment" caption="The experiment page of a YForum experiment: controls, clients and the annotation switches." %}
 

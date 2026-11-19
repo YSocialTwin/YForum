@@ -7,7 +7,7 @@ time: "10 minuti"
 
 ## Installa
 
-{% include shot.html file="new-hpc" caption="Il modulo "New Experiment" con Forum e HPC selezionati, che crea un esperimento YForum." %}
+{% include shot.html file="new-hpc" caption="Il modulo “New Experiment” con Forum e HPC selezionati, che crea un esperimento YForum." %}
 
 {% include shot.html file="experiment" caption="La pagina di un esperimento YForum: controlli, client e interruttori delle annotazioni." %}
 
