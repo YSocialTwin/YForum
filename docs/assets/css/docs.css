@@ -2,11 +2,11 @@
    Source of the tokens and components: YSocialTwin.github.io/assets/css/custom.scss */
 @charset "utf-8";
 /* ---------- tokens ---------- */
-/* Palette of YInstantMessaging: accent of the platform. */
+/* Palette of the YForum documentation site: its own accent colour, distinct from the other platform sites. */
 :root {
-  --bg1: #150b06; --bg2: #2e1507; --blob-a: #ff5a1f; --blob-b: #f59e0b; --blob-c: #6b2a0e;
+  --bg1: #150b06; --bg2: #2e1507; --blob-a: #ff5a1f; --blob-b: #ff8a5c; --blob-c: #6b2a0e;
   --teal: #ff5a1f; --teal-soft: #ff8a5c; --violet: #f59e0b; --lav: #ffd9c2; --orange: #f59e0b;
-  --accent: #ff5a1f; --accent-2: #ffa94d; --orange-text: #ffb27a; --grad-a: #f2f2f2; --grad-b: #f2f2f2; --grad-c: #f2f2f2;
+  --accent: #ff5a1f; --accent-2: #ff8a5c; --orange-text: #ffb08a; --grad-a: #f2f2f2; --grad-b: #f2f2f2; --grad-c: #f2f2f2;
   --text: #f2f2f2; --muted: #a0a0a0; --heading: #ffffff;
   --card: #161616; --card-hi: #1f1f1f; --line: #2b2b2b;
   --ink: #ffffff; --btn: #f2f2f2; --btn-ink: #0b0b0b; --soft: #12283a; --chip: #262626;
@@ -21,9 +21,9 @@
   color-scheme: dark;
 }
 :root[data-theme="light"] {
-  --bg1: #fff6f0; --bg2: #fde0cf; --blob-a: #ff5a1f; --blob-b: #ffd9a8; --blob-c: #d9480f;
+  --bg1: #fff6f0; --bg2: #fde0cf; --blob-a: #ff5a1f; --blob-b: #ffcfb8; --blob-c: #d9480f;
   --teal: #d9480f; --teal-soft: #9a3412; --violet: #b45309; --lav: #9a3412; --orange: #b45309;
-  --accent: #d9480f; --accent-2: #92400e; --orange-text: #9a3412; --grad-a: #121212; --grad-b: #121212; --grad-c: #121212;
+  --accent: #d9480f; --accent-2: #9a3412; --orange-text: #9a3412; --grad-a: #121212; --grad-b: #121212; --grad-c: #121212;
   --text: #121212; --muted: #6b6b6b; --heading: #000000;
   --card: #ffffff; --card-hi: #f1f1f1; --line: #e6e6e6;
   --ink: #000000; --btn: #000000; --btn-ink: #ffffff; --soft: #dcedf8; --chip: #efefef;

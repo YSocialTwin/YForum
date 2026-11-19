@@ -9,7 +9,7 @@ tabs: false
 A run is configured by two JSON files in the experiment folder, validated by JSON Schemas; this page is generated from those schemas, so it cannot drift.
 
 <div class="ys-cols2">
-<div><h3>1 · Server</h3><p><code>server_config.json</code>: seed, clients needed, timeout, database, Redis, annotations, stress, federation, human gateway and logs.</p></div>
+<div><h3>1 · Server</h3><p><code>server_config.json</code>: seed, clients needed, timeout, database, Redis, annotations, stress, human gateway and logs.</p></div>
 <div><h3>2 · Client</h3><p><code>client_config.json</code>: time, models, population, activity, actions, agents, opinions, recommenders, news and communities.</p></div>
 <div><h3>3 · Population</h3><p>An optional file of agents (<code>population.file</code>). See <a href="{{ site.baseurl }}/agents/">Agents and population</a>.</p></div>
 </div>

@@ -11,7 +11,7 @@ A run is configured by `server_config.json` and `client_config.json` in the expe
 
 | File | Holds |
 |---|---|
-| `server_config.json` | Ray connection, seed, minimum clients, timeout, database, Redis, annotations, stress, federation, human gateway, logs |
+| `server_config.json` | Ray connection, seed, minimum clients, timeout, database, Redis, annotations, stress, human gateway, logs |
 | `client_config.json` | days and slots, seed, mode, models, population, activity, actions, agents, opinions, recommenders, news, communities |
 
 ```bash

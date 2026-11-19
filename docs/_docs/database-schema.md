@@ -6,7 +6,7 @@ time: "reference"
 tabs: false
 ---
 
-Everything that happens in a run ends up in one SQLite database (`database_server.db` by default, in the experiment folder). The server creates and writes it; YSocial only reads it. It has 33 tables, plus 11 of federation when that is on.
+Everything that happens in a run ends up in one SQLite database (`database_server.db` by default, in the experiment folder). The server creates and writes it; YSocial only reads it. It has 33 tables.
 
 <div class="ys-cols2">
 <div><h3>Time axis</h3><p><code>rounds</code> has one row per slot (<code>day</code>, <code>hour</code>); other tables point to it with <code>round</code>, <code>round_id</code> or <code>tid</code>.</p></div>

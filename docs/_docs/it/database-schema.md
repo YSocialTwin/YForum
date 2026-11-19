@@ -6,7 +6,7 @@ time: "riferimento"
 tabs: false
 ---
 
-Tutto ciò che accade in una run finisce in un solo database SQLite (per default `database_server.db`, nella cartella dell'esperimento). Lo crea e lo scrive il server; YSocial lo legge soltanto. Ha 33 tabelle, più 11 della federazione quando è attiva.
+Tutto ciò che accade in una run finisce in un solo database SQLite (per default `database_server.db`, nella cartella dell'esperimento). Lo crea e lo scrive il server; YSocial lo legge soltanto. Ha 33 tabelle.
 
 <div class="ys-cols2">
 <div><h3>Asse del tempo</h3><p><code>rounds</code> ha una riga per slot (<code>day</code>, <code>hour</code>); le altre tabelle puntano a essa con <code>round</code>, <code>round_id</code> o <code>tid</code>.</p></div>

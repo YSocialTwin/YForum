@@ -14,7 +14,7 @@ en:
       - {id: annotations, title: Annotations}
       - {id: opinions, title: Opinions, stress and reward}
       - {id: memory, title: Agent memory}
-      - {id: integrations, title: Federation and people}
+      - {id: participate, title: Human participants}
       - {id: reproducibility, title: Reproducibility}
   - group: "Run it"
     pages:
@@ -40,7 +40,7 @@ it:
       - {id: annotations, title: Annotazioni}
       - {id: opinions, title: Opinioni, stress e ricompensa}
       - {id: memory, title: Memoria degli agenti}
-      - {id: integrations, title: Federazione e persone}
+      - {id: participate, title: Partecipanti umani}
       - {id: reproducibility, title: Riproducibilità}
   - group: "Usalo"
     pages:

@@ -11,7 +11,7 @@ Una run si configura con `server_config.json` e `client_config.json` nella carte
 
 | File | Contiene |
 |---|---|
-| `server_config.json` | connessione Ray, seme, client minimi, timeout, database, Redis, annotazioni, stress, federazione, gateway per persone, log |
+| `server_config.json` | connessione Ray, seme, client minimi, timeout, database, Redis, annotazioni, stress, gateway per persone, log |
 | `client_config.json` | giorni e slot, seme, modalità, modelli, popolazione, attività, azioni, agenti, opinioni, raccomandatori, notizie, comunità |
 
 ```bash

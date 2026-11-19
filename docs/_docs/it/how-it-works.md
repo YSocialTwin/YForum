@@ -36,7 +36,6 @@ Ogni riga ha un id **stringa UUID**. Gli UUID non hanno ordine, quindi le tabell
 | Dinamica delle opinioni | `simulation.opinion_dynamics.enabled` (client) |
 | Stress e ricompensa | `stress_reward.enabled` |
 | Memoria degli agenti | `agents.memory_enabled` |
-| Federazione | `federation.enabled` |
 | Gateway per persone | `human.enabled` |
 | Cache Redis | `redis.enabled` |
 

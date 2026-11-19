@@ -9,7 +9,7 @@ tabs: false
 Una run si configura con due file JSON nella cartella dell'esperimento, validati da JSON Schema; questa pagina è generata da quegli schemi, quindi non può divergere.
 
 <div class="ys-cols2">
-<div><h3>1 · Server</h3><p><code>server_config.json</code>: seme, client necessari, timeout, database, Redis, annotazioni, stress, federazione, gateway per persone e log.</p></div>
+<div><h3>1 · Server</h3><p><code>server_config.json</code>: seme, client necessari, timeout, database, Redis, annotazioni, stress, gateway per persone e log.</p></div>
 <div><h3>2 · Client</h3><p><code>client_config.json</code>: tempo, modelli, popolazione, attività, azioni, agenti, opinioni, raccomandatori, notizie e comunità.</p></div>
 <div><h3>3 · Popolazione</h3><p>Un file facoltativo di agenti (<code>population.file</code>). Vedi <a href="{{ site.baseurl }}/it/agents/">Agenti e popolazione</a>.</p></div>
 </div>

@@ -4,7 +4,7 @@ subtitle: "The HPC forum simulator of YSocial: a Reddit-style platform on Ray"
 description: >-
   YForum is the HPC forum of YSocial: a Ray server that owns the clock and the database and clients that host rule-based or
   language-model agents who post, comment, vote, follow and report in threads. It is the distributed counterpart of YServerReddit
-  and YClientReddit, with annotations, opinions, memory, federation and a gateway for human participants. This site explains how
+  and YClientReddit, with annotations, opinions, memory and a gateway for human participants. This site explains how
   it works, how to configure it and what the settings do. In English and Italian.
 
 url: "https://ysocialtwin.github.io"

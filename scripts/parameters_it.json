@@ -16,7 +16,6 @@
 "annotation_queue": "Testi che possono attendere nella coda del pool; se è piena si scrivono prima i risultati più vecchi.",
 "human.enabled": "Apre il gateway per partecipanti umani.",
 "human.max_humans": "Numero massimo di persone sul forum.",
-"federation.enabled": "Partecipa a una federazione di piattaforme con orologio condiviso.",
 "memory.enabled": "Il server serve le rotte /memory/* della memoria degli agenti.",
 "num_days": "Giorni simulati che questo client gioca a partire da quando entra; 0 significa fino all'arresto.",
 "num_slots_per_day": "Slot per giorno (uno per ora); deve coincidere con il server.",

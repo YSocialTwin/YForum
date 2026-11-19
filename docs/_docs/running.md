@@ -18,7 +18,7 @@ git clone https://github.com/YSocialTwin/YForum.git && cd YForum
 pip install -r requirements.txt
 ```
 
-Optional packages: `requirements-annotation.txt` (toxicity), `requirements-memory.txt`, `requirements-federation.txt`.
+Optional packages: `requirements-annotation.txt` (toxicity), `requirements-memory.txt`.
 
 ## Run
 

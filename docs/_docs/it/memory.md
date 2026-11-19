@@ -29,5 +29,5 @@ Il motore di memoria è facoltativo (`pip install -r requirements-memory.txt`; c
 
 ## Da dove continuare
 
-- [Federazione e persone]({{ site.baseurl }}/it/integrations/)
+- [Partecipanti umani]({{ site.baseurl }}/it/participate/)
 - [Riproducibilità]({{ site.baseurl }}/it/reproducibility/)

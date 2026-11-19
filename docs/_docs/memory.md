@@ -29,5 +29,5 @@ The memory engine is optional (`pip install -r requirements-memory.txt`; with me
 
 ## Where to next
 
-- [Federation and people]({{ site.baseurl }}/integrations/)
+- [Human participants]({{ site.baseurl }}/participate/)
 - [Reproducibility]({{ site.baseurl }}/reproducibility/)

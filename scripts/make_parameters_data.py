@@ -43,7 +43,7 @@ TITLES = {
 }
 
 BASIC = {"mode", "min_to_start", "seed", "reset_db", "timeout_seconds", "database.type", "redis.enabled", "sentiment_annotation",
-         "emotion_annotation", "toxicity_annotation", "annotation_workers", "human.enabled", "federation.enabled", "memory.enabled",
+         "emotion_annotation", "toxicity_annotation", "annotation_workers", "human.enabled", "memory.enabled",
          "num_days", "servers.llm", "servers.llm_temperature", "simulation.starting_agents", "simulation.hourly_activity",
          "simulation.percentage_new_agents_iteration", "simulation.percentage_removed_agents_iteration",
          "simulation.opinion_dynamics.enabled", "simulation.opinion_dynamics.model_name", "simulation.opinion_dynamics.parameters.epsilon",
@@ -85,7 +85,7 @@ def section_of(path: str) -> str:
 def leaves(node: dict, prefix: str = ""):
     for key, sub in (node.get("properties") or {}).items():
         path = f"{prefix}.{key}" if prefix else key
-        if path in HOST:
+        if path in HOST or path == "federation" or path.startswith("federation."):
             continue
         if sub.get("type") == "object" and sub.get("properties"):
             yield from leaves(sub, path)
@@ -101,7 +101,7 @@ def build_side(schema: dict, it: dict) -> list:
         groups.setdefault(sid, []).append({
             "path": path, "kind": kind_of(sub), "default": sub.get("default"), "min": sub.get("minimum"), "xmin": sub.get("exclusiveMinimum"),
             "max": sub.get("maximum"), "choices": list(sub["enum"]) if "enum" in sub else None, "basic": path in BASIC,
-            "label": label, "label_it": label, "help": sub.get("description", "").replace("`", ""),
+            "label": label, "label_it": label, "help": sub.get("description", "").replace("`", "").replace(" or the federation", ""),
             "help_it": it.get(path, "").replace("`", ""),
         })
     result = []

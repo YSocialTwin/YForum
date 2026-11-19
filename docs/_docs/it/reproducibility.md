@@ -17,7 +17,7 @@ Gli agenti a regole sempre; gli agenti a modello con `llm.backend: "stub"` (la s
 
 ## Che cosa lo rompe
 
-Un **modello reale** (il campionamento oltre temperatura zero cambia il testo e tutto ciò che ne dipende); **più client** (ognuno è deterministico, ma l'ordine in cui le loro azioni arrivano al server in uno slot non è fisso, quindi id e `seq` dipendono dai tempi; il contenuto è statisticamente equivalente); i **partecipanti umani**; la **federazione**; e qualunque cambio di configurazione, popolazione, feed o prompt.
+Un **modello reale** (il campionamento oltre temperatura zero cambia il testo e tutto ciò che ne dipende); **più client** (ognuno è deterministico, ma l'ordine in cui le loro azioni arrivano al server in uno slot non è fisso, quindi id e `seq` dipendono dai tempi; il contenuto è statisticamente equivalente); i **partecipanti umani**; e qualunque cambio di configurazione, popolazione, feed o prompt.
 
 ## Controllare una run
 

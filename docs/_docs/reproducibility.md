@@ -17,7 +17,7 @@ Rule-based agents always; language-model agents with `llm.backend: "stub"` (its 
 
 ## What breaks it
 
-A **real model** (sampling above temperature zero changes the text and everything that depends on it); **several clients** (each is deterministic, but the order in which their actions reach the server in a slot is not fixed, so ids and `seq` depend on timing; content is statistically equivalent); **human participants**; **federation**; and any change of configuration, population, feeds or prompts.
+A **real model** (sampling above temperature zero changes the text and everything that depends on it); **several clients** (each is deterministic, but the order in which their actions reach the server in a slot is not fixed, so ids and `seq` depend on timing; content is statistically equivalent); **human participants**; and any change of configuration, population, feeds or prompts.
 
 ## Checking a run
 

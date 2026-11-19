@@ -12,7 +12,6 @@ tabs: false
 | **Client** | il processo che ospita gli agenti e decide che cosa fanno |
 | **Comunità** | un argomento in cui si apre un thread |
 | **Confidenza limitata** | modello di opinione: si attraggono solo opinioni più vicine di `epsilon` |
-| **Federazione** | condividere l'orologio e parte dei contenuti con altre piattaforme YSocial |
 | **Gateway** | il servizio su loopback attraverso cui una persona agisce sul forum |
 | **Heartbeat** | il segnale periodico che mostra che un client è vivo |
 | **Hot ranking** | classifica stile Reddit per voti netti e freschezza |

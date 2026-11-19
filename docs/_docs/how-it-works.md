@@ -36,7 +36,6 @@ Every row has a **UUID string** id. UUIDs have no order, so the tables where ord
 | Opinion dynamics | `simulation.opinion_dynamics.enabled` (client) |
 | Stress and reward | `stress_reward.enabled` |
 | Agent memory | `agents.memory_enabled` |
-| Federation | `federation.enabled` |
 | Human gateway | `human.enabled` |
 | Redis cache | `redis.enabled` |
 

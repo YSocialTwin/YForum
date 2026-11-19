@@ -105,7 +105,7 @@
      "basic": false,
      "label": "share_enabled",
      "label_it": "share_enabled",
-     "help": "Sharing of existing posts (the route /share, reference: app.config share_enabled or the federation): off in the forum unless the experiment opens it. No default is filled in: an absent key means off.",
+     "help": "Sharing of existing posts (the route /share, reference: app.config share_enabled): off in the forum unless the experiment opens it. No default is filled in: an absent key means off.",
      "help_it": "Apre l'azione di condivisione (spenta nel forum se l'esperimento non la apre)."
     },
     {
@@ -495,27 +495,6 @@
      "label_it": "enabled",
      "help": "Serve and store stress and reward.",
      "help_it": ""
-    }
-   ]
-  },
-  {
-   "id": "federation",
-   "title": "Federation",
-   "title_it": "Federazione",
-   "fields": [
-    {
-     "path": "federation.enabled",
-     "kind": "bool",
-     "default": false,
-     "min": null,
-     "xmin": null,
-     "max": null,
-     "choices": null,
-     "basic": true,
-     "label": "enabled",
-     "label_it": "enabled",
-     "help": "Join a federation when true.",
-     "help_it": "Partecipa a una federazione di piattaforme con orologio condiviso."
     }
    ]
   },
@@ -3473,27 +3452,6 @@
      "label_it": "pages",
      "help": "Run the accounts of the population file with is_page 1 as news pages that post the articles of their feed (the forum client of the reference skips them).",
      "help_it": ""
-    }
-   ]
-  },
-  {
-   "id": "federation",
-   "title": "Federation",
-   "title_it": "Federazione",
-   "fields": [
-    {
-     "path": "federation.enabled",
-     "kind": "bool",
-     "default": false,
-     "min": null,
-     "xmin": null,
-     "max": null,
-     "choices": null,
-     "basic": true,
-     "label": "enabled",
-     "label_it": "enabled",
-     "help": "Take part in a federation when true.",
-     "help_it": "Partecipa a una federazione di piattaforme con orologio condiviso."
     }
    ]
   },
