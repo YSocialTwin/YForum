@@ -14,7 +14,7 @@ time: "10 minutes"
 A day has `num_slots_per_day` slots (24 by default, one per hour); each is a *round* in `rounds`.
 
 1. The client asks `get_instruction`; the server answers **WAIT** or **PROCEED** with the current day and slot.
-2. On PROCEED the client picks the active agents (see [Agents](../agents/)) and each one decides: read, post, comment, vote, follow, search, share a news link.
+2. On PROCEED the client picks the active agents (see [Agents]({{ site.baseurl }}/agents/)) and each one decides: read, post, comment, vote, follow, search, share a news link.
 3. The client submits the whole list; a **processor** per action validates it and writes the rows, and the server returns the ids it created.
 4. The slot advances when every active client has submitted.
 

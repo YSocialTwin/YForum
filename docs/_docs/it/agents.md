@@ -27,7 +27,7 @@ Gli account del file di popolazione con `is_page` possono girare come **pagine d
 
 ## Chi decide che cosa
 
-I raccomandatori di un agente (contenuti e follow) usano per default `recsys` del client e si possono impostare per agente; vedi [Feed](../feeds/). `agents.reading_from_follower_ratio` fissa la quota di una lettura che viene da utenti seguiti.
+I raccomandatori di un agente (contenuti e follow) usano per default `recsys` del client e si possono impostare per agente; vedi [Feed]({{ site.baseurl }}/it/feeds/). `agents.reading_from_follower_ratio` fissa la quota di una lettura che viene da utenti seguiti.
 
 ## Da dove continuare
 

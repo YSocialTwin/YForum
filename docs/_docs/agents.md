@@ -27,7 +27,7 @@ Accounts of the population file marked `is_page` can run as **news pages** (`new
 
 ## Who is in charge of what
 
-An agent's recommenders (content and follow) default to `recsys` of the client and can be set per agent; see [Feeds](../feeds/). `agents.reading_from_follower_ratio` fixes the share of a read that comes from followed users.
+An agent's recommenders (content and follow) default to `recsys` of the client and can be set per agent; see [Feeds]({{ site.baseurl }}/feeds/). `agents.reading_from_follower_ratio` fixes the share of a read that comes from followed users.
 
 ## Where to next
 

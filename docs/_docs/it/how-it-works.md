@@ -14,7 +14,7 @@ time: "10 minuti"
 Un giorno ha `num_slots_per_day` slot (24 per default, uno all'ora); ognuno è un *round* in `rounds`.
 
 1. Il client chiama `get_instruction`; il server risponde **WAIT** o **PROCEED** con giorno e slot correnti.
-2. Con PROCEED il client sceglie gli agenti attivi (vedi [Agenti](../agents/)) e ognuno decide: leggere, pubblicare, commentare, votare, seguire, cercare, condividere un link a una notizia.
+2. Con PROCEED il client sceglie gli agenti attivi (vedi [Agenti]({{ site.baseurl }}/it/agents/)) e ognuno decide: leggere, pubblicare, commentare, votare, seguire, cercare, condividere un link a una notizia.
 3. Il client invia l'intero elenco; un **processore** per azione la valida e scrive le righe, e il server restituisce gli id creati.
 4. Lo slot avanza quando ogni client attivo ha inviato.
 
