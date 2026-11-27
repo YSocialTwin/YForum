@@ -9,6 +9,7 @@ work without any other forum repository installed.
 from __future__ import annotations
 
 import importlib
+from pathlib import Path
 import json
 import os
 from typing import Any, Mapping, Optional, Tuple
@@ -59,6 +60,11 @@ class Forum(PlatformProvider):
         "casual fun subreddit; stay on-topic; short replies; "
         "avoid unrelated politics/history unless the thread explicitly calls for it"
     )
+
+    def prompt_pack_roots(self) -> tuple:
+        """Folders with the platform's own prompts (``PLATFORM_API`` 1.6)."""
+        folder = getattr(self, "package_dir", None)
+        return (Path(folder) / "prompts",) if folder else ()
 
     def tutorial_scripts(self) -> tuple:
         """Guided-tour steps of the admin pages of this platform (``PLATFORM_API`` 1.6)."""
