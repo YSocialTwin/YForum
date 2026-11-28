@@ -20,8 +20,14 @@ from YForum.YClient.population import (
 pytestmark = pytest.mark.unit
 
 
+from tests.support.client_stub import TOPICS  # noqa: E402
+
+
 def config(**agents):
-    cfg = validate({"agents": {"llm_agents": [None], **agents}}, "config/client_config")
+    topics = list(TOPICS)
+    cfg = validate(
+        {"agents": {"llm_agents": [None], "interests": topics, **agents}}, "config/client_config"
+    )
     return cfg
 
 

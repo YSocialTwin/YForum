@@ -66,13 +66,28 @@ from YForum.YServer.server import ForumServerCore  # noqa: E402
 DB = {"type": "sqlite", "sqlite": {"filename": "server.db"}}
 
 
+# the experiment's topics (YSocial writes them into the configuration; the client has no built-in list)
+TOPICS = (
+    "improbable sports",
+    "bad tv shows",
+    "niche music",
+    "surreal science fiction",
+    "smurfs habits",
+    "books without readers",
+    "silly political facts",
+    "extreme gardening",
+    "travel nightmares",
+    "eccentric hobbies",
+)
+
+
 def client_config(**overrides: Any) -> Dict[str, Any]:
     """A validated rule-based client configuration; ``overrides`` are merged one level deep."""
     raw: Dict[str, Any] = {
         "client_name": "c1",
         "mode": "rule_based",
         "seed": 1,
-        "agents": {"llm_agents": [None]},
+        "agents": {"llm_agents": [None], "interests": list(TOPICS)},
         "simulation": {"starting_agents": 40},
     }
     for key, value in overrides.items():
