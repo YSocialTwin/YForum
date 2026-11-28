@@ -806,7 +806,9 @@ class Agent:
             items = [i.strip() for i in text.split(",")]
             if (
                 len(items) >= 3
-                and all(i and len(i.split()) <= 2 and re.fullmatch(r"[A-Za-z' -]+", i) for i in items)
+                and all(
+                    i and len(i.split()) <= 2 and re.fullmatch(r"[A-Za-z' -]+", i) for i in items
+                )
                 and sum(len(i.split()) for i in items) <= 12
             ):
                 return True

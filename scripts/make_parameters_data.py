@@ -21,37 +21,106 @@ OUTPUT = ROOT / "docs" / "assets" / "data" / "parameters.json"
 ITALIAN = ROOT / "scripts" / "parameters_it.json"
 
 #: settings that YSocial writes for its own use or that only matter to the web application
-HOST = {"client_name", "namespace", "server_name", "address", "port", "ray_address", "database_uri", "data_path", "is_remote",
-        "platform_type", "experiment_configuration_confirmed", "opinion_dynamics_enabled", "stress_reward_enabled",
-        "avatar_mode", "force_placeholder_avatars", "owner", "simulation.num_slots_per_day", "database.sqlite.filename",
-        "agents.memory_run_id", "agents.decision_logging_endpoint"}
-
-TITLES = {
-    "run": ("Run and connection", "Esecuzione e connessione"), "database": ("Database", "Database"),
-    "redis": ("Redis cache", "Cache Redis"), "logging": ("Logs", "Log"), "annotation": ("Annotations", "Annotazioni"),
-    "human": ("Human participants", "Partecipanti umani"), "memory": ("Agent memory (server)", "Memoria degli agenti (server)"),
-    "federation": ("Federation", "Federazione"), "servers": ("Language models", "Modelli linguistici"),
-    "simulation": ("Population, time and actions", "Popolazione, tempo e azioni"),
-    "opinion_dynamics": ("Opinion dynamics", "Dinamica delle opinioni"), "stress_reward": ("Stress and reward", "Stress e ricompensa"),
-    "agents": ("Agents: profile and reading", "Agenti: profilo e lettura"),
-    "agents.length": ("Agents: length and repetition of replies", "Agenti: lunghezza e ripetizione delle risposte"),
-    "agents.thread": ("Agents: thread browsing and replies", "Agenti: lettura dei thread e risposte"),
-    "agents.memory": ("Agents: memory and affect", "Agenti: memoria e affetto"),
-    "posts": ("Posts", "Post"), "population": ("Population files", "File della popolazione"),
-    "recsys": ("Recommenders", "Raccomandatori"), "llm": ("Language-model backend", "Backend del modello linguistico"),
-    "news": ("News and images", "Notizie e immagini"), "communities": ("Communities", "Comunità"),
+HOST = {
+    "client_name",
+    "namespace",
+    "server_name",
+    "address",
+    "port",
+    "ray_address",
+    "database_uri",
+    "data_path",
+    "is_remote",
+    "platform_type",
+    "experiment_configuration_confirmed",
+    "opinion_dynamics_enabled",
+    "stress_reward_enabled",
+    "avatar_mode",
+    "force_placeholder_avatars",
+    "owner",
+    "simulation.num_slots_per_day",
+    "database.sqlite.filename",
+    "agents.memory_run_id",
+    "agents.decision_logging_endpoint",
 }
 
-BASIC = {"mode", "min_to_start", "seed", "reset_db", "timeout_seconds", "database.type", "redis.enabled", "sentiment_annotation",
-         "emotion_annotation", "toxicity_annotation", "annotation_workers", "human.enabled", "memory.enabled",
-         "num_days", "servers.llm", "servers.llm_temperature", "simulation.starting_agents", "simulation.hourly_activity",
-         "simulation.percentage_new_agents_iteration", "simulation.percentage_removed_agents_iteration",
-         "simulation.opinion_dynamics.enabled", "simulation.opinion_dynamics.model_name", "simulation.opinion_dynamics.parameters.epsilon",
-         "simulation.opinion_dynamics.parameters.mu", "simulation.emotion_annotation", "simulation.stress_reward.enabled",
-         "agents.llm_agents", "agents.reading_from_follower_ratio", "agents.round_actions.min", "agents.round_actions.max",
-         "agents.thread_browse_mode", "agents.memory_enabled", "agents.probability_of_follow_back", "agents.probability_of_secondary_follow",
-         "recsys.content", "recsys.follow", "recsys.n_posts", "llm.backend", "llm.language", "llm.record_calls", "posts.visibility_rounds",
-         "population.file", "news.feeds_file", "communities.creation.enabled"}
+TITLES = {
+    "run": ("Run and connection", "Esecuzione e connessione"),
+    "database": ("Database", "Database"),
+    "redis": ("Redis cache", "Cache Redis"),
+    "logging": ("Logs", "Log"),
+    "annotation": ("Annotations", "Annotazioni"),
+    "human": ("Human participants", "Partecipanti umani"),
+    "memory": ("Agent memory (server)", "Memoria degli agenti (server)"),
+    "federation": ("Federation", "Federazione"),
+    "servers": ("Language models", "Modelli linguistici"),
+    "simulation": ("Population, time and actions", "Popolazione, tempo e azioni"),
+    "opinion_dynamics": ("Opinion dynamics", "Dinamica delle opinioni"),
+    "stress_reward": ("Stress and reward", "Stress e ricompensa"),
+    "agents": ("Agents: profile and reading", "Agenti: profilo e lettura"),
+    "agents.length": (
+        "Agents: length and repetition of replies",
+        "Agenti: lunghezza e ripetizione delle risposte",
+    ),
+    "agents.thread": (
+        "Agents: thread browsing and replies",
+        "Agenti: lettura dei thread e risposte",
+    ),
+    "agents.memory": ("Agents: memory and affect", "Agenti: memoria e affetto"),
+    "posts": ("Posts", "Post"),
+    "population": ("Population files", "File della popolazione"),
+    "recsys": ("Recommenders", "Raccomandatori"),
+    "llm": ("Language-model backend", "Backend del modello linguistico"),
+    "news": ("News and images", "Notizie e immagini"),
+    "communities": ("Communities", "Comunità"),
+}
+
+BASIC = {
+    "mode",
+    "min_to_start",
+    "seed",
+    "reset_db",
+    "timeout_seconds",
+    "database.type",
+    "redis.enabled",
+    "sentiment_annotation",
+    "emotion_annotation",
+    "toxicity_annotation",
+    "annotation_workers",
+    "human.enabled",
+    "memory.enabled",
+    "num_days",
+    "servers.llm",
+    "servers.llm_temperature",
+    "simulation.starting_agents",
+    "simulation.hourly_activity",
+    "simulation.percentage_new_agents_iteration",
+    "simulation.percentage_removed_agents_iteration",
+    "simulation.opinion_dynamics.enabled",
+    "simulation.opinion_dynamics.model_name",
+    "simulation.opinion_dynamics.parameters.epsilon",
+    "simulation.opinion_dynamics.parameters.mu",
+    "simulation.emotion_annotation",
+    "simulation.stress_reward.enabled",
+    "agents.llm_agents",
+    "agents.reading_from_follower_ratio",
+    "agents.round_actions.min",
+    "agents.round_actions.max",
+    "agents.thread_browse_mode",
+    "agents.memory_enabled",
+    "agents.probability_of_follow_back",
+    "agents.probability_of_secondary_follow",
+    "recsys.content",
+    "recsys.follow",
+    "recsys.n_posts",
+    "llm.backend",
+    "llm.language",
+    "llm.record_calls",
+    "posts.visibility_rounds",
+    "population.file",
+    "news.feeds_file",
+    "communities.creation.enabled",
+}
 
 
 def kind_of(node: dict) -> str:
@@ -59,20 +128,40 @@ def kind_of(node: dict) -> str:
         return "choice"
     t = node.get("type")
     t = [x for x in t if x != "null"][0] if isinstance(t, list) else t
-    return {"integer": "int", "number": "float", "boolean": "bool", "string": "str", "array": "list", "object": "kv"}.get(t, "str")
+    return {
+        "integer": "int",
+        "number": "float",
+        "boolean": "bool",
+        "string": "str",
+        "array": "list",
+        "object": "kv",
+    }.get(t, "str")
 
 
 def section_of(path: str) -> str:
     parts = path.split(".")
     if len(parts) == 1:
-        if path in ("sentiment_annotation", "emotion_annotation", "toxicity_annotation", "annotation_workers", "annotation_queue", "perspective_api"):
+        if path in (
+            "sentiment_annotation",
+            "emotion_annotation",
+            "toxicity_annotation",
+            "annotation_workers",
+            "annotation_queue",
+            "perspective_api",
+        ):
             return "annotation"
         return "run"
     if parts[0] == "agents":
         k = parts[1]
         if k.startswith("memory") or k.startswith("proactive_affect"):
             return "agents.memory"
-        if k.startswith("thread_browse") or k.startswith("max_") or k.startswith("reply_cooldown") or k.startswith("mention_decision") or k == "max_thread_context_chars":
+        if (
+            k.startswith("thread_browse")
+            or k.startswith("max_")
+            or k.startswith("reply_cooldown")
+            or k.startswith("mention_decision")
+            or k == "max_thread_context_chars"
+        ):
             return "agents.thread"
         if k.startswith(("comment_", "post_", "reply_", "style_", "anti_", "forum_")):
             return "agents.length"
@@ -98,12 +187,24 @@ def build_side(schema: dict, it: dict) -> list:
     for path, sub in leaves(schema):
         sid = section_of(path)
         label = path.split(".")[-1]
-        groups.setdefault(sid, []).append({
-            "path": path, "kind": kind_of(sub), "default": sub.get("default"), "min": sub.get("minimum"), "xmin": sub.get("exclusiveMinimum"),
-            "max": sub.get("maximum"), "choices": list(sub["enum"]) if "enum" in sub else None, "basic": path in BASIC,
-            "label": label, "label_it": label, "help": sub.get("description", "").replace("`", "").replace(" or the federation", ""),
-            "help_it": it.get(path, "").replace("`", ""),
-        })
+        groups.setdefault(sid, []).append(
+            {
+                "path": path,
+                "kind": kind_of(sub),
+                "default": sub.get("default"),
+                "min": sub.get("minimum"),
+                "xmin": sub.get("exclusiveMinimum"),
+                "max": sub.get("maximum"),
+                "choices": list(sub["enum"]) if "enum" in sub else None,
+                "basic": path in BASIC,
+                "label": label,
+                "label_it": label,
+                "help": sub.get("description", "")
+                .replace("`", "")
+                .replace(" or the federation", ""),
+                "help_it": it.get(path, "").replace("`", ""),
+            }
+        )
     result = []
     for sid, fields in groups.items():
         title = TITLES.get(sid, (sid.replace("_", " ").capitalize(),) * 2)

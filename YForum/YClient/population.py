@@ -152,9 +152,7 @@ def generate_profile(
     topics = sorted(set(agents.get("interests") or []))
     # no topics configured: the agent starts with none (there is no built-in list to draw from)
     interests = (
-        fake.random_elements(
-            elements=topics, length=fake.random_int(min=n_min, max=n_max)
-        )
+        fake.random_elements(elements=topics, length=fake.random_int(min=n_min, max=n_max))
         if topics
         else []
     )
