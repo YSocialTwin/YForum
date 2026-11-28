@@ -280,6 +280,38 @@ CHECKS = [
 ]
 
 
+def _bare_label_dump(text):
+    """The shape YForum recognises on purpose and the reference does not (commit "A bare list of feeling words is an
+    emotion annotation, never a comment"): three or more short comma-separated words, no sentence punctuation.
+    """
+    import re
+
+    text = str(text or "").strip()
+    if not text or "\n" in text or re.search(r"[.!?;:]", text):
+        return False
+    items = [i.strip() for i in text.split(",")]
+    return (
+        len(items) >= 3
+        and all(i and len(i.split()) <= 2 and re.fullmatch(r"[A-Za-z' -]+", i) for i in items)
+        and sum(len(i.split()) for i in items) <= 12
+    )
+
+
+def _intended(key, ref_value, yf_value, payload, index):
+    """A difference that is a documented choice of YForum, not a divergence."""
+    if key != "looks_like_emotion_client":
+        return False
+    replies = payload.get("emotion_replies") or []
+    ref_value = ref_value.get("value") if isinstance(ref_value, dict) else ref_value
+    yf_value = yf_value.get("value") if isinstance(yf_value, dict) else yf_value
+    return (
+        ref_value is False
+        and yf_value is True
+        and index < len(replies)
+        and _bare_label_dump(replies[index])
+    )
+
+
 def compare(reference, yforum, payload):
     rows = []
     for key, title in CHECKS:
@@ -310,6 +342,14 @@ def compare(reference, yforum, payload):
             if isinstance(ref, list) and isinstance(yf, list) and len(ref) == len(yf)
             else list(range(n))
         )
+        intended = [
+            i
+            for i in diffs
+            if isinstance(ref, list)
+            and isinstance(yf, list)
+            and _intended(key, ref[i], yf[i], payload, i)
+        ]
+        diffs = [i for i in diffs if i not in intended]
         examples = []
         for i in diffs[:3]:
             examples.append(
@@ -326,6 +366,7 @@ def compare(reference, yforum, payload):
                 "status": "EXECUTED",
                 "compared": n,
                 "differences": len(diffs),
+                "intended": len(intended),
                 "examples": examples,
             }
         )

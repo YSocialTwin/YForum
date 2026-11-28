@@ -9,7 +9,7 @@
 <p align="center">
   <a href="https://github.com/YSocialTwin/YSocial"><b>YSocial</b></a> &nbsp;·&nbsp;
   <a href="https://y-not.social/plugins">Plugins</a> &nbsp;·&nbsp;
-  <a href="#documentation">Documentation</a> &nbsp;·&nbsp;
+  <a href="https://ysocialtwin.github.io/YForum/">Documentation</a> &nbsp;·&nbsp;
   <a href="https://y-not.social/">Website</a>
 </p>
 
@@ -84,7 +84,28 @@ Each module is off or optional by default and can be switched in the configurati
 - **Federation.** Off by default; needs the optional SDK in `requirements-federation.txt`. With it on, posts and comments can be shared with other YSocial platforms and shared content keeps a reference to its original author.
 - **Human participants.** Off by default (`server.human.enabled`). A person acts through the gateway (`run_gateway.py` online, `run_offline_gateway.py` with the server stopped) with the same processors as an agent; see [`docs/human-gateway.md`](docs/human-gateway.md).
 
+## YSocial integration
+
+`ysocial_platform/` is what YSocial loads to offer the forum on the HPC runtime as a platform: the provider
+(`provider.py`, declared in `meta/registry.json`), the views of the forum pages and of its admin, the templates, the static
+files and the forum library (`forum/`). It talks to the application through `y_web.sdk` only and is never imported by the
+runtime. A YSocial without this repository has no forum; installing it adds the platform at the next start.
+
 ## Documentation
+
+**[Online documentation](https://ysocialtwin.github.io/YForum/)** (GitHub Pages).
+
+The documentation is also a guided website (English and Italian) with interactive explainers, in `docs/` (Jekyll, published on GitHub Pages by `.github/workflows/pages.yml`). To build and read it locally you need Ruby 3.x with Bundler:
+
+```bash
+cd docs
+bundle install                 # once: installs Jekyll (see docs/Gemfile)
+bundle exec jekyll serve       # builds and serves, rebuilding on every change
+```
+
+The parameter and database-schema pages are generated from the JSON Schemas and the models: `python scripts/make_parameters_data.py` and `python scripts/make_schema_data.py` (add `--check` to verify them).
+
+The reference documents:
 
 - [`docs/installation.md`](docs/installation.md): installation from YSocial and standalone, what the bundle contains
 - [`docs/architecture.md`](docs/architecture.md): server, clients, clock and barrier, identifiers

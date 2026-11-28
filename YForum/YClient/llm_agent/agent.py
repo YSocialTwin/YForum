@@ -31,10 +31,8 @@ from YForum.YClient.llm_agent.reference_methods import Agent as ReferenceMethods
 from YForum.YClient.recsys import AgentRecsys
 
 DEFAULT_MAX_TOKENS = 768  # DEFAULT_OLLAMA_MAX_TOKENS of the reference
-DEFAULT_SUBREDDIT_VIBE = (
-    "casual fun subreddit about pop culture/gaming; short replies; "
-    "avoid real-world politics/history detours"
-)
+# no built-in community tone: a default theme (pop culture, gaming) steered the agents away from the experiment's topics
+DEFAULT_SUBREDDIT_VIBE = ""
 # the agent of the reference reads these from ``config["agents"]`` with the defaults shown (``_init_*_config``)
 THREAD_BROWSE = {
     # name: (default, minimum accepted (exclusive 0 -> default), maximum)

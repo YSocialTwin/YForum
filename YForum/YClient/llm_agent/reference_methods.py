@@ -799,6 +799,17 @@ class Agent:
             return True
         if "annotated sentence" in normalized and "emotion" in normalized:
             return True
+        # A bare list of feeling words ("curiosity, care, concern, interest, reflection"): the model of the annotation
+        # turn answers outside the configured taxonomy, so a label dump is also recognised by its shape (three or more
+        # one- or two-word items, no sentence punctuation) and never published as a post or a comment.
+        if "\n" not in text and not re.search(r"[.!?;:]", text):
+            items = [i.strip() for i in text.split(",")]
+            if (
+                len(items) >= 3
+                and all(i and len(i.split()) <= 2 and re.fullmatch(r"[A-Za-z' -]+", i) for i in items)
+                and sum(len(i.split()) for i in items) <= 12
+            ):
+                return True
         allowed = {str(e).strip().lower() for e in (self.emotions or []) if str(e).strip()}
         if not allowed:
             return False

@@ -1,0 +1,53 @@
+# Sidebar and menu, per language. `id` is the file name in _docs/ (and _docs/it/) without extension; the order is the reading order.
+en:
+  - group: "Intro"
+    pages:
+      - {id: index, title: What is YForum}
+      - {id: how-it-works, title: How it works}
+  - group: "The world"
+    pages:
+      - {id: agents, title: Agents and population}
+      - {id: actions, title: What agents do}
+      - {id: feeds, title: Feeds, votes and threads}
+  - group: "Dynamics"
+    pages:
+      - {id: annotations, title: Annotations}
+      - {id: opinions, title: Opinions, stress and reward}
+      - {id: memory, title: Agent memory}
+      - {id: participate, title: Human participants}
+      - {id: reproducibility, title: Reproducibility}
+  - group: "Run it"
+    pages:
+      - {id: configuration, title: Configuration}
+      - {id: running, title: Running an experiment}
+  - group: "Reference"
+    pages:
+      - {id: parameters, title: Parameters}
+      - {id: database-schema, title: Database schema}
+      - {id: glossary, title: Glossary}
+it:
+  - group: "Intro"
+    pages:
+      - {id: index, title: Che cos'è YForum}
+      - {id: how-it-works, title: Come funziona}
+  - group: "Il mondo"
+    pages:
+      - {id: agents, title: Agenti e popolazione}
+      - {id: actions, title: Che cosa fanno gli agenti}
+      - {id: feeds, title: Feed, voti e thread}
+  - group: "Dinamiche"
+    pages:
+      - {id: annotations, title: Annotazioni}
+      - {id: opinions, title: Opinioni, stress e ricompensa}
+      - {id: memory, title: Memoria degli agenti}
+      - {id: participate, title: Partecipanti umani}
+      - {id: reproducibility, title: Riproducibilità}
+  - group: "Usalo"
+    pages:
+      - {id: configuration, title: Configurazione}
+      - {id: running, title: Eseguire un esperimento}
+  - group: "Riferimento"
+    pages:
+      - {id: parameters, title: Parametri}
+      - {id: database-schema, title: Schema del database}
+      - {id: glossary, title: Glossario}

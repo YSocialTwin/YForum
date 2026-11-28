@@ -1,0 +1,69 @@
+# YForum documentation. Built by GitHub Actions (.github/workflows/pages.yml) and served by GitHub Pages.
+title: "YForum"
+subtitle: "The HPC forum simulator of YSocial: a Reddit-style platform on Ray"
+description: >-
+  YForum is the HPC forum of YSocial: a Ray server that owns the clock and the database and clients that host rule-based or
+  language-model agents who post, comment, vote, follow and report in threads. It is the distributed counterpart of YServerReddit
+  and YClientReddit, with annotations, opinions, memory and a gateway for human participants. This site explains how
+  it works, how to configure it and what the settings do. In English and Italian.
+
+url: "https://ysocialtwin.github.io"
+baseurl: "/YForum"
+
+ysocial_version: "4.0.0"
+
+repo_url: "https://github.com/YSocialTwin/YForum"
+ysocial_url: "https://y-not.social"
+ysocial_repo: "https://github.com/YSocialTwin/YSocial"
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  hard_wrap: false
+highlighter: rouge
+
+collections:
+  docs:
+    output: true
+    permalink: /:path/
+
+defaults:
+  - scope:
+      path: ""
+      type: docs
+    values:
+      layout: doc
+      lang: en
+  - scope:
+      path: "_docs/it"
+      type: docs
+    values:
+      layout: doc
+      lang: it
+
+plugins: []
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - annotations.md
+  - architecture.md
+  - configuration.md
+  - data-dictionary.md
+  - federation.md
+  - human-gateway-security.md
+  - human-gateway.md
+  - installation.md
+  - memory.md
+  - migration.md
+  - performance.md
+  - prompts.md
+  - reproducibility.md
+  - testing.md
+  - banner.png
+  - vendor/
+  - node_modules/
+  - .sass-cache/
+  - .jekyll-cache/
