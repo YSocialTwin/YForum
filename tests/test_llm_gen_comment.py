@@ -18,6 +18,10 @@ def _restore_backend():
     direct.set_backend(None)
 
 
+# the vote is not what these tests are about: it is fixed, so the number of model calls before it cannot change the outcome
+REACTION = "Read the following text critically"
+
+
 @pytest.fixture(scope="module")
 def run(tmp_path_factory):
     return world(tmp_path_factory.mktemp("comment"), agents=80)
@@ -36,7 +40,10 @@ def _kinds(result):
 
 def test_the_comment_goes_through_browse_style_and_the_style_prompt(run):
     recorder = answers(
-        (BROWSE, "1"), (STYLE, "1"), ("YOU ARE REPLYING TO", "I would push back on that a little.")
+        (BROWSE, "1"),
+        (STYLE, "1"),
+        ("YOU ARE REPLYING TO", "I would push back on that a little."),
+        (REACTION, "YES"),
     )
     agent, result = _comment(run)
     assert "COMMENT" in _kinds(result)
@@ -66,14 +73,14 @@ def test_the_parent_author_is_mentioned_and_the_text_is_a_plain_reply(run):
 
 
 def test_a_skip_from_the_style_selector_declines_the_comment_but_the_agent_still_votes(run):
-    recorder = answers((BROWSE, "1"), (STYLE, "0"))
+    recorder = answers((BROWSE, "1"), (STYLE, "0"), (REACTION, "YES"))
     _, result = _comment(run)
     assert "COMMENT" not in _kinds(result) and {"LIKE", "DISLIKE"} & set(_kinds(result))
     assert not any("YOU ARE REPLYING TO" in c["user"] for c in recorder)
 
 
 def test_an_answer_that_is_not_an_option_while_browsing_means_no_comment_and_no_style_call(run):
-    recorder = answers((BROWSE, "99"))
+    recorder = answers((BROWSE, "99"), (REACTION, "YES"))
     _, result = _comment(run)
     assert "COMMENT" not in _kinds(result) and {"LIKE", "DISLIKE"} & set(_kinds(result))
     assert not any(STYLE in c["user"] for c in recorder)
