@@ -2,7 +2,9 @@
 
 import pytest
 
-from ysocial_platform.recsys import modes
+pytest.importorskip("y_web.sdk", reason="needs a YSocial checkout on the path (PYTHONPATH)")
+
+from ysocial_platform.recsys import modes  # noqa: E402
 
 pytestmark = pytest.mark.unit
 
