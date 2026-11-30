@@ -23,8 +23,14 @@ jobs:
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: "3.3"
-          bundler-cache: true
-          working-directory: docs
+      # The committed Gemfile.lock may come from another platform (macOS): add the runner's
+      # platform before installing, so the build does not depend on where the lock was written.
+      - name: Install gems
+        working-directory: docs
+        run: |
+          bundle config set --local path vendor/bundle
+          bundle lock --add-platform x86_64-linux
+          bundle install --jobs 4
       - uses: actions/configure-pages@v5
         id: pages
       - name: Build
