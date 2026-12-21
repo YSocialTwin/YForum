@@ -53,4 +53,4 @@ the number of barriers and rounds; keep server and clients on the same value.
 ## Ray on a cluster
 
 Set `address` in `server_config.json` and `ray_address` in `client_config.json` to the head node, and give each experiment
-its own `namespace`. With several machines export `RAY_AUTH_MODE=token` and `RAY_AUTH_TOKEN` before starting any process.
+its own `namespace`. With several machines set `YSOCIAL_RAY_MODE=cluster`, `RAY_AUTH_MODE=token` and the same token before starting any process (README, "Running across machines").

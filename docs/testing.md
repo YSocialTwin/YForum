@@ -41,7 +41,7 @@ long temporary path (macOS, for example) start the tests with a short one:
 RAY_TMPDIR=/tmp/yfr python -m pytest -q -m ray
 ```
 
-Local runs set `RAY_AUTH_MODE=disabled` unless it is already set.
+Some test scripts set `RAY_AUTH_MODE=disabled`; Ray still listens on `127.0.0.1` only (`ray_security.py`).
 
 ## What the tests cover
 

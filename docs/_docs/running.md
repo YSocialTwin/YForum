@@ -28,7 +28,7 @@ python run_server.py --config example/rule_based
 python run_client.py --config example/rule_based
 ```
 
-`scripts/run_local.sh example/rule_based [num_clients]` starts both and stops the server when the clients are done. With more than one client set `min_to_start` to their number. Local runs set `RAY_AUTH_MODE=disabled`; across machines export `RAY_AUTH_MODE=token` and `RAY_AUTH_TOKEN`.
+`scripts/run_local.sh example/rule_based [num_clients]` starts both and stops the server when the clients are done. With more than one client set `min_to_start` to their number. Ray listens on `127.0.0.1` only, with token authentication (token in `$YSOCIAL_HOME/ray/auth_token`); across machines set `YSOCIAL_RAY_MODE=cluster`, `RAY_AUTH_MODE=token` and the same token everywhere (README, "Running across machines").
 
 ## Speed
 

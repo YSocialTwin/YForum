@@ -61,7 +61,45 @@ python run_client.py --config example/rule_based     # runs one client
 
 `scripts/run_local.sh example/rule_based [num_clients]` starts both and stops the server when the clients are done. With more than one client set `min_to_start` in `server_config.json` to the number of clients, so that nobody joins late.
 
-Local runs set `RAY_AUTH_MODE=disabled` unless it is already set; to run the cluster across machines export `RAY_AUTH_MODE=token` and `RAY_AUTH_TOKEN` before starting the server and the clients.
+Ray stays on `127.0.0.1` with token authentication; to run the cluster across machines see [Running across machines](#running-across-machines).
+
+## Ray network security
+
+On Linux a plain `ray.init()` opens the Ray ports (GCS, raylet, workers and the dashboard agent, whose job API runs
+shell commands) on every network interface. Exposed, unauthenticated Ray clusters are attacked on the Internet
+(ShadowRay, SANSAR): one HTTP request is enough to run code on the host. The entry points of this repository
+therefore apply a fixed policy (`ray_security.py`) before Ray starts:
+
+- **Local mode (default).** Every Ray port listens on `127.0.0.1` and token authentication is on
+  (`RAY_AUTH_MODE=token`). The token is created once in `$YSOCIAL_HOME/ray/auth_token` (`~/.ysocial/ray/auth_token`
+  without YSocial) with mode `0600`; YSocial passes it to every process it starts.
+- **No unknown clusters.** `"address": "auto"` joins only a cluster started by another server of the same
+  installation, never one found on the machine.
+- **Checked at start.** If a Ray port is reachable from the network, or a configured address is on another machine
+  outside cluster mode, the server, client or gateway stops with an explanation.
+
+`RAY_AUTH_MODE=disabled` is still accepted in local mode (for tests), with a warning: ports stay on loopback, but any
+local user could submit code.
+
+A script of yours that joins a running experiment (`ray.init(address=...)`) must apply the same policy first,
+before `import ray`: call `configure_ray_security()` from `ray_security.py`, or export
+`RAY_ENABLE_WINDOWS_OR_OSX_CLUSTER=0` and `RAY_AUTH_TOKEN_PATH` (the token file above). Otherwise Ray looks for the
+cluster on the public interface and the connection hangs.
+
+### Running across machines
+
+Set on every machine, before starting any process:
+
+```bash
+export YSOCIAL_RAY_MODE=cluster
+export RAY_AUTH_MODE=token
+export RAY_AUTH_TOKEN_PATH=/path/to/shared/auth_token   # the same token everywhere, mode 0600
+# optional, recommended: TLS between the nodes
+export RAY_USE_TLS=1 RAY_TLS_SERVER_CERT=... RAY_TLS_SERVER_KEY=... RAY_TLS_CA_CERT=...
+```
+
+Keep the nodes on a private network or VPN, allow the Ray ports only from the other nodes in the firewall, keep the
+dashboard on `127.0.0.1` and never use a public IP address. Cluster mode refuses `RAY_AUTH_MODE=disabled`.
 
 ## Configuration
 

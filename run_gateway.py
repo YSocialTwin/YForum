@@ -45,9 +45,11 @@ def main(argv=None) -> int:
     if not human["enabled"]:
         print("human participation is disabled in server_config.json", file=sys.stderr)
         return EXIT_INVALID_CONFIG
+    configure_ray_environment()  # before "import ray": Ray reads RAY_AUTH_MODE when it is imported
     import ray
 
-    configure_ray_environment()
+    from YForum.ray_security import join_cluster
+
     ready = folder / "ray_ready.temp"
     deadline = time.time() + 180
     while not ready.exists():
@@ -57,8 +59,8 @@ def main(argv=None) -> int:
         time.sleep(0.2)
     address = (folder / "ray_config.temp").read_text().strip()
     namespace = (folder / "ray_namespace.temp").read_text().strip()
-    ray.init(
-        address=address, namespace=namespace, include_dashboard=False, logging_level=logging.WARNING
+    join_cluster(
+        ray, address, namespace=namespace, include_dashboard=False, logging_level=logging.WARNING
     )
     actor = ray.get_actor("Orchestrator", namespace=namespace)
 

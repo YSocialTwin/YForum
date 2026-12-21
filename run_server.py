@@ -16,14 +16,19 @@ import sys
 import time
 from pathlib import Path
 
-import ray
-
-from YForum.common_utils import validate_config_directory
-from YForum.config_validation import ConfigError, load_config
 from YForum.ray_utils import configure_ray_environment
-from YForum.utils.init_db import database_exists, initialize_database
-from YForum.YServer.logging_utils import JsonFormatter, rotating_handler
-from YForum.YServer.server import ForumServer
+
+# Before the first "import ray": Ray reads RAY_AUTH_MODE when it is imported.
+configure_ray_environment()
+
+import ray  # noqa: E402
+
+from YForum.common_utils import validate_config_directory  # noqa: E402
+from YForum.config_validation import ConfigError, load_config  # noqa: E402
+from YForum.ray_security import init_server_cluster  # noqa: E402
+from YForum.utils.init_db import database_exists, initialize_database  # noqa: E402
+from YForum.YServer.logging_utils import JsonFormatter, rotating_handler  # noqa: E402
+from YForum.YServer.server import ForumServer  # noqa: E402
 
 
 def build_isolated_namespace(base_namespace: str, config_dir: Path) -> str:
@@ -107,7 +112,6 @@ def main(argv=None) -> int:
         help="Experiment folder containing server_config.json (default: current directory)",
     )
     args = parser.parse_args(argv)
-    configure_ray_environment()
 
     config_dir = validate_config_directory(args.config, required_files=["server_config.json"])
     try:
@@ -142,14 +146,8 @@ def main(argv=None) -> int:
             if address.startswith("ray://")
             else (f"ray://{address}:{config['port']}" if config.get("port") else address)
         )
-        init_kwargs["address"] = explicit_url
-    if explicit_url is None:
-        try:
-            context = ray.init(address="auto", **init_kwargs)
-        except Exception:
-            context = ray.init(**init_kwargs)
-    else:
-        context = ray.init(**init_kwargs)
+    # Joins explicit_url, else a cluster started by this installation, else starts one; refuses exposed ports.
+    context, _ = init_server_cluster(ray, explicit_url, **init_kwargs)
     ray_address = context.address_info["address"]
 
     (config_dir / "ray_config.temp").write_text(ray_address)

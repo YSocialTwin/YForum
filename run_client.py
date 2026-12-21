@@ -15,13 +15,18 @@ import time
 import traceback
 from pathlib import Path
 
-import ray
-
-from YForum.common_utils import validate_config_directory
-from YForum.config_validation import ConfigError, load_config
 from YForum.ray_utils import configure_ray_environment
-from YForum.YClient.client import SimulationClient
-from YForum.YServer.logging_utils import JsonFormatter, rotating_handler
+
+# Before the first "import ray": Ray reads RAY_AUTH_MODE when it is imported.
+configure_ray_environment()
+
+import ray  # noqa: E402
+
+from YForum.common_utils import validate_config_directory  # noqa: E402
+from YForum.config_validation import ConfigError, load_config  # noqa: E402
+from YForum.ray_security import join_cluster  # noqa: E402
+from YForum.YClient.client import SimulationClient  # noqa: E402
+from YForum.YServer.logging_utils import JsonFormatter, rotating_handler  # noqa: E402
 
 
 def setup_logging(config_dir: Path, client_name: str, logging_config: dict) -> logging.Logger:
@@ -62,8 +67,8 @@ def _run(config, config_dir, client_name, client_id, logger) -> None:
     wait_for_server_ready(config_dir)
     ray_address = config["ray_address"] or (config_dir / "ray_config.temp").read_text().strip()
     namespace = config["namespace"] or (config_dir / "ray_namespace.temp").read_text().strip()
-    ray.init(
-        address=ray_address, namespace=namespace, ignore_reinit_error=True, include_dashboard=False
+    join_cluster(
+        ray, ray_address, namespace=namespace, ignore_reinit_error=True, include_dashboard=False
     )
     server = ray.get_actor("Orchestrator", namespace=namespace)
 
@@ -95,7 +100,6 @@ def main(argv=None) -> int:
         help="Client configuration file (default: client_config.json in the experiment folder)",
     )
     args = parser.parse_args(argv)
-    configure_ray_environment()
 
     config_dir = validate_config_directory(
         args.config, required_files=[args.client_config or "client_config.json"]
