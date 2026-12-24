@@ -7452,6 +7452,8 @@ class Agent:
         if isinstance(config, dict):
             agents_cfg = config.get("agents", {}) or {}
 
+        self.memory_explicit_keys = frozenset(k for k, v in agents_cfg.items() if v is not None)
+
         def _to_int(val, default):
             try:
                 return int(val)

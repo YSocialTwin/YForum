@@ -125,6 +125,27 @@ def _log_memory_package_once(language):
         pass
 
 
+# Settings the package uses but its ``MemoryConfig.from_mapping`` does not read, so they have to be
+# set on the configuration afterwards. Only the ones written in the client configuration are applied:
+# without them the package keeps its own defaults.
+_UNMAPPED_SETTINGS = (
+    "digest_update_cadence_rounds",
+    "reflection_cadence_rounds",
+    "reflection_min_events",
+    "nuance_min_score",
+    "nuance_callback_probability",
+    "nuance_cues_max_chars",
+)
+
+
+def _apply_unmapped_settings(config, agent) -> None:
+    explicit = getattr(agent, "memory_explicit_keys", ())
+    for name in _UNMAPPED_SETTINGS:
+        key = f"memory_{name}"
+        if key in explicit and hasattr(config, name) and hasattr(agent, key):
+            setattr(config, name, getattr(agent, key))
+
+
 def build_agent_memory_engine(agent):
     from YForum import prompt_store
 
@@ -164,6 +185,7 @@ def build_agent_memory_engine(agent):
     _warn_if_language_unsupported(MemoryConfig, raw["memory_language"])
     _log_memory_package_once(raw["memory_language"])
     config = MemoryConfig.from_mapping(raw)
+    _apply_unmapped_settings(config, agent)
     runtime = YForumMemoryRuntime(agent)
     engine = build_memory_engine(
         backend=str(raw["memory_backend"] or "hybrid_semantic"),
