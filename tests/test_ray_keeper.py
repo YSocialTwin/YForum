@@ -3,6 +3,7 @@
 Real local Ray clusters: each "server" is a process that calls ``init_server_cluster`` like the runtime does.
 """
 
+import importlib.util
 import json
 import os
 import re
@@ -15,7 +16,9 @@ import pytest
 
 from YForum import ray_security as rs
 
-pytest.importorskip("ray")
+# not importorskip: importing Ray while pytest collects would fix its auth mode for the whole run
+if importlib.util.find_spec("ray") is None:
+    pytest.skip("Ray is not installed", allow_module_level=True)
 
 pytestmark = [
     pytest.mark.ray,
