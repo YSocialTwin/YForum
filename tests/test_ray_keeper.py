@@ -8,7 +8,6 @@ import os
 import re
 import subprocess
 import sys
-import textwrap
 import time
 from pathlib import Path
 
@@ -24,52 +23,48 @@ pytestmark = [
 ]
 
 # an actor class in a module of the experiment, which the keeper cannot import (as the runtimes' LLM services)
-SERVICE = textwrap.dedent(
-    """
-    import ray
+SERVICE = """\
+import ray
 
-    @ray.remote(num_cpus=0)
-    class Service:
-        def __init__(self, tag):
-            self.tag = tag
+@ray.remote(num_cpus=0)
+class Service:
+    def __init__(self, tag):
+        self.tag = tag
 
-        def value(self):
-            return self.tag
-    """
+    def value(self):
+        return self.tag
+"""
+
+SERVER = """\
+import json, sys
+from YForum import ray_security as rs
+
+rs.configure_ray_security()  # before Ray is imported, as the server scripts do
+import ray
+
+namespace, tag = sys.argv[1], sys.argv[2]
+context, joined = rs.init_server_cluster(
+    ray, new_cluster_kwargs={"num_cpus": 2}, namespace=namespace, include_dashboard=False
 )
 
-SERVER = textwrap.dedent(
-    """
-    import json, sys
-    from YForum import ray_security as rs
+from experiment_service import Service
 
-    rs.configure_ray_security()  # before Ray is imported, as the server scripts do
-    import ray
+try:
+    service = ray.get_actor("service", namespace=namespace)
+except ValueError:
+    service = Service.options(name="service", lifetime="detached").remote(tag)
 
-    namespace, tag = sys.argv[1], sys.argv[2]
-    context, joined = rs.init_server_cluster(
-        ray, new_cluster_kwargs={"num_cpus": 2}, namespace=namespace, include_dashboard=False
-    )
+def answer(**data):
+    print("ANSWER " + json.dumps(data), flush=True)
 
-    from experiment_service import Service
-
-    try:
-        service = ray.get_actor("service", namespace=namespace)
-    except ValueError:
-        service = Service.options(name="service", lifetime="detached").remote(tag)
-
-    def answer(**data):
-        print("ANSWER " + json.dumps(data), flush=True)
-
-    answer(joined=joined, address=context.address_info["address"], tag=ray.get(service.value.remote()))
-    for line in sys.stdin:
-        command = line.strip()
-        if command == "work":
-            answer(tag=ray.get(Service.remote("work").value.remote(), timeout=30))
-        elif command == "namespaces":
-            answer(namespaces=sorted(e["namespace"] for e in ray.util.list_named_actors(all_namespaces=True)))
-    """
-)
+answer(joined=joined, address=context.address_info["address"], tag=ray.get(service.value.remote()))
+for line in sys.stdin:
+    command = line.strip()
+    if command == "work":
+        answer(tag=ray.get(Service.remote("work").value.remote(), timeout=30))
+    elif command == "namespaces":
+        answer(namespaces=sorted(e["namespace"] for e in ray.util.list_named_actors(all_namespaces=True)))
+"""
 
 
 class Server:
@@ -78,7 +73,10 @@ class Server:
         script.write_text(SERVER, encoding="utf-8")
         (folder / "experiment_service.py").write_text(SERVICE, encoding="utf-8")
         root = str(Path(rs.__file__).resolve().parents[1])
-        env = dict(os.environ, PYTHONPATH=os.pathsep.join(filter(None, [root, os.environ.get("PYTHONPATH")])))
+        env = dict(
+            os.environ,
+            PYTHONPATH=os.pathsep.join(filter(None, [root, os.environ.get("PYTHONPATH")])),
+        )
         self.process = subprocess.Popen(
             [sys.executable, str(script), namespace, tag],
             stdin=subprocess.PIPE,
@@ -120,7 +118,13 @@ def _wait(condition, seconds: float = 40.0) -> bool:
 
 @pytest.fixture
 def servers(monkeypatch, tmp_path):
-    for key in (rs.MODE_ENV, rs.LOOPBACK_ENV, rs.AUTH_MODE_ENV, rs.AUTH_TOKEN_ENV, rs.AUTH_TOKEN_PATH_ENV):
+    for key in (
+        rs.MODE_ENV,
+        rs.LOOPBACK_ENV,
+        rs.AUTH_MODE_ENV,
+        rs.AUTH_TOKEN_ENV,
+        rs.AUTH_TOKEN_PATH_ENV,
+    ):
         monkeypatch.delenv(key, raising=False)
     monkeypatch.delenv("RAY_ADDRESS", raising=False)
     monkeypatch.delenv(rs.KEEPER_ENV, raising=False)
