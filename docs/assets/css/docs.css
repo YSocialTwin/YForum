@@ -957,3 +957,14 @@ body { margin: 0; }
 .ys-next li a:hover { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); color: var(--heading); }
 .ys-next p { margin: 0; max-width: none; }
 /* end of refresh */
+
+/* ---------- small screens ---------- */
+/* keep the menu button on screen (GitHub stays reachable from the footer) */
+@media (max-width: 480px) { .ys-nav-inner { gap: 8px; padding: 0 12px; } .ys-nav .ys-actions a[title="GitHub"] { display: none; } .ys-brand { font-size: .95rem; letter-spacing: 0; } }
+@media (max-width: 400px) { .ys-brand { gap: 7px; font-size: .88rem; } .ys-brand img { width: 30px; height: 30px; } .ys-nav .ys-actions { gap: 4px; margin-left: auto; } .ys-nav .ys-iconbtn { width: 34px; height: 34px; } }
+/* the blurred header contains its fixed children: give the mobile menu a height of its own */
+@media (max-width: 1060px) { .ys-nav .ys-menu { bottom: auto; height: calc(100vh - 58px); height: calc(100dvh - 58px); box-sizing: border-box; } .ys-nav .ys-actions { margin-left: auto; } }
+/* the link inside the footer tagline stays in the sentence */
+.ys-footer .ys-footer-grid p a { display: inline; padding: 0; font-size: inherit; }
+/* wide lab results shrink or scroll inside their card */
+.ys-out { grid-template-columns: minmax(0, 1fr); overflow-x: auto; }
